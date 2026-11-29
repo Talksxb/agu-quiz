@@ -4,6 +4,7 @@ const assert=require('node:assert/strict'),crypto=require('node:crypto'),delta=r
 const hash=s=>crypto.createHash('sha256').update(s).digest('hex');
 const ids=new Set(delta.addedIds),added=c=>ids.has(c.id),prefix='/* Gerado pelo pipeline; candidatos nunca entram neste arquivo. */\nwindow.AGU_EDITORIAL_CARDS = ';
 module.exports=(s,file)=>{
+ s=require('./fecha013-legislacao-legado.cjs')(s,file);
  if(testDelta[file]){for(const c of [...testDelta[file]].reverse()){assert.equal(s.split(c.after).length-1,c.count,'FECHA-013 delta teste exato '+file);s=s.split(c.after).join(c.before)}return s}
  const d=delta.files[file];if(!d)return s;
  // Permite encadear reversores já aplicados, somente se os bytes forem os originais.
