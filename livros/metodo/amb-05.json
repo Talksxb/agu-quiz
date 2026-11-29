@@ -1,0 +1,322 @@
+{
+  "schema": "agu-chapter-v1",
+  "id": "amb-05",
+  "editorialId": "LIVRO-AMB-003",
+  "title": "Responsabilidade e reparação ambiental",
+  "discipline": {
+    "id": "AMB",
+    "name": "Direito Ambiental"
+  },
+  "edition": "1.0.1",
+  "metadataVersion": "1.0",
+  "canonical": "livros/fontes/amb-05.md",
+  "readerPath": "livros/amb-05.json",
+  "curricularIds": [
+    "AMB-05"
+  ],
+  "verification": {
+    "status": "parcial",
+    "consultedAt": "2026-11-29",
+    "note": "Não é certificação integral; legalidade e conteúdo sujeitos a revisão formal da PR."
+  },
+  "sections": [
+    {
+      "id": "amb-05-s01",
+      "marker": "01",
+      "title": "Apresentação e escopo",
+      "page": 0,
+      "headings": [
+        {
+          "id": "amb-05-s01-h1",
+          "level": 1,
+          "title": "LIVRO-AMB-003 — Responsabilidade e Reparação Ambiental"
+        }
+      ]
+    },
+    {
+      "id": "amb-05-s02",
+      "marker": "02",
+      "title": "1. O problema gerador: quem paga pelo rio que deixou de existir?",
+      "page": 1,
+      "headings": [
+        {
+          "id": "amb-05-s02-h1",
+          "level": 2,
+          "title": "1. O problema gerador: quem paga pelo rio que deixou de existir?"
+        }
+      ]
+    },
+    {
+      "id": "amb-05-s03",
+      "marker": "03",
+      "title": "2. Identificar o dano antes de escolher a responsabilidade",
+      "page": 2,
+      "headings": [
+        {
+          "id": "amb-05-s03-h1",
+          "level": 2,
+          "title": "2. Identificar o dano antes de escolher a responsabilidade"
+        },
+        {
+          "id": "amb-05-s03-h2",
+          "level": 3,
+          "title": "Exemplo progressivo"
+        }
+      ]
+    },
+    {
+      "id": "amb-05-s04",
+      "marker": "04",
+      "title": "3. Delimitação jurídica da lesão: causalidade, provas e pluralidade",
+      "page": 3,
+      "headings": [
+        {
+          "id": "amb-05-s04-h1",
+          "level": 2,
+          "title": "3. Delimitação jurídica da lesão: causalidade, provas e pluralidade"
+        }
+      ]
+    },
+    {
+      "id": "amb-05-s05",
+      "marker": "05",
+      "title": "4. Responsabilidade civil objetiva e teoria do risco integral",
+      "page": 4,
+      "headings": [
+        {
+          "id": "amb-05-s05-h1",
+          "level": 2,
+          "title": "4. Responsabilidade civil objetiva e teoria do risco integral"
+        }
+      ]
+    },
+    {
+      "id": "amb-05-s06",
+      "marker": "06",
+      "title": "5. Quem responde: poluidor direto, indireto, propriedade e sucessão",
+      "page": 5,
+      "headings": [
+        {
+          "id": "amb-05-s06-h1",
+          "level": 2,
+          "title": "5. Quem responde: poluidor direto, indireto, propriedade e sucessão"
+        }
+      ]
+    },
+    {
+      "id": "amb-05-s07",
+      "marker": "07",
+      "title": "6. Responsabilidade do Poder Público e o dever de fiscalizar",
+      "page": 6,
+      "headings": [
+        {
+          "id": "amb-05-s07-h1",
+          "level": 2,
+          "title": "6. Responsabilidade do Poder Público e o dever de fiscalizar"
+        }
+      ]
+    },
+    {
+      "id": "amb-05-s08",
+      "marker": "08",
+      "title": "7. Reparação integral: restaurar primeiro, compensar o que não retorna",
+      "page": 7,
+      "headings": [
+        {
+          "id": "amb-05-s08-h1",
+          "level": 2,
+          "title": "7. Reparação integral: restaurar primeiro, compensar o que não retorna"
+        }
+      ]
+    },
+    {
+      "id": "amb-05-s09",
+      "marker": "09",
+      "title": "8. Como valorar dano ecológico sem transformar a conta em ficção",
+      "page": 8,
+      "headings": [
+        {
+          "id": "amb-05-s09-h1",
+          "level": 2,
+          "title": "8. Como valorar dano ecológico sem transformar a conta em ficção"
+        }
+      ]
+    },
+    {
+      "id": "amb-05-s10",
+      "marker": "10",
+      "title": "9. Três esferas de responsabilidade e suas fronteiras",
+      "page": 9,
+      "headings": [
+        {
+          "id": "amb-05-s10-h1",
+          "level": 2,
+          "title": "9. Três esferas de responsabilidade e suas fronteiras"
+        }
+      ]
+    },
+    {
+      "id": "amb-05-s11",
+      "marker": "11",
+      "title": "10. Prescrição, tutela coletiva e medidas de urgência",
+      "page": 10,
+      "headings": [
+        {
+          "id": "amb-05-s11-h1",
+          "level": 2,
+          "title": "10. Prescrição, tutela coletiva e medidas de urgência"
+        }
+      ]
+    },
+    {
+      "id": "amb-05-s12",
+      "marker": "12",
+      "title": "11. Mineração: titularidade, títulos, fiscalização e ilícitos",
+      "page": 11,
+      "headings": [
+        {
+          "id": "amb-05-s12-h1",
+          "level": 2,
+          "title": "11. Mineração: titularidade, títulos, fiscalização e ilícitos"
+        }
+      ]
+    },
+    {
+      "id": "amb-05-s13",
+      "marker": "13",
+      "title": "12. Responsabilidade patrimonial e penal na lavra clandestina",
+      "page": 12,
+      "headings": [
+        {
+          "id": "amb-05-s13-h1",
+          "level": 2,
+          "title": "12. Responsabilidade patrimonial e penal na lavra clandestina"
+        }
+      ]
+    },
+    {
+      "id": "amb-05-s14",
+      "marker": "14",
+      "title": "13. Precedentes: força, objeto e limites de transposição",
+      "page": 13,
+      "headings": [
+        {
+          "id": "amb-05-s14-h1",
+          "level": 2,
+          "title": "13. Precedentes: força, objeto e limites de transposição"
+        }
+      ]
+    },
+    {
+      "id": "amb-05-s15",
+      "marker": "15",
+      "title": "14. Caso AGU integral resolvido: lavra clandestina, omissão e múltiplos réus",
+      "page": 14,
+      "headings": [
+        {
+          "id": "amb-05-s15-h1",
+          "level": 2,
+          "title": "14. Caso AGU integral resolvido: lavra clandestina, omissão e múltiplos réus"
+        },
+        {
+          "id": "amb-05-s15-h2",
+          "level": 3,
+          "title": "14.1. Fatos hipotéticos documentados"
+        },
+        {
+          "id": "amb-05-s15-h3",
+          "level": 3,
+          "title": "14.2. Minuta de nota jurídica contenciosa — solução ilustrativa"
+        },
+        {
+          "id": "amb-05-s15-h4",
+          "level": 3,
+          "title": "14.3. Matriz de imputação do caso"
+        }
+      ]
+    },
+    {
+      "id": "amb-05-s16",
+      "marker": "16",
+      "title": "15. Questões autorais comentadas — separadas do acervo oficial",
+      "page": 15,
+      "headings": [
+        {
+          "id": "amb-05-s16-h1",
+          "level": 2,
+          "title": "15. Questões autorais comentadas — separadas do acervo oficial"
+        },
+        {
+          "id": "amb-05-s16-h2",
+          "level": 3,
+          "title": "Questões (julgue certo ou errado, salvo indicação)"
+        },
+        {
+          "id": "amb-05-s16-h3",
+          "level": 3,
+          "title": "Gabarito comentado"
+        }
+      ]
+    },
+    {
+      "id": "amb-05-s17",
+      "marker": "17",
+      "title": "16. Síntese e recuperação ativa independente",
+      "page": 16,
+      "headings": [
+        {
+          "id": "amb-05-s17-h1",
+          "level": 2,
+          "title": "16. Síntese e recuperação ativa independente"
+        }
+      ]
+    },
+    {
+      "id": "amb-05-s18",
+      "marker": "18",
+      "title": "17. Fontes oficiais, atualização, lacunas e handoff",
+      "page": 17,
+      "headings": [
+        {
+          "id": "amb-05-s18-h1",
+          "level": 2,
+          "title": "17. Fontes oficiais, atualização, lacunas e handoff"
+        },
+        {
+          "id": "amb-05-s18-h2",
+          "level": 3,
+          "title": "17.1. Fontes realmente consultadas em 22/11/2026"
+        },
+        {
+          "id": "amb-05-s18-h3",
+          "level": 3,
+          "title": "17.2. Fronteira com a auditoria histórica"
+        },
+        {
+          "id": "amb-05-s18-h4",
+          "level": 3,
+          "title": "17.3. Lacunas precisas e risco editorial"
+        },
+        {
+          "id": "amb-05-s18-h5",
+          "level": 3,
+          "title": "17.4. Mapa de manutenção diferencial"
+        },
+        {
+          "id": "amb-05-s18-h6",
+          "level": 3,
+          "title": "17.5. Handoff editorial e Caderno"
+        }
+      ]
+    }
+  ],
+  "activities": [],
+  "reviewCards": [],
+  "resources": [],
+  "publicationGate": {
+    "status": "pr_rascunho_aguardando_revisao",
+    "sourceType": "extracao_textual_de_obra_autoral",
+    "approvalByEditionAndHash": "pendente",
+    "legalUpdate": "decisao_STF_pos_sessao_pendente"
+  }
+}

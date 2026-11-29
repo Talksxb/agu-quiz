@@ -1,0 +1,29 @@
+# PUB-LIVROS-AMB-001 — Publicação controlada (PR draft)
+
+**Base imutável da proposta:** `8819915fe0e3596d9a2a9027e6b6a2a78f82d9a0`. **Data:** 29/11/2026. **Ramo:** `feature/pub-livros-amb-001-008-controlada-20261129`.
+
+Este commit incorpora **cinco edições públicas candidatas 1.0.1** de capítulos autorais extraídos textualmente da Biblioteca do Projeto AGU; mantém intactos `amb-03` histórico e as edições públicas 1.1 de `amb-06`, `amb-08` e `amb-11`. Não são fontes da auditoria privada. Para evitar republicação de documentos privados, identificadores e links internos foram redigidos no corpo público, com declaração de transformação; os manuscritos originais permanecem no acervo do Projeto.
+
+## Gate jurídico
+
+- STF ADIs 7913, 7916, 7919 e ADC 102: sessão virtual indicada de 27/11 a 04/12/2026, sem tese final de mérito comprovada nesta data. Fonte: https://portal.stf.jus.br/processos/listarProcessos.asp?classe=ADI&numeroProcesso=7913
+- Em AMB-04: nota adicional sobre ADI 3378 ED, modulação estrita de atos de apuração do valor da compensação (19/07/2000–15/04/2008). Fonte: https://portal.stf.jus.br/processos/detalhe.asp?incidente=2262000
+- LC 140/2011 e ADI 4757: não presumir competência fiscalizatória exclusiva a partir da atribuição de licenciar. Fonte: https://portal.stf.jus.br/processos/listarProcessos.asp?classe=ADI&numeroProcesso=4757
+- Aprovação editorial individual por edição, conteúdo e hash: **pendente**. Correções jurídicas decorrentes da sessão do STF deverão integrar uma edição posterior ou revisão versionada antes do merge.
+
+## Gates técnicos
+
+- Validar teste `tests/pub-livros-amb-001-validacao.cjs` e regressão do leitor (desktop e 320/390 px, teclado, foco, leitor contínuo/guiado, persistência local).
+- Rodar CI na PR e exigir verde do **HEAD exato**; conferir GitHub Pages e leitura HTTP após merge, não antes.
+- Preservar legado `agu_livros_reader_v1`, hashes dos quatro JSONs públicos preexistentes e demais registros, incluindo questões e gabaritos históricos.
+- `livros/colecoes/ambiental.json` histórico não foi sobrescrito; `ambiental-2026-11.json` é a coleção canônica desambiguada.
+
+## Proveniência dos cinco ingressos
+
+- `amb-001`: LIVRO-AMB-001_FUNDAMENTOS_AMBIENTAIS_v1.0.md; extração de 132081 caracteres, derivado de 132643, 44 seções; IDs AMB-01, AMB-02, AMB-03; nota de consulta e redigitação de proveniência privada.
+- `amb-04`: LIVRO-AMB-002.md; extração de 84627 caracteres, derivado de 85626, 22 seções; IDs AMB-04; nota de consulta e redigitação de proveniência privada.
+- `amb-05`: LIVRO-AMB-003_AMB-05.md; extração de 72436 caracteres, derivado de 72474, 18 seções; IDs AMB-05; nota de consulta e redigitação de proveniência privada.
+- `amb-07`: LIVRO-AMB-005_AMB-07_COMPLETO.md; extração de 72480 caracteres, derivado de 73051, 22 seções; IDs AMB-07; nota de consulta e redigitação de proveniência privada.
+- `amb-09-10`: LIVRO-AMB-007_AMB09_AMB10_COMPLETO.md; extração de 87413 caracteres, derivado de 88016, 21 seções; IDs AMB-09, AMB-10; nota de consulta e redigitação de proveniência privada.
+
+**CI verde não substitui revisão jurídica nem aprovação editorial. Não fazer merge automático sem liberar esses gates.**
