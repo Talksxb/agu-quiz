@@ -38,6 +38,7 @@ select,input{width:100%;background:white;border:1px solid #bdd0d7;padding:10px;b
 .reader li{padding-bottom:6px}
 .reader blockquote{border-left:3px solid #83aaa8;padding-left:13px;color:#405c65}
 .scroll-table{overflow-x:auto;max-width:100%;margin:15px 0}.scroll-table table{border-collapse:collapse;font-size:14px;min-width:460px;width:100%}.scroll-table td,.scroll-table th{border:1px solid #dce6e8;padding:7px;text-align:left}
+.scroll-table.md-table table{table-layout:fixed}.scroll-table.md-table :is(td,th){overflow-wrap:anywhere}
 .reader .raw-block{white-space:pre-line;overflow-wrap:anywhere}
 .focus{font-family:Georgia,"Times New Roman",serif;font-size:clamp(21px,3vw,29px);line-height:1.7;min-height:180px;overflow-wrap:anywhere}
 .controls-footer{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:15px}
@@ -219,7 +220,7 @@ function anchoredMarkdown(root,markdown){
   if(h){flush();const hn=document.createElement(h[1].length===1?'h2':'h'+Math.min(6,h[1].length+1));rich(hn,h[2]);root.appendChild(hn);continue}
   const header=cells(s),separator=cells((lines[i+1]||'').trim());
   if(header&&header.length>1&&separator?.length===header.length&&separator.every(x=>/^:?-{3,}:?$/.test(x))){
-   flush();const region=document.createElement('div'),table=document.createElement('table'),thead=document.createElement('thead'),tbody=document.createElement('tbody');region.className='scroll-table';region.tabIndex=0;region.setAttribute('role','region');region.setAttribute('aria-label','Tabela: '+header.join(' · '));
+   flush();const region=document.createElement('div'),table=document.createElement('table'),thead=document.createElement('thead'),tbody=document.createElement('tbody');region.className='scroll-table md-table';region.tabIndex=0;region.setAttribute('role','region');region.setAttribute('aria-label','Tabela: '+header.join(' · '));table.style.minWidth=(header.length*160)+'px';
    function row(values,parent,head){const tr=document.createElement('tr');for(const value of values){const cell=document.createElement(head?'th':'td');if(head)cell.scope='col';rich(cell,value);tr.appendChild(cell)}parent.appendChild(tr)}
    row(header,thead,true);i++;
    while(i+1<lines.length){const values=cells(lines[i+1].trim());if(!values||values.length!==header.length)break;row(values,tbody,false);i++}
