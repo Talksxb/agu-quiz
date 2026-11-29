@@ -53,6 +53,12 @@ A jornada própria exige quatro casos, erro e correção, seleção pelo grupo l
 
 O workflow executa a jornada também na URL pública depois da integração. Publicação exige revisão de escopo, CI completa no HEAD exato, merge com `expected_head_sha`, repetição dos gates aplicáveis no SHA integrado, build/deploy/report e jornada pública. Etapas puladas ou resultados inconclusivos não substituem gate. Não houve teste em Android físico ou TalkBack. Tempo efetivo total de produção não mensurado; os tempos de testes efetivamente executados constarão na PR, sem tratar espera de CI como trabalho ativo.
 
+### Retomada e reconciliação em 29/11/2026
+
+A CI completa da PR #131 aprovou o HEAD `3cfd77024ccd9effa62ea709411afdf685a85736`: integridade, navegador, exportação editorial, QUESTOES-AGU-001/002/003 e verificação de compatibilidade. A jornada própria passou no **Chromium 159.0.8154.6**, em **320/360/390/430/1280 px**, em **15,207 s** (run `46214065048`, job `141194001474`). MOBILE-002 também concluiu seus 49 scans com zero inconclusivos remanescentes. Esse resultado independente não transforma o inconclusivo local do Chromium 158 em aprovação dessa versão. Os jobs de publicação pulados na PR não comprovam Pages.
+
+A main avançou para **`62e67545def0312f7c8982cb7e79f1074af6512e`**, PR #130/AUD-UX-010, em cinco arquivos. Reconciliação com dois pais, preservando cobertura de comentários históricos, novo guardião e encadeamento de reversão. A única sobreposição, `tests/aud-ux-001-browser.cjs`, conserva as 32 linhas de AUD-UX-010 e a contagem corrente de TRAB-002. Nenhuma mudança no banco de questões além da que já estava integrada na main. Repetir CI completa no novo HEAD antes de integrar; resultado final e Pages serão registrados na PR.
+
 ## Continuidade
 
 Escopo planejado: quatro casos e dois cartões, com integração e proteção. O percentual só será declarado concluído após os gates de publicação. A existência de um lote não encerra todo o backlog curricular nem certifica a disciplina.
