@@ -114,5 +114,139 @@
       "after": "[60,93,29]",
       "count": 1
     }
+  ],
+  "tests/sprint19-validacao.js": [
+    {
+      "before": "review.deck().flashcards,66",
+      "after": "review.deck().flashcards,93",
+      "count": 1
+    }
+  ],
+  "tests/sprint20-validacao.js": [
+    {
+      "before": "review.deck().flashcards,66",
+      "after": "review.deck().flashcards,93",
+      "count": 1
+    }
+  ],
+  "tests/aud-ux-002-browser.cjs": [
+    {
+      "before": "locator('.agu-deck-grid article').count(),17",
+      "after": "locator('.agu-deck-grid article').count(),29",
+      "count": 1
+    }
+  ],
+  "tests/ux-baralhos-01-browser.cjs": [
+    {
+      "before": "66 cartões · 17 baralhos",
+      "after": "93 cartões · 29 baralhos",
+      "count": 1
+    },
+    {
+      "before": "locator('.agu-deck-grid article').count(),17",
+      "after": "locator('.agu-deck-grid article').count(),29",
+      "count": 1
+    },
+    {
+      "before": "baralhos:17,cartoes:66",
+      "after": "baralhos:29,cartoes:93",
+      "count": 1
+    },
+    {
+      "before": "locator('.agu-deck-grid article').count(),6",
+      "after": "locator('.agu-deck-grid article').count(),18",
+      "count": 1
+    }
+  ],
+  "tests/ux-baralhos-02-browser.cjs": [
+    {
+      "before": "66 cartões · 17 baralhos",
+      "after": "93 cartões · 29 baralhos",
+      "count": 1
+    },
+    {
+      "before": "locator('.agu-deck-grid article').count(),17",
+      "after": "locator('.agu-deck-grid article').count(),29",
+      "count": 1
+    },
+    {
+      "before": "baralhos:17,cartoes:66",
+      "after": "baralhos:29,cartoes:93",
+      "count": 1
+    }
+  ],
+  "tests/ux-baralhos-03-browser.cjs": [
+    {
+      "before": "66 cartões · 17 baralhos",
+      "after": "93 cartões · 29 baralhos",
+      "count": 1
+    }
+  ],
+  "tests/ux-baralhos-04-browser.cjs": [
+    {
+      "before": "66 cartões · 17 baralhos",
+      "after": "93 cartões · 29 baralhos",
+      "count": 1
+    }
+  ],
+  "tests/sprint22-browser.cjs": [
+    {
+      "before": "before.cards.flashcards,66",
+      "after": "before.cards.flashcards,93",
+      "count": 1
+    },
+    {
+      "before": "4 questões, 66 flashcards",
+      "after": "4 questões, 93 flashcards",
+      "count": 1
+    }
+  ],
+  "tests/cartoes-aud-01-browser.cjs": [
+    {
+      "before": "66 cartões · 17 baralhos",
+      "after": "93 cartões · 29 baralhos",
+      "count": 1
+    },
+    {
+      "before": "{cards:66,lot:8,decks:17}",
+      "after": "{cards:93,lot:8,decks:29}",
+      "count": 1
+    },
+    {
+      "before": "AGUReview.deck().flashcards),66",
+      "after": "AGUReview.deck().flashcards),93",
+      "count": 1
+    }
+  ],
+  "tests/cartoes-aud-02-browser.cjs": [
+    {
+      "before": "66 cartões · 17 baralhos",
+      "after": "93 cartões · 29 baralhos",
+      "count": 1
+    },
+    {
+      "before": "[66,17,4]",
+      "after": "[93,29,4]",
+      "count": 1
+    }
+  ],
+  "tests/cartoes-aud-03-browser.cjs": [
+    {
+      "before": "66 cartões · 17 baralhos",
+      "after": "93 cartões · 29 baralhos",
+      "count": 1
+    },
+    {
+      "before": "[66,3,17]",
+      "after": "[93,3,29]",
+      "count": 1
+    }
+  ],
+  "tests/leg11-browser.cjs": [
+    {
+      "before": "66 cartões · 17 baralhos",
+      "after": "93 cartões · 29 baralhos",
+      "count": 1
+    }
   ]
 }
