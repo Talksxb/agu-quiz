@@ -1,0 +1,118 @@
+{
+  "tests/fecha006-con-legado.cjs": [
+    {
+      "before": " const e=expected[file];",
+      "after": " s=require('./fecha013-con-legado.cjs')(s,file);\n const e=expected[file];",
+      "count": 1
+    }
+  ],
+  "tests/fecha012-con-pipeline.cjs": [
+    {
+      "before": "const m=get('livros/editorial/con-v1.json'),md=",
+      "after": "const historical=p=>JSON.parse(require('./fecha013-con-legado.cjs')(fs.readFileSync(path.join(ROOT,p),'utf8'),p));\nconst m=historical('livros/editorial/con-v1.json'),md=",
+      "count": 1
+    },
+    {
+      "before": "const originalRecords=get('livros/editorial/cartoes-aprovados.json').records;",
+      "after": "const originalRecords=historical('livros/editorial/cartoes-aprovados.json').records;",
+      "count": 1
+    },
+    {
+      "before": "assert.equal(get('livros/editorial/cartoes-aprovados.json').records.length,9);",
+      "after": "assert.equal(get('livros/editorial/cartoes-aprovados.json').records.length,36);",
+      "count": 1
+    },
+    {
+      "before": "assert.equal(get('livros/editorial/con-v1.json').propositions.length,9);",
+      "after": "assert.equal(get('livros/editorial/con-v1.json').propositions.length,36);",
+      "count": 1
+    },
+    {
+      "before": "assert.equal(get('livros/metodo/con-v1.json').activities.length,85);",
+      "after": "assert.equal(get('livros/metodo/con-v1.json').activities.length,85);\nassert.equal(get('livros/metodo/con-v1.json').reviewCards.length,36);\nassert.deepEqual(get('livros/editorial/cartoes-aprovados.json').records.slice(0,9),originalRecords);\nassert.deepEqual(get('livros/editorial/cartoes-aprovados.json').records.slice(9).map(r=>r.card.id),accepted.map(c=>c.id));\nfor(const r of get('livros/editorial/cartoes-aprovados.json').records.slice(9)){assert.equal(r.card.approval.evidenceSha256,P.hash(plan));assert.equal(r.card.approval.reviewer,'revisão jurídico-editorial assistida por IA FECHA-012/013');}",
+      "count": 1
+    }
+  ],
+  "tests/backlog-trab-002-validacao.cjs": [
+    {
+      "before": "vm.runInContext(next?read(f):reverse(read(f),f),z,{filename:f});",
+      "after": "vm.runInContext(next?read(f):reverse(require('./fecha013-con-legado.cjs')(read(f),f),f),z,{filename:f});",
+      "count": 1
+    },
+    {
+      "before": "assert.equal(now.z.AGUReview.deck().flashcards,66);assert.equal(decks.length,17);",
+      "after": "assert.equal(now.z.AGUReview.deck().flashcards,93);assert.equal(decks.length,29);",
+      "count": 1
+    },
+    {
+      "before": "assert.equal(hash(read(f)),h,'arquivo protegido '+f);",
+      "after": "assert.equal(hash(require('./fecha013-con-legado.cjs')(read(f),f)),h,'arquivo protegido '+f);",
+      "count": 1
+    },
+    {
+      "before": "64+2 cartões; 16+1 baralhos",
+      "after": "64+2+27 cartões; 16+1+12 baralhos",
+      "count": 1
+    }
+  ],
+  "tests/metodo-agu-001-browser.cjs": [
+    {
+      "before": "assert.equal(method.inputSha256,'bab4fd32dac4a1117295e38b6eb02a78e3c7e36c3b14ba9fa40f5cdbaefd26a6');",
+      "after": "assert.equal(method.inputSha256,require('./fixtures/fecha013-con-delta.json').newInputSha256);",
+      "count": 1
+    },
+    {
+      "before": "count(),9);const card=method.reviewCards[0].cardId;",
+      "after": "count(),36);const card=method.reviewCards[0].cardId;",
+      "count": 1
+    },
+    {
+      "before": "activities:85,cards:9,backupRoundtrip",
+      "after": "activities:85,cards:36,backupRoundtrip",
+      "count": 1
+    }
+  ],
+  "tests/aud-ux-001-browser.cjs": [
+    {
+      "before": "66 cartões · 17 baralhos",
+      "after": "93 cartões · 29 baralhos",
+      "count": 1
+    }
+  ],
+  "tests/backlog-seg-001-browser.cjs": [
+    {
+      "before": "66 cartões · 17 baralhos",
+      "after": "93 cartões · 29 baralhos",
+      "count": 1
+    },
+    {
+      "before": "[60,66,17]",
+      "after": "[60,93,29]",
+      "count": 1
+    }
+  ],
+  "tests/backlog-trab-001-browser.cjs": [
+    {
+      "before": "66 cartões · 17 baralhos",
+      "after": "93 cartões · 29 baralhos",
+      "count": 1
+    },
+    {
+      "before": "[60,66,17]",
+      "after": "[60,93,29]",
+      "count": 1
+    }
+  ],
+  "tests/backlog-trab-002-browser.cjs": [
+    {
+      "before": "66 cartões · 17 baralhos",
+      "after": "93 cartões · 29 baralhos",
+      "count": 1
+    },
+    {
+      "before": "[60,66,17]",
+      "after": "[60,93,29]",
+      "count": 1
+    }
+  ]
+}
