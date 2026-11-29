@@ -1,10 +1,10 @@
 ---
 editorial_id: "LIVRO-CON-001"
 curricular_ids: ["CON-01", "CON-02", "CON-03", "CON-04", "CON-05", "CON-06", "CON-07", "CON-08", "CON-09", "CON-18", "CON-19", "CON-20", "CON-21", "CON-22", "CON-23", "CON-24", "CON-25"]
-edition: "0.9.6"
+edition: "0.9.7"
 original_edition_date: "2026-11-24"
 markdown_migration_date: "2026-11-27"
-legal_source_consulted_at: "2026-11-27"
+legal_source_consulted_at: "2026-11-28"
 audit_cutoff: "2026-11-04"
 audit_status: "parcial_nao_certificado"
 legal_verification: "revisao_editorial_delimitada_sem_certificacao_integral"
@@ -17,10 +17,10 @@ origin: "Edições anteriores preservadas em arquivo de trabalho."
 
 **AGU — Direito Constitucional | Livro 1 de 4**
 
-**LIVRO-CON-001 · Edição 0.9.6 (revisão editorial delimitada; publicação condicionada) · 27 de novembro de 2026**  
+**LIVRO-CON-001 · Edição 0.9.7 (revisão editorial delimitada; publicação condicionada) · 28 de novembro de 2026**  
 **Original preservado:** edição 0.9, 24/11/2026.  
 **Escopo:** CON-01 a CON-09 e CON-18 a CON-25 (17 IDs; CON-26 a CON-30 do plano do Livro I não integram esta unidade editorial).  
-**Corte da pesquisa editorial original:** 24/11/2026. **Revalidação pontual:** 27/11/2026. **Corte histórico da auditoria:** 04/11/2026.  
+**Corte da pesquisa editorial original:** 24/11/2026. **Revalidação pontual:** 28/11/2026. **Corte histórico da auditoria:** 04/11/2026.  
 **Público:** advogado em preparação para Advogado da União. **Modo:** Leitura Completa, sem interrupções.  
 **Tempo sugerido:** 9 sessões de leitura, de 45 a 90 minutos cada, mais recuperação posterior; tempo não equivale a domínio.
 
@@ -271,6 +271,8 @@ Norma transitória pode excepcionar temporariamente regime permanente, mas a int
 Exemplos históricos: ADCT art. 2º (plebiscito de forma e sistema de governo), art. 3º (revisão constitucional), art. 19 (estabilidade excepcional de determinados servidores, sem efetivação automática em cargo), art. 68 (direitos territoriais quilombolas). Não se deve confundir estabilidade extraordinária do art. 19 com investidura regular mediante concurso. Tampouco a localização do art. 68 no ADCT torna a proteção um direito já exaurido.
 
 **Atualização pontual do ADCT.** A EC 136/2025, art. 2º, modificou, entre outros dispositivos, o art. 76-B: a desvinculação de receitas municipais alcançadas pela norma segue percentuais de 50% até o final de 2026 e 30% de 2027 a 2032, respeitadas as exclusões constitucionais, inclusive saúde e ensino. O art. 97, §§ 16 e 16-A, estabelece disciplina de atualização e juros de requisitórios subnacionais a partir de agosto de 2025, com teto pela Selic. Trata-se de exemplo de coexistência de regras permanentes e de transição; não aplicar o regime sem conferir ente, crédito, data e exceções. [EC 136/2025, art. 2º](https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc136.htm), texto oficial aberto em 27/11/2026. O histórico de todos os dispositivos e o controle de constitucionalidade da emenda permanecem pendentes.
+
+O art. 7º da EC 136/2025 tornou inaplicável, desde a promulgação, o prazo de quitação do art. 101 do ADCT. A alteração do prazo não extingue os débitos. É preciso combinar a regra de transição com os limites subnacionais do art. 100 da parte permanente; uma disposição no corpo de emenda não se confunde com a alteração textual do ADCT. [EC 136/2025, arts. 1º, 2º, 7º e 8º](https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc136.htm), conferência pontual em 28/11/2026.
 
 ### 2.8 Caso AGU resolvido: entidade privada e exclusão sem defesa
 
@@ -557,6 +559,8 @@ Nas instituições federais de ensino, a Lei 12.711/2012 possui regime próprio,
 
 **Regulamentação conferida em 27/11/2026.** O Decreto 12.536/2025, art. 3º, discrimina a reserva total: 25% para pessoas pretas e pardas, 3% para indígenas e 2% para quilombolas. Há regras de reversão das vagas não preenchidas e, para órgãos com políticas específicas, possibilidade de percentuais diferenciados nos limites do § 5º. O art. 5º, § 1º, prevê a prevalência da presunção relativa da autodeclaração em dúvida razoável devidamente motivada, na confirmação de pessoas pretas e pardas. O art. 25 não aplica o decreto a editais publicados até sua publicação; não confundir essa transição regulamentar com a transição da própria Lei 15.142/2025. A conferência não esgota os atos complementares do MGI. [Decreto 12.536/2025, arts. 3º, 5º, 25 e 26](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/decreto/d12536.htm).
 
+A reserva legal aplica-se quando oferecidas pelo menos duas vagas, mas a inscrição na modalidade reservada também é admitida em certame com uma vaga ou somente cadastro de reserva. Se surgirem vagas durante a validade, incidem a reserva e a nomeação previstas na lei (Lei 15.142/2025, art. 5º, caput e §§ 3º–4º). A nota suficiente para ampla concorrência não dispensa a confirmação complementar de pessoas pretas e pardas optantes que preencham os requisitos editalícios (Decreto 12.536/2025, art. 7º). A exceção do art. 3º, § 5º, do decreto exige mínimo de 20% para pessoas pretas e pardas e máximo global de 30%, ressalvada lei específica; o § 6º excepciona o percentual indígena nos concursos do art. 29 da Lei 14.724/2023. São regras distintas da presunção relativa em dúvida fenotípica motivada. [Lei 15.142, art. 5º](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/l15142.htm); [Decreto 12.536, arts. 3º, 5º e 7º](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/decreto/d12536.htm), textos conferidos em 28/11/2026.
+
 ### 6.4 Igualdade de gênero, étnica, racial e diversidade
 
 A igualdade de gênero não se limita a enunciar tratamento formalmente igual entre homens e mulheres. A Constituição protege contra diferenças arbitrárias de remuneração e admissão (art. 7º, XXX), assegura igualdade de direitos e deveres na sociedade conjugal (art. 226, §5º) e impõe combate à violência no âmbito familiar (§8º). Normas protetivas voltadas a situações de desigualdade não são necessariamente discriminação inversa. A Lei Maria da Penha e as políticas de enfrentamento à violência exigem leitura conforme seu contexto de proteção, sem dispensar legalidade e devido processo na responsabilização. A Lei 14.611/2023 trata da igualdade salarial entre mulheres e homens; sua aplicação exige verificar regulamentação e decisões pertinentes.
@@ -599,7 +603,11 @@ Na ADI 6.387 MC-Ref e ações conexas, Plenário, maio de 2020, o STF suspendeu 
 
 O Brasil combina controle difuso, exercido em casos concretos por órgãos jurisdicionais, e concentrado, por ações de competência constitucionalmente estabelecida (ADI, ADC, ADO e ADPF no STF, com controle estadual próprio). A pessoa que sofre restrição a liberdade pode provocar a Justiça por vias processuais adequadas, sem precisar ser legitimada do art. 103 para questionar uma lei incidentalmente. O sistema de repercussão geral e os precedentes vinculantes articulam uniformidade e acesso. A disciplina completa do controle, incluindo reserva de plenário, efeitos e papel da AGU, pertence ao LIVRO-CON-004.
 
-Nos EUA, o controle incidental de constitucionalidade é exercido em casos e controvérsias concretos, com papel central da Suprema Corte e do stare decisis; não corresponde a uma ADI brasileira. A Alemanha combina controle abstrato e concreto com reclamação constitucional (Verfassungsbeschwerde), observados seus requisitos, permitindo proteção de direitos fundamentais contra atos públicos. O caso Lüth mostra como uma decisão judicial de direito privado se torna objeto de controle constitucional. A experiência francesa de controle prévio pelo Conseil constitutionnel passou a coexistir com a questão prioritária de constitucionalidade (QPC), mecanismo de controle posterior em litígios. A Corte Europeia de Direitos Humanos e a Corte Interamericana atuam no plano convencional, não como tribunais constitucionais domésticos. Modelos diferem quanto a acesso, parâmetro, efeito temporal e força dos precedentes; a comparação é funcional, não uma escala de superioridade. Conferência estrangeira pontual realizada no capítulo 2 (Lüth); textos procedimentais dos demais países não foram reabertos nesta edição.
+Nos EUA, o controle incidental de constitucionalidade é exercido em casos e controvérsias concretos, com papel central da Suprema Corte e do stare decisis; não corresponde a uma ADI brasileira. A Alemanha combina controle abstrato e concreto com reclamação constitucional (Verfassungsbeschwerde), observados seus requisitos, permitindo proteção de direitos fundamentais contra atos públicos. O caso Lüth mostra como uma decisão judicial de direito privado se torna objeto de controle constitucional. A experiência francesa de controle prévio pelo Conseil constitutionnel passou a coexistir com a questão prioritária de constitucionalidade (QPC), mecanismo de controle posterior em litígios. A Corte Europeia de Direitos Humanos e a Corte Interamericana atuam no plano convencional, não como tribunais constitucionais domésticos. Modelos diferem quanto a acesso, parâmetro, efeito temporal e força dos precedentes; a comparação é funcional, não uma escala de superioridade. A comparação de Lüth permanece nos limites documentados no capítulo 2. Os dispositivos procedimentais alemães e franceses abaixo foram conferidos pontualmente, sem auditoria exaustiva dos dois sistemas.
+
+Na numeração da Lei Fundamental alemã consultada em 28/11/2026, o controle abstrato está no art. 94(1), nº 2; a reclamação constitucional individual, no art. 94(1), nº 4a; e o controle concreto, no art. 100(1). O art. 93(5) permite disciplinar por lei o esgotamento das vias e a admissibilidade. A tradução oficial considera alterações até 22/03/2025; não substitui o texto alemão. O § 90 da BVerfGG dirige a reclamação contra violação por poder público. Em Lüth, o objeto é a decisão judicial civil: a mediação das normas privadas não converte a contraparte em autoridade pública. [Lei Fundamental, arts. 93, 94 e 100](https://www.gesetze-im-internet.de/englisch_gg/englisch_gg.html); [BVerfGG, § 90](https://www.gesetze-im-internet.de/englisch_bverfgg/englisch_bverfgg.html).
+
+Na França, a QPC nasce em processo pendente e chega ao Conseil constitutionnel por remessa do Conseil d’État ou da Cour de cassation. A norma declarada inconstitucional é ab-rogada com a publicação da decisão ou em data posterior fixada pelo Conselho, que delimita a revisão de efeitos anteriores (arts. 61-1 e 62). Isso não reproduz a ADI brasileira. [Constituição francesa, texto oficial da Presidência](https://www.elysee.fr/la-presidence/la-constitution-de-la-cinquieme-republique), dispositivos conferidos em 28/11/2026.
 
 ### 6.10 Caso AGU resolvido: concurso e dados de candidatos
 
@@ -835,6 +843,8 @@ Inelegibilidade é impedimento jurídico à candidatura; não é necessariamente
 
 O art. 14, §9º, reserva à lei complementar a instituição de outros casos e prazos de inelegibilidade, para proteger probidade administrativa, moralidade para exercício de mandato considerada a vida pregressa do candidato e normalidade e legitimidade das eleições contra influência do poder econômico e abuso de função pública. A LC 64/1990, modificada pela LC 135/2010 (Ficha Limpa) e posteriormente pela LC 219/2025, concretiza essas finalidades. Entre as hipóteses estão determinadas condenações criminais por órgão colegiado, rejeição de contas nas condições legais, condenações por abuso de poder e certas condenações por improbidade. Não basta identificar um fato desfavorável: é preciso subsumi-lo à alínea pertinente, verificar requisitos cumulativos, órgão competente, eventual suspensão judicial, prazo e termo inicial e final.
 
+A Lei 15.230/2025 também alterou o art. 38, § 5º, da Lei das Eleições: os folhetos para pleitos majoritários devem ser oferecidos em Braille na proporção e nos formatos que o TSE regulamentar. Sua vigência desde a publicação de 03/10/2025 não resolve, por si, a incidência em cada pleito nem dispensa consultar essa regulamentação. [Lei 15.230/2025, arts. 1º e 2º](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/l15230.htm), redação conferida em 28/11/2026.
+
 #### Anterioridade eleitoral e jurisprudência
 
 O art. 16 determina que a lei que alterar o processo eleitoral entra em vigor na data de publicação, mas não se aplica à eleição que ocorra até um ano da sua vigência. Distingue-se vigência de aplicabilidade temporal. A proteção visa estabilidade das regras da competição, igualdade e segurança jurídica. Não é toda norma que toca um assunto eleitoral que necessariamente altera o processo eleitoral para essa finalidade; é necessário avaliar sua repercussão material sobre a disputa.
@@ -844,6 +854,8 @@ No RE 633.703/MG, Tema 387, julgamento de 23/03/2011, o STF afastou aplicação 
 **Atualização relevante de 2025:** a LC 219/2025 alterou o microssistema das inelegibilidades, inclusive critérios de contagem, hipóteses específicas e disciplina do requerimento de declaração de elegibilidade (RDE). Não se deve memorizar como regra atual, indistintamente, a fórmula antiga de oito anos após cumprimento da pena para todas as hipóteses. O texto atual diferencia situações conforme a natureza do ilícito e o marco legal aplicável. A análise concreta deve partir da alínea exata do art. 1º da LC 64, das regras de transição, do alcance da anterioridade e da jurisprudência. A ADI 7.881 foi identificada como controle relacionado à mudança: nesta edição não foi confirmada decisão final com alcance e efeitos suficientes para afastar ou consolidar globalmente a nova disciplina. Não se atribui ao simples ajuizamento efeito suspensivo automático. [LC 64/1990 compilada](https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp64.htm); [TSE, legislação eleitoral compilada](https://www.tse.jus.br/legislacao); [STF, ADI 7.881 — andamento](https://portal.stf.jus.br/processos/detalhe.asp?incidente=7391301). Para prova atual, reler o dispositivo e reabrir o julgamento; para questão histórica, recuperar a redação na data exigida.
 
 **Revalidação pontual da LC 219/2025.** A lei foi publicada em 30/09/2025 e vigora desde a publicação (art. 5º); as alíneas b e c do art. 1º, I, da LC 64 passaram a tomar como marco a decisão que decreta a perda do cargo eletivo, durante os oito anos subsequentes. Não confundir vigência com incidência eleitoral (CF, art. 16). A consulta de 27/11/2026 ao cadastro e à indexação oficial da ADI 7.881 encontrou sessão virtual de setembro de 2026, votos e registro de destaque. A ficha de identificação abriu, mas não se recuperou proclamação final. Não se confirmou conclusão colegiada ou modulação; nenhuma proposta individual de voto deve ser aplicada como tese. [LC 219/2025](https://planalto.gov.br/ccivil_03/leis/lcp/lcp219.htm); [ADI 7.881](https://portal.stf.jus.br/processos/detalhe.asp?incidente=7391301). Para decisão de elegibilidade concreta, a pendência é impeditiva.
+
+Na redação da LC 219/2025, a alínea e conta, em regra, oito anos da condenação relevante; os itens 6–10 e crimes contra a Administração conservam o termo final de oito anos após cumprimento da pena. A alínea k conta da renúncia. A alínea l exige improbidade dolosa com lesão patrimonial e enriquecimento ilícito cumulativos no dispositivo; o teto unificado de doze anos do § 8º é próprio da inelegibilidade por improbidade, observado o § 4º-E. O art. 26-D admite alterações supervenientes que afastem a inelegibilidade até a diplomação. Revogou-se o art. 11, § 10, da Lei 9.504. O novo § 16 permite RDE do pré-candidato com dúvida razoável ou de seu partido; partido com direção ativa na circunscrição pode impugnar em cinco dias. São descrições do texto legislativo, sem resolver a ADI 7.881 ou a incidência temporal concreta. [LC 219/2025, arts. 2º–5º](https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp219.htm), conferidos em 28/11/2026.
 
 ### 9.4 Perda e suspensão dos direitos políticos
 
@@ -1127,6 +1139,8 @@ Emendas: comparar versões oficiais da CF e ADCT desde 04/11/2026 (corte histór
 
 Esta edição conserva a correção anterior do alcance do art. 11, § 2º, III, da Lei 9.504/1997 e delimita SV 14, reexame necessário do MS e Tema 987, com atualização do estado documental da ADI 7.881 e do Tema 533. O aceite editorial assistido é restrito a este material de leitura, sem aprovação humana externa ou certificação integral; a publicação depende dos gates técnicos. [Lei 15.230/2025, art. 1º, texto oficial](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/l15230.htm). O corte histórico de 04/11/2026 não foi alterado.
 
-**Fim do LIVRO-CON-001 — Edição 0.9.6.**
+Esta revisão confrontou R01–R08: complementou jurisdição comparada, ADCT, inelegibilidades, Braille e cotas; preservou as delimitações já existentes de propriedade, remédios e plataformas, sem duplicar seus aditamentos. Edição 0.9.6 preservada; questões e respostas mantidas.
+
+**Fim do LIVRO-CON-001 — Edição 0.9.7.**
 
 <!-- AGU_EDITOR_SECTION_END:s12 -->

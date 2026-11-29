@@ -233,7 +233,7 @@ window.AGU_METHOD_BOOK_REFERENCES = {
     },
     "con-v1": {
       "title": "Teoria da Constituição e Direitos Fundamentais",
-      "edition": "0.9.6",
+      "edition": "0.9.7",
       "curricularIds": [
         "CON-01",
         "CON-02",

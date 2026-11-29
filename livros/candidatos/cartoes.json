@@ -582,8 +582,8 @@
           "revision": "1"
         }
       ],
-      "chapterEdition": "0.9.6",
-      "cardVersion": "1.1",
+      "chapterEdition": "0.9.7",
+      "cardVersion": "1.2",
       "status": "candidato",
       "nature": "autoral",
       "cognitiveType": "recuperacao_normativa",
@@ -592,7 +592,7 @@
       "relation": "complemento_normativo_da_atividade",
       "dependencies": {
         "sections": {
-          "con-v1-s03": "7a2b313f2a8ddab3824c9e8ad55dcc1af2c57977d729884f40b3a0e3db7ee192"
+          "con-v1-s03": "26296b999810046aa52f4a4820528a4fb7d6caf5129f4313a7e1d8c72b33799f"
         },
         "sources": {
           "ec136": "7afed97bfcbee6540c1916dc74e8a55be7a313f032d1e00a7142c87f622b6620"
@@ -622,8 +622,8 @@
           "revision": "1"
         }
       ],
-      "chapterEdition": "0.9.6",
-      "cardVersion": "1.1",
+      "chapterEdition": "0.9.7",
+      "cardVersion": "1.2",
       "status": "candidato",
       "nature": "autoral",
       "cognitiveType": "recuperacao_normativa",
@@ -632,7 +632,7 @@
       "relation": "complemento_normativo_da_atividade",
       "dependencies": {
         "sections": {
-          "con-v1-s03": "7a2b313f2a8ddab3824c9e8ad55dcc1af2c57977d729884f40b3a0e3db7ee192"
+          "con-v1-s03": "26296b999810046aa52f4a4820528a4fb7d6caf5129f4313a7e1d8c72b33799f"
         },
         "sources": {
           "ec136": "7afed97bfcbee6540c1916dc74e8a55be7a313f032d1e00a7142c87f622b6620"
@@ -662,8 +662,8 @@
           "revision": "2"
         }
       ],
-      "chapterEdition": "0.9.6",
-      "cardVersion": "1.1",
+      "chapterEdition": "0.9.7",
+      "cardVersion": "1.2",
       "status": "candidato",
       "nature": "autoral",
       "cognitiveType": "recuperacao_normativa",
@@ -672,7 +672,7 @@
       "relation": "complemento_normativo_da_atividade",
       "dependencies": {
         "sections": {
-          "con-v1-s07": "08527b038ec8a599a9fa4651a14fc427e735fce3e34aee2aa3fb7998987047be"
+          "con-v1-s07": "7e1c7f82aca8db38f88fdb1ee0d84463d987c0af67288f6fb7021c9c784b9a19"
         },
         "sources": {
           "dec12536": "cc04c11b17b4fadcd47ca57ad547f7271f92950b9ebc79f800ab02d51b12c1aa"
@@ -702,8 +702,8 @@
           "revision": "2"
         }
       ],
-      "chapterEdition": "0.9.6",
-      "cardVersion": "1.0",
+      "chapterEdition": "0.9.7",
+      "cardVersion": "1.2",
       "status": "candidato",
       "nature": "autoral",
       "cognitiveType": "recuperacao_normativa",
@@ -712,7 +712,7 @@
       "relation": "complemento_normativo_da_atividade",
       "dependencies": {
         "sections": {
-          "con-v1-s07": "08527b038ec8a599a9fa4651a14fc427e735fce3e34aee2aa3fb7998987047be"
+          "con-v1-s07": "7e1c7f82aca8db38f88fdb1ee0d84463d987c0af67288f6fb7021c9c784b9a19"
         },
         "sources": {
           "dec12536": "cc04c11b17b4fadcd47ca57ad547f7271f92950b9ebc79f800ab02d51b12c1aa"
@@ -742,8 +742,8 @@
           "revision": "1"
         }
       ],
-      "chapterEdition": "0.9.6",
-      "cardVersion": "1.0",
+      "chapterEdition": "0.9.7",
+      "cardVersion": "1.2",
       "status": "candidato",
       "nature": "autoral",
       "cognitiveType": "recuperacao_normativa",
@@ -782,8 +782,8 @@
           "revision": "1"
         }
       ],
-      "chapterEdition": "0.9.6",
-      "cardVersion": "1.0",
+      "chapterEdition": "0.9.7",
+      "cardVersion": "1.2",
       "status": "candidato",
       "nature": "autoral",
       "cognitiveType": "recuperacao_normativa",
@@ -822,8 +822,8 @@
           "revision": "2"
         }
       ],
-      "chapterEdition": "0.9.6",
-      "cardVersion": "1.1",
+      "chapterEdition": "0.9.7",
+      "cardVersion": "1.2",
       "status": "candidato",
       "nature": "autoral",
       "cognitiveType": "recuperacao_normativa",
@@ -862,8 +862,8 @@
           "revision": "2"
         }
       ],
-      "chapterEdition": "0.9.6",
-      "cardVersion": "1.0",
+      "chapterEdition": "0.9.7",
+      "cardVersion": "1.2",
       "status": "candidato",
       "nature": "autoral",
       "cognitiveType": "recuperacao_normativa",
@@ -902,8 +902,8 @@
           "revision": "2"
         }
       ],
-      "chapterEdition": "0.9.6",
-      "cardVersion": "1.0",
+      "chapterEdition": "0.9.7",
+      "cardVersion": "1.2",
       "status": "candidato",
       "nature": "autoral",
       "cognitiveType": "recuperacao_normativa",

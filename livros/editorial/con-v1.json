@@ -7,8 +7,8 @@
     "id": "CON",
     "name": "Direito Constitucional"
   },
-  "edition": "0.9.6",
-  "metadataVersion": "1.3",
+  "edition": "0.9.7",
+  "metadataVersion": "1.4",
   "canonical": "livros/fontes/con-v1.md",
   "readerPath": "livros/con-v1.json",
   "reader": {
@@ -16,8 +16,8 @@
     "category": "Direito Constitucional",
     "curricular_id": "CON-01",
     "title": "Teoria da Constituição e Direitos Fundamentais",
-    "edition": "0.9.6",
-    "source": "Edição 0.9.5 preservada; revisão jurídico-editorial delimitada de 27/11/2026 (SV 14, Tema 987, ADI 4296, Lei 12.016/2009 e LC 219/2025).",
+    "edition": "0.9.7",
+    "source": "Edições 0.9–0.9.6 preservadas; reconciliação R01–R08 de 28/11/2026, com escopo delimitado a 17 IDs.",
     "source_format": "markdown",
     "verification": "Revisão editorial assistida e delimitada; fundamentos das atividades confirmados pontualmente; sem certificação integral nem domínio aferido",
     "transcription_note": "13 seções preservam os nove capítulos; edição delimitada a 17 IDs; CON-26 a CON-30 não abrangidos."
@@ -42,9 +42,9 @@
     "CON-25"
   ],
   "dates": {
-    "edition": "2026-11-27",
+    "edition": "2026-11-28",
     "auditCutoff": "2026-11-04",
-    "legalConsultation": "27/11/2026; revalidação pontual acumulada e cotejo dos trechos prioritários dos capítulos 5, 6.5, 8 e 9.",
+    "legalConsultation": "28/11/2026: confronto diferencial R01–R08 com fontes oficiais; evidências das 85 atividades preservadas, corte histórico 04/11/2026.",
     "migration": "2026-11-27"
   },
   "verification": {
@@ -130,7 +130,7 @@
       "sections": [
         "con-v1-s02"
       ],
-      "status": "parcial"
+      "status": "delimitado"
     },
     {
       "curricularId": "CON-02",
@@ -138,7 +138,7 @@
       "sections": [
         "con-v1-s02"
       ],
-      "status": "parcial"
+      "status": "delimitado"
     },
     {
       "curricularId": "CON-03",
@@ -146,7 +146,7 @@
       "sections": [
         "con-v1-s02"
       ],
-      "status": "parcial"
+      "status": "delimitado"
     },
     {
       "curricularId": "CON-04",
@@ -154,7 +154,7 @@
       "sections": [
         "con-v1-s03"
       ],
-      "status": "parcial"
+      "status": "delimitado"
     },
     {
       "curricularId": "CON-05",
@@ -162,7 +162,7 @@
       "sections": [
         "con-v1-s03"
       ],
-      "status": "parcial"
+      "status": "delimitado"
     },
     {
       "curricularId": "CON-06",
@@ -170,7 +170,7 @@
       "sections": [
         "con-v1-s03"
       ],
-      "status": "parcial"
+      "status": "delimitado"
     },
     {
       "curricularId": "CON-07",
@@ -178,7 +178,7 @@
       "sections": [
         "con-v1-s04"
       ],
-      "status": "parcial"
+      "status": "delimitado"
     },
     {
       "curricularId": "CON-08",
@@ -186,7 +186,7 @@
       "sections": [
         "con-v1-s04"
       ],
-      "status": "parcial"
+      "status": "delimitado"
     },
     {
       "curricularId": "CON-09",
@@ -194,7 +194,7 @@
       "sections": [
         "con-v1-s05"
       ],
-      "status": "parcial"
+      "status": "delimitado"
     },
     {
       "curricularId": "CON-18",
@@ -202,7 +202,7 @@
       "sections": [
         "con-v1-s06"
       ],
-      "status": "parcial"
+      "status": "delimitado"
     },
     {
       "curricularId": "CON-19",
@@ -210,7 +210,7 @@
       "sections": [
         "con-v1-s10"
       ],
-      "status": "parcial"
+      "status": "delimitado"
     },
     {
       "curricularId": "CON-20",
@@ -219,7 +219,7 @@
         "con-v1-s06",
         "con-v1-s10"
       ],
-      "status": "parcial"
+      "status": "delimitado"
     },
     {
       "curricularId": "CON-21",
@@ -227,7 +227,7 @@
       "sections": [
         "con-v1-s06"
       ],
-      "status": "parcial"
+      "status": "delimitado"
     },
     {
       "curricularId": "CON-22",
@@ -235,7 +235,7 @@
       "sections": [
         "con-v1-s07"
       ],
-      "status": "parcial"
+      "status": "delimitado"
     },
     {
       "curricularId": "CON-23",
@@ -243,7 +243,7 @@
       "sections": [
         "con-v1-s08"
       ],
-      "status": "parcial"
+      "status": "delimitado"
     },
     {
       "curricularId": "CON-24",
@@ -251,7 +251,7 @@
       "sections": [
         "con-v1-s09"
       ],
-      "status": "parcial"
+      "status": "delimitado"
     },
     {
       "curricularId": "CON-25",
@@ -259,7 +259,7 @@
       "sections": [
         "con-v1-s07"
       ],
-      "status": "parcial"
+      "status": "delimitado"
     }
   ],
   "sources": [
@@ -469,6 +469,60 @@
       "status": "parcial",
       "scope": "Itens iniciais e trânsito confirmados na ficha oficial; marco temporal e prazo confirmados pela notícia institucional; RTF e PDF direto não reabertos nesta rodada.",
       "revision": "1"
+    },
+    {
+      "id": "gg-jurisdicao",
+      "url": "https://www.gesetze-im-internet.de/englisch_gg/englisch_gg.html",
+      "locator": "arts. 93(5), 94(1) nºs 2/4a, 100(1)",
+      "consultedAt": "2026-11-28",
+      "status": "confirmado_pontualmente",
+      "scope": "Tradução com alterações até 22/03/2025; conferência pontual da numeração e dos meios de controle.",
+      "revision": "1"
+    },
+    {
+      "id": "bverfgg90",
+      "url": "https://www.gesetze-im-internet.de/englisch_bverfgg/englisch_bverfgg.html",
+      "locator": "§ 90(1)–(2)",
+      "consultedAt": "2026-11-28",
+      "status": "confirmado_pontualmente",
+      "scope": "Reclamação contra poder público e esgotamento das vias; sem auditoria procedimental integral.",
+      "revision": "1"
+    },
+    {
+      "id": "ec136-art7",
+      "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc136.htm",
+      "locator": "arts. 7º e 8º",
+      "consultedAt": "2026-11-28",
+      "status": "confirmado_pontualmente",
+      "scope": "Inaplicabilidade do prazo do ADCT 101 a partir da promulgação; preservação do débito e incidência a precatórios inscritos.",
+      "revision": "1"
+    },
+    {
+      "id": "cotas-quantitativo",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/l15142.htm",
+      "locator": "art. 5º, caput e §§ 3º–4º",
+      "consultedAt": "2026-11-28",
+      "status": "confirmado_pontualmente",
+      "scope": "Duas vagas, inscrição em cadastro e vagas supervenientes; confirmação limitada aos dispositivos.",
+      "revision": "1"
+    },
+    {
+      "id": "cotas-confirmacao",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/decreto/d12536.htm",
+      "locator": "arts. 3º §§5º–6º e 7º",
+      "consultedAt": "2026-11-28",
+      "status": "confirmado_pontualmente",
+      "scope": "Limites de percentuais excepcionais e confirmação apesar de nota na ampla concorrência.",
+      "revision": "1"
+    },
+    {
+      "id": "lc219-rde",
+      "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp219.htm",
+      "locator": "art. 2º: art. 1º I e/k/l, §8º e 26-D; arts. 3º–5º",
+      "consultedAt": "2026-11-28",
+      "status": "confirmado_pontualmente",
+      "scope": "Texto legislativo confrontado; não certifica desfecho de ADI 7881 nem aplicação concreta a pleitos.",
+      "revision": "1"
     }
   ],
   "resources": [],
@@ -497,7 +551,7 @@
         "CON-01"
       ],
       "candidateKind": "ce",
-      "reviewStatus": "pendente_revisao_independente",
+      "reviewStatus": "confirmado_pontualmente",
       "key": "C"
     },
     {
@@ -524,7 +578,7 @@
         "CON-03"
       ],
       "candidateKind": "ce",
-      "reviewStatus": "pendente_revisao_independente",
+      "reviewStatus": "confirmado_pontualmente",
       "key": "E"
     },
     {
@@ -551,7 +605,7 @@
         "CON-03"
       ],
       "candidateKind": "ce",
-      "reviewStatus": "pendente_revisao_independente",
+      "reviewStatus": "confirmado_pontualmente",
       "key": "E"
     },
     {
@@ -580,7 +634,7 @@
         "CON-03"
       ],
       "candidateKind": "recuperacao",
-      "reviewStatus": "pendente_revisao_independente"
+      "reviewStatus": "confirmado_pontualmente"
     },
     {
       "id": "livro-con-001-c01-ra-b",
@@ -608,7 +662,7 @@
         "CON-03"
       ],
       "candidateKind": "recuperacao",
-      "reviewStatus": "pendente_revisao_independente"
+      "reviewStatus": "confirmado_pontualmente"
     },
     {
       "id": "livro-con-001-c01-ra-c",
@@ -636,7 +690,7 @@
         "CON-03"
       ],
       "candidateKind": "recuperacao",
-      "reviewStatus": "pendente_revisao_independente"
+      "reviewStatus": "confirmado_pontualmente"
     },
     {
       "id": "livro-con-001-c01-ra-d",
@@ -664,7 +718,7 @@
         "CON-03"
       ],
       "candidateKind": "recuperacao",
-      "reviewStatus": "pendente_revisao_independente"
+      "reviewStatus": "confirmado_pontualmente"
     },
     {
       "id": "livro-con-001-c01-ra-e",
@@ -692,7 +746,7 @@
         "CON-03"
       ],
       "candidateKind": "recuperacao",
-      "reviewStatus": "pendente_revisao_independente"
+      "reviewStatus": "confirmado_pontualmente"
     },
     {
       "id": "livro-con-001-c01-caso-novo",
@@ -720,7 +774,7 @@
         "CON-03"
       ],
       "candidateKind": "caso_aplicacao",
-      "reviewStatus": "pendente_revisao_independente"
+      "reviewStatus": "confirmado_pontualmente"
     },
     {
       "id": "livro-con-001-c02-q01",
@@ -746,7 +800,7 @@
         "CON-04"
       ],
       "candidateKind": "ce",
-      "reviewStatus": "pendente_revisao_independente",
+      "reviewStatus": "confirmado_pontualmente",
       "key": "E"
     },
     {
@@ -773,7 +827,7 @@
         "CON-04"
       ],
       "candidateKind": "ce",
-      "reviewStatus": "pendente_revisao_independente",
+      "reviewStatus": "confirmado_pontualmente",
       "key": "C"
     },
     {
@@ -800,7 +854,7 @@
         "CON-06"
       ],
       "candidateKind": "ce",
-      "reviewStatus": "pendente_revisao_independente",
+      "reviewStatus": "confirmado_pontualmente",
       "key": "E"
     },
     {
@@ -829,7 +883,7 @@
         "CON-06"
       ],
       "candidateKind": "recuperacao",
-      "reviewStatus": "pendente_revisao_independente"
+      "reviewStatus": "confirmado_pontualmente"
     },
     {
       "id": "livro-con-001-c02-ra-b",
@@ -857,7 +911,7 @@
         "CON-06"
       ],
       "candidateKind": "recuperacao",
-      "reviewStatus": "pendente_revisao_independente"
+      "reviewStatus": "confirmado_pontualmente"
     },
     {
       "id": "livro-con-001-c02-ra-c",
@@ -885,7 +939,7 @@
         "CON-06"
       ],
       "candidateKind": "recuperacao",
-      "reviewStatus": "pendente_revisao_independente"
+      "reviewStatus": "confirmado_pontualmente"
     },
     {
       "id": "livro-con-001-c02-ra-d",
@@ -913,7 +967,7 @@
         "CON-06"
       ],
       "candidateKind": "recuperacao",
-      "reviewStatus": "pendente_revisao_independente"
+      "reviewStatus": "confirmado_pontualmente"
     },
     {
       "id": "livro-con-001-c02-ra-e",
@@ -941,7 +995,7 @@
         "CON-06"
       ],
       "candidateKind": "recuperacao",
-      "reviewStatus": "pendente_revisao_independente"
+      "reviewStatus": "confirmado_pontualmente"
     },
     {
       "id": "livro-con-001-c02-caso-novo",
@@ -969,7 +1023,7 @@
         "CON-06"
       ],
       "candidateKind": "caso_aplicacao",
-      "reviewStatus": "pendente_revisao_independente"
+      "reviewStatus": "confirmado_pontualmente"
     },
     {
       "id": "livro-con-001-c03-q01",
@@ -995,7 +1049,7 @@
         "CON-08"
       ],
       "candidateKind": "ce",
-      "reviewStatus": "pendente_revisao_independente",
+      "reviewStatus": "confirmado_pontualmente",
       "key": "C"
     },
     {
@@ -1022,7 +1076,7 @@
         "CON-07"
       ],
       "candidateKind": "ce",
-      "reviewStatus": "pendente_revisao_independente",
+      "reviewStatus": "confirmado_pontualmente",
       "key": "E"
     },
     {
@@ -1049,7 +1103,7 @@
         "CON-08"
       ],
       "candidateKind": "ce",
-      "reviewStatus": "pendente_revisao_independente",
+      "reviewStatus": "confirmado_pontualmente",
       "key": "E"
     },
     {
@@ -1077,7 +1131,7 @@
         "CON-08"
       ],
       "candidateKind": "recuperacao",
-      "reviewStatus": "pendente_revisao_independente"
+      "reviewStatus": "confirmado_pontualmente"
     },
     {
       "id": "livro-con-001-c03-ra-b",
@@ -1104,7 +1158,7 @@
         "CON-08"
       ],
       "candidateKind": "recuperacao",
-      "reviewStatus": "pendente_revisao_independente"
+      "reviewStatus": "confirmado_pontualmente"
     },
     {
       "id": "livro-con-001-c03-ra-c",
@@ -1131,7 +1185,7 @@
         "CON-08"
       ],
       "candidateKind": "recuperacao",
-      "reviewStatus": "pendente_revisao_independente"
+      "reviewStatus": "confirmado_pontualmente"
     },
     {
       "id": "livro-con-001-c03-ra-d",
@@ -1158,7 +1212,7 @@
         "CON-08"
       ],
       "candidateKind": "recuperacao",
-      "reviewStatus": "pendente_revisao_independente"
+      "reviewStatus": "confirmado_pontualmente"
     },
     {
       "id": "livro-con-001-c03-ra-e",
@@ -1185,7 +1239,7 @@
         "CON-08"
       ],
       "candidateKind": "recuperacao",
-      "reviewStatus": "pendente_revisao_independente"
+      "reviewStatus": "confirmado_pontualmente"
     },
     {
       "id": "livro-con-001-c03-caso-novo",
@@ -1212,7 +1266,7 @@
         "CON-08"
       ],
       "candidateKind": "caso_aplicacao",
-      "reviewStatus": "pendente_revisao_independente"
+      "reviewStatus": "confirmado_pontualmente"
     },
     {
       "id": "livro-con-001-c04-q01",
@@ -1238,7 +1292,7 @@
         "CON-09"
       ],
       "candidateKind": "ce",
-      "reviewStatus": "pendente_revisao_independente",
+      "reviewStatus": "confirmado_pontualmente",
       "key": "E"
     },
     {
@@ -1265,7 +1319,7 @@
         "CON-09"
       ],
       "candidateKind": "ce",
-      "reviewStatus": "pendente_revisao_independente",
+      "reviewStatus": "confirmado_pontualmente",
       "key": "E"
     },
     {
@@ -1292,7 +1346,7 @@
         "CON-09"
       ],
       "candidateKind": "ce",
-      "reviewStatus": "pendente_revisao_independente",
+      "reviewStatus": "confirmado_pontualmente",
       "key": "C"
     },
     {
@@ -1319,7 +1373,7 @@
         "CON-09"
       ],
       "candidateKind": "recuperacao",
-      "reviewStatus": "pendente_revisao_independente"
+      "reviewStatus": "confirmado_pontualmente"
     },
     {
       "id": "livro-con-001-c04-ra-b",
@@ -1345,7 +1399,7 @@
         "CON-09"
       ],
       "candidateKind": "recuperacao",
-      "reviewStatus": "pendente_revisao_independente"
+      "reviewStatus": "confirmado_pontualmente"
     },
     {
       "id": "livro-con-001-c04-ra-c",
@@ -1371,7 +1425,7 @@
         "CON-09"
       ],
       "candidateKind": "recuperacao",
-      "reviewStatus": "pendente_revisao_independente"
+      "reviewStatus": "confirmado_pontualmente"
     },
     {
       "id": "livro-con-001-c04-ra-d",
@@ -1397,7 +1451,7 @@
         "CON-09"
       ],
       "candidateKind": "recuperacao",
-      "reviewStatus": "pendente_revisao_independente"
+      "reviewStatus": "confirmado_pontualmente"
     },
     {
       "id": "livro-con-001-c04-ra-e",
@@ -1423,7 +1477,7 @@
         "CON-09"
       ],
       "candidateKind": "recuperacao",
-      "reviewStatus": "pendente_revisao_independente"
+      "reviewStatus": "confirmado_pontualmente"
     },
     {
       "id": "livro-con-001-c04-caso-novo",
@@ -1449,7 +1503,7 @@
         "CON-09"
       ],
       "candidateKind": "caso_aplicacao",
-      "reviewStatus": "pendente_revisao_independente"
+      "reviewStatus": "confirmado_pontualmente"
     },
     {
       "id": "livro-con-001-c05-q01",
@@ -1475,7 +1529,7 @@
         "CON-20"
       ],
       "candidateKind": "ce",
-      "reviewStatus": "pendente_revisao_independente",
+      "reviewStatus": "confirmado_pontualmente",
       "key": "E"
     },
     {
@@ -1502,7 +1556,7 @@
         "CON-18"
       ],
       "candidateKind": "ce",
-      "reviewStatus": "pendente_revisao_independente",
+      "reviewStatus": "confirmado_pontualmente",
       "key": "C"
     },
     {
@@ -1529,7 +1583,7 @@
         "CON-21"
       ],
       "candidateKind": "ce",
-      "reviewStatus": "pendente_revisao_independente",
+      "reviewStatus": "confirmado_pontualmente",
       "key": "E"
     },
     {
@@ -1558,7 +1612,7 @@
         "CON-21"
       ],
       "candidateKind": "recuperacao",
-      "reviewStatus": "pendente_revisao_independente"
+      "reviewStatus": "confirmado_pontualmente"
     },
     {
       "id": "livro-con-001-c05-ra-b",
@@ -1586,7 +1640,7 @@
         "CON-21"
       ],
       "candidateKind": "recuperacao",
-      "reviewStatus": "pendente_revisao_independente"
+      "reviewStatus": "confirmado_pontualmente"
     },
     {
       "id": "livro-con-001-c05-ra-c",
@@ -1614,7 +1668,7 @@
         "CON-21"
       ],
       "candidateKind": "recuperacao",
-      "reviewStatus": "pendente_revisao_independente"
+      "reviewStatus": "confirmado_pontualmente"
     },
     {
       "id": "livro-con-001-c05-ra-d",
@@ -1642,7 +1696,7 @@
         "CON-21"
       ],
       "candidateKind": "recuperacao",
-      "reviewStatus": "pendente_revisao_independente"
+      "reviewStatus": "confirmado_pontualmente"
     },
     {
       "id": "livro-con-001-c05-ra-e",
@@ -1670,7 +1724,7 @@
         "CON-21"
       ],
       "candidateKind": "recuperacao",
-      "reviewStatus": "pendente_revisao_independente"
+      "reviewStatus": "confirmado_pontualmente"
     },
     {
       "id": "livro-con-001-c05-caso-novo",
@@ -1698,7 +1752,7 @@
         "CON-21"
       ],
       "candidateKind": "caso_aplicacao",
-      "reviewStatus": "pendente_revisao_independente"
+      "reviewStatus": "confirmado_pontualmente"
     },
     {
       "id": "livro-con-001-c06-q01",
@@ -1724,7 +1778,7 @@
         "CON-22"
       ],
       "candidateKind": "ce",
-      "reviewStatus": "pendente_revisao_independente",
+      "reviewStatus": "confirmado_pontualmente",
       "key": "C"
     },
     {
@@ -1751,7 +1805,7 @@
         "CON-25"
       ],
       "candidateKind": "ce",
-      "reviewStatus": "pendente_revisao_independente",
+      "reviewStatus": "confirmado_pontualmente",
       "key": "E"
     },
     {
@@ -1778,7 +1832,7 @@
         "CON-25"
       ],
       "candidateKind": "ce",
-      "reviewStatus": "pendente_revisao_independente",
+      "reviewStatus": "confirmado_pontualmente",
       "key": "E"
     },
     {
@@ -1806,7 +1860,7 @@
         "CON-25"
       ],
       "candidateKind": "recuperacao",
-      "reviewStatus": "pendente_revisao_independente"
+      "reviewStatus": "confirmado_pontualmente"
     },
     {
       "id": "livro-con-001-c06-ra-b",
@@ -1833,7 +1887,7 @@
         "CON-25"
       ],
       "candidateKind": "recuperacao",
-      "reviewStatus": "pendente_revisao_independente"
+      "reviewStatus": "confirmado_pontualmente"
     },
     {
       "id": "livro-con-001-c06-ra-c",
@@ -1860,7 +1914,7 @@
         "CON-25"
       ],
       "candidateKind": "recuperacao",
-      "reviewStatus": "pendente_revisao_independente"
+      "reviewStatus": "confirmado_pontualmente"
     },
     {
       "id": "livro-con-001-c06-ra-d",
@@ -1887,7 +1941,7 @@
         "CON-25"
       ],
       "candidateKind": "recuperacao",
-      "reviewStatus": "pendente_revisao_independente"
+      "reviewStatus": "confirmado_pontualmente"
     },
     {
       "id": "livro-con-001-c06-ra-e",
@@ -1914,7 +1968,7 @@
         "CON-25"
       ],
       "candidateKind": "recuperacao",
-      "reviewStatus": "pendente_revisao_independente"
+      "reviewStatus": "confirmado_pontualmente"
     },
     {
       "id": "livro-con-001-c06-caso-novo",
@@ -1941,7 +1995,7 @@
         "CON-25"
       ],
       "candidateKind": "caso_aplicacao",
-      "reviewStatus": "pendente_revisao_independente"
+      "reviewStatus": "confirmado_pontualmente"
     },
     {
       "id": "livro-con-001-c07-q01",
@@ -1967,7 +2021,7 @@
         "CON-23"
       ],
       "candidateKind": "ce",
-      "reviewStatus": "pendente_revisao_independente",
+      "reviewStatus": "confirmado_pontualmente",
       "key": "E"
     },
     {
@@ -1994,7 +2048,7 @@
         "CON-23"
       ],
       "candidateKind": "ce",
-      "reviewStatus": "pendente_revisao_independente",
+      "reviewStatus": "confirmado_pontualmente",
       "key": "C"
     },
     {
@@ -2021,7 +2075,7 @@
         "CON-23"
       ],
       "candidateKind": "ce",
-      "reviewStatus": "pendente_revisao_independente",
+      "reviewStatus": "confirmado_pontualmente",
       "key": "E"
     },
     {
@@ -2048,7 +2102,7 @@
         "CON-23"
       ],
       "candidateKind": "recuperacao",
-      "reviewStatus": "pendente_revisao_independente"
+      "reviewStatus": "confirmado_pontualmente"
     },
     {
       "id": "livro-con-001-c07-ra-b",
@@ -2074,7 +2128,7 @@
         "CON-23"
       ],
       "candidateKind": "recuperacao",
-      "reviewStatus": "pendente_revisao_independente"
+      "reviewStatus": "confirmado_pontualmente"
     },
     {
       "id": "livro-con-001-c07-ra-c",
@@ -2100,7 +2154,7 @@
         "CON-23"
       ],
       "candidateKind": "recuperacao",
-      "reviewStatus": "pendente_revisao_independente"
+      "reviewStatus": "confirmado_pontualmente"
     },
     {
       "id": "livro-con-001-c07-ra-d",
@@ -2126,7 +2180,7 @@
         "CON-23"
       ],
       "candidateKind": "recuperacao",
-      "reviewStatus": "pendente_revisao_independente"
+      "reviewStatus": "confirmado_pontualmente"
     },
     {
       "id": "livro-con-001-c07-ra-e",
@@ -2152,7 +2206,7 @@
         "CON-23"
       ],
       "candidateKind": "recuperacao",
-      "reviewStatus": "pendente_revisao_independente"
+      "reviewStatus": "confirmado_pontualmente"
     },
     {
       "id": "livro-con-001-c07-caso-novo",
@@ -2178,7 +2232,7 @@
         "CON-23"
       ],
       "candidateKind": "caso_aplicacao",
-      "reviewStatus": "pendente_revisao_independente"
+      "reviewStatus": "confirmado_pontualmente"
     },
     {
       "id": "livro-con-001-c08-q01",
@@ -2204,7 +2258,7 @@
         "CON-24"
       ],
       "candidateKind": "ce",
-      "reviewStatus": "pendente_revisao_independente",
+      "reviewStatus": "confirmado_pontualmente",
       "key": "E"
     },
     {
@@ -2231,7 +2285,7 @@
         "CON-24"
       ],
       "candidateKind": "ce",
-      "reviewStatus": "pendente_revisao_independente",
+      "reviewStatus": "confirmado_pontualmente",
       "key": "C"
     },
     {
@@ -2258,7 +2312,7 @@
         "CON-24"
       ],
       "candidateKind": "ce",
-      "reviewStatus": "pendente_revisao_independente",
+      "reviewStatus": "confirmado_pontualmente",
       "key": "C"
     },
     {
@@ -2285,7 +2339,7 @@
         "CON-24"
       ],
       "candidateKind": "ce",
-      "reviewStatus": "pendente_revisao_independente",
+      "reviewStatus": "confirmado_pontualmente",
       "key": "E"
     },
     {
@@ -2312,7 +2366,7 @@
         "CON-24"
       ],
       "candidateKind": "ce",
-      "reviewStatus": "pendente_revisao_independente",
+      "reviewStatus": "confirmado_pontualmente",
       "key": "C"
     },
     {
@@ -2339,7 +2393,7 @@
         "CON-24"
       ],
       "candidateKind": "recuperacao",
-      "reviewStatus": "pendente_revisao_independente"
+      "reviewStatus": "confirmado_pontualmente"
     },
     {
       "id": "livro-con-001-c08-ra-b",
@@ -2365,7 +2419,7 @@
         "CON-24"
       ],
       "candidateKind": "recuperacao",
-      "reviewStatus": "pendente_revisao_independente"
+      "reviewStatus": "confirmado_pontualmente"
     },
     {
       "id": "livro-con-001-c08-ra-c",
@@ -2391,7 +2445,7 @@
         "CON-24"
       ],
       "candidateKind": "recuperacao",
-      "reviewStatus": "pendente_revisao_independente"
+      "reviewStatus": "confirmado_pontualmente"
     },
     {
       "id": "livro-con-001-c08-ra-d",
@@ -2417,7 +2471,7 @@
         "CON-24"
       ],
       "candidateKind": "recuperacao",
-      "reviewStatus": "pendente_revisao_independente"
+      "reviewStatus": "confirmado_pontualmente"
     },
     {
       "id": "livro-con-001-c08-ra-e",
@@ -2443,7 +2497,7 @@
         "CON-24"
       ],
       "candidateKind": "recuperacao",
-      "reviewStatus": "pendente_revisao_independente"
+      "reviewStatus": "confirmado_pontualmente"
     },
     {
       "id": "livro-con-001-c08-caso-novo",
@@ -2469,7 +2523,7 @@
         "CON-24"
       ],
       "candidateKind": "caso_aplicacao",
-      "reviewStatus": "pendente_revisao_independente"
+      "reviewStatus": "confirmado_pontualmente"
     },
     {
       "id": "livro-con-001-c09-q01",
@@ -2495,7 +2549,7 @@
         "CON-19"
       ],
       "candidateKind": "ce",
-      "reviewStatus": "pendente_revisao_independente",
+      "reviewStatus": "confirmado_pontualmente",
       "key": "C"
     },
     {
@@ -2522,7 +2576,7 @@
         "CON-19"
       ],
       "candidateKind": "ce",
-      "reviewStatus": "pendente_revisao_independente",
+      "reviewStatus": "confirmado_pontualmente",
       "key": "E"
     },
     {
@@ -2549,7 +2603,7 @@
         "CON-19"
       ],
       "candidateKind": "ce",
-      "reviewStatus": "pendente_revisao_independente",
+      "reviewStatus": "confirmado_pontualmente",
       "key": "C"
     },
     {
@@ -2576,7 +2630,7 @@
         "CON-19"
       ],
       "candidateKind": "ce",
-      "reviewStatus": "pendente_revisao_independente",
+      "reviewStatus": "confirmado_pontualmente",
       "key": "E"
     },
     {
@@ -2603,7 +2657,7 @@
         "CON-19"
       ],
       "candidateKind": "ce",
-      "reviewStatus": "pendente_revisao_independente",
+      "reviewStatus": "confirmado_pontualmente",
       "key": "E"
     },
     {
@@ -2631,7 +2685,7 @@
         "CON-20"
       ],
       "candidateKind": "recuperacao",
-      "reviewStatus": "pendente_revisao_independente"
+      "reviewStatus": "confirmado_pontualmente"
     },
     {
       "id": "livro-con-001-c09-ra-b",
@@ -2658,7 +2712,7 @@
         "CON-20"
       ],
       "candidateKind": "recuperacao",
-      "reviewStatus": "pendente_revisao_independente"
+      "reviewStatus": "confirmado_pontualmente"
     },
     {
       "id": "livro-con-001-c09-ra-c",
@@ -2685,7 +2739,7 @@
         "CON-20"
       ],
       "candidateKind": "recuperacao",
-      "reviewStatus": "pendente_revisao_independente"
+      "reviewStatus": "confirmado_pontualmente"
     },
     {
       "id": "livro-con-001-c09-ra-d",
@@ -2712,7 +2766,7 @@
         "CON-20"
       ],
       "candidateKind": "recuperacao",
-      "reviewStatus": "pendente_revisao_independente"
+      "reviewStatus": "confirmado_pontualmente"
     },
     {
       "id": "livro-con-001-c09-ra-e",
@@ -2739,7 +2793,7 @@
         "CON-20"
       ],
       "candidateKind": "recuperacao",
-      "reviewStatus": "pendente_revisao_independente"
+      "reviewStatus": "confirmado_pontualmente"
     },
     {
       "id": "livro-con-001-c09-caso-novo",
@@ -2766,7 +2820,7 @@
         "CON-20"
       ],
       "candidateKind": "caso_aplicacao",
-      "reviewStatus": "pendente_revisao_independente"
+      "reviewStatus": "confirmado_pontualmente"
     }
   ],
   "propositions": [
@@ -2786,7 +2840,7 @@
       "cognitiveType": "recuperacao_normativa",
       "semanticKey": "con-v1-fecha003-cand-01",
       "relation": "complemento_normativo_da_atividade",
-      "version": "1.1",
+      "version": "1.2",
       "previousCandidateId": "con-v1-fecha003-cand-01"
     },
     {
@@ -2805,7 +2859,7 @@
       "cognitiveType": "recuperacao_normativa",
       "semanticKey": "con-v1-fecha003-cand-02",
       "relation": "complemento_normativo_da_atividade",
-      "version": "1.1",
+      "version": "1.2",
       "previousCandidateId": "con-v1-fecha003-cand-02"
     },
     {
@@ -2824,7 +2878,7 @@
       "cognitiveType": "recuperacao_normativa",
       "semanticKey": "con-v1-fecha003-cand-03",
       "relation": "complemento_normativo_da_atividade",
-      "version": "1.1",
+      "version": "1.2",
       "previousCandidateId": "con-v1-fecha003-cand-03"
     },
     {
@@ -2843,7 +2897,7 @@
       "cognitiveType": "recuperacao_normativa",
       "semanticKey": "con-v1-fecha003-cand-04",
       "relation": "complemento_normativo_da_atividade",
-      "version": "1.0",
+      "version": "1.2",
       "previousCandidateId": "con-v1-fecha003-cand-04"
     },
     {
@@ -2862,7 +2916,7 @@
       "cognitiveType": "recuperacao_normativa",
       "semanticKey": "con-v1-fecha003-cand-05",
       "relation": "complemento_normativo_da_atividade",
-      "version": "1.0",
+      "version": "1.2",
       "previousCandidateId": "con-v1-fecha003-cand-05"
     },
     {
@@ -2881,7 +2935,7 @@
       "cognitiveType": "recuperacao_normativa",
       "semanticKey": "con-v1-fecha003-cand-06",
       "relation": "complemento_normativo_da_atividade",
-      "version": "1.0",
+      "version": "1.2",
       "previousCandidateId": "con-v1-fecha003-cand-06"
     },
     {
@@ -2900,7 +2954,7 @@
       "cognitiveType": "recuperacao_normativa",
       "semanticKey": "con-v1-fecha003-cand-07",
       "relation": "complemento_normativo_da_atividade",
-      "version": "1.1",
+      "version": "1.2",
       "previousCandidateId": "con-v1-fecha003-cand-07"
     },
     {
@@ -2919,7 +2973,7 @@
       "cognitiveType": "recuperacao_normativa",
       "semanticKey": "con-v1-fecha003-cand-08",
       "relation": "complemento_normativo_da_atividade",
-      "version": "1.0",
+      "version": "1.2",
       "previousCandidateId": "con-v1-fecha003-cand-08"
     },
     {
@@ -2938,16 +2992,16 @@
       "cognitiveType": "recuperacao_normativa",
       "semanticKey": "con-v1-fecha003-cand-09",
       "relation": "complemento_normativo_da_atividade",
-      "version": "1.0",
+      "version": "1.2",
       "previousCandidateId": "con-v1-fecha003-cand-09"
     }
   ],
   "visualDifferences": [
-    "Âncoras e tabelas suportadas pelo renderizador da PR127; ensaio privado FECHA009 (edição 0.9.4) e fixtures aprovados; jornada da edição 0.9.6 pendente."
+    "Treze seções, sete tabelas e doze âncoras internas; renderização e jornada dependem do CI do HEAD editorial exato."
   ],
   "approval": {
     "status": "aprovado",
-    "inputSha256": "7b8ab5f6bf8c264020cda59364d7684baaa330a7def9586ab8c97da796027b3e",
-    "record": "FECHA010, 27/11/2026: aceite editorial assistido por IA, delimitado a 17 IDs, com base no cotejo específico de Tema 280, SV 5/14, Tema 987/533, Lei 12.016/2009, ADI 4296 e LC 219/ADI 7881 e nas evidências anteriores das 85 atividades. Correções incorporadas e lacunas explicitadas. Não é homologação humana externa, certificação integral ou declaração de atualidade exaustiva; publicação condicionada aos testes e gates."
+    "inputSha256": "bab4fd32dac4a1117295e38b6eb02a78e3c7e36c3b14ba9fa40f5cdbaefd26a6",
+    "record": "28/11/2026, FECHA-006: revisão independente da autoria anterior, assistida por IA, dos 17 IDs no escopo editorial delimitado. R01–R08 confrontados; 85 atividades e 170 seletores preservados; fundamentos pontuais herdados e verificações diferenciais explícitas. Sem homologação humana ou certificação integral. Aprovação vinculada ao inputHash; publicação condicionada aos gates técnicos. Evidência SHA256 d732d30e740ffe5021fd81c2360555b6df767e13c31395e93bfbdfd7943b1282"
   }
 }
