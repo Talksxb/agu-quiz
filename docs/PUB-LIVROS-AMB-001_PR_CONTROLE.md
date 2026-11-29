@@ -27,3 +27,7 @@ Este commit incorpora **cinco edições públicas candidatas 1.0.1** de capítul
 - `amb-09-10`: LIVRO-AMB-007_AMB09_AMB10_COMPLETO.md; extração de 87413 caracteres, derivado de 88016, 21 seções; IDs AMB-09, AMB-10; nota de consulta e redigitação de proveniência privada.
 
 **CI verde não substitui revisão jurídica nem aprovação editorial. Não fazer merge automático sem liberar esses gates.**
+
+## Adaptação de CI (29/11/2026)
+
+Para preservar os contratos históricos de outras disciplinas e versões, `livros/catalogo.json` permanece **byte a byte como na main de origem**. A extensão aditiva `livros/catalogo-ambiental-2026-11.json` é carregada pelo Método após ler o catálogo legado. Os testes de proteção de TRAB e CON permanecem inalterados. O HTML da biblioteca lista as novas obras; `metodo-agu.js` resolve seus métodos e seções por meio da extensão com validação de IDs. Esta é uma proposta de PR em rascunho, não uma edição aprovada nem publicada.

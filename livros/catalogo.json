@@ -51,83 +51,14 @@
       "name": "Direito Ambiental",
       "chapters": [
         {
-          "id": "amb-001",
-          "title": "Fundamentos do Direito Ambiental: princípios, Constituição e competências federativas",
-          "edition": "1.0.1",
+          "id": "amb-03",
+          "title": "Competências e Cooperação Ambiental",
+          "edition": "1.0",
           "curricularIds": [
-            "AMB-01",
-            "AMB-02",
             "AMB-03"
           ],
-          "reader": "livros/amb-001.json",
-          "method": "livros/metodo/amb-001.json",
-          "status": "publicado"
-        },
-        {
-          "id": "amb-04",
-          "title": "Poder de polícia e licenciamento ambiental",
-          "edition": "1.0.1",
-          "curricularIds": [
-            "AMB-04"
-          ],
-          "reader": "livros/amb-04.json",
-          "method": "livros/metodo/amb-04.json",
-          "status": "publicado"
-        },
-        {
-          "id": "amb-05",
-          "title": "Responsabilidade e reparação ambiental",
-          "edition": "1.0.1",
-          "curricularIds": [
-            "AMB-05"
-          ],
-          "reader": "livros/amb-05.json",
-          "method": "livros/metodo/amb-05.json",
-          "status": "publicado"
-        },
-        {
-          "id": "amb-06",
-          "title": "SISNAMA, PNMA, Política Energética e Saneamento",
-          "edition": "1.1",
-          "curricularIds": [
-            "AMB-06"
-          ],
-          "reader": "livros/amb-06.json",
-          "method": "livros/metodo/amb-06.json",
-          "status": "publicado"
-        },
-        {
-          "id": "amb-07",
-          "title": "Estudo de Impacto Ambiental e Avaliação de Impactos",
-          "edition": "1.0.1",
-          "curricularIds": [
-            "AMB-07"
-          ],
-          "reader": "livros/amb-07.json",
-          "method": "livros/metodo/amb-07.json",
-          "status": "publicado"
-        },
-        {
-          "id": "amb-08",
-          "title": "Biodiversidade, Acesso e Conhecimento Tradicional",
-          "edition": "1.1",
-          "curricularIds": [
-            "AMB-08"
-          ],
-          "reader": "livros/amb-08.json",
-          "method": "livros/metodo/amb-08.json",
-          "status": "publicado"
-        },
-        {
-          "id": "amb-09-10",
-          "title": "Proteção às florestas, APPs e unidades de conservação",
-          "edition": "1.0.1",
-          "curricularIds": [
-            "AMB-09",
-            "AMB-10"
-          ],
-          "reader": "livros/amb-09-10.json",
-          "method": "livros/metodo/amb-09-10.json",
+          "reader": "livros/amb-03.json",
+          "method": "livros/metodo/amb-03.json",
           "status": "publicado"
         },
         {
@@ -142,14 +73,25 @@
           "status": "publicado"
         },
         {
-          "id": "amb-03",
-          "title": "Competências e Cooperação Ambiental",
-          "edition": "1.0",
+          "id": "amb-06",
+          "title": "SISNAMA, PNMA, Política Energética e Saneamento",
+          "edition": "1.1",
           "curricularIds": [
-            "AMB-03"
+            "AMB-06"
           ],
-          "reader": "livros/amb-03.json",
-          "method": "livros/metodo/amb-03.json",
+          "reader": "livros/amb-06.json",
+          "method": "livros/metodo/amb-06.json",
+          "status": "publicado"
+        },
+        {
+          "id": "amb-08",
+          "title": "Biodiversidade, Acesso e Conhecimento Tradicional",
+          "edition": "1.1",
+          "curricularIds": [
+            "AMB-08"
+          ],
+          "reader": "livros/amb-08.json",
+          "method": "livros/metodo/amb-08.json",
           "status": "publicado"
         }
       ]
@@ -189,7 +131,7 @@
     }
   ],
   "collections": [
-    "livros/colecoes/ambiental-2026-11.json",
+    "livros/colecoes/ambiental.json",
     "livros/colecoes/constitucional.json"
   ]
 }

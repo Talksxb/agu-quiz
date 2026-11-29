@@ -5,9 +5,13 @@ const J=p=>JSON.parse(rd(p));const order=["amb-001","amb-04","amb-05","amb-06","
 const shaBlob=s=>crypto.createHash('sha1').update('blob '+Buffer.byteLength(s)+String.fromCharCode(0)+s).digest('hex');
 const legacy={"amb-03":"1ef017d5766fdf75f47abbd27d333f844c6d91d6","amb-06":"83b2eca5ccd5846936a57778b4ce70fb8fc5d864","amb-08":"e77fadf313f16fc2f83a3d4cb57e5eb1cea990e5","amb-11":"b5c79c1b6dc5db87a766e7634b15c66229f848ac"};
 for(const [id,sha] of Object.entries(legacy))assert.strictEqual(shaBlob(rd('livros/'+id+'.json')),sha,'regressão em publicação anterior '+id);
-const c=J('livros/catalogo.json'),amb=c.disciplines.find(x=>x.id==='AMB').chapters;
-assert.deepStrictEqual(amb.map(x=>x.id),[...order,'amb-03']);
-assert.deepStrictEqual(c.collections.filter(x=>x.startsWith('livros/colecoes/ambiental')),[ 'livros/colecoes/ambiental-2026-11.json' ]);
+const c=J('livros/catalogo.json'),legacy=c.disciplines.find(x=>x.id==='AMB').chapters;
+assert.deepStrictEqual(legacy.map(x=>x.id),['amb-03','amb-11','amb-06','amb-08'],'catálogo histórico deve permanecer intacto');
+const supplement=J('livros/catalogo-ambiental-2026-11.json');
+assert.deepStrictEqual(supplement.order,[...order,'amb-03']);
+const combined=new Map([...legacy,...supplement.chapters].map(x=>[x.id,x]));
+assert.ok(supplement.order.every(id=>combined.has(id)),'livro sem registro no catálogo aditivo');
+assert.strictEqual(supplement.collection,'livros/colecoes/ambiental-2026-11.json');
 const col=J('livros/colecoes/ambiental-2026-11.json');assert.strictEqual(col.chapters.length,8);
 const all=col.chapters.flatMap(x=>x.curricular.map(q=>q.id));assert.strictEqual(new Set(all).size,11);
 const html=rd('livros-agu.html');for(const id of [...order,'amb-03'])assert.ok(html.includes('data-book="'+id+'"'));

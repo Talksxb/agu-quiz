@@ -1,0 +1,80 @@
+{
+  "schema": "agu-ambiental-supplement-v1",
+  "date": "2026-11-29",
+  "title": "Extensão controlada do catálogo — oito obras de Direito Ambiental",
+  "baseCatalogFile": "livros/catalogo.json",
+  "baseCatalogInvariant": "não modificar os bytes da fonte histórica do catálogo",
+  "order": [
+    "amb-001",
+    "amb-04",
+    "amb-05",
+    "amb-06",
+    "amb-07",
+    "amb-08",
+    "amb-09-10",
+    "amb-11",
+    "amb-03"
+  ],
+  "chapters": [
+    {
+      "id": "amb-001",
+      "title": "Fundamentos do Direito Ambiental: princípios, Constituição e competências federativas",
+      "edition": "1.0.1",
+      "curricularIds": [
+        "AMB-01",
+        "AMB-02",
+        "AMB-03"
+      ],
+      "reader": "livros/amb-001.json",
+      "method": "livros/metodo/amb-001.json",
+      "status": "publicado"
+    },
+    {
+      "id": "amb-04",
+      "title": "Poder de polícia e licenciamento ambiental",
+      "edition": "1.0.1",
+      "curricularIds": [
+        "AMB-04"
+      ],
+      "reader": "livros/amb-04.json",
+      "method": "livros/metodo/amb-04.json",
+      "status": "publicado"
+    },
+    {
+      "id": "amb-05",
+      "title": "Responsabilidade e reparação ambiental",
+      "edition": "1.0.1",
+      "curricularIds": [
+        "AMB-05"
+      ],
+      "reader": "livros/amb-05.json",
+      "method": "livros/metodo/amb-05.json",
+      "status": "publicado"
+    },
+    {
+      "id": "amb-07",
+      "title": "Estudo de Impacto Ambiental e Avaliação de Impactos",
+      "edition": "1.0.1",
+      "curricularIds": [
+        "AMB-07"
+      ],
+      "reader": "livros/amb-07.json",
+      "method": "livros/metodo/amb-07.json",
+      "status": "publicado"
+    },
+    {
+      "id": "amb-09-10",
+      "title": "Proteção às florestas, APPs e unidades de conservação",
+      "edition": "1.0.1",
+      "curricularIds": [
+        "AMB-09",
+        "AMB-10"
+      ],
+      "reader": "livros/amb-09-10.json",
+      "method": "livros/metodo/amb-09-10.json",
+      "status": "publicado"
+    }
+  ],
+  "collection": "livros/colecoes/ambiental-2026-11.json",
+  "note": "A leitura não atesta domínio; edições 1.1 e legado preservados, cinco entradas novas após gate e merge."
+}
