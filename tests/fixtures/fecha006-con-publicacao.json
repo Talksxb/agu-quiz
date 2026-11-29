@@ -1,0 +1,38 @@
+{
+  "dados/flashcards-editoriais.js": {
+    "before": "81ca7f7a4eecc7b3aef9962d5a85b37eb830c86688b72603cde7683c1b6342bc",
+    "after": "ffdfbc61cc4cfe6c363d04f7b8c426812454096fdb8a7ad9160f74e4c0b6293b",
+    "beforeBlob": "db6522708f5cd11e47e6667a0fa8338a064af29c",
+    "afterBlob": "abc3a453a2998708ca18ce0575a660ab2d5f8065"
+  },
+  "dados/metodo-agu-referencias.js": {
+    "before": "ac427d43a7f082b785ab6d8f565a67b07892dca186132641f26eff7e3ff8aa8d",
+    "after": "54bb533f5348bc4da2cc7cf55383bc9705dd019a412d0fa27f8903cfcde19589",
+    "beforeBlob": "e29b30578f0fac06a4f25fa22539348e1812a609",
+    "afterBlob": "cac9e3fa2db626f8ac510d6d9f136169b3f1a959"
+  },
+  "livros/candidatos/cartoes.json": {
+    "before": "4e167dacbf9fe6a296aae0e3df9e24d660e384f31255d26b94b9087c68473bc6",
+    "after": "02ee84a2e302d52dc6679c2f3067b0fab63a92c7702618348edba4ac020da445",
+    "beforeBlob": "83f8c49d412152021d204bebbbc5e112fcff0091",
+    "afterBlob": "8334ec71ff36d48eb792b409fc86f8702f9404de"
+  },
+  "livros/catalogo.json": {
+    "before": "d76cba9730a73affd11d2c7a2969457b4e0da24544c4eb21d69992b7a36f4def",
+    "after": "a4315b11829b1fa7826b0005f8d41b330197cf222ac2c5c2d899a0aab3e863e4",
+    "beforeBlob": "fc6930f3f37e7724d1758de3fea86509ca208576",
+    "afterBlob": "30028a07eb6f4c72b3bb91b0468c75f50c532b87"
+  },
+  "livros/editorial/cartoes-aprovados.json": {
+    "before": "232c5b7006e0e7835a6cf1744500836d4eb356270279fb54f6ebb781a8808c16",
+    "after": "557fb058f5af59412a1bfc1f19476ce203da1212d3a5a41fd0f39d794cd7b947",
+    "beforeBlob": "5c30ce4d1aacdafecc9549944d40a1fea5e2682c",
+    "afterBlob": "ec6bc9617beedaa491d09ca9ed60ef6da6f4d3d3"
+  },
+  "livros/editorial/catalogo.json": {
+    "before": "661c8f1304f14645df7307892b8eb70ae3d7d36eba1eb75ac9859f2792382c6f",
+    "after": "1a5a03f3a0a49e6592e43643c159bf39c77385c58dc4887acf6453617ae50f34",
+    "beforeBlob": "abc720a5b98ea4469cc8f6a93a6838b5814c1ae7",
+    "afterBlob": "5907c3c782be2db414800401aa6fe6cdd2a4e3cb"
+  }
+}

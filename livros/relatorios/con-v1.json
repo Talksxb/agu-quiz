@@ -1,0 +1,78 @@
+{
+  "id": "con-v1",
+  "edition": "0.9.7",
+  "sourceSha256": "419af5e84f064f0861372868f5990cf7a46088f7fdb9724cd3325fe4928246a7",
+  "inputSha256": "bab4fd32dac4a1117295e38b6eb02a78e3c7e36c3b14ba9fa40f5cdbaefd26a6",
+  "sections": [
+    {
+      "id": "con-v1-s00",
+      "sha256": "c6151b0ff38d23df5e6a747597443849c21a94bbfef495ceaef8ed6581177d2b",
+      "characters": 1788
+    },
+    {
+      "id": "con-v1-s01",
+      "sha256": "6c688a3f8ab157f87cd802f3a737567db0186ac52294a5f84d78a5ec5354926d",
+      "characters": 3686
+    },
+    {
+      "id": "con-v1-s02",
+      "sha256": "b4f3869ca470aec82c85ce7e1b64552185f6c23a00c0577bf91ed7a2c32dc012",
+      "characters": 21701
+    },
+    {
+      "id": "con-v1-s03",
+      "sha256": "26296b999810046aa52f4a4820528a4fb7d6caf5129f4313a7e1d8c72b33799f",
+      "characters": 20498
+    },
+    {
+      "id": "con-v1-s04",
+      "sha256": "0a31c914e423b35f6fd840cd1bcdd85c9315dfd0fc70c399408672dad98ba1c3",
+      "characters": 13877
+    },
+    {
+      "id": "con-v1-s05",
+      "sha256": "f801ab198f5772077d829f4dc8d44af630a061b63cbcde6844ca8557730c195e",
+      "characters": 10685
+    },
+    {
+      "id": "con-v1-s06",
+      "sha256": "bee424220284a0a5fbabf8745d3e8457cef32cbc89c6e2ac8518f8d47c7e1967",
+      "characters": 19062
+    },
+    {
+      "id": "con-v1-s07",
+      "sha256": "7e1c7f82aca8db38f88fdb1ee0d84463d987c0af67288f6fb7021c9c784b9a19",
+      "characters": 27477
+    },
+    {
+      "id": "con-v1-s08",
+      "sha256": "6c677a62a255990915aff059b56ecb406393046d51ebfa58e0422dcb6692d46c",
+      "characters": 12950
+    },
+    {
+      "id": "con-v1-s09",
+      "sha256": "45c7931c47a276bacb7f4ef76fd04550670bac6d508ca82a1a7fff35cbe90098",
+      "characters": 21136
+    },
+    {
+      "id": "con-v1-s10",
+      "sha256": "d855654d15e28415db4559cf6e425b3be3f9f55b4ad60dbbbcb2a3f6ae41bb75",
+      "characters": 35907
+    },
+    {
+      "id": "con-v1-s11",
+      "sha256": "96d34c784e2dc4e3f1f9a971afc312530a3f7260296b087086e2a22c6d7fc6de",
+      "characters": 15573
+    },
+    {
+      "id": "con-v1-s12",
+      "sha256": "e760329e228ff17d5e6bb64be58bd62dc35c04fcce61120d089f123e78ed9c5d",
+      "characters": 9129
+    }
+  ],
+  "textualLosses": [],
+  "visualDifferences": [
+    "Treze seções, sete tabelas e doze âncoras internas; renderização e jornada dependem do CI do HEAD editorial exato."
+  ],
+  "resources": []
+}
