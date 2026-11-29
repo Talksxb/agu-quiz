@@ -352,3 +352,9 @@ h3 { font-size: 1rem; line-height: 1.5; }
  .main .agu-deck-session:has(> .agu-deck-surface)>.agu-deck-surface{margin:9px 0}
  .main .agu-deck-session:has(> .agu-deck-surface) .agu-deck-front .question-title{margin:10px 0 14px}
 }
+
+/* PUB-006 — a barra pode ocupar várias linhas a 200%; não cobrir o título
+   nem o texto legal na largura mobile. Manter todos os controles acessíveis. */
+@media(max-width:1100px){
+ #agu-reader[data-mobile=text] .agu-mobile{position:relative;top:auto}
+}

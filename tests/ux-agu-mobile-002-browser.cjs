@@ -69,7 +69,7 @@ async function main(){
    else{
     assert.equal(initialWord.lines,1,'Relacionados inteiro '+width);assert.ok(initialWord.w>=44&&initialWord.h>=44);
     await scan('leitor','#agu-reader');
-    await zoom(async()=>{const x=await word();assert.equal(x.lines,1,'Relacionados inteiro a 200% '+width);await flow('leitor-200');await scan('leitor-200','#agu-reader')});
+    await zoom(async()=>{const x=await word();assert.equal(x.lines,1,'Relacionados inteiro a 200% '+width);if(touch)assert.equal(await p.locator('#agu-reader .agu-mobile').evaluate(e=>getComputedStyle(e).position),'relative','texto legal ampliado não tem barra sticky sobre o título ou conteúdo');await flow('leitor-200');await scan('leitor-200','#agu-reader')});
     await act(related,true);assert.equal(await related.getAttribute('aria-pressed'),'true');
     if(touch){
      assert.equal(await p.locator('#agu-reader .agu-mobile').evaluate(e=>getComputedStyle(e).position),'relative','relacionados não tem barra sticky sobre conteúdo contextual');
