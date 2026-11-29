@@ -1,0 +1,42 @@
+{
+  "index.html": {
+    "before": "1e2559ea7e89dbc8dc222f6e3f8cb517d08e026ece1ac300438a4309c66487dc",
+    "changes": [
+      {
+        "before": "<script src=\"dados/flashcards-trab001.js\"></script>",
+        "after": "<script src=\"dados/flashcards-trab001.js\"></script>\n<script src=\"dados/flashcards-trab002.js\"></script>"
+      },
+      {
+        "before": "<script src=\"dados/questoes-autorais-backlog-trab001.js\"></script>",
+        "after": "<script src=\"dados/questoes-autorais-backlog-trab001.js\"></script>\n<script src=\"dados/questoes-autorais-backlog-trab002.js\"></script>"
+      }
+    ],
+    "after": "ed1f20bc6301cf9e898f530793629770e0872ffbd13905a3147e49d25bfa7f1e"
+  },
+  "revisao-inteligente.js": {
+    "before": "b4baf751bdd85544df86b19071ca69a6b39cbf115d24243d2ba22f3127ee4c88",
+    "changes": [
+      {
+        "before": "// Conserva ID e state de revisão: apenas corrige classificação curricular de cartões legados.",
+        "after": "// BACKLOG-TRAB-002: fontes normativas e jurisprudenciais pontuais; motor e agenda únicos.\nconst TRAB002_CARDS=Array.isArray(global.AGU_TRAB002_CARDS)?global.AGU_TRAB002_CARDS.filter(x=>x&&x.kind==='flashcard'&&/^trab002-flc-00[12]$/.test(x.id)&&x.code==='TRAB-04'&&typeof x.front==='string'&&typeof x.back==='string'&&typeof x.source==='string'&&/^https:\\/\\//.test(x.link)&&x.notOfficial===true&&x.sourceKind===(x.id==='trab002-flc-001'?'jurisprudencia_oficial':'norma_oficial')&&x.validation==='dispositivo_publico_conferido_pontualmente_sem_certificacao_integral'&&x.reviewedAt==='2026-11-28'):[];\n// Conserva ID e state de revisão: apenas corrige classificação curricular de cartões legados."
+      },
+      {
+        "before": "...TRAB001_CARDS,...OFFICIAL,...S18_ITEMS];",
+        "after": "...TRAB001_CARDS,...TRAB002_CARDS,...OFFICIAL,...S18_ITEMS];"
+      },
+      {
+        "before": " ['TRAB-05','trab001-flc-001 trab001-flc-002',null]",
+        "after": " ['TRAB-05','trab001-flc-001 trab001-flc-002',null],\n ['TRAB-04','trab002-flc-001 trab002-flc-002',null]"
+      },
+      {
+        "before": " 'TRAB-05':'Contrato individual de trabalho'",
+        "after": " 'TRAB-05':'Contrato individual de trabalho',\n 'TRAB-04':'Responsabilidade trabalhista estatal'"
+      },
+      {
+        "before": "+TRAB001_CARDS.length,lotAud03:",
+        "after": "+TRAB001_CARDS.length+TRAB002_CARDS.length,lotAud03:"
+      }
+    ],
+    "after": "30b07f9918e995ca5b1390ff85ce2f59519c9ea69222184034c196978d93ddc4"
+  }
+}
