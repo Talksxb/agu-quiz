@@ -3,7 +3,11 @@
 const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),http=require('node:http');
 const ROOT=path.resolve(__dirname,'..'),OUT=path.join(__dirname,'artifacts-metodo-agu-003');
 // MOBILE-002: restituição estrita do CSS imediatamente anterior, antes do contrato LIVROS-CON.
-const pub009Css=fs.readFileSync(path.join(ROOT,'interface-agu.css'),'utf8');
+const pub010Css=fs.readFileSync(path.join(ROOT,'interface-agu.css'),'utf8');
+const pub010Delta="\n/* PUB-010 — mesmo tratamento do título ampliado, restrito à sessão de flashcards. */\n@media(max-width:1100px){\n #main:has(.agu-deck-session)>.top>div{min-width:0;max-width:100%}\n #main:has(.agu-deck-session)>.top h1{max-width:100%;overflow-wrap:anywhere;color:var(--ui-ink);background-color:var(--ui-canvas)}\n}\n";
+assert.equal(require('node:crypto').createHash('sha1').update('blob '+Buffer.byteLength(pub010Css)+'\0').update(pub010Css).digest('hex'),'3c28d5def2310e374912e6eebbbdef51a055a3e6','CSS MOBILE PUB-010 exato');
+assert.ok(pub010Css.endsWith(pub010Delta),'sufixo PUB-010 exato');
+const pub009Css=pub010Css.slice(0,-pub010Delta.length);
 const pub009Delta="\n/* PUB-009 — título do leitor: fundo explícito e quebra de palavras longas\n   quando necessário no texto ampliado, sem diminuir o tamanho da fonte. */\n@media(max-width:1100px){\n #agu-reader .top>div{min-width:0;max-width:100%}\n #agu-reader .top h1{max-width:100%;overflow-wrap:anywhere;color:var(--ui-ink);background-color:var(--ui-canvas)}\n}\n";
 assert.equal(require('node:crypto').createHash('sha1').update('blob '+Buffer.byteLength(pub009Css)+'\0').update(pub009Css).digest('hex'),'557c4a00c2de10eee4cddce888a25662f557cbd5','CSS MOBILE PUB-009 exato');
 assert.ok(pub009Css.endsWith(pub009Delta),'sufixo PUB-009 exato');

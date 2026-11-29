@@ -34,14 +34,14 @@ async function main(){
     const report=await p.evaluate(async root=>{const r=await axe.run(document.querySelector(root),{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}});return {violations:r.violations.map(v=>({id:v.id,targets:v.nodes.map(n=>n.target)})),incomplete:r.incomplete.map(v=>({id:v.id,targets:v.nodes.map(n=>n.target)}))}},root);
     assert.deepEqual(report.violations,[],label+' violações '+width);
     const checked=await strictAxe.recheck(p,root,report,'mobile002-'+label,width);
-    if(label==='leitor-200'&&checked.unresolved.length){
-     const title=p.locator('#agu-reader .top h1'),scroll=await p.evaluate(()=>({x:scrollX,y:scrollY}));
+    if((label==='leitor-200'||label==='flashcard-200')&&checked.unresolved.length){
+     const title=p.locator(label==='leitor-200'?'#agu-reader .top h1':'#main > .top h1'),scroll=await p.evaluate(()=>({x:scrollX,y:scrollY}));
      try{
       await title.evaluate(e=>e.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'}));
       await p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
       const diagnostic=await title.evaluate(e=>{const rect=r=>({x:r.x,y:r.y,width:r.width,height:r.height});const range=document.createRange();range.selectNodeContents(e);const style=getComputedStyle(e);return {title:rect(e.getBoundingClientRect()),font:style.fontSize,color:style.color,background:style.backgroundColor,wrap:style.overflowWrap,viewport:{w:innerWidth,h:innerHeight},lines:Array.from(range.getClientRects(),r=>{const x=r.x+r.width/2,y=r.y+r.height/2,hit=document.elementFromPoint(x,y);return {...rect(r),centerVisible:!!hit&&(hit===e||e.contains(hit)),hit:hit?.tagName,hitClass:hit?.className}})}});
-      fs.writeFileSync(path.join(OUT,'diagnostico-leitor-200-'+width+'.json'),JSON.stringify({diagnostic,checked},null,2)+'\n');
-      await p.screenshot({path:path.join(OUT,'falha-leitor-200-'+width+'.png')});console.log('MOBILE_002_TITLE_DIAGNOSTIC',JSON.stringify(diagnostic));
+      fs.writeFileSync(path.join(OUT,'diagnostico-'+label+'-'+width+'.json'),JSON.stringify({diagnostic,checked},null,2)+'\n');
+      await p.screenshot({path:path.join(OUT,'falha-'+label+'-'+width+'.png')});console.log('MOBILE_002_TITLE_DIAGNOSTIC',JSON.stringify(diagnostic));
      }finally{await p.evaluate(({x,y})=>window.scrollTo({left:x,top:y,behavior:'instant'}),scroll)}
     }
     assert.deepEqual(checked.unresolved,[],label+' inconclusivos '+width);scans.push(checked);
@@ -105,7 +105,7 @@ async function main(){
     if(width===390){const b=before.get('deck');assert.ok(deckInitial.offset<=b.offset-20,'pergunta pelo menos 20px mais cedo: '+JSON.stringify({before:b.offset,after:deckInitial.offset}));assert.ok(deckInitial.font>=b.font-.1,'não reduzir a fonte da pergunta');assert.equal(deckInitial.meta,b.meta);assert.equal(deckInitial.state,b.state)}
     assert.equal(await p.locator('.agu-deck-back').count(),0);
     assert.equal(await p.locator('[id^="agu-deck-rating-"]').count(),0);
-    await scan('flashcard','#main');await zoom(async()=>{await flow('flashcard-200');await scan('flashcard-200','#main')});
+    await scan('flashcard','#main');await zoom(async()=>{await flow('flashcard-200');if(touch){const title=await p.locator('#main > .top h1').evaluate(e=>{const s=getComputedStyle(e),r=e.getBoundingClientRect(),range=document.createRange();range.selectNodeContents(e);return {background:s.backgroundColor,wrap:s.overflowWrap,lines:Array.from(range.getClientRects(),x=>({left:x.left,right:x.right})),left:r.left,right:r.right}});assert.notEqual(title.background,'rgba(0, 0, 0, 0)','fundo explícito do título dos flashcards');assert.equal(title.wrap,'anywhere');assert.ok(title.lines.every(x=>x.left>=title.left-2&&x.right<=title.right+2),'texto ampliado contido no título dos flashcards')}await scan('flashcard-200','#main')});
     await act(face,true);assert.equal(await p.evaluate(()=>AGUReview.attemptsInfo().length),initial);
     assert.equal(await p.evaluate(()=>document.activeElement.id),'agu-deck-rating-errei');
     await scan('verso','#main');await act(button('Lembrei'),true);

@@ -19,6 +19,7 @@ const changes=[
   }
 ];
 module.exports=source=>{
+ source=require('./backlog-trab-001-legado.cjs')(source,'revisao-inteligente.js');
  for(const c of [...changes].reverse()){
   assert.equal(source.split(c.after).length,2,'AUD-UX-009: somente o delta explícito, trecho único');
   source=source.replace(c.after,()=>c.before);

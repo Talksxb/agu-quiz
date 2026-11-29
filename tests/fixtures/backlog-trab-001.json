@@ -1,0 +1,42 @@
+{
+  "index.html": {
+    "before": "6d7da38f8306e4a8015868e4a072390617bb245dcb00a37f33514393785ce1e5",
+    "changes": [
+      {
+        "before": "<script src=\"dados/flashcards-seg001.js\"></script>",
+        "after": "<script src=\"dados/flashcards-seg001.js\"></script>\n<script src=\"dados/flashcards-trab001.js\"></script>"
+      },
+      {
+        "before": "<script src=\"dados/questoes-autorais-backlog-seg001.js\"></script>",
+        "after": "<script src=\"dados/questoes-autorais-backlog-seg001.js\"></script>\n<script src=\"dados/questoes-autorais-backlog-trab001.js\"></script>"
+      }
+    ],
+    "after": "1e2559ea7e89dbc8dc222f6e3f8cb517d08e026ece1ac300438a4309c66487dc"
+  },
+  "revisao-inteligente.js": {
+    "before": "a2efe5d59511892af215242cbd71745d1142e6b6fac8bbd058e8a5c2604b7922",
+    "changes": [
+      {
+        "before": "// Conserva ID e state de revisão: apenas corrige classificação curricular de cartões legados.",
+        "after": "// BACKLOG-TRAB-001: mesmo adaptador normativo e motor de revisão, sem novo histórico.\nconst TRAB001_CARDS=Array.isArray(global.AGU_TRAB001_CARDS)?global.AGU_TRAB001_CARDS.filter(x=>x&&x.kind==='flashcard'&&/^trab001-flc-00[12]$/.test(x.id)&&x.code==='TRAB-05'&&typeof x.front==='string'&&typeof x.back==='string'&&typeof x.source==='string'&&/^https:\\/\\//.test(x.link)&&x.notOfficial===true&&x.sourceKind==='norma_oficial'&&x.validation==='dispositivo_publico_conferido_pontualmente_sem_certificacao_integral'&&x.reviewedAt==='2026-11-28'):[];\n// Conserva ID e state de revisão: apenas corrige classificação curricular de cartões legados."
+      },
+      {
+        "before": "...SEG001_CARDS,...OFFICIAL,...S18_ITEMS];",
+        "after": "...SEG001_CARDS,...TRAB001_CARDS,...OFFICIAL,...S18_ITEMS];"
+      },
+      {
+        "before": " ['SEG-01','seg001-flc-001 seg001-flc-002',null]",
+        "after": " ['SEG-01','seg001-flc-001 seg001-flc-002',null],\n ['TRAB-05','trab001-flc-001 trab001-flc-002',null]"
+      },
+      {
+        "before": " 'SEG-01':'Seguridade social e EC 103/2019'",
+        "after": " 'SEG-01':'Seguridade social e EC 103/2019',\n 'TRAB-05':'Contrato individual de trabalho'"
+      },
+      {
+        "before": "+SEG001_CARDS.length,lotAud03:",
+        "after": "+SEG001_CARDS.length+TRAB001_CARDS.length,lotAud03:"
+      }
+    ],
+    "after": "b4baf751bdd85544df86b19071ca69a6b39cbf115d24243d2ba22f3127ee4c88"
+  }
+}
