@@ -28,4 +28,11 @@ for(const id of added){
  if(id==='amb-05') assert.match(canon,/publication: candidato_em_pr_134_aguardando_aprovacao_editorial/,'metadado amb-05 requer revisão');
  if(id==='amb-07') assert.match(canon,/publicacao_repositorio: candidata_pr_134_aguardando_merge/,'metadado amb-07 requer revisão');
 }
+// GATE-PR134: fingerprints SHA-256 reproduzíveis; NÃO constituem assinatura editorial.
+const candidateDigests=Object.fromEntries(added.map(id=>[id,{
+  markdown:crypto.createHash('sha256').update(rd('livros/fontes/'+id+'.md')).digest('hex'),
+  reader:crypto.createHash('sha256').update(rd('livros/'+id+'.json')).digest('hex'),
+  metadata:crypto.createHash('sha256').update(rd('livros/metodo/'+id+'.json')).digest('hex')
+}]));
+console.log('PUB-LIVROS-AMB-001-DIGESTS',JSON.stringify(candidateDigests));
 console.log('PUB-LIVROS-AMB-001-VALIDACAO_OK: 5 novos + 3 publicações 1.1 intocadas + legado AMB-03; 11 IDs.');
