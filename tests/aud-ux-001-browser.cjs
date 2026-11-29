@@ -376,6 +376,38 @@ async function main(){
   assert.equal(await panel009.locator('article').count(),1);assert.doesNotMatch(await panel009.innerText(),/Q7 ·/);
   assert.match(await panel009.innerText(),/Q22 · ADM-58/);
   await cx009.close();console.log('AUD_UX_009_FC08_QT06_OK',width);
+  // AUD-UX-010 / QT-05: cobertura documental por prova, sem alterar elegibilidade ou filtro.
+  const bank010=fs.readFileSync(path.join(ROOT,'questoes-agu-bank.js'),'utf8');
+  const oldBank010=require('./aud-ux-010-legado.cjs')(bank010);
+  assert.throws(()=>require('./aud-ux-010-legado.cjs')(bank010+'\n'),/restituição literal/);
+  const old010=await browser.newContext(config),p010=await old010.newPage();
+  await p010.route(url=>url.pathname.endsWith('/questoes-agu-bank.js'),r=>r.fulfill({status:200,contentType:'application/javascript',body:oldBank010}));
+  await p010.goto(base);await p010.evaluate(()=>setView('officialExam'));
+  assert.equal(await p010.locator('#aq-comment-coverage').count(),0);
+  assert.ok(await p010.locator('#aq-submit').isDisabled());await old010.close();
+  const cx010=await browser.newContext(config),q010=await cx010.newPage();q010.on('pageerror',e=>errors.push(e.message));await q010.goto(base);await q010.evaluate(()=>setView('officialExam'));
+  const before010=await q010.evaluate(()=>({answers:AGUPlannerContext().answers,review:localStorage.getItem('agu_quiz_revisao_inteligente_v1'),vig:localStorage.getItem('agu_gov_003_treino_vigente_v1')}));
+  for(const [year010,total010,direct010,reader010,count010] of [['2023',100,0,0,0],['2015',200,1,4,5],['pf2023',100,3,0,3]]){
+   await q010.locator('#aq-year').selectOption(year010);await q010.locator('#aq-filter').selectOption('all');
+   const panel010=q010.locator('#aq-comment-coverage');
+   assert.equal(await panel010.locator('#aq-comment-total').innerText(),count010+' de '+total010);
+   assert.equal(await panel010.locator('#aq-comment-direct').innerText(),String(direct010));
+   assert.equal(await panel010.locator('#aq-comment-reader').innerText(),String(reader010));
+   assert.equal(await panel010.locator('#aq-comment-missing').innerText(),String(total010-count010));
+   assert.match(await panel010.innerText(),/não certifica direito vigente nem dispensa o PDF original/);
+   assert.ok(await q010.locator('#aq-submit').isDisabled());
+   scans['comentarios-'+year010]=await accessibility(q010,'comentarios-'+year010,width);
+   await q010.locator('#aq-filter').selectOption('commented');
+   assert.equal(await q010.locator('#aq-number option').count(),count010);
+   assert.equal(await panel010.locator('#aq-comment-total').innerText(),count010+' de '+total010);
+   if(count010){assert.ok(await q010.locator('#aq-submit').isDisabled());assert.equal(await q010.evaluate(()=>document.activeElement.id),'aq-filter')}
+   await q010.locator('#aq-filter').selectOption('pending');
+   assert.equal(await q010.locator('#aq-number option').count(),total010-direct010);
+   assert.equal(await panel010.locator('#aq-comment-total').innerText(),count010+' de '+total010);
+  }
+  assert.deepEqual(await q010.evaluate(()=>({answers:AGUPlannerContext().answers,review:localStorage.getItem('agu_quiz_revisao_inteligente_v1'),vig:localStorage.getItem('agu_gov_003_treino_vigente_v1')})),before010);
+  assert.ok(await q010.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
+  await cx010.close();console.log('AUD_UX_010_QT05_OK',width);
   assert.deepEqual(errors,[]);results.push({width,baselineReviewY:oldY,quickActionY:y,sameQueue:true,noWriteOnOpen:true,ratings:3,errorIntervalPreserved:true,subjectSelection:true,sessionReload:true,backupRoundTrip:true,preservedExistingPlan:true,futureOnlyBlocked:true,touch:width<=430,keyboard:true,scans});await ctx.close();
  }
  console.log('AUD_UX_001_BROWSER_OK',JSON.stringify({browser:browser.version(),viewports:results.map(x=>x.width),seconds:(Date.now()-started)/1000}));
