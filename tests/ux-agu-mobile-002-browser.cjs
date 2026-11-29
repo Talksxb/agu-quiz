@@ -33,7 +33,18 @@ async function main(){
     if(!await p.evaluate(()=>typeof axe!=='undefined'))await p.addScriptTag({content:axe.source});
     const report=await p.evaluate(async root=>{const r=await axe.run(document.querySelector(root),{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}});return {violations:r.violations.map(v=>({id:v.id,targets:v.nodes.map(n=>n.target)})),incomplete:r.incomplete.map(v=>({id:v.id,targets:v.nodes.map(n=>n.target)}))}},root);
     assert.deepEqual(report.violations,[],label+' violações '+width);
-    const checked=await strictAxe.recheck(p,root,report,'mobile002-'+label,width);assert.deepEqual(checked.unresolved,[],label+' inconclusivos '+width);scans.push(checked);
+    const checked=await strictAxe.recheck(p,root,report,'mobile002-'+label,width);
+    if(label==='leitor-200'&&checked.unresolved.length){
+     const title=p.locator('#agu-reader .top h1'),scroll=await p.evaluate(()=>({x:scrollX,y:scrollY}));
+     try{
+      await title.evaluate(e=>e.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'}));
+      await p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+      const diagnostic=await title.evaluate(e=>{const rect=r=>({x:r.x,y:r.y,width:r.width,height:r.height});const range=document.createRange();range.selectNodeContents(e);const style=getComputedStyle(e);return {title:rect(e.getBoundingClientRect()),font:style.fontSize,color:style.color,background:style.backgroundColor,wrap:style.overflowWrap,viewport:{w:innerWidth,h:innerHeight},lines:Array.from(range.getClientRects(),r=>{const x=r.x+r.width/2,y=r.y+r.height/2,hit=document.elementFromPoint(x,y);return {...rect(r),centerVisible:!!hit&&(hit===e||e.contains(hit)),hit:hit?.tagName,hitClass:hit?.className}})}});
+      fs.writeFileSync(path.join(OUT,'diagnostico-leitor-200-'+width+'.json'),JSON.stringify({diagnostic,checked},null,2)+'\n');
+      await p.screenshot({path:path.join(OUT,'falha-leitor-200-'+width+'.png')});console.log('MOBILE_002_TITLE_DIAGNOSTIC',JSON.stringify(diagnostic));
+     }finally{await p.evaluate(({x,y})=>window.scrollTo({left:x,top:y,behavior:'instant'}),scroll)}
+    }
+    assert.deepEqual(checked.unresolved,[],label+' inconclusivos '+width);scans.push(checked);
    };
    const zoom=async(fn)=>{const n=await p.evaluate(()=>parseFloat(getComputedStyle(document.documentElement).fontSize)),style=await p.addStyleTag({content:':root{font-size:200% !important}'});try{assert.ok(await p.evaluate(()=>parseFloat(getComputedStyle(document.documentElement).fontSize))>=n*1.99);await fn()}finally{await style.evaluate(e=>e.remove())}};
    // MOB-03: overflow interno, affordance, acesso e foco sem alterar navegação.
@@ -69,7 +80,7 @@ async function main(){
    else{
     assert.equal(initialWord.lines,1,'Relacionados inteiro '+width);assert.ok(initialWord.w>=44&&initialWord.h>=44);
     await scan('leitor','#agu-reader');
-    await zoom(async()=>{const x=await word();assert.equal(x.lines,1,'Relacionados inteiro a 200% '+width);if(touch)assert.equal(await p.locator('#agu-reader .agu-mobile').evaluate(e=>getComputedStyle(e).position),'relative','texto legal ampliado não tem barra sticky sobre o título ou conteúdo');await flow('leitor-200');await scan('leitor-200','#agu-reader')});
+    await zoom(async()=>{const x=await word();assert.equal(x.lines,1,'Relacionados inteiro a 200% '+width);if(touch)assert.equal(await p.locator('#agu-reader .agu-mobile').evaluate(e=>getComputedStyle(e).position),'relative','texto legal ampliado não tem barra sticky sobre o título ou conteúdo');await flow('leitor-200');if(touch){const title=await p.locator('#agu-reader .top h1').evaluate(e=>{const s=getComputedStyle(e),r=e.getBoundingClientRect(),range=document.createRange();range.selectNodeContents(e);return {background:s.backgroundColor,wrap:s.overflowWrap,lines:Array.from(range.getClientRects(),x=>({left:x.left,right:x.right})),left:r.left,right:r.right}});assert.notEqual(title.background,'rgba(0, 0, 0, 0)','fundo explícito do título');assert.equal(title.wrap,'anywhere');assert.ok(title.lines.every(x=>x.left>=title.left-2&&x.right<=title.right+2),'texto ampliado contido no título')}await scan('leitor-200','#agu-reader')});
     await act(related,true);assert.equal(await related.getAttribute('aria-pressed'),'true');
     if(touch){
      assert.equal(await p.locator('#agu-reader .agu-mobile').evaluate(e=>getComputedStyle(e).position),'relative','relacionados não tem barra sticky sobre conteúdo contextual');

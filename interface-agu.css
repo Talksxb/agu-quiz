@@ -358,3 +358,10 @@ h3 { font-size: 1rem; line-height: 1.5; }
 @media(max-width:1100px){
  #agu-reader[data-mobile=text] .agu-mobile{position:relative;top:auto}
 }
+
+/* PUB-009 — título do leitor: fundo explícito e quebra de palavras longas
+   quando necessário no texto ampliado, sem diminuir o tamanho da fonte. */
+@media(max-width:1100px){
+ #agu-reader .top>div{min-width:0;max-width:100%}
+ #agu-reader .top h1{max-width:100%;overflow-wrap:anywhere;color:var(--ui-ink);background-color:var(--ui-canvas)}
+}

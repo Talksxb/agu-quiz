@@ -3,7 +3,11 @@
 const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),http=require('node:http');
 const ROOT=path.resolve(__dirname,'..'),OUT=path.join(__dirname,'artifacts-metodo-agu-003');
 // MOBILE-002: restituição estrita do CSS imediatamente anterior, antes do contrato LIVROS-CON.
-const currentMobileCss=fs.readFileSync(path.join(ROOT,'interface-agu.css'),'utf8');
+const pub009Css=fs.readFileSync(path.join(ROOT,'interface-agu.css'),'utf8');
+const pub009Delta="\n/* PUB-009 — título do leitor: fundo explícito e quebra de palavras longas\n   quando necessário no texto ampliado, sem diminuir o tamanho da fonte. */\n@media(max-width:1100px){\n #agu-reader .top>div{min-width:0;max-width:100%}\n #agu-reader .top h1{max-width:100%;overflow-wrap:anywhere;color:var(--ui-ink);background-color:var(--ui-canvas)}\n}\n";
+assert.equal(require('node:crypto').createHash('sha1').update('blob '+Buffer.byteLength(pub009Css)+'\0').update(pub009Css).digest('hex'),'557c4a00c2de10eee4cddce888a25662f557cbd5','CSS MOBILE PUB-009 exato');
+assert.ok(pub009Css.endsWith(pub009Delta),'sufixo PUB-009 exato');
+const currentMobileCss=pub009Css.slice(0,-pub009Delta.length);
 const pub006Delta="\n/* PUB-006 — a barra pode ocupar várias linhas a 200%; não cobrir o título\n   nem o texto legal na largura mobile. Manter todos os controles acessíveis. */\n@media(max-width:1100px){\n #agu-reader[data-mobile=text] .agu-mobile{position:relative;top:auto}\n}\n";
 assert.equal(require('node:crypto').createHash('sha1').update('blob '+Buffer.byteLength(currentMobileCss)+'\0').update(currentMobileCss).digest('hex'),'95790abacaf7fba5b9631b9f1a08fe557768af75','CSS MOBILE PUB-006 exato');
 assert.ok(currentMobileCss.endsWith(pub006Delta),'sufixo PUB-006 exato');
