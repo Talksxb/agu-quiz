@@ -1,0 +1,60 @@
+name: FLASH-SRS-003 · sombra no navegador
+on:
+  pull_request:
+    branches: [main]
+    paths: ['lab/flash-srs-002/**', 'lab/flash-srs-003/**', '.github/workflows/flash-srs-003-browser.yml']
+permissions:
+  contents: read
+jobs:
+  browser-shadow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+      - name: Conferir escopo, base, lock e blobs legados
+        env:
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -eu
+          test "$(git rev-parse HEAD)" = "$HEAD_SHA"
+          git diff --name-status 8819915fe0e3596d9a2a9027e6b6a2a78f82d9a0 HEAD | while IFS="$(printf '\t')" read -r status p; do
+            test "$status" = A
+            case "$p" in lab/flash-srs-002/*|lab/flash-srs-003/*|.github/workflows/flash-srs-003-browser.yml|docs/CHECKPOINT_FLASH-SRS-002.md|docs/CHECKPOINT_FLASH-SRS-003.md) ;; *) exit 1;; esac
+          done
+          test "$(git hash-object revisao-inteligente.js)" = f0d22f6ef1eb597b1784610c67966e23fdc7f51d
+          echo "3d6d4e4a37ae8749c5c15ed2520a948afad968a79eaed098cdc8d98af4cfdb64  lab/flash-srs-002/package-lock.json" | sha256sum -c -
+          git diff --exit-code 8819915fe0e3596d9a2a9027e6b6a2a78f82d9a0 HEAD -- index.html dados tests backup-local-s20.js revisao-inteligente.js planejamento-semanal.js meu-estudo.js estudo-integrado.js caderno-contextual.js
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Pacote real com lock recuperado
+        working-directory: lab/flash-srs-002
+        run: |
+          npm ci --ignore-scripts --engine-strict --no-audit --no-fund
+          npm test
+      - name: Testes puros da sombra
+        run: node --test lab/flash-srs-003/shadow.test.mjs
+      - name: Ferramentas de laboratório, bundle e Chromium
+        run: |
+          npm install --prefix "$RUNNER_TEMP/srs-tools" --ignore-scripts --no-audit --no-fund --no-save esbuild@0.25.12 playwright@1.56.1
+          "$RUNNER_TEMP/srs-tools/node_modules/.bin/playwright" install --with-deps chromium
+          mkdir -p "$RUNNER_TEMP/srs-evidence"
+          "$RUNNER_TEMP/srs-tools/node_modules/.bin/esbuild" lab/flash-srs-003/shadow.mjs --bundle --platform=browser --format=esm --target=es2022 --minify --metafile="$RUNNER_TEMP/srs-evidence/bundle-meta.json" --outfile="$RUNNER_TEMP/srs-evidence/shadow.js"
+          wc -c "$RUNNER_TEMP/srs-evidence/shadow.js"
+          gzip -c "$RUNNER_TEMP/srs-evidence/shadow.js" | wc -c
+          npm ls --prefix "$RUNNER_TEMP/srs-tools" --all --json > "$RUNNER_TEMP/srs-evidence/build-tools.json"
+      - name: Consumidores reais e backup sintético
+        env:
+          SRS_PLAYWRIGHT: ${{ runner.temp }}/srs-tools/node_modules/playwright
+          SRS_OUT: ${{ runner.temp }}/srs-evidence
+        run: node lab/flash-srs-003/browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: flash-srs-003-${{ github.event.pull_request.head.sha }}
+          path: |
+            ${{ runner.temp }}/srs-evidence/
+            lab/flash-srs-002/package-lock.json
