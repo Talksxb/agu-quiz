@@ -13,7 +13,7 @@ normative_evidence: NORM-AMB-002
 verification: confirmada_pontualmente_com_lacunas
 curricular_certification: nao_certificada
 learning_status: nao_medido
-publication: nao_publicar
+publication: candidato_em_pr_134_aguardando_aprovacao_editorial
 ---
 
 # LIVRO-AMB-003 — Responsabilidade e Reparação Ambiental

@@ -25,5 +25,7 @@ for(const id of added){
  assert.deepStrictEqual(method.resources,[]);assert.deepStrictEqual(method.activities,[]);
  assert.ok(!canon.includes('Talksxb/agu-auditoria'),'origem privada presente');
  assert.match(book.verification,/(?:sem|não há) certificação integral/i);
+ if(id==='amb-05') assert.match(canon,/publication: candidato_em_pr_134_aguardando_aprovacao_editorial/,'metadado amb-05 requer revisão');
+ if(id==='amb-07') assert.match(canon,/publicacao_repositorio: candidata_pr_134_aguardando_merge/,'metadado amb-07 requer revisão');
 }
 console.log('PUB-LIVROS-AMB-001-VALIDACAO_OK: 5 novos + 3 publicações 1.1 intocadas + legado AMB-03; 11 IDs.');

@@ -7,7 +7,7 @@ edicao: '1.0'
 data_editorial: '2026-11-22'
 data_corte_auditoria: '2026-11-04'
 status: capitulo_editorial_com_verificacao_pontual_sem_certificacao_integral
-publicacao_repositorio: nao_realizada
+publicacao_repositorio: candidata_pr_134_aguardando_merge
 ---
 
 # LIVRO-AMB-005 — Estudo de Impacto Ambiental e Avaliação de Impactos

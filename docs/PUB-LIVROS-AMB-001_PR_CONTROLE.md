@@ -31,3 +31,11 @@ Este commit incorpora **cinco edições públicas candidatas 1.0.1** de capítul
 ## Adaptação de CI (29/11/2026)
 
 Para preservar os contratos históricos de outras disciplinas e versões, `livros/catalogo.json` permanece **byte a byte como na main de origem**. A extensão aditiva `livros/catalogo-ambiental-2026-11.json` é carregada pelo Método após ler o catálogo legado. Os testes de proteção de TRAB e CON permanecem inalterados. O HTML da biblioteca lista as novas obras; `metodo-agu.js` resolve seus métodos e seções por meio da extensão com validação de IDs. Esta é uma proposta de PR em rascunho, não uma edição aprovada nem publicada.
+
+## Gate final — reconfirmação de 29/11/2026
+
+- PR #134 HEAD anterior 0a8a277d8b24b3370426ffb4f152ac8b369bac06: workflows de integridade, acessibilidade Chromium e questões concluídos com sucesso. Revalidação obrigatória no novo HEAD após correções puramente editoriais.
+- No texto público derivado de AMB-05 e AMB-07, estados antigos de não publicação foram atualizados **somente no front matter das cópias candidatas**, sem modificar o corpo jurídico ou os originais da Biblioteca. Teste específico acrescentado.
+- Fontes oficiais confirmadas pontualmente: STF ADI 4757 (arts. 14, §4º, e 17, §3º, LC 140/2011), STF ADI 3378 ED (modulação 19/07/2000–15/04/2008), STF ADIs 7913/7916/7919 + ADC 102 (sessão 27/11–04/12/2026; sem tese final confirmada), STJ Tema 1377, Leis 15.190/2025, 15.300/2025 e 15.512/2026. **Revisão pontual**, não auditoria de todo o texto nem certificação integral.
+- **Aprovação editorial individual assinada e vinculada ao SHA-256 de entrada:** ainda não identificada; não converter autorização geral de execução em atestado fictício de revisor.
+- **Gate de merge:** BLOQUEADO até assinatura editorial rastreável por edição, exame das alterações consideradas juridicamente decisivas e CI do HEAD final. O capítulo pode ser preparado e revisado sem certificação curricular global, mas não pode receber aprovação fictícia.
