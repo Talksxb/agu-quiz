@@ -1,0 +1,807 @@
+{
+  "schema": "agu-fecha012-preflight-v1",
+  "scope": "LIVRO-CON-001",
+  "baseHead": "5821f7a5bdf3669a9b0e1e038a407cbcc03c9a79",
+  "baseMain": "62e67545def0312f7c8982cb7e79f1074af6512e",
+  "priorReviewBlob": "12b541900351cc43d73ad216ca7bac96c636474c",
+  "originalSha256": "964af16db71908efcf0271bbef2784ffaf921e0c1f73a7d43d7b4476ba9132f3",
+  "sourceSha256": "419af5e84f064f0861372868f5990cf7a46088f7fdb9724cd3325fe4928246a7",
+  "edition": "0.9.7",
+  "state": "pareceres_favoraveis_e_retencoes_sem_promocao_runtime",
+  "date": "2026-11-29",
+  "cards": [
+    {
+      "id": "metodo-con-v1-fecha011-cand-01",
+      "code": "CON-01",
+      "sectionId": "con-v1-s02",
+      "activityId": "livro-con-001-c01-ra-a",
+      "decision": "favoravel_juridico_editorial_pendente_pipeline",
+      "note": "Art. 3º da Constituição de 1824; questão histórica atômica, seção 1.2.",
+      "front": "Qual era a forma de governo prevista na Carta de 1824?",
+      "back": "Monarquia hereditária, constitucional e representativa.",
+      "changed": false,
+      "source": {
+        "id": "fecha012-src-01",
+        "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao24.htm",
+        "locator": "art. 3º",
+        "consultedAt": "2026-11-29",
+        "status": "confirmado_pontualmente",
+        "scope": "histórico",
+        "revision": "1"
+      }
+    },
+    {
+      "id": "metodo-con-v1-fecha011-cand-02",
+      "code": "CON-01",
+      "sectionId": "con-v1-s02",
+      "activityId": "livro-con-001-c01-ra-a",
+      "decision": "favoravel_juridico_editorial_pendente_pipeline",
+      "note": "Arts. 1º e 2º da Constituição de 1891; transformação das antigas províncias e federação.",
+      "front": "O que a Constituição de 1891 estabeleceu quanto às antigas províncias?",
+      "back": "Transformou-as em Estados de uma República Federativa, com união indissolúvel.",
+      "changed": false,
+      "source": {
+        "id": "fecha012-src-02",
+        "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao91.htm",
+        "locator": "arts. 1º–2º",
+        "consultedAt": "2026-11-29",
+        "status": "confirmado_pontualmente",
+        "scope": "histórico",
+        "revision": "1"
+      }
+    },
+    {
+      "id": "metodo-con-v1-fecha011-cand-03",
+      "code": "CON-03",
+      "sectionId": "con-v1-s02",
+      "activityId": "livro-con-001-c01-ra-d",
+      "decision": "favoravel_juridico_editorial_pendente_pipeline",
+      "note": "Exemplo constitucional de contenção do poder; não confundir com definição integral de constitucionalismo nem com cobertura CON-34.",
+      "front": "A separação de poderes na CF significa que os poderes não se relacionam?",
+      "back": "Não. O art. 2º combina independência e harmonia; é exemplo de contenção constitucional do poder, não isolamento institucional.",
+      "changed": false,
+      "source": {
+        "id": "fecha012-src-03",
+        "url": "https://www2.camara.leg.br/legin/fed/consti/1988/constituicao-1988-5-outubro-1988-322142-normaatualizada-pl.html",
+        "locator": "art. 2º",
+        "consultedAt": "2026-11-29",
+        "status": "confirmado_pontualmente",
+        "scope": "aplicação do constitucionalismo",
+        "revision": "1"
+      }
+    },
+    {
+      "id": "metodo-con-v1-fecha011-cand-04",
+      "code": "CON-03",
+      "sectionId": "con-v1-s02",
+      "activityId": "livro-con-001-c01-ra-d",
+      "decision": "favoravel_juridico_editorial_pendente_pipeline",
+      "note": "CADH art. 44: explicitar reconhecimento legal em Estado membro da OEA; exemplo complementar de pluralidade de ordens, não definição de transconstitucionalismo.",
+      "front": "Qual mecanismo convencional exemplifica interação entre ordens nacionais e internacionais sem criar um tribunal mundial?",
+      "back": "Petição de pessoa, grupo de pessoas ou entidade não governamental legalmente reconhecida em um ou mais Estados membros da OEA, à Comissão Interamericana, por violação da CADH por Estado-parte. A admissibilidade tem requisitos próprios.",
+      "changed": true,
+      "source": {
+        "id": "fecha012-src-04",
+        "url": "https://www.planalto.gov.br/ccivil_03/decreto/d0678.htm",
+        "locator": "arts. 44 e 46",
+        "consultedAt": "2026-11-29",
+        "status": "confirmado_pontualmente",
+        "scope": "exemplo institucional, não definição doutrinária de transconstitucionalismo",
+        "revision": "1"
+      }
+    },
+    {
+      "id": "metodo-con-v1-fecha011-cand-05",
+      "code": "CON-04",
+      "sectionId": "con-v1-s03",
+      "activityId": "livro-con-001-c02-ra-c",
+      "decision": "retido_fonte_parcial",
+      "note": "Leitsätze 1–3 localizados no índice oficial BVerfG, mas abertura direta devolveu 403; manter retido até fonte primária acessível.",
+      "front": "Em Lüth, por qual via os direitos fundamentais repercutem no direito privado alemão?",
+      "back": "Mediante a interpretação das normas civis à luz da ordem objetiva de valores constitucionais. O objeto da reclamação foi a decisão judicial, não a transformação da contraparte em autoridade pública.",
+      "changed": false,
+      "source": {
+        "id": "fecha012-src-05",
+        "url": "https://www.bundesverfassungsgericht.de/SharedDocs/Entscheidungen/DE/1958/01/rs19580115_1bvr040051.html",
+        "locator": "1 BvR 400/51, 15/01/1958, Leitsätze 1–3",
+        "consultedAt": "2026-11-29",
+        "status": "parcial",
+        "scope": "índice oficial localizado; página integral 403",
+        "revision": "1"
+      }
+    },
+    {
+      "id": "metodo-con-v1-fecha011-cand-06",
+      "code": "CON-04",
+      "sectionId": "con-v1-s03",
+      "activityId": "livro-con-001-c02-ra-b",
+      "decision": "favoravel_juridico_editorial_pendente_pipeline",
+      "note": "CF art. 5º §1º e LXXI: aplicabilidade imediata não é autoexecutoriedade integral.",
+      "front": "Qual é a regra constitucional sobre aplicação das normas definidoras de direitos e garantias fundamentais?",
+      "back": "Aplicação imediata. Isso não dispensa, em toda hipótese, regulamentação necessária à concretização de uma prestação.",
+      "changed": false,
+      "source": {
+        "id": "fecha012-src-06",
+        "url": "https://www2.camara.leg.br/legin/fed/consti/1988/constituicao-1988-5-outubro-1988-322142-normaatualizada-pl.html",
+        "locator": "art. 5º, §1º; art. 5º, LXXI",
+        "consultedAt": "2026-11-29",
+        "status": "confirmado_pontualmente",
+        "scope": "direito positivo e distinção pedagógica",
+        "revision": "1"
+      }
+    },
+    {
+      "id": "metodo-con-v1-fecha011-cand-07",
+      "code": "CON-05",
+      "sectionId": "con-v1-s03",
+      "activityId": "livro-con-001-c02-ra-e",
+      "decision": "favoravel_juridico_editorial_pendente_pipeline",
+      "note": "STF notícia institucional aberta de 15/08/2002 confirma resultado unânime e natureza não normativa do preâmbulo; verificação pontual, não inteiro teor.",
+      "front": "A invocação de Deus no preâmbulo federal é de reprodução obrigatória nas Constituições estaduais?",
+      "back": "Não, segundo a ADI 2076: não possui força normativa autônoma nem constitui norma de reprodução obrigatória.",
+      "changed": true,
+      "source": {
+        "id": "fecha012-src-07",
+        "url": "https://noticias.stf.jus.br/postsnoticias/pleno-mantem-supressao-da-frase-sob-a-protecao-de-deus-na-constituicao-do-acre/",
+        "locator": "ADI 2076, notícia institucional de 15/08/2002, resultado do Plenário e fundamento do relator",
+        "consultedAt": "2026-11-29",
+        "status": "confirmado_pontualmente",
+        "scope": "resultado oficial e fundamento pontual, não inteiro teor",
+        "revision": "1"
+      }
+    },
+    {
+      "id": "metodo-con-v1-fecha011-cand-08",
+      "code": "CON-05",
+      "sectionId": "con-v1-s03",
+      "activityId": "livro-con-001-c02-ra-e",
+      "decision": "favoravel_juridico_editorial_pendente_pipeline",
+      "note": "CF art. 3º III; objetivo normativo e não promessa de resultado imediato.",
+      "front": "Que objetivo constitucional orienta políticas de redução de desigualdades?",
+      "back": "Erradicar pobreza e marginalização e reduzir desigualdades sociais e regionais. O art. 3º, III, é objetivo constitucional, não promessa de resultado imediato.",
+      "changed": false,
+      "source": {
+        "id": "fecha012-src-08",
+        "url": "https://www2.camara.leg.br/legin/fed/consti/1988/constituicao-1988-5-outubro-1988-322142-normaatualizada-pl.html",
+        "locator": "art. 3º, III",
+        "consultedAt": "2026-11-29",
+        "status": "confirmado_pontualmente",
+        "scope": "exemplo de norma programática",
+        "revision": "1"
+      }
+    },
+    {
+      "id": "metodo-con-v1-fecha011-cand-09",
+      "code": "CON-07",
+      "sectionId": "con-v1-s04",
+      "activityId": "livro-con-001-c03-q02",
+      "decision": "favoravel_juridico_editorial_pendente_pipeline",
+      "note": "Lei 9.868 art. 28 parágrafo único: eficácia geral e efeito vinculante ao Judiciário e Administração nas três esferas enumeradas.",
+      "front": "Que efeito tem a interpretação conforme declarada em controle abstrato nos termos da Lei 9.868?",
+      "back": "Eficácia geral e efeito vinculante para os órgãos judiciais e a Administração Pública nos âmbitos federal, estadual e municipal.",
+      "changed": false,
+      "source": {
+        "id": "fecha012-src-09",
+        "url": "https://www.planalto.gov.br/ccivil_03/leis/l9868.htm",
+        "locator": "art. 28, parágrafo único",
+        "consultedAt": "2026-11-29",
+        "status": "confirmado_pontualmente",
+        "scope": "direito positivo",
+        "revision": "1"
+      }
+    },
+    {
+      "id": "metodo-con-v1-fecha011-cand-10",
+      "code": "CON-07",
+      "sectionId": "con-v1-s04",
+      "activityId": "livro-con-001-c03-ra-a",
+      "decision": "favoravel_juridico_editorial_pendente_pipeline",
+      "note": "Exemplo de interpretação sistemática por CF art. 12 §§2º–3º; não afirma hierarquia de normas originárias.",
+      "front": "A unidade da Constituição autoriza ignorar distinções estabelecidas pelo próprio texto constitucional?",
+      "back": "Não. A regra de igualdade entre brasileiros natos e naturalizados convive com as distinções constitucionais expressas; deve-se interpretá-las sistematicamente.",
+      "changed": false,
+      "source": {
+        "id": "fecha012-src-10",
+        "url": "https://www2.camara.leg.br/legin/fed/consti/1988/constituicao-1988-5-outubro-1988-322142-normaatualizada-pl.html",
+        "locator": "art. 12, §§2º–3º",
+        "consultedAt": "2026-11-29",
+        "status": "confirmado_pontualmente",
+        "scope": "exemplo de unidade",
+        "revision": "1"
+      }
+    },
+    {
+      "id": "metodo-con-v1-fecha011-cand-11",
+      "code": "CON-08",
+      "sectionId": "con-v1-s04",
+      "activityId": "livro-con-001-c03-ra-d",
+      "decision": "favoravel_juridico_editorial_pendente_pipeline",
+      "note": "LINDB art. 20 caput: delimitar esferas administrativa, controladora e judicial.",
+      "front": "O que o art. 20 da LINDB exige ao decidir com base em valores jurídicos abstratos nas esferas administrativa, controladora e judicial?",
+      "back": "Consideração das consequências práticas da decisão.",
+      "changed": true,
+      "source": {
+        "id": "fecha012-src-11",
+        "url": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del4657compilado.htm",
+        "locator": "art. 20, caput",
+        "consultedAt": "2026-11-29",
+        "status": "confirmado_pontualmente",
+        "scope": "controle da justificação",
+        "revision": "1"
+      }
+    },
+    {
+      "id": "metodo-con-v1-fecha011-cand-12",
+      "code": "CON-08",
+      "sectionId": "con-v1-s04",
+      "activityId": "livro-con-001-c03-ra-d",
+      "decision": "favoravel_juridico_editorial_pendente_pipeline",
+      "note": "LINDB art. 20 parágrafo único: necessidade, adequação e alternativas; distinta do cartão 11.",
+      "front": "Como a LINDB exige justificar a medida ou invalidação de ato administrativo?",
+      "back": "Demonstrar necessidade e adequação, inclusive em comparação com alternativas possíveis.",
+      "changed": false,
+      "source": {
+        "id": "fecha012-src-12",
+        "url": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del4657compilado.htm",
+        "locator": "art. 20, parágrafo único",
+        "consultedAt": "2026-11-29",
+        "status": "confirmado_pontualmente",
+        "scope": "proporcionalidade e alternativas",
+        "revision": "1"
+      }
+    },
+    {
+      "id": "metodo-con-v1-fecha011-cand-13",
+      "code": "CON-09",
+      "sectionId": "con-v1-s05",
+      "activityId": "livro-con-001-c04-ra-b",
+      "decision": "favoravel_juridico_editorial_pendente_pipeline",
+      "note": "CF art. 60 §1º: limites circunstanciais, distintos do quórum.",
+      "front": "Quais situações impedem a reforma constitucional enquanto perdurarem?",
+      "back": "Intervenção federal, estado de defesa ou estado de sítio.",
+      "changed": false,
+      "source": {
+        "id": "fecha012-src-13",
+        "url": "https://www2.camara.leg.br/legin/fed/consti/1988/constituicao-1988-5-outubro-1988-322142-normaatualizada-pl.html",
+        "locator": "art. 60, §1º",
+        "consultedAt": "2026-11-29",
+        "status": "confirmado_pontualmente",
+        "scope": "limite circunstancial",
+        "revision": "1"
+      }
+    },
+    {
+      "id": "metodo-con-v1-fecha011-cand-14",
+      "code": "CON-09",
+      "sectionId": "con-v1-s05",
+      "activityId": "livro-con-001-c04-ra-b",
+      "decision": "favoravel_juridico_editorial_pendente_pipeline",
+      "note": "CF art. 60 §2º: dois turnos em cada Casa, três quintos dos membros em ambos.",
+      "front": "Qual é o quórum de aprovação de proposta de emenda à Constituição?",
+      "back": "Três quintos dos membros de cada Casa, em dois turnos em cada uma.",
+      "changed": false,
+      "source": {
+        "id": "fecha012-src-14",
+        "url": "https://www2.camara.leg.br/legin/fed/consti/1988/constituicao-1988-5-outubro-1988-322142-normaatualizada-pl.html",
+        "locator": "art. 60, §2º",
+        "consultedAt": "2026-11-29",
+        "status": "confirmado_pontualmente",
+        "scope": "limite formal",
+        "revision": "1"
+      }
+    },
+    {
+      "id": "metodo-con-v1-fecha011-cand-15",
+      "code": "CON-09",
+      "sectionId": "con-v1-s05",
+      "activityId": "livro-con-001-c04-ra-c",
+      "decision": "favoravel_juridico_editorial_pendente_pipeline",
+      "note": "CF art. 60 §4º II: vedação de deliberação da proposta tendente a abolir, não proibição absoluta de toda alteração.",
+      "front": "Qual é o limite material relativo ao voto na reforma constitucional?",
+      "back": "Não deliberar proposta tendente a abolir o voto direto, secreto, universal e periódico.",
+      "changed": false,
+      "source": {
+        "id": "fecha012-src-15",
+        "url": "https://www2.camara.leg.br/legin/fed/consti/1988/constituicao-1988-5-outubro-1988-322142-normaatualizada-pl.html",
+        "locator": "art. 60, §4º, II",
+        "consultedAt": "2026-11-29",
+        "status": "confirmado_pontualmente",
+        "scope": "limite material",
+        "revision": "1"
+      }
+    },
+    {
+      "id": "metodo-con-v1-fecha011-cand-16",
+      "code": "CON-18",
+      "sectionId": "con-v1-s06",
+      "activityId": "livro-con-001-c05-ra-a",
+      "decision": "favoravel_juridico_editorial_pendente_pipeline",
+      "note": "CF art. 5º §2º: abertura do catálogo, sem afirmar equivalência hierárquica automática.",
+      "front": "O catálogo de direitos expressos da CF é fechado?",
+      "back": "Não. Abrange também direitos decorrentes do regime e princípios constitucionais e de tratados internacionais dos quais o Brasil seja parte.",
+      "changed": false,
+      "source": {
+        "id": "fecha012-src-16",
+        "url": "https://www2.camara.leg.br/legin/fed/consti/1988/constituicao-1988-5-outubro-1988-322142-normaatualizada-pl.html",
+        "locator": "art. 5º, §2º",
+        "consultedAt": "2026-11-29",
+        "status": "confirmado_pontualmente",
+        "scope": "abertura material",
+        "revision": "1"
+      }
+    },
+    {
+      "id": "metodo-con-v1-fecha011-cand-17",
+      "code": "CON-18",
+      "sectionId": "con-v1-s06",
+      "activityId": "livro-con-001-c05-ra-a",
+      "decision": "favoravel_juridico_editorial_pendente_pipeline",
+      "note": "CF art. 5º §3º: rito qualificado, distinto da abertura do §2º.",
+      "front": "Qual rito dá equivalência às emendas constitucionais a tratado de direitos humanos?",
+      "back": "Aprovação em cada Casa do Congresso, em dois turnos, por três quintos dos membros.",
+      "changed": false,
+      "source": {
+        "id": "fecha012-src-17",
+        "url": "https://www2.camara.leg.br/legin/fed/consti/1988/constituicao-1988-5-outubro-1988-322142-normaatualizada-pl.html",
+        "locator": "art. 5º, §3º",
+        "consultedAt": "2026-11-29",
+        "status": "confirmado_pontualmente",
+        "scope": "incorporação qualificada",
+        "revision": "1"
+      }
+    },
+    {
+      "id": "metodo-con-v1-fecha011-cand-18",
+      "code": "CON-19",
+      "sectionId": "con-v1-s10",
+      "activityId": "livro-con-001-c09-ra-a",
+      "decision": "favoravel_juridico_editorial_pendente_pipeline",
+      "note": "CF art. 14 §9º: perguntar pela espécie normativa; retirar lista incompleta de finalidades da resposta e preservar ressalva de ADI 7881.",
+      "front": "Qual é o fundamento constitucional para outras hipóteses de inelegibilidade além das previstas diretamente na CF?",
+      "back": "Lei complementar (CF, art. 14, § 9º).",
+      "changed": true,
+      "source": {
+        "id": "fecha012-src-18",
+        "url": "https://www2.camara.leg.br/legin/fed/consti/1988/constituicao-1988-5-outubro-1988-322142-normaatualizada-pl.html",
+        "locator": "art. 14, §9º",
+        "consultedAt": "2026-11-29",
+        "status": "confirmado_pontualmente",
+        "scope": "reserva de lei complementar; não resolve ADI 7881",
+        "revision": "1"
+      }
+    },
+    {
+      "id": "metodo-con-v1-fecha011-cand-19",
+      "code": "CON-19",
+      "sectionId": "con-v1-s10",
+      "activityId": "livro-con-001-c09-ra-a",
+      "decision": "favoravel_juridico_editorial_pendente_pipeline",
+      "note": "CF art. 14 §10: isolar prazo e termo inicial, não misturar pressupostos materiais.",
+      "front": "Qual é o prazo constitucional da ação de impugnação de mandato eletivo?",
+      "back": "Quinze dias contados da diplomação.",
+      "changed": true,
+      "source": {
+        "id": "fecha012-src-19",
+        "url": "https://www2.camara.leg.br/legin/fed/consti/1988/constituicao-1988-5-outubro-1988-322142-normaatualizada-pl.html",
+        "locator": "art. 14, §10",
+        "consultedAt": "2026-11-29",
+        "status": "confirmado_pontualmente",
+        "scope": "prazo e pressupostos",
+        "revision": "1"
+      }
+    },
+    {
+      "id": "metodo-con-v1-fecha011-cand-20",
+      "code": "CON-19",
+      "sectionId": "con-v1-s10",
+      "activityId": "livro-con-001-c09-ra-a",
+      "decision": "favoravel_juridico_editorial_pendente_pipeline",
+      "note": "CF art. 14 §11: isolar regime de publicidade; responsabilidade por má-fé é proposição separada.",
+      "front": "Como tramita a AIME quanto à publicidade?",
+      "back": "Em segredo de justiça.",
+      "changed": true,
+      "source": {
+        "id": "fecha012-src-20",
+        "url": "https://www2.camara.leg.br/legin/fed/consti/1988/constituicao-1988-5-outubro-1988-322142-normaatualizada-pl.html",
+        "locator": "art. 14, §11",
+        "consultedAt": "2026-11-29",
+        "status": "confirmado_pontualmente",
+        "scope": "regime processual",
+        "revision": "1"
+      }
+    },
+    {
+      "id": "metodo-con-v1-fecha011-cand-21",
+      "code": "CON-19",
+      "sectionId": "con-v1-s10",
+      "activityId": "livro-con-001-c09-ra-a",
+      "decision": "retido_fonte_parcial",
+      "note": "Fonte da cumulação ainda parcial e comentário mistura distinção conceitual com precedente; manter retido, não declarar desfecho da ADI 7881.",
+      "front": "A inelegibilidade equivale necessariamente à suspensão dos direitos políticos?",
+      "back": "Não. A primeira restringe a capacidade eleitoral passiva; a segunda também alcança o direito de votar. O STF admite a cumulação, sem prejuízo da análise dos requisitos legais de cada instituto.",
+      "changed": false,
+      "source": {
+        "id": "fecha012-src-21",
+        "url": "https://portal.stf.jus.br/constituicao-supremo/artigo.asp?abrirArtigo=14&abrirBase=CF",
+        "locator": "ADC 29/30 e ADI 4578, síntese no índice oficial",
+        "consultedAt": "2026-11-29",
+        "status": "parcial",
+        "scope": "índice oficial consultado; não reaberto inteiro teor",
+        "revision": "1"
+      }
+    },
+    {
+      "id": "metodo-con-v1-fecha011-cand-22",
+      "code": "CON-20",
+      "sectionId": "con-v1-s06",
+      "activityId": "livro-con-001-c05-ra-e",
+      "decision": "favoravel_juridico_editorial_pendente_pipeline",
+      "note": "CF art. 5º LV: incidência em processos judiciais e administrativos.",
+      "front": "Em que âmbitos incidem contraditório e ampla defesa segundo o art. 5º, LV?",
+      "back": "Em processos judiciais e administrativos para litigantes e para acusados em geral.",
+      "changed": false,
+      "source": {
+        "id": "fecha012-src-22",
+        "url": "https://www2.camara.leg.br/legin/fed/consti/1988/constituicao-1988-5-outubro-1988-322142-normaatualizada-pl.html",
+        "locator": "art. 5º, LV",
+        "consultedAt": "2026-11-29",
+        "status": "confirmado_pontualmente",
+        "scope": "garantia processual",
+        "revision": "1"
+      }
+    },
+    {
+      "id": "metodo-con-v1-fecha011-cand-23",
+      "code": "CON-20",
+      "sectionId": "con-v1-s06",
+      "activityId": "livro-con-001-c05-ra-e",
+      "decision": "favoravel_juridico_editorial_pendente_pipeline",
+      "note": "CF art. 5º LIV: garantia contra privação de liberdade e bens.",
+      "front": "Qual garantia condiciona a privação de liberdade ou bens?",
+      "back": "Devido processo legal.",
+      "changed": false,
+      "source": {
+        "id": "fecha012-src-23",
+        "url": "https://www2.camara.leg.br/legin/fed/consti/1988/constituicao-1988-5-outubro-1988-322142-normaatualizada-pl.html",
+        "locator": "art. 5º, LIV",
+        "consultedAt": "2026-11-29",
+        "status": "confirmado_pontualmente",
+        "scope": "garantia processual",
+        "revision": "1"
+      }
+    },
+    {
+      "id": "metodo-con-v1-fecha011-cand-24",
+      "code": "CON-20",
+      "sectionId": "con-v1-s06",
+      "activityId": "livro-con-001-c05-ra-d",
+      "decision": "favoravel_juridico_editorial_pendente_pipeline",
+      "note": "CF art. 5º LVI: regra geral; não afirmar que todas as questões de prova derivada são resolvidas por esse enunciado.",
+      "front": "Qual a regra constitucional de admissibilidade de prova ilícita?",
+      "back": "É inadmissível no processo. Questões específicas de prova derivada ou exceções demandam análise própria.",
+      "changed": false,
+      "source": {
+        "id": "fecha012-src-24",
+        "url": "https://www2.camara.leg.br/legin/fed/consti/1988/constituicao-1988-5-outubro-1988-322142-normaatualizada-pl.html",
+        "locator": "art. 5º, LVI",
+        "consultedAt": "2026-11-29",
+        "status": "confirmado_pontualmente",
+        "scope": "garantia probatória",
+        "revision": "1"
+      }
+    },
+    {
+      "id": "metodo-con-v1-fecha011-cand-25",
+      "code": "CON-21",
+      "sectionId": "con-v1-s06",
+      "activityId": "livro-con-001-c05-ra-c",
+      "decision": "favoravel_juridico_editorial_pendente_pipeline",
+      "note": "CF art. 5º II: legalidade geral.",
+      "front": "Qual a proteção geral da legalidade para o particular?",
+      "back": "Não pode ser obrigado a agir ou deixar de agir senão em virtude de lei.",
+      "changed": false,
+      "source": {
+        "id": "fecha012-src-25",
+        "url": "https://www2.camara.leg.br/legin/fed/consti/1988/constituicao-1988-5-outubro-1988-322142-normaatualizada-pl.html",
+        "locator": "art. 5º, II",
+        "consultedAt": "2026-11-29",
+        "status": "confirmado_pontualmente",
+        "scope": "legalidade geral",
+        "revision": "1"
+      }
+    },
+    {
+      "id": "metodo-con-v1-fecha011-cand-26",
+      "code": "CON-21",
+      "sectionId": "con-v1-s06",
+      "activityId": "livro-con-001-c05-ra-c",
+      "decision": "favoravel_juridico_editorial_pendente_pipeline",
+      "note": "CF arts. 37 e 5º II: legalidade administrativa; distinguir do cartão anterior, sem reduzir juridicidade a literalidade.",
+      "front": "Por que a Administração não pode tratar a ausência de proibição como autorização irrestrita?",
+      "back": "A Administração está vinculada ao ordenamento, inclusive ao princípio da legalidade do art. 37; a competência e os requisitos legais precisam ser demonstrados.",
+      "changed": false,
+      "source": {
+        "id": "fecha012-src-26",
+        "url": "https://www2.camara.leg.br/legin/fed/consti/1988/constituicao-1988-5-outubro-1988-322142-normaatualizada-pl.html",
+        "locator": "art. 37, caput; art. 5º, II",
+        "consultedAt": "2026-11-29",
+        "status": "confirmado_pontualmente",
+        "scope": "distinção da legalidade administrativa",
+        "revision": "1"
+      }
+    },
+    {
+      "id": "metodo-con-v1-fecha011-cand-27",
+      "code": "CON-25",
+      "sectionId": "con-v1-s07",
+      "activityId": "livro-con-001-c06-q02",
+      "decision": "favoravel_juridico_editorial_pendente_pipeline",
+      "note": "CF art. 19 I: colaboração de interesse público na forma da lei; coincide tematicamente com questão autoral c06-q02, mas é modalidade de recuperação distinta, não cópia de cartão.",
+      "front": "A laicidade impede toda cooperação estatal com instituições religiosas?",
+      "back": "Não. O art. 19, I, ressalva colaboração de interesse público na forma da lei, sem dependência ou aliança religiosa.",
+      "changed": false,
+      "source": {
+        "id": "fecha012-src-27",
+        "url": "https://www2.camara.leg.br/legin/fed/consti/1988/constituicao-1988-5-outubro-1988-322142-normaatualizada-pl.html",
+        "locator": "art. 19, I",
+        "consultedAt": "2026-11-29",
+        "status": "confirmado_pontualmente",
+        "scope": "exceção constitucional",
+        "revision": "1"
+      }
+    },
+    {
+      "id": "metodo-con-v1-fecha011-cand-28",
+      "code": "CON-25",
+      "sectionId": "con-v1-s07",
+      "activityId": "livro-con-001-c06-ra-d",
+      "decision": "favoravel_juridico_editorial_pendente_pipeline",
+      "note": "CF art. 5º VIII: cumulatividade de invocação para eximir-se e recusa de prestação alternativa legal.",
+      "front": "Qual a condição constitucional para privação de direitos em razão de escusa de consciência?",
+      "back": "Invocação da crença ou convicção para eximir-se de obrigação legal geral, cumulada com recusa de prestação alternativa fixada em lei.",
+      "changed": false,
+      "source": {
+        "id": "fecha012-src-28",
+        "url": "https://www2.camara.leg.br/legin/fed/consti/1988/constituicao-1988-5-outubro-1988-322142-normaatualizada-pl.html",
+        "locator": "art. 5º, VIII",
+        "consultedAt": "2026-11-29",
+        "status": "confirmado_pontualmente",
+        "scope": "requisitos cumulativos",
+        "revision": "1"
+      }
+    },
+    {
+      "id": "metodo-con-v1-fecha011-cand-29",
+      "code": "CON-25",
+      "sectionId": "con-v1-s07",
+      "activityId": "livro-con-001-c06-ra-c",
+      "decision": "favoravel_juridico_editorial_pendente_pipeline",
+      "note": "CF art. 5º IV e XIV: distinguir anonimato e sigilo da fonte quando necessário ao exercício profissional.",
+      "front": "A liberdade de manifestação de pensamento admite anonimato como regra constitucional?",
+      "back": "Não. O anonimato é vedado; isso não exclui o sigilo da fonte, quando necessário ao exercício profissional.",
+      "changed": true,
+      "source": {
+        "id": "fecha012-src-29",
+        "url": "https://www2.camara.leg.br/legin/fed/consti/1988/constituicao-1988-5-outubro-1988-322142-normaatualizada-pl.html",
+        "locator": "art. 5º, IV e XIV",
+        "consultedAt": "2026-11-29",
+        "status": "confirmado_pontualmente",
+        "scope": "distinção constitucional",
+        "revision": "1"
+      }
+    }
+  ],
+  "counts": {
+    "reviewed": 29,
+    "favorable": 27,
+    "held": 2,
+    "legacyPreserved": 3,
+    "priorApprovedPreserved": 9
+  },
+  "official": {
+    "policy": "GOV-001: sem licença específica demonstrada, conservar referência histórica, não reproduzir enunciados nem promover ao treino vigente. Gabaritos históricos de AU já documentados na FECHA-011.",
+    "au": [
+      {
+        "year": 2015,
+        "n": 27,
+        "key": "X",
+        "code": "CON-01",
+        "status": "anulada",
+        "currentTraining": false,
+        "priorStatus": "excluir"
+      },
+      {
+        "year": 2015,
+        "n": 28,
+        "key": "C",
+        "code": "CON-03",
+        "status": "pendente_verificacao_e_reproducao",
+        "currentTraining": false,
+        "priorStatus": "revisao_doutrinaria"
+      },
+      {
+        "year": 2015,
+        "n": 29,
+        "key": "C",
+        "code": "CON-07",
+        "status": "pendente_verificacao_e_reproducao",
+        "currentTraining": false,
+        "priorStatus": "revalidacao_visual_pendente"
+      },
+      {
+        "year": 2015,
+        "n": 30,
+        "key": "C",
+        "code": "CON-09",
+        "status": "pendente_verificacao_e_reproducao",
+        "currentTraining": false,
+        "priorStatus": "revisao_doutrinaria"
+      },
+      {
+        "year": 2015,
+        "n": 31,
+        "key": "X",
+        "code": "CON-05",
+        "status": "anulada",
+        "currentTraining": false,
+        "priorStatus": "excluir"
+      },
+      {
+        "year": 2015,
+        "n": 37,
+        "key": "C",
+        "code": "CON-19",
+        "status": "pendente_verificacao_e_reproducao",
+        "currentTraining": false,
+        "priorStatus": "revalidacao_temporal"
+      },
+      {
+        "year": 2015,
+        "n": 39,
+        "key": "C",
+        "code": "CON-24",
+        "status": "pendente_verificacao_e_reproducao",
+        "currentTraining": false,
+        "priorStatus": "fundamento_atual_pontual_sem_liberacao"
+      },
+      {
+        "year": 2023,
+        "n": 3,
+        "key": "D",
+        "code": "CON-09",
+        "status": "pendente_verificacao_e_reproducao",
+        "currentTraining": false,
+        "priorStatus": "revisao_doutrinaria"
+      },
+      {
+        "year": 2023,
+        "n": 4,
+        "key": "C",
+        "code": "CON-07",
+        "status": "pendente_verificacao_e_reproducao",
+        "currentTraining": false,
+        "priorStatus": "referencia_sem_reproducao"
+      },
+      {
+        "year": 2023,
+        "n": 7,
+        "key": "X",
+        "code": "CON-22",
+        "status": "anulada",
+        "currentTraining": false,
+        "priorStatus": "excluir"
+      },
+      {
+        "year": 2023,
+        "n": 8,
+        "key": "E",
+        "code": "CON-24",
+        "status": "pendente_verificacao_e_reproducao",
+        "currentTraining": false,
+        "priorStatus": "revalidacao_jurisprudencial"
+      },
+      {
+        "year": 2023,
+        "n": 9,
+        "key": "C",
+        "code": "CON-03",
+        "status": "pendente_verificacao_e_reproducao",
+        "currentTraining": false,
+        "priorStatus": "revisao_doutrinaria"
+      },
+      {
+        "year": 2023,
+        "n": 15,
+        "key": "D",
+        "code": "CON-19",
+        "status": "pendente_verificacao_e_reproducao",
+        "currentTraining": false,
+        "priorStatus": "fundamento_atual_pontual_sem_liberacao"
+      }
+    ],
+    "pf": [
+      {
+        "year": "PF2023",
+        "variant": "806_AGU_PF_001_01",
+        "n": 1,
+        "key": "A",
+        "code": "CON-07",
+        "page": 1,
+        "examUrl": "https://cdn.cebraspe.org.br/concursos/agu_22_procurador_federal/arquivos/806_AGU_PF_001_01.PDF",
+        "keyUrl": "https://cdn.cebraspe.org.br/concursos/agu_22_procurador_federal/arquivos/GAB_DEFINITIVO_806_AGU_PF_001_01.PDF",
+        "verified": "caderno e grade definitiva abertos visualmente em 29/11/2026",
+        "note": "Máxima efetividade; conceito hermenêutico. Não reproduzir alternativas; conferir referência doutrinária específica antes de treino vigente.",
+        "status": "pendente_verificacao_e_reproducao",
+        "currentTraining": false
+      },
+      {
+        "year": "PF2023",
+        "variant": "806_AGU_PF_001_01",
+        "n": 3,
+        "key": "C",
+        "code": "CON-25",
+        "page": 1,
+        "examUrl": "https://cdn.cebraspe.org.br/concursos/agu_22_procurador_federal/arquivos/806_AGU_PF_001_01.PDF",
+        "keyUrl": "https://cdn.cebraspe.org.br/concursos/agu_22_procurador_federal/arquivos/GAB_DEFINITIVO_806_AGU_PF_001_01.PDF",
+        "verified": "caderno e grade definitiva abertos visualmente em 29/11/2026",
+        "note": "Escusa de consciência: CF art. 5º VIII; alternativas sobre culto, neutralidade e publicações religiosas exigem cotejo jurisprudencial individual.",
+        "status": "pendente_verificacao_e_reproducao",
+        "currentTraining": false
+      },
+      {
+        "year": "PF2023",
+        "variant": "806_AGU_PF_001_01",
+        "n": 9,
+        "key": "D",
+        "code": "CON-09",
+        "page": 2,
+        "examUrl": "https://cdn.cebraspe.org.br/concursos/agu_22_procurador_federal/arquivos/806_AGU_PF_001_01.PDF",
+        "keyUrl": "https://cdn.cebraspe.org.br/concursos/agu_22_procurador_federal/arquivos/GAB_DEFINITIVO_806_AGU_PF_001_01.PDF",
+        "verified": "caderno e grade definitiva abertos visualmente em 29/11/2026",
+        "note": "Cláusulas pétreas além do art. 5º; alternativa sobre controle preventivo e demais limites requer confronto específico.",
+        "status": "pendente_verificacao_e_reproducao",
+        "currentTraining": false
+      },
+      {
+        "year": "PF2023",
+        "variant": "806_AGU_PF_001_01",
+        "n": 100,
+        "key": "C",
+        "code": "CON-25",
+        "page": 20,
+        "examUrl": "https://cdn.cebraspe.org.br/concursos/agu_22_procurador_federal/arquivos/806_AGU_PF_001_01.PDF",
+        "keyUrl": "https://cdn.cebraspe.org.br/concursos/agu_22_procurador_federal/arquivos/GAB_DEFINITIVO_806_AGU_PF_001_01.PDF",
+        "verified": "caderno e grade definitiva abertos visualmente em 29/11/2026",
+        "note": "Liberdade de expressão e autonomia universitária; fundamento decisivo e todas as alternativas exigem cotejo atual, inclusive ADPF 548.",
+        "status": "pendente_verificacao_e_reproducao",
+        "currentTraining": false
+      }
+    ],
+    "officialCurrentAdded": 0
+  },
+  "authored": {
+    "preserved": 31,
+    "review": [
+      {
+        "id": "livro-con-001-c08-q05",
+        "decision": "gabarito_C_preservado_fundamento_legal_conferido_integracao_geral_pendente",
+        "source": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del3689compilado.htm",
+        "locator": "CPP art. 654 caput; CF art. 5º LXVIII",
+        "note": "Legitimidade ampla não se confunde com titularidade da liberdade corporal; não generalizar situações nas quais PJ pretende ser beneficiária. Fonte jurisprudencial específica sobre PJ como impetrante em favor de terceiro ainda demanda cotejo."
+      },
+      {
+        "id": "livro-con-001-c09-q05",
+        "decision": "gabarito_E_preservado_conteudo_complementar",
+        "source": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc131.htm",
+        "locator": "EC 131/2023, art. 1º, CF art. 12 §§4º–5º",
+        "note": "Questão verdadeira em seu comentário: mera aquisição não implica perda. CON-19 é vínculo contextual com direitos políticos, não subitem autônomo de nacionalidade; não alterar 17 IDs. Rotular complementar antes do banco geral."
+      }
+    ]
+  },
+  "limits": [
+    "Nenhum cartão novo é aprovado no runtime por este arquivo.",
+    "Teste do compilador usa metadados em memória, não modifica Markdown, catálogo, snapshots ou dados de estudante.",
+    "A aprovação final dos novos cartões requer resultado do teste, deduplicação semântica residual, revisão de contagens e exportação real no pipeline; dois permanecem retidos.",
+    "A jornada integral adicional e CI pós-merge continuam pendentes. ZIP histórico 0.9.3 não recuperado."
+  ]
+}

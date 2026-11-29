@@ -51,3 +51,6 @@ test('fixture multi-ID tem cobertura por ID, fonte estrangeira e mantém o gate 
 });
 
 console.log('METODO_AGU_001_NODE_OK',JSON.stringify({tests:count,chapters:7,legacyCards:51}));
+
+// FECHA-012: acrescenta teste do portão editorial sem substituir regressões anteriores.
+require('./fecha012-con-pipeline.cjs');
