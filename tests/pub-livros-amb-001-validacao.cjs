@@ -2,7 +2,7 @@
 const fs=require('fs'),path=require('path'),assert=require('assert'),crypto=require('crypto');
 const R=path.resolve(__dirname,'..');const rd=p=>fs.readFileSync(path.join(R,p),'utf8');
 const J=p=>JSON.parse(rd(p));const order=["amb-001","amb-04","amb-05","amb-06","amb-07","amb-08","amb-09-10","amb-11"];const added=["amb-001","amb-04","amb-05","amb-07","amb-09-10"];
-const shaBlob=s=>crypto.createHash('sha1').update('blob '+Buffer.byteLength(s)+'\\0'+s).digest('hex');
+const shaBlob=s=>crypto.createHash('sha1').update('blob '+Buffer.byteLength(s)+String.fromCharCode(0)+s).digest('hex');
 const legacy={"amb-03":"1ef017d5766fdf75f47abbd27d333f844c6d91d6","amb-06":"83b2eca5ccd5846936a57778b4ce70fb8fc5d864","amb-08":"e77fadf313f16fc2f83a3d4cb57e5eb1cea990e5","amb-11":"b5c79c1b6dc5db87a766e7634b15c66229f848ac"};
 for(const [id,sha] of Object.entries(legacy))assert.strictEqual(shaBlob(rd('livros/'+id+'.json')),sha,'regressão em publicação anterior '+id);
 const c=J('livros/catalogo.json'),amb=c.disciplines.find(x=>x.id==='AMB').chapters;
@@ -15,7 +15,8 @@ for(const id of added){
  const book=J('livros/'+id+'.json'),method=J('livros/metodo/'+id+'.json'),canon=rd('livros/fontes/'+id+'.md');
  assert.strictEqual(book.id,id);assert.strictEqual(method.id,id);assert.ok(book.pages.length>=18);
  assert.strictEqual(book.pages.length,method.sections.length);
- assert.strictEqual((book.pages.map(x=>x.text).join('')),canon.replace(/^---\\n[\\s\\S]*?\\n---\\n/,''));
+ const body=canon.startsWith('---\n')?canon.slice(canon.indexOf('\n---\n',4)+5):canon;
+ assert.strictEqual(book.pages.map(x=>x.text).join('').trimEnd(),body.trimEnd(),'perda textual do conteúdo original '+id);
  assert.ok(book.pages.every(x=>x.text.trim().length>100&&x.label));
  assert.deepStrictEqual(method.resources,[]);assert.deepStrictEqual(method.activities,[]);
  assert.ok(!canon.includes('Talksxb/agu-auditoria'),'origem privada presente');
