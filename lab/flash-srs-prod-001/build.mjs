@@ -15,7 +15,9 @@ function manifest(dir){return Object.fromEntries(list(dir).map(f=>[f,sha(readFil
 function same(a,b){return JSON.stringify(Object.entries(a).sort())===JSON.stringify(Object.entries(b).sort());}
 if(!same(manifest(base),old.candidate)||!same(manifest(path.join(SOURCE,'legacy')),old.legacy))throw Error('006 source manifest mismatch');
 const replace=(s,a,b)=>{if(s.split(a).length!==2)throw Error('anchor drift '+a);return s.replace(a,()=>b)};
-const result={schema:1,head:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),baseline:old.head,scope:'staging only; not publishable to public origin',srsOrigin:SRS_ORIGIN,legacyOrigin:LEGACY_ORIGIN,legacy:old.legacy,releases:{}};
+const head=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
+if(old.head!==head)throw Error('006 source build must be generated from current HEAD');
+const result={schema:1,head,baseline:'2f6ed1f8d97569b9a308d2c3a27a8afd8ddc8b4f',sourceBuildHead:old.head,scope:'staging only; not publishable to public origin',srsOrigin:SRS_ORIGIN,legacyOrigin:LEGACY_ORIGIN,legacy:old.legacy,releases:{}};
 mkdirSync(OUT,{recursive:true});cpSync(path.join(SOURCE,'legacy'),path.join(OUT,'legacy'),{recursive:true});
 for(const [version,contract,exportUI] of [['v1','agu-srs/prod-profile-v1',false],['v2','agu-srs/prod-profile-v1',true],['v3','agu-srs/prod-profile-v2',true]]){
  const dest=path.join(OUT,version);cpSync(base,dest,{recursive:true});
