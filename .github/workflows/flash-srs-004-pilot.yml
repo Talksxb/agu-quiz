@@ -1,8 +1,8 @@
-name: FLASH-SRS-004 · piloto reversível sintético
+name: FLASH-SRS-005 · homologação sintética cumulativa
 on:
   pull_request:
     branches: [main]
-    paths: ['lab/flash-srs-002/**', 'lab/flash-srs-003/**', 'lab/flash-srs-004/**', '.github/workflows/flash-srs-004-pilot.yml']
+    paths: ['lab/flash-srs-002/**', 'lab/flash-srs-003/**', 'lab/flash-srs-004/**', 'lab/flash-srs-005/**', 'docs/CHECKPOINT_FLASH-SRS-005.md', '.github/workflows/flash-srs-004-pilot.yml']
 permissions:
   contents: read
 jobs:
@@ -22,8 +22,9 @@ jobs:
           test "$(git rev-parse HEAD)" = "$HEAD_SHA"
           git diff --name-status b74ba990436c08ba10b298b8c0eaf696d6c996c0 HEAD | while IFS="$(printf '\t')" read -r status p; do
             test "$status" = A
-            case "$p" in lab/flash-srs-002/*|lab/flash-srs-003/*|lab/flash-srs-004/*|docs/CHECKPOINT_FLASH-SRS-00[234].md|.github/workflows/flash-srs-004-pilot.yml) ;; *) exit 1;; esac
+            case "$p" in lab/flash-srs-002/*|lab/flash-srs-003/*|lab/flash-srs-004/*|lab/flash-srs-005/*|docs/CHECKPOINT_FLASH-SRS-00[2345].md|.github/workflows/flash-srs-004-pilot.yml) ;; *) exit 1;; esac
           done
+          git diff --exit-code 1d4506d2fb984e91d5959697479b2dd7b6f64d6b HEAD -- . ':!lab/flash-srs-005/**' ':!docs/CHECKPOINT_FLASH-SRS-005.md' ':!.github/workflows/flash-srs-004-pilot.yml'
           test "$(git hash-object revisao-inteligente.js)" = c6320b53427e95df14cd3ccc455f20504f921846
           echo "3d6d4e4a37ae8749c5c15ed2520a948afad968a79eaed098cdc8d98af4cfdb64  lab/flash-srs-002/package-lock.json" | sha256sum -c -
       - uses: actions/setup-node@v4
@@ -63,10 +64,30 @@ jobs:
           cp lab/flash-srs-004/srs-mount.mjs "$SRS_OUT/srs-mount.js"
           cp lab/flash-srs-004/profile-migration.mjs "$SRS_OUT/profile-migration.mjs"
           node lab/flash-srs-004/standalone-browser.mjs
+      - name: FLASH-SRS-005 — gerar delta e homologar UX e perfil completo
+        env:
+          SRS_PLAYWRIGHT: ${{ runner.temp }}/srs-tools/node_modules/playwright
+          SRS_AXE: ${{ runner.temp }}/srs-axe/node_modules/axe-core/axe.min.js
+          SRS_OUT: ${{ runner.temp }}/srs005-evidence
+        run: |
+          set -eu
+          mkdir -p "$SRS_OUT"
+          cp -a "$RUNNER_TEMP/srs-evidence/." "$SRS_OUT/"
+          node --check lab/flash-srs-005/prepare.mjs
+          node --check lab/flash-srs-005/ui.mjs
+          node --check lab/flash-srs-005/browser.mjs
+          node lab/flash-srs-005/prepare.mjs
+          node --check "$SRS_OUT/native-review.js"
+          cp lab/flash-srs-005/ui.mjs "$SRS_OUT/ui.mjs"
+          npm install --prefix "$RUNNER_TEMP/srs-axe" --ignore-scripts --no-audit --no-fund --no-save axe-core@4.10.3
+          "$RUNNER_TEMP/srs-tools/node_modules/.bin/esbuild" "$SRS_OUT/pilot-005-source.mjs" --bundle --platform=browser --format=esm --target=es2022 --minify --outfile="$SRS_OUT/pilot.js"
+          sha256sum "$SRS_OUT/pilot.js" "$SRS_OUT/native-review.js" "$SRS_OUT/ui.mjs"
+          node lab/flash-srs-005/browser.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: flash-srs-004-${{ github.event.pull_request.head.sha }}
+          name: flash-srs-005-${{ github.event.pull_request.head.sha }}
           path: |
             ${{ runner.temp }}/srs-evidence/
+            ${{ runner.temp }}/srs005-evidence/
             lab/flash-srs-002/package-lock.json
