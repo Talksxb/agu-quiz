@@ -21,31 +21,40 @@ const isDue=x=>adapted(x)?Date.parse(dueAt(x))<=Date.now():!!stat(x.id).due&&sta
 const effectiveDate=x=>adapted(x)?new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(dueAt(x))):stat(x.id).due;
 function reloadPilotState(){const raw=storage.getItem(KEY);state=raw?JSON.parse(raw):blank();historyCache=null;}
 async function pilotRefresh(){if(!pilot)throw Error('pilot not mounted');reloadPilotState();pilotView=await pilot.inspect(new Date().toISOString());return pilotView;}
-async function pilotMount(value){pilot=value;return pilotRefresh();}
+let pilotTimer=null;
+async function pilotTick(){
+ if(!pilot||!enabled()||pilotBusy||!storage.owner())return;
+ const before=JSON.stringify(pilotView.entries);pilotBusy=true;
+ try{await pilotRefresh();
+  if(before!==JSON.stringify(pilotView.entries)&&!revealed&&currentMode!=='deck'&&!global.document?.activeElement?.matches?.('input,textarea,select,[contenteditable=true]'))global.render?.();
+ }catch(e){global.__srsBlocked=true;global.__srsFailure?.(e);}finally{pilotBusy=false;}
+}
+async function pilotMount(value){pilot=value;const result=await pilotRefresh();if(pilotTimer===null&&typeof global.setInterval==='function'){pilotTimer=global.setInterval(pilotTick,15000);global.document?.addEventListener?.('visibilitychange',()=>{if(!global.document.hidden)void pilotTick();});}return result;}
 async function pilotToggle(on){if(pilotBusy||!storage.owner())return false;pilotBusy=true;try{await pilot.setEnabled(storage.getItem(KEY),on,new Date().toISOString());await pilotRefresh();global.render?.();return true;}finally{pilotBusy=false;}}
 async function pilotRate(grade,keyboard,session){
+ let committed=false;
  if(pilotBusy||!storage.owner()||active.kind!=='flashcard')return false;
  pilotBusy=true;
  try{
   const id=active.id,mode=currentMode,raw=storage.getItem(KEY);
   if(raw!==JSON.stringify(state))throw Error('stale native snapshot');
   const result=await pilot.rate(raw,id,grade,new Date().toISOString(),{session:!!session});
-  await pilotRefresh();
+  committed=true;await pilotRefresh();
   if(session){const s=savedSession();active=s.status==='concluida'?null:INDEX.get(s.order[s.index]);revealed=false;global.render?.();focusAfter(s.status==='concluida'?'#agu-deck-done':'#agu-deck-face',keyboard);}
   else if(mode==='integrated'){global.AGUStudy?.onRated?.({itemId:id,attemptId:result.attempt.id,due:result.legacyDue,rating:grade,at:result.attempt.at});active=null;revealed=false;pick='';global.render?.();}
   else{choose(mode);global.render?.();focusAfter('button[onclick^="AGUReview.reveal("]',keyboard);}
   return true;
- }catch(e){global.alert?.('Avaliação não gravada: '+e.message);return false;}finally{pilotBusy=false;}
+ }catch(e){global.alert?.((committed?'Avaliação salva; atualização complementar pendente: ':'Avaliação não gravada: ')+e.message);return committed;}finally{pilotBusy=false;}
 }
 let active=null,revealed=false,pick='',currentMode='auto';`);
 review=sub(review,"const s=stat(x.id);\n if(!(s.seen>0))","const s=stat(x.id);\n if(adapted(x))return isDue(x)?(effectiveDate(x)<today()?'vencidos':'hoje'):'futuros';\n if(!(s.seen>0))");
 review=sub(review,"function selectedCards(deck){return deck.cards.filter(x=>matchesDifficulty(x)&&matchesStatus(x))}","function selectedCards(deck){return deck.cards.filter(x=>matchesDifficulty(x)&&matchesStatus(x)&&(!enabled()||available(x.id)))}");
 review=sub(review,"function saveDeckSession(s){","function saveDeckSession(s){\n if(pilotBusy||!storage.owner())return false;\n if(enabled()&&storage.getItem(KEY)!==JSON.stringify(state))return false;");
-review=sub(review,"function candidates(kind,limit){","function candidates(kind,limit){\n if(enabled())return kind==='flashcard'?pilotView.entries.map(e=>INDEX.get(e.id)).filter(x=>x&&editorialEligible(x)).slice(0,limit):[];");
+review=sub(review,"function candidates(kind,limit){","function candidates(kind,limit){\n if(global.__srsBlocked)return [];\n if(enabled())return kind==='flashcard'?pilotView.entries.map(e=>INDEX.get(e.id)).filter(x=>x&&editorialEligible(x)).slice(0,limit):[];");
 review=sub(review,"&&stat(x.id).due&&stat(x.id).due<=today());","&&isDue(x));");
 review=sub(review,"const next=Object.values(state.cards).filter(x=>x.due&&x.due>today()).map(x=>x.due).sort()[0]||'Nenhuma agendada';","const next=ALL.filter(x=>editorialEligible(x)&&!isDue(x)&&effectiveDate(x)).map(x=>effectiveDate(x)).sort()[0]||'Nenhuma agendada';");
 review=sub(review,"return typeof s.due==='string'&&/^\\d{4}-\\d{2}-\\d{2}$/.test(s.due)&&s.due<=today()?active.code:null;","return isDue(active)?active.code:null;");
-review=sub(review,"const prior=stat(active.id),isOfficial=active.kind==='official';","if(enabled())return pilotRate(grade,keyboard,session);\n if(!storage.owner())return false;\n const prior=stat(active.id),isOfficial=active.kind==='official';");
+review=sub(review,"const prior=stat(active.id),isOfficial=active.kind==='official';","if(global.__srsBlocked)return false;\n if(enabled())return pilotRate(grade,keyboard,session);\n if(!storage.owner())return false;\n const prior=stat(active.id),isOfficial=active.kind==='official';");
 review=sub(review,"function mergeBackupObject(raw){","function mergeBackupObject(raw){\n if(enabled()||pilotBusy||!storage.owner())throw Error('Desative o piloto antes da importação específica.');");
 review=sub(review,"if(st.due&&st.due<=today()&&item.status!=='anulada')out[code].due++;","if(isDue(item)&&item.status!=='anulada')out[code].due++;");
 review=sub(review,"if(st.due&&st.due>today()&&item.status!=='anulada')out[code].scheduled++;","if(effectiveDate(item)&&!isDue(item)&&item.status!=='anulada')out[code].scheduled++;");
@@ -57,3 +66,7 @@ backup=sub(backup,"'use strict';","'use strict';\nconst storage=root.__srsStorag
 backup=backup.replaceAll('localStorage.getItem(','storage.getItem(').replaceAll('localStorage.setItem(','storage.setItem(').replaceAll('localStorage.removeItem(','storage.removeItem(');
 backup=sub(backup,"if(obj.schema!=='agu-review-v1'||!capArr(obj.attempts)||!isObj(obj.cards))return false;","if(obj.schema!=='agu-review-v1'||!capArr(obj.attempts)||!isObj(obj.cards))return false;\n  if(Object.hasOwn(obj,'flashSrsPilotV1')&&root.__srsValidate?.(obj)!==true)return false;");
 put('native-review.js',review);put('native-s20.js',backup);
+
+// Separate executable candidate entry. Native checkout is untouched.
+const html=read('index.html');
+put('pilot-index.html',sub(sub(html,'<head>','<head><script src="/__srs_boot.js"><\/script>'),'</body>','<script type="module" src="/__srs_mount.js"><\/script></body>'));
