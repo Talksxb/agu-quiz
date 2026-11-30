@@ -1,0 +1,526 @@
+{
+  "schema": "agu-trab003-recorte-v1",
+  "reviewedAt": "2026-11-30",
+  "scope": "revisão editorial do recorte explícito; não certifica materialidade integral dos IDs, domínio ou homologação institucional",
+  "sourceBlobs": [
+    "a626b4140a58b16c2f163d71bbada7a0d5aa2124",
+    "4fd1f365c39a8710b14ae941dff671e09781250d"
+  ],
+  "questions": [
+    {
+      "id": "bkl-trab20-01",
+      "code": "TRAB-20",
+      "right": 1,
+      "source": "CLT, art. 769; CPC, art. 15",
+      "url": "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
+      "status": "aprovado_recorte_autoral",
+      "limit": "O caso pressupõe norma especial existente e incompatibilidade; não decide hipóteses de complementação supletiva ou de aplicação de norma constitucional."
+    },
+    {
+      "id": "bkl-trab21-01",
+      "code": "TRAB-21",
+      "right": 0,
+      "source": "CF, art. 114, VII",
+      "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
+      "status": "aprovado_recorte_autoral",
+      "limit": "O caso é de sanção administrativa trabalhista contra empregador privado; não abrange sanções de outra natureza, regime estatutário ou competência criminal. Complemento: Tema 544: abusividade de greve de celetistas da Administração direta, autárquica e fundacional pública compete à Justiça comum, situação distinta da multa trabalhista. Fonte: https://portal.stf.jus.br/jurisprudenciaRepercussao/verAndamentoProcesso.asp?incidente=4659071&numeroTema=544"
+    },
+    {
+      "id": "bkl-trab22-01",
+      "code": "TRAB-22",
+      "right": 1,
+      "source": "CLT, art. 852-A, caput e parágrafo único",
+      "url": "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
+      "status": "aprovado_recorte_autoral",
+      "limit": "O caso é de Administração direta, não de empresa pública ou sociedade de economia mista; não confundir com regras de outros procedimentos."
+    },
+    {
+      "id": "bkl-trab23-01",
+      "code": "TRAB-23",
+      "right": 0,
+      "source": "Decreto-Lei 779/1969, art. 1º, III e IV",
+      "url": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del0779.htm",
+      "status": "aprovado_recorte_autoral",
+      "limit": "A questão trata exclusivamente de prazo e depósito para recurso, não de depósito de ação rescisória, de garantia do juízo ou de todo prazo processual."
+    },
+    {
+      "id": "bkl-trab24-01",
+      "code": "TRAB-24",
+      "right": 1,
+      "source": "CLT, art. 879, § 1º",
+      "url": "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
+      "status": "aprovado_recorte_autoral",
+      "limit": "Hipótese de parcela efetivamente não deferida; não resolve interpretação do título, correção de erro material, inexigibilidade ou regime de precatórios."
+    },
+    {
+      "id": "bkl-trab24-02",
+      "code": "TRAB-24",
+      "right": 1,
+      "source": "STF, Súmula Vinculante 53; CF, art. 114, VIII",
+      "url": "https://portal.stf.jus.br/jurisprudencia/sumariosumulas.asp?base=26&sumula=2613",
+      "status": "aprovado_recorte_autoral",
+      "limit": "Não nega a existência de eventual crédito tributário nem sua cobrança por via própria. Não examina contribuições sobre parcelas efetivamente condenadas ou homologadas."
+    },
+    {
+      "id": "bkl-trab25-01",
+      "code": "TRAB-25",
+      "right": 0,
+      "source": "CLT, art. 879, §§ 3º e 5º",
+      "url": "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
+      "status": "aprovado_recorte_autoral",
+      "limit": "Não determina qual ato infralegal vigente dispensa manifestação, nem seu limite monetário. Não confundir com os oito dias das partes do § 2º. Complemento: O §2º prevê prazo comum obrigatório de oito dias às partes para impugnação fundamentada; o §3º prevê dez dias à União quanto à contribuição, ressalvada dispensa do §5º. Fonte: https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm"
+    },
+    {
+      "id": "bkl-trab26-01",
+      "code": "TRAB-26",
+      "right": 1,
+      "source": "CLT, art. 836, parágrafo único",
+      "url": "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
+      "status": "aprovado_recorte_autoral",
+      "limit": "A questão não examina pressupostos de admissibilidade, prazo decadencial, competência originária ou depósito prévio."
+    },
+    {
+      "id": "bkl-trab003-01-01",
+      "code": "TRAB-01",
+      "right": 0,
+      "source": "CLT, art. 620 (Lei 13.467/2017)",
+      "url": "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
+      "status": "aprovado_recorte_autoral",
+      "limit": "Pressupõe instrumentos válidos e matéria negociável; não autoriza afastar direitos indisponíveis nem resolve conflito temporal ou de representatividade."
+    },
+    {
+      "id": "bkl-trab003-02-01",
+      "code": "TRAB-02",
+      "right": 1,
+      "source": "CLT, arts. 625-D/E; STF, ADIs 2139, 2160 e 2237 (Pleno, 01/08/2018)",
+      "url": "https://www.stf.jus.br/arquivo/informativo/documento/informativo909.htm",
+      "status": "aprovado_recorte_autoral",
+      "limit": "Não resolve vício de consentimento, alcance de ressalva ambígua ou acordo extrajudicial dos arts. 855-B e seguintes. Recorte pontual, sem certificação integral."
+    },
+    {
+      "id": "bkl-trab003-03-01",
+      "code": "TRAB-03",
+      "right": 1,
+      "source": "CLT, art. 3º",
+      "url": "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
+      "status": "aprovado_recorte_autoral",
+      "limit": "A gratuidade real foi expressamente fixada; não trata fraude, contratação por pessoa jurídica, regime público ou reconhecimento de vínculo por conjunto probatório."
+    },
+    {
+      "id": "bkl-trab003-04-01",
+      "code": "TRAB-04",
+      "right": 1,
+      "source": "CLT, art. 2º, § 3º",
+      "url": "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
+      "status": "aprovado_recorte_autoral",
+      "limit": "Não trata a inclusão de empresa na execução, responsabilidade do tomador público ou sucessão; delimita apenas o critério material indicado."
+    },
+    {
+      "id": "bkl-trab003-05-01",
+      "code": "TRAB-05",
+      "right": 1,
+      "source": "CLT, arts. 443 e 452-A, caput",
+      "url": "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
+      "status": "aprovado_recorte_autoral",
+      "limit": "Não decide reconhecimento judicial de contrato diverso, consequências do vício ou os demais requisitos dessa modalidade."
+    },
+    {
+      "id": "bkl-trab003-06-01",
+      "code": "TRAB-06",
+      "right": 0,
+      "source": "CLT, art. 457, § 2º",
+      "url": "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
+      "status": "aprovado_recorte_autoral",
+      "limit": "Não se analisa incorporação em contrato anterior, fraude, PAT ou outras condições tributárias especiais."
+    },
+    {
+      "id": "bkl-trab003-07-01",
+      "code": "TRAB-07",
+      "right": 1,
+      "source": "CLT, art. 468, caput",
+      "url": "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
+      "status": "aprovado_recorte_autoral",
+      "limit": "O caso afasta hipóteses legais especiais; não decide reversão de função de confiança, negociação coletiva ou exercício regular do poder diretivo."
+    },
+    {
+      "id": "bkl-trab003-08-01",
+      "code": "TRAB-08",
+      "right": 1,
+      "source": "Lei 14.020/2020, art. 29",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2020/lei/l14020.htm",
+      "status": "aprovado_recorte_autoral",
+      "limit": "Caso histórico expressamente situado em 2020; não generaliza a exceção para outros atos estatais, epidemias ou situações atuais."
+    },
+    {
+      "id": "bkl-trab003-09-01",
+      "code": "TRAB-09",
+      "right": 1,
+      "source": "CLT, art. 501, caput e § 1º",
+      "url": "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
+      "status": "aprovado_recorte_autoral",
+      "limit": "Não se examinam efeitos indenizatórios ou situações em que o empregador não concorreu para evento inevitável."
+    },
+    {
+      "id": "bkl-trab003-10-01",
+      "code": "TRAB-10",
+      "right": 1,
+      "source": "CLT, art. 484-A, § 2º",
+      "url": "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
+      "status": "aprovado_recorte_autoral",
+      "limit": "Pressupõe extinção consensual genuína; não examina fraude, dispensa imotivada, seguro por outro vínculo ou todas as parcelas rescisórias."
+    },
+    {
+      "id": "bkl-trab003-11-01",
+      "code": "TRAB-11",
+      "right": 0,
+      "source": "Lei 8.036/1990, art. 15, caput (texto atualizado Câmara)",
+      "url": "https://www2.camara.leg.br/legin/fed/lei/1990/lei-8036-11-maio-1990-365155-normaatualizada-pl.html",
+      "status": "aprovado_recorte_autoral",
+      "limit": "Não abrange alíquota de aprendizagem, domésticos, parcelas excluídas, modalidades de saque ou discussão da atualização monetária do fundo. Complemento: O art. 15, na redação da Lei 14.438/2022, prevê recolhimento até o dia 20, observadas as regras de produção de efeitos. Fonte: https://www.planalto.gov.br/ccivil_03/leis/l8036consol.htm"
+    },
+    {
+      "id": "bkl-trab003-12-01",
+      "code": "TRAB-12",
+      "right": 0,
+      "source": "CF, art. 8º, VIII",
+      "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
+      "status": "aprovado_recorte_autoral",
+      "limit": "A hipótese assume elegibilidade à garantia; não decide limites numéricos de dirigentes, comunicação ao empregador ou procedimento de apuração da falta grave."
+    },
+    {
+      "id": "bkl-trab003-13-01",
+      "code": "TRAB-13",
+      "right": 1,
+      "source": "EC 141/2026, arts. 6º e 10",
+      "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc141.htm",
+      "status": "aprovado_recorte_autoral",
+      "limit": "Caso de regime geral sem exceção; não trata trabalhadores já sujeitos a jornada menor ou contratos administrativos enquadrados no art. 9º. A cautelar de 12/11/2026 nas ADIs 8041 e 8042 preservou os marcos gerais. Não resolve os regimes compensatórios nem as controvérsias supervenientes (Decreto 13.173/2026, Portaria MTE 2.041/2026 e ADI 8051); revalidar antes de publicar. Decreto 13.173/2026 disciplina regimes especiais e divisores: https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d13173.htm"
+    },
+    {
+      "id": "bkl-trab003-13-02",
+      "code": "TRAB-13",
+      "right": 1,
+      "source": "EC 141/2026, art. 9º; ADI 8041 MC, dispositivo VII, pp. 31–32",
+      "url": "https://portal.stf.jus.br/processos/downloadPeca.asp?ext=.pdf&id=15392248509",
+      "status": "aprovado_recorte_autoral",
+      "limit": "Recorte documental da cautelar de 12/11/2026, com eficácia imediata e erga omnes quando proferida; referendo não concluído (destaque). A AGU pediu reconhecimento de perda de objeto ou revogação após regulamentação; não presumir acolhimento. Revalidar ADIs 8041, 8042 e 8051 e atos supervenientes. A ADI 8051 questiona a regulamentação; andamento consultado com conclusão ao relator em 26/11/2026. https://portal.stf.jus.br/processos/detalhe.asp?incidente=7759706"
+    },
+    {
+      "id": "bkl-trab003-13-03",
+      "code": "TRAB-13",
+      "right": 1,
+      "source": "EC 141/2026, art. 8º; ADI 8041 MC, dispositivo VIII, p. 32",
+      "url": "https://portal.stf.jus.br/processos/downloadPeca.asp?ext=.pdf&id=15392248509",
+      "status": "aprovado_recorte_autoral",
+      "limit": "Recorte documental da cautelar de 12/11/2026, com eficácia imediata e erga omnes quando proferida; referendo não concluído (destaque). A AGU pediu reconhecimento de perda de objeto ou revogação após regulamentação; não presumir acolhimento. Revalidar ADIs 8041, 8042 e 8051 e atos supervenientes. O art. 9º, § 3º, da Portaria MTE 2.041/2026 retificada reproduz exclusão ampla dos empregados públicos, em contraste com o item VIII da cautelar quanto às estatais concorrenciais. Não tomar a portaria como revogação da cautelar. https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/legislacao/portarias-1/portarias-vigentes-3/copy2_of_Portaria_MTE_2041_2026_retificada.pdf/@@download/file ADI 8051: https://portal.stf.jus.br/processos/detalhe.asp?incidente=7759706"
+    },
+    {
+      "id": "bkl-trab003-14-01",
+      "code": "TRAB-14",
+      "right": 0,
+      "source": "CLT, arts. 134 e 137, caput",
+      "url": "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
+      "status": "aprovado_recorte_autoral",
+      "limit": "Não trata atraso exclusivo no pagamento de férias gozadas tempestivamente, fracionamento ou hipóteses especiais de suspensão do prazo. Complemento: Na ADPF 501, o STF invalidou a Súmula 450 do TST: atraso exclusivo de pagamento, com gozo tempestivo, não autoriza a dobra do art. 137. Fonte: https://noticias.stf.jus.br/postsnoticias/supremo-invalida-sumula-do-tst-que-preve-pagamento-em-dobro-por-atraso-na-remuneracao-de-ferias/"
+    },
+    {
+      "id": "bkl-trab003-15-01",
+      "code": "TRAB-15",
+      "right": 1,
+      "source": "EC 141/2026, arts. 1º e 10, I",
+      "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc141.htm",
+      "status": "aprovado_recorte_autoral",
+      "limit": "A questão não discute regimes especiais, compensação coletiva, contratos administrativos ou direito mais favorável preexistente. A cautelar de 12/11/2026 nas ADIs 8041 e 8042 preservou os marcos gerais. Não resolve os regimes compensatórios nem as controvérsias supervenientes (Decreto 13.173/2026, Portaria MTE 2.041/2026 e ADI 8051); revalidar antes de publicar."
+    },
+    {
+      "id": "bkl-trab003-16-01",
+      "code": "TRAB-16",
+      "right": 0,
+      "source": "CLT, art. 193, § 1º",
+      "url": "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
+      "status": "aprovado_recorte_autoral",
+      "limit": "Não decide enquadramento por atividade, casos com regime específico ou acumulação com insalubridade; não substitui avaliação regulamentar."
+    },
+    {
+      "id": "bkl-trab003-17-01",
+      "code": "TRAB-17",
+      "right": 1,
+      "source": "CLT, art. 373-A, IV",
+      "url": "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
+      "status": "aprovado_recorte_autoral",
+      "limit": "Não trata exames ocupacionais lícitos que não tenham essa finalidade, ações afirmativas ou a disciplina sancionatória correspondente."
+    },
+    {
+      "id": "bkl-trab003-18-01",
+      "code": "TRAB-18",
+      "right": 1,
+      "source": "CF, art. 7º, XXXIII",
+      "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
+      "status": "aprovado_recorte_autoral",
+      "limit": "Não examina demais requisitos do contrato de aprendizagem, lista de piores formas de trabalho infantil ou sanções aplicáveis. Complemento: O art. 149 do CP distingue trabalho forçado, jornada exaustiva, condições degradantes e restrição de locomoção por dívida, modalidades alternativas. Fonte: https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm"
+    },
+    {
+      "id": "bkl-trab003-18-02",
+      "code": "TRAB-18",
+      "right": 1,
+      "source": "CP, art. 149, caput",
+      "url": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm?origin=instituicao",
+      "status": "aprovado_recorte_autoral",
+      "limit": "Não presume configuração a partir de mera irregularidade laboral, não julga autoria, dolo, prova ou consequências administrativas; distingue apenas a estrutura do tipo."
+    },
+    {
+      "id": "bkl-trab003-19-01",
+      "code": "TRAB-19",
+      "right": 1,
+      "source": "STF, ARE 1121633, Tema 1046",
+      "url": "https://portal.stf.jus.br/jurisprudenciaRepercussao/verAndamentoProcesso.asp?classeProcesso=RE&incidente=5415427&numeroProcesso=1121633&numeroTema=1046",
+      "status": "aprovado_recorte_autoral",
+      "limit": "A questão não classifica um direito concreto como indisponível nem resolve conflitos específicos, modulação ou aplicação temporal. Complemento: Tema 935: contribuição assistencial por ACT/CCT pode alcançar não filiados com oposição assegurada. ED de 2025 vedaram retroatividade no período de entendimento contrário e interferência de terceiros na oposição, exigindo valor razoável. Fonte: https://portal.stf.jus.br/jurisprudenciaRepercussao/verAndamentoProcesso.asp?incidente=5112803&numeroTema=935"
+    }
+  ],
+  "cards": [
+    {
+      "id": "trab003-flc-001",
+      "code": "TRAB-20",
+      "source": "CLT, art. 769; CPC, art. 15",
+      "url": "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
+      "version": 1,
+      "status": "aprovado_recorte_autoral"
+    },
+    {
+      "id": "trab003-flc-002",
+      "code": "TRAB-21",
+      "source": "CF, art. 114, VII",
+      "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
+      "version": 2,
+      "status": "aprovado_recorte_autoral"
+    },
+    {
+      "id": "trab003-flc-003",
+      "code": "TRAB-22",
+      "source": "CLT, art. 852-A, caput e parágrafo único",
+      "url": "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
+      "version": 1,
+      "status": "aprovado_recorte_autoral"
+    },
+    {
+      "id": "trab003-flc-004",
+      "code": "TRAB-23",
+      "source": "Decreto-Lei 779/1969, art. 1º, III e IV",
+      "url": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del0779.htm",
+      "version": 1,
+      "status": "aprovado_recorte_autoral"
+    },
+    {
+      "id": "trab003-flc-005",
+      "code": "TRAB-24",
+      "source": "CLT, art. 879, § 1º",
+      "url": "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
+      "version": 1,
+      "status": "aprovado_recorte_autoral"
+    },
+    {
+      "id": "trab003-flc-006",
+      "code": "TRAB-25",
+      "source": "CLT, art. 879, §§ 3º e 5º",
+      "url": "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
+      "version": 2,
+      "status": "aprovado_recorte_autoral"
+    },
+    {
+      "id": "trab003-flc-007",
+      "code": "TRAB-26",
+      "source": "CLT, art. 836, parágrafo único",
+      "url": "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
+      "version": 1,
+      "status": "aprovado_recorte_autoral"
+    },
+    {
+      "id": "trab003-flc-b001",
+      "code": "TRAB-01",
+      "source": "CLT, art. 620 (Lei 13.467/2017)",
+      "url": "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
+      "version": 1,
+      "status": "aprovado_recorte_autoral"
+    },
+    {
+      "id": "trab003-flc-b002",
+      "code": "TRAB-02",
+      "source": "CLT, arts. 625-D/E; STF, ADIs 2139, 2160 e 2237 (Pleno, 01/08/2018)",
+      "url": "https://www.stf.jus.br/arquivo/informativo/documento/informativo909.htm",
+      "version": 2,
+      "status": "aprovado_recorte_autoral"
+    },
+    {
+      "id": "trab003-flc-b003",
+      "code": "TRAB-03",
+      "source": "CLT, art. 3º",
+      "url": "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
+      "version": 1,
+      "status": "aprovado_recorte_autoral"
+    },
+    {
+      "id": "trab003-flc-b004",
+      "code": "TRAB-04",
+      "source": "CLT, art. 2º, § 3º",
+      "url": "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
+      "version": 1,
+      "status": "aprovado_recorte_autoral"
+    },
+    {
+      "id": "trab003-flc-b005",
+      "code": "TRAB-05",
+      "source": "CLT, arts. 443 e 452-A, caput",
+      "url": "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
+      "version": 1,
+      "status": "aprovado_recorte_autoral"
+    },
+    {
+      "id": "trab003-flc-b006",
+      "code": "TRAB-06",
+      "source": "CLT, art. 457, § 2º",
+      "url": "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
+      "version": 1,
+      "status": "aprovado_recorte_autoral"
+    },
+    {
+      "id": "trab003-flc-b007",
+      "code": "TRAB-07",
+      "source": "CLT, art. 468, caput",
+      "url": "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
+      "version": 1,
+      "status": "aprovado_recorte_autoral"
+    },
+    {
+      "id": "trab003-flc-b008",
+      "code": "TRAB-08",
+      "source": "Lei 14.020/2020, art. 29",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2020/lei/l14020.htm",
+      "version": 1,
+      "status": "aprovado_recorte_autoral"
+    },
+    {
+      "id": "trab003-flc-b009",
+      "code": "TRAB-09",
+      "source": "CLT, art. 501, caput e § 1º",
+      "url": "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
+      "version": 1,
+      "status": "aprovado_recorte_autoral"
+    },
+    {
+      "id": "trab003-flc-b010",
+      "code": "TRAB-10",
+      "source": "CLT, art. 484-A, § 2º",
+      "url": "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
+      "version": 1,
+      "status": "aprovado_recorte_autoral"
+    },
+    {
+      "id": "trab003-flc-b011",
+      "code": "TRAB-11",
+      "source": "Lei 8.036/1990, art. 15, caput (texto atualizado Câmara)",
+      "url": "https://www2.camara.leg.br/legin/fed/lei/1990/lei-8036-11-maio-1990-365155-normaatualizada-pl.html",
+      "version": 2,
+      "status": "aprovado_recorte_autoral"
+    },
+    {
+      "id": "trab003-flc-b012",
+      "code": "TRAB-12",
+      "source": "CF, art. 8º, VIII",
+      "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
+      "version": 1,
+      "status": "aprovado_recorte_autoral"
+    },
+    {
+      "id": "trab003-flc-b013",
+      "code": "TRAB-13",
+      "source": "EC 141/2026, arts. 6º e 10",
+      "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc141.htm",
+      "version": 2,
+      "status": "aprovado_recorte_autoral"
+    },
+    {
+      "id": "trab003-flc-b014",
+      "code": "TRAB-13",
+      "source": "ADI 8041 MC, dispositivo VII, pp. 31–32; EC 141/2026, art. 9º",
+      "url": "https://portal.stf.jus.br/processos/downloadPeca.asp?ext=.pdf&id=15392248509",
+      "version": 2,
+      "status": "aprovado_recorte_autoral"
+    },
+    {
+      "id": "trab003-flc-b015",
+      "code": "TRAB-14",
+      "source": "CLT, arts. 134 e 137, caput",
+      "url": "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
+      "version": 2,
+      "status": "aprovado_recorte_autoral"
+    },
+    {
+      "id": "trab003-flc-b016",
+      "code": "TRAB-15",
+      "source": "EC 141/2026, arts. 1º e 10, I",
+      "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc141.htm",
+      "version": 2,
+      "status": "aprovado_recorte_autoral"
+    },
+    {
+      "id": "trab003-flc-b017",
+      "code": "TRAB-16",
+      "source": "CLT, art. 193, § 1º",
+      "url": "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
+      "version": 1,
+      "status": "aprovado_recorte_autoral"
+    },
+    {
+      "id": "trab003-flc-b018",
+      "code": "TRAB-17",
+      "source": "CLT, art. 373-A, IV",
+      "url": "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
+      "version": 1,
+      "status": "aprovado_recorte_autoral"
+    },
+    {
+      "id": "trab003-flc-b019",
+      "code": "TRAB-18",
+      "source": "CF, art. 7º, XXXIII",
+      "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
+      "version": 2,
+      "status": "aprovado_recorte_autoral"
+    },
+    {
+      "id": "trab003-flc-b020",
+      "code": "TRAB-19",
+      "source": "STF, ARE 1121633, Tema 1046",
+      "url": "https://portal.stf.jus.br/jurisprudenciaRepercussao/verAndamentoProcesso.asp?classeProcesso=RE&incidente=5415427&numeroProcesso=1121633&numeroTema=1046",
+      "version": 2,
+      "status": "aprovado_recorte_autoral"
+    }
+  ],
+  "supplements": {
+    "TRAB-11": [
+      "O art. 15, na redação da Lei 14.438/2022, prevê recolhimento até o dia 20, observadas as regras de produção de efeitos.",
+      "https://www.planalto.gov.br/ccivil_03/leis/l8036consol.htm"
+    ],
+    "TRAB-14": [
+      "Na ADPF 501, o STF invalidou a Súmula 450 do TST: atraso exclusivo de pagamento, com gozo tempestivo, não autoriza a dobra do art. 137.",
+      "https://noticias.stf.jus.br/postsnoticias/supremo-invalida-sumula-do-tst-que-preve-pagamento-em-dobro-por-atraso-na-remuneracao-de-ferias/"
+    ],
+    "TRAB-18": [
+      "O art. 149 do CP distingue trabalho forçado, jornada exaustiva, condições degradantes e restrição de locomoção por dívida, modalidades alternativas.",
+      "https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm"
+    ],
+    "TRAB-19": [
+      "Tema 935: contribuição assistencial por ACT/CCT pode alcançar não filiados com oposição assegurada. ED de 2025 vedaram retroatividade no período de entendimento contrário e interferência de terceiros na oposição, exigindo valor razoável.",
+      "https://portal.stf.jus.br/jurisprudenciaRepercussao/verAndamentoProcesso.asp?incidente=5112803&numeroTema=935"
+    ],
+    "TRAB-21": [
+      "Tema 544: abusividade de greve de celetistas da Administração direta, autárquica e fundacional pública compete à Justiça comum, situação distinta da multa trabalhista.",
+      "https://portal.stf.jus.br/jurisprudenciaRepercussao/verAndamentoProcesso.asp?incidente=4659071&numeroTema=544"
+    ],
+    "TRAB-25": [
+      "O §2º prevê prazo comum obrigatório de oito dias às partes para impugnação fundamentada; o §3º prevê dez dias à União quanto à contribuição, ressalvada dispensa do §5º.",
+      "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm"
+    ]
+  },
+  "remaining": "Matriz residual GATE FINAL 02: cobertura integral e revisão dos 22 históricos ainda não certificadas; complementos não esgotam os subitens."
+}

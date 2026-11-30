@@ -1,4 +1,4 @@
-name: BACKLOG-TRAB-003 · laboratório isolado (não publica)
+name: BACKLOG-TRAB-003 · produto integrado (não publica)
 on:
   pull_request:
     branches: [main]
@@ -27,7 +27,7 @@ jobs:
         run: npm install --no-save playwright axe-core
       - name: Chromium
         run: npx playwright install --with-deps chromium
-      - name: Projeção temporária e jornadas sintéticas — cinco larguras e axe estrito
+      - name: Produto integrado e jornadas sintéticas — cinco larguras e axe estrito
         env:
           EXPECTED_HEAD: ${{ github.event.pull_request.head.sha }}
         run: node tests/backlog-trab-003-lab.cjs --browser

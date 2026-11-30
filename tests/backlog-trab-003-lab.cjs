@@ -1,4 +1,4 @@
-/* BACKLOG-TRAB-003: laboratório descartável. Não promove candidatos, não altera o checkout. */
+/* BACKLOG-TRAB-003: validação do produto persistido; cópia revertida como controle histórico. */
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),os=require('node:os'),crypto=require('node:crypto'),assert=require('node:assert/strict'),{execFileSync}=require('node:child_process');
 const ROOT=path.resolve(__dirname,'..'), OUT=path.join(__dirname,'artifacts-backlog-trab-003-lab');
@@ -13,52 +13,32 @@ verifyCheckout();
 const sourcePaths=['docs/candidatos/BACKLOG-TRAB-003-A.json','docs/candidatos/BACKLOG-TRAB-003-BC.json'];
 const expectedBlobs=['a626b4140a58b16c2f163d71bbada7a0d5aa2124','4fd1f365c39a8710b14ae941dff671e09781250d'];
 for(const [i,f] of sourcePaths.entries())assert.equal(blob(fs.readFileSync(path.join(ROOT,f))),expectedBlobs[i],'candidate blob changed; re-review required');
-const lots=sourcePaths.map(f=>JSON.parse(read(f))), questions=lots.flatMap(x=>x.questions),cards=lots.flatMap(x=>x.cards);
+const lots=sourcePaths.map(f=>JSON.parse(read(f))), candidateQuestions=lots.flatMap(x=>x.questions),candidateCards=lots.flatMap(x=>x.cards),vm=require('node:vm'),z={AGU_AUTHORED_BACKLOG:[]};z.window=z;vm.runInNewContext(read('dados/questoes-autorais-backlog-trab003.js'),z);vm.runInNewContext(read('dados/flashcards-trab003.js'),z);const questions=JSON.parse(JSON.stringify(z.AGU_AUTHORED_BACKLOG)),cards=JSON.parse(JSON.stringify(z.AGU_TRAB003_CARDS));const approval=JSON.parse(read('docs/BACKLOG-TRAB-003-aprovacao-recortes.json'));assert.deepEqual(questions.map(q=>[q.id,q.right,q.stem]),candidateQuestions.map(q=>[q.id,q.right,q.stem]));assert.deepEqual(cards.map(c=>c.id),candidateCards.map(c=>c.id));assert.deepEqual(questions.map(q=>[q.id,q.right,q.evidence.ref,q.evidence.url]),approval.questions.map(q=>[q.id,q.right,q.source,q.url]));assert.deepEqual(cards.map(c=>[c.id,c.version,c.link]),approval.cards.map(c=>[c.id,c.version,c.url]));
 const codes=Array.from({length:26},(_,i)=>'TRAB-'+String(i+1).padStart(2,'0'));
 assert.equal(questions.length,30);assert.equal(cards.length,27);assert.equal(new Set([...questions,...cards].map(x=>x.id)).size,57);
 for(const q of questions){assert.equal(q.curricularIds.length,1);assert.ok(codes.includes(q.curricularIds[0]));assert.equal(q.reviewCode,q.curricularIds[0]);assert.deepEqual(q.opts,['Certo','Errado']);assert.ok([0,1].includes(q.right));assert.ok(q.why.startsWith(q.right?'ERRADO.':'CERTO.'));assert.ok(q.evidence?.limit&&q.evidence?.basis&&/^https:\/\//.test(q.source?.url));}
 for(const c of cards){assert.equal(c.notOfficial,true);assert.equal(c.kind,'flashcard');assert.ok(codes.includes(c.code));assert.ok(c.front&&c.back&&c.source&&/^https:\/\//.test(c.link));}
 for(const code of codes){assert.ok(questions.some(x=>x.curricularIds[0]===code));assert.ok(cards.some(x=>x.code===code));}
-const baselineIndex=read('index.html'),baselineReview=read('revisao-inteligente.js'),reverse=require('./backlog-trab-002-legado.cjs');
-reverse(baselineIndex,'index.html');reverse(baselineReview,'revisao-inteligente.js');
+const undo=require('./backlog-trab-003-legado.cjs'),reverse=require('./backlog-trab-002-legado.cjs');const baselineIndex=undo(read('index.html'),'index.html'),baselineReview=undo(read('revisao-inteligente.js'),'revisao-inteligente.js');reverse(baselineIndex,'index.html');reverse(baselineReview,'revisao-inteligente.js');assert.throws(()=>undo(read('index.html')+'\n','index.html'));assert.throws(()=>undo(read('revisao-inteligente.js')+'\n','revisao-inteligente.js'));
 const replace=(s,a,b)=>{assert.equal(s.split(a).length,2,'unique anchor: '+a.slice(0,100));return s.replace(a,()=>b)};
-const report={head,base,trackedFiles:tracked.length,checkoutBytesVerified:true,candidateBlobs:expectedBlobs,questions:30,cards:27,ids:26,baselineReversal:true,legalApproval:false,published:false,results:[]};
+const report={head,base,trackedFiles:tracked.length,checkoutBytesVerified:true,candidateBlobs:expectedBlobs,questions:30,cards:27,ids:26,baselineReversal:true,legalRecorteReviewed:true,legalIntegralCertification:false,published:false,results:[]};
 function save(name){fs.mkdirSync(OUT,{recursive:true});fs.writeFileSync(path.join(OUT,name),JSON.stringify(report,null,2)+'\n')}
-save('node.json');console.log('TRAB003_LAB_NODE_OK',JSON.stringify(report));
+save('node.json');console.log('TRAB003_INTEGRATED_NODE_OK',JSON.stringify(report));
 if(process.argv.includes('--node'))process.exit(0);
 assert.ok(process.argv.includes('--browser'));
 const {chromium}=require('playwright'),u=require('./aud-ux-browser-utils.cjs');
 const scratch=fs.mkdtempSync(path.join(os.tmpdir(),'agu-trab003-lab-'));
 let browser,oldServer,newServer;
-// Proposed legacy navigation groups, not curricular identities and not an approved product change.
-const group=code=>{let n=Number(code.slice(-2));return n===3||n===5?'Relação de emprego':n===4?'Empregador e grupo econômico':n<=2?'Fontes e princípios':n===19?'Direito coletivo':n>=20?'Processo do trabalho':'Direitos individuais';};
-const additions=['Empregador e grupo econômico','Fontes e princípios','Direito coletivo','Processo do trabalho','Direitos individuais'];
-const projection=questions.map(q=>({...q,topic:'TRAB/'+group(q.curricularIds[0])}));
-const js='window.AGU_AUTHORED_BACKLOG.push(...'+JSON.stringify(projection)+');\n';
-const cardJS='window.AGU_TRAB003_LAB_CARDS='+JSON.stringify(cards)+';\n';
-function materialize(){
- for(const x of tracked){const f=path.join(scratch,x.file);fs.mkdirSync(path.dirname(f),{recursive:true});if(x.mode==='120000')fs.symlinkSync(fs.readlinkSync(path.join(ROOT,x.file)),f);else fs.copyFileSync(path.join(ROOT,x.file),f)}
- const f='dados/trab003-lab-projection.js',cf='dados/trab003-lab-cards.js';fs.writeFileSync(path.join(scratch,f),js);fs.writeFileSync(path.join(scratch,cf),cardJS);
- let html=replace(baselineIndex,'<script src="dados/questoes-autorais-backlog-trab002.js"></script>','<script src="dados/questoes-autorais-backlog-trab002.js"></script>\n<script src="'+f+'"></script>');
- html=replace(html,'<script src="dados/flashcards-trab002.js"></script>','<script src="dados/flashcards-trab002.js"></script>\n<script src="'+cf+'"></script>');
- const old="['TRAB','Direito do Trabalho',['Relação de emprego','Responsabilidade estatal']]";
- const next="['TRAB','Direito do Trabalho',['Relação de emprego','Responsabilidade estatal',"+additions.map(x=>JSON.stringify(x)).join(',')+']]';
- html=replace(html,old,next);
- let review=replace(baselineReview,'...TRAB002_CARDS,...OFFICIAL,...S18_ITEMS];','...TRAB002_CARDS,...(global.AGU_TRAB003_LAB_CARDS||[]),...OFFICIAL,...S18_ITEMS];');
- const history=" ['TRAB-04','trab002-flc-001 trab002-flc-002',null]";
- const rows=codes.map(c=>' '+JSON.stringify([c,cards.filter(x=>x.code===c).map(x=>x.id).join(' '),null])).join(',\n');
- review=replace(review,history,history+',\n'+rows);
- review=replace(review,'+TRAB002_CARDS.length,lotAud03:','+TRAB002_CARDS.length+(global.AGU_TRAB003_LAB_CARDS||[]).length,lotAud03:');
- fs.writeFileSync(path.join(scratch,'index.html'),html);fs.writeFileSync(path.join(scratch,'revisao-inteligente.js'),review);
- assert.equal(read('index.html'),baselineIndex);assert.equal(read('revisao-inteligente.js'),baselineReview);
-}
+// Controle histórico: checkout dos mesmos bytes com restituição exata do novo delta.
+const projection=questions;
+function materialize(){for(const x of tracked){const f=path.join(scratch,x.file);fs.mkdirSync(path.dirname(f),{recursive:true});if(x.mode==='120000')fs.symlinkSync(fs.readlinkSync(path.join(ROOT,x.file)),f);else fs.copyFileSync(path.join(ROOT,x.file),f)}fs.writeFileSync(path.join(scratch,'index.html'),baselineIndex);fs.writeFileSync(path.join(scratch,'revisao-inteligente.js'),baselineReview);}
 const snapshot=p=>p.evaluate(()=>({q:AGUAuthoredQuestions.count(),cards:AGUReview.deckList().flatMap(d=>d.cards),topics:AGUCurriculum.collect().topics,deckCount:AGUReview.deckList().length}));
 const index=xs=>Object.fromEntries(xs.map(x=>[x.id,x]));
 const CORE='agu_quiz_mvp1_2026',SRS='agu_quiz_revisao_inteligente_v1',READER='agu_leitor_juridico_s13_v1';
 const record=(p,key)=>p.evaluate(k=>JSON.parse(localStorage.getItem(k)),key);
 async function answer(p,choice,width){const b=p.getByRole('button',{name:choice?'Errado':'Certo',exact:true});if(width<500)await b.tap();else await b.press('Space');await p.getByRole('button',{name:'Conferir resposta',exact:true}).press('Enter')}
 (async()=>{
- materialize();oldServer=await u.server(ROOT);newServer=await u.server(scratch);browser=await chromium.launch({headless:true,args:['--no-sandbox']});
+ materialize();oldServer=await u.server(scratch);newServer=await u.server(ROOT);browser=await chromium.launch({headless:true,args:['--no-sandbox']});
  const original=await browser.newContext();const op=await original.newPage();await op.goto(oldServer.base);const baseline=await snapshot(op);assert.equal(baseline.q,60);assert.equal(baseline.cards.length,66);assert.equal(baseline.deckCount,17);await original.close();
  for(const width of [320,360,390,430,1280]){
   const ctx=await browser.newContext({viewport:{width,height:900},hasTouch:width<500,reducedMotion:'reduce',acceptDownloads:true,timezoneId:'America/Sao_Paulo'}),p=await ctx.newPage(),errors=[];
@@ -87,8 +67,8 @@ async function answer(p,choice,width){const b=p.getByRole('button',{name:choice?
   assert.ok(cards.some(c=>c.id===srs.attempts[0].itemId&&c.code==='TRAB-13'));
   await p.reload();assert.deepEqual(await record(p,SRS),srs);const core=await record(p,CORE);
   await p.goto(newServer.base+'?abrir=backup');const dl=p.waitForEvent('download');await p.getByRole('button',{name:'Exportar cópia completa',exact:true}).click();const bytes=fs.readFileSync(await(await dl).path());const other=await browser.newContext({viewport:{width,height:900},timezoneId:'America/Sao_Paulo'}),rest=await other.newPage();rest.on('dialog',d=>d.accept());await rest.goto(newServer.base+'?abrir=backup');await rest.locator('#agu-s20-backup-file').setInputFiles({name:'trab003-sintetico.json',mimeType:'application/json',buffer:bytes});await rest.waitForFunction(k=>!!localStorage.getItem(k),CORE);assert.deepEqual((await record(rest,CORE)).answers,core.answers);assert.deepEqual((await record(rest,SRS)).cards,srs.cards);assert.deepEqual((await record(rest,SRS)).attempts,srs.attempts);assert.deepEqual(await record(rest,READER),notebook);scans.backup=await u.scan(rest);await other.close();
-  assert.deepEqual(errors,[]);report.results.push({width,questionsAnswered:chosen.length,all26ExactIds:true,all57VisibleInProjection:true,legacyCardsAndHistoricalPreserved:true,reviewReload:true,notebookAndBackup:true,scans});await ctx.close();
+  assert.deepEqual(errors,[]);report.results.push({width,questionsAnswered:chosen.length,all26ExactIds:true,all57VisibleInIntegratedProduct:true,legacyCardsAndHistoricalPreserved:true,reviewReload:true,notebookAndBackup:true,scans});await ctx.close();
  }
- verifyCheckout();report.browser=browser.version();report.projectionOnly=true;report.status='technical_lab_passed_not_publication';save('browser.json');
- console.log('TRAB003_LAB_BROWSER_OK',JSON.stringify({head,widths:report.results.map(x=>x.width),status:report.status}));
+ verifyCheckout();report.browser=browser.version();report.projectionOnly=false;report.status='integrated_branch_passed_not_publication';save('browser.json');
+ console.log('TRAB003_INTEGRATED_BROWSER_OK',JSON.stringify({head,widths:report.results.map(x=>x.width),status:report.status}));
 })().catch(e=>{report.status='failed';report.error=String(e.stack||e);save('browser.json');console.error(e);process.exitCode=1}).finally(async()=>{await browser?.close();oldServer?.close();newServer?.close();fs.rmSync(scratch,{recursive:true,force:true})});

@@ -1,0 +1,42 @@
+{
+  "index.html": {
+    "before": "16d7fc159ce7a21cf6672a5884a951a6f6e21e4d",
+    "after": "e6bbfcd4fb75e143e4e7d6de9626933f42535b7c",
+    "changes": [
+      {
+        "before": "<script src=\"dados/questoes-autorais-backlog-trab002.js\"></script>",
+        "after": "<script src=\"dados/questoes-autorais-backlog-trab002.js\"></script>\n<script src=\"dados/questoes-autorais-backlog-trab003.js\"></script>"
+      },
+      {
+        "before": "<script src=\"dados/flashcards-trab002.js\"></script>",
+        "after": "<script src=\"dados/flashcards-trab002.js\"></script>\n<script src=\"dados/flashcards-trab003.js\"></script>"
+      },
+      {
+        "before": "['TRAB','Direito do Trabalho',['Relação de emprego','Responsabilidade estatal']]",
+        "after": "['TRAB','Direito do Trabalho',['Relação de emprego','Responsabilidade estatal','Empregador e grupo econômico','Fontes e princípios','Direito coletivo','Processo do trabalho','Direitos individuais']]"
+      }
+    ]
+  },
+  "revisao-inteligente.js": {
+    "before": "c6320b53427e95df14cd3ccc455f20504f921846",
+    "after": "fa2ba2989fdb00dbd81abf9bd7a2849457fbe396",
+    "changes": [
+      {
+        "before": "// Conserva ID e state de revisão: apenas corrige classificação curricular de cartões legados.",
+        "after": "const TRAB003_CARD_CODES=Object.freeze({\"trab003-flc-001\":\"TRAB-20\",\"trab003-flc-002\":\"TRAB-21\",\"trab003-flc-003\":\"TRAB-22\",\"trab003-flc-004\":\"TRAB-23\",\"trab003-flc-005\":\"TRAB-24\",\"trab003-flc-006\":\"TRAB-25\",\"trab003-flc-007\":\"TRAB-26\",\"trab003-flc-b001\":\"TRAB-01\",\"trab003-flc-b002\":\"TRAB-02\",\"trab003-flc-b003\":\"TRAB-03\",\"trab003-flc-b004\":\"TRAB-04\",\"trab003-flc-b005\":\"TRAB-05\",\"trab003-flc-b006\":\"TRAB-06\",\"trab003-flc-b007\":\"TRAB-07\",\"trab003-flc-b008\":\"TRAB-08\",\"trab003-flc-b009\":\"TRAB-09\",\"trab003-flc-b010\":\"TRAB-10\",\"trab003-flc-b011\":\"TRAB-11\",\"trab003-flc-b012\":\"TRAB-12\",\"trab003-flc-b013\":\"TRAB-13\",\"trab003-flc-b014\":\"TRAB-13\",\"trab003-flc-b015\":\"TRAB-14\",\"trab003-flc-b016\":\"TRAB-15\",\"trab003-flc-b017\":\"TRAB-16\",\"trab003-flc-b018\":\"TRAB-17\",\"trab003-flc-b019\":\"TRAB-18\",\"trab003-flc-b020\":\"TRAB-19\"});\nconst TRAB003_CARDS=Array.isArray(global.AGU_TRAB003_CARDS)?global.AGU_TRAB003_CARDS.filter(x=>x&&x.kind==='flashcard'&&Object.hasOwn(TRAB003_CARD_CODES,x.id)&&TRAB003_CARD_CODES[x.id]===x.code&&x.notOfficial===true&&['norma_oficial','jurisprudencia_oficial'].includes(x.sourceKind)&&x.validation==='dispositivo_publico_conferido_pontualmente_sem_certificacao_integral'&&x.reviewedAt==='2026-11-30'&&typeof x.front==='string'&&typeof x.back==='string'&&typeof x.source==='string'&&/^https:\\/\\//.test(x.link)):[];\n// Conserva ID e state de revisão: apenas corrige classificação curricular de cartões legados."
+      },
+      {
+        "before": "...TRAB002_CARDS,...OFFICIAL,...S18_ITEMS];",
+        "after": "...TRAB002_CARDS,...TRAB003_CARDS,...OFFICIAL,...S18_ITEMS];"
+      },
+      {
+        "before": " ['TRAB-04','trab002-flc-001 trab002-flc-002',null]",
+        "after": " ['TRAB-04','trab002-flc-001 trab002-flc-002',null],\n [\"TRAB-01\",\"trab003-flc-b001\",null],\n [\"TRAB-02\",\"trab003-flc-b002\",null],\n [\"TRAB-03\",\"trab003-flc-b003\",null],\n [\"TRAB-04\",\"trab003-flc-b004\",null],\n [\"TRAB-05\",\"trab003-flc-b005\",null],\n [\"TRAB-06\",\"trab003-flc-b006\",null],\n [\"TRAB-07\",\"trab003-flc-b007\",null],\n [\"TRAB-08\",\"trab003-flc-b008\",null],\n [\"TRAB-09\",\"trab003-flc-b009\",null],\n [\"TRAB-10\",\"trab003-flc-b010\",null],\n [\"TRAB-11\",\"trab003-flc-b011\",null],\n [\"TRAB-12\",\"trab003-flc-b012\",null],\n [\"TRAB-13\",\"trab003-flc-b013 trab003-flc-b014\",null],\n [\"TRAB-14\",\"trab003-flc-b015\",null],\n [\"TRAB-15\",\"trab003-flc-b016\",null],\n [\"TRAB-16\",\"trab003-flc-b017\",null],\n [\"TRAB-17\",\"trab003-flc-b018\",null],\n [\"TRAB-18\",\"trab003-flc-b019\",null],\n [\"TRAB-19\",\"trab003-flc-b020\",null],\n [\"TRAB-20\",\"trab003-flc-001\",null],\n [\"TRAB-21\",\"trab003-flc-002\",null],\n [\"TRAB-22\",\"trab003-flc-003\",null],\n [\"TRAB-23\",\"trab003-flc-004\",null],\n [\"TRAB-24\",\"trab003-flc-005\",null],\n [\"TRAB-25\",\"trab003-flc-006\",null],\n [\"TRAB-26\",\"trab003-flc-007\",null]"
+      },
+      {
+        "before": "+TRAB002_CARDS.length,lotAud03:",
+        "after": "+TRAB002_CARDS.length+TRAB003_CARDS.length,lotAud03:"
+      }
+    ]
+  }
+}
