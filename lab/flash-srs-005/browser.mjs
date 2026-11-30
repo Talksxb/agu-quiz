@@ -59,9 +59,24 @@ try{
   const violations=await bounded(p,width+'-axe',()=>p.evaluate(async()=> (await axe.run(document.querySelector('.srs005-feedback'),{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}})).violations.map(v=>v.id)));
   assert.deepEqual(violations,[]);
   milestone(width,'zoom');await p.evaluate(()=>{document.documentElement.style.zoom='2'});
-  const reflow=await p.evaluate(()=>[...document.querySelectorAll('.srs005-panel')].every(e=>e.scrollWidth<=e.clientWidth+2));
-  assert.equal(reflow,true);
+  const reflow=await p.evaluate(()=>{
+   const viewport=document.documentElement.clientWidth*Number(getComputedStyle(document.documentElement).zoom||1);
+   const visibleWidth=Math.min(innerWidth,viewport);
+   window.scrollTo(0,window.scrollY);
+   const panels=[...document.querySelectorAll('.srs005-panel')];
+   const geometry=panels.map(e=>{
+    const r=e.getBoundingClientRect();
+    const content=[...e.querySelectorAll('h2,p,dt,dd,li')].flatMap(n=>{const range=document.createRange();range.selectNodeContents(n);return [...range.getClientRects()].map(x=>({left:x.left,right:x.right}));});
+    return {left:r.left,right:r.right,scrollWidth:e.scrollWidth,clientWidth:e.clientWidth,textFits:content.every(x=>x.left>=-2&&x.right<=visibleWidth+2)};
+   });
+   return {visibleWidth,geometry,ok:panels.length>=2&&geometry.every(g=>g.left>=-2&&g.right<=visibleWidth+2&&g.scrollWidth<=g.clientWidth+2&&g.textFits)};
+  });
+  console.log('FLASH_SRS_005_REFLOW',width,JSON.stringify(reflow));
+  assert.equal(reflow.ok,true,'Panel/text exceeds actual viewport: '+JSON.stringify(reflow));
+  await p.locator('.srs005-panel').first().evaluate(e=>e.scrollIntoView({block:'start',inline:'nearest'}));
   await p.screenshot({path:path.join(OUT,'005-zoom-'+width+'.png'),animations:'disabled'});
+  await p.locator('.srs005-feedback').evaluate(e=>e.scrollIntoView({block:'start',inline:'nearest'}));
+  await p.screenshot({path:path.join(OUT,'005-feedback-zoom-'+width+'.png'),animations:'disabled'});
   await p.evaluate(()=>{document.documentElement.style.zoom='1'});
   milestone(width,'rate');await p.locator('#agu-deck-rating-errei').focus();await p.locator('#agu-deck-rating-errei').press('Enter');
   await p.waitForFunction(id=>AGUReview.reviewInfo(id).seen===1,first);
@@ -79,7 +94,7 @@ try{
   const overdue=await p.evaluate(()=>AGUReview.pilotRefresh());
   assert.equal(overdue.slots,0);assert.equal(overdue.entries[0].id,first);
   assert.deepEqual(errors,[]);
-  results.push({width,defaultDisabled:true,unrevealedNoRating:true,fourPreviews:true,previewReadOnly:true,actualMatchesPreview:true,keyboardFocus:true,touchEmulated:width<500,zoom200CssReflow:true,axeFeedbackViolations:violations,sessionResume:true,loadAccounting:true,duePriority:true});
+  results.push({width,defaultDisabled:true,unrevealedNoRating:true,fourPreviews:true,previewReadOnly:true,actualMatchesPreview:true,keyboardFocus:true,touchEmulated:width<500,zoom200CssReflow:true,zoomViewportGeometry:reflow,axeFeedbackViolations:violations,sessionResume:true,loadAccounting:true,duePriority:true});
   console.log('FLASH_SRS_005_UX_OK',width);
   await ctx.close();
  }
