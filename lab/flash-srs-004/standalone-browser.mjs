@@ -4,7 +4,7 @@ import {createServer} from 'node:http';
 import {readFileSync,writeFileSync,statSync} from 'node:fs';
 import path from 'node:path';
 const ROOT=process.cwd(),OUT=process.env.SRS_OUT,{chromium}=createRequire(import.meta.url)(process.env.SRS_PLAYWRIGHT);
-const map={'/':'pilot-index.html','/revisao-inteligente.js':'native-review.js','/backup-local-s20.js':'native-s20.js','/__pilot.js':'pilot.js','/__srs_boot.js':'srs-bootstrap.js','/__srs_mount.js':'srs-mount.js'};
+const map={'/':'pilot-index.html','/revisao-inteligente.js':'native-review.js','/backup-local-s20.js':'native-s20.js','/__pilot.js':'pilot.js','/__srs_boot.js':'srs-bootstrap.js','/__srs_mount.js':'srs-mount.js','/estudo-integrado.js':'native-study.js','/__srs_migration.js':'profile-migration.mjs'};
 const server=createServer((req,res)=>{
  const u=new URL(req.url,'http://localhost');
  if(u.pathname==='/__old'){res.writeHead(200,{'content-type':'text/html'});res.end('<!doctype html><title>Legacy tab</title>');return;}
@@ -35,7 +35,16 @@ try{
    AGUReview.reveal();return {id:item.id,topic:s.topic,session:s.id};
   },queue.entries.map(x=>x.id));
   const noteBefore=await record(p,READER);
+  // Force the complementary Study write to fail after the review commit.
+  assert.equal(await p.evaluate(()=>{const s=window.__srsStorage,write=s.setItem;s.setItem=function(k,v){if(k==='agu_estudo_integrado_s16_v1')throw new DOMException('quota injected','QuotaExceededError');return write.call(this,k,v)};window.__restoreWrite=()=>{s.setItem=write};return true}),true);
   assert.equal(await p.evaluate(()=>AGUReview.rate('errei')),true);
+  const pending=await record(p,KEY),beforeRecovery=await record(p,STUDY);
+  assert.equal(pending.attempts.length,1);assert.equal(pending.attempts[0].integratedSessionId,setup.session);
+  assert.equal(beforeRecovery.sessions.find(s=>s.id===setup.session).attemptIds.length,0);
+  await p.evaluate(()=>__restoreWrite());
+  assert.deepEqual(await p.evaluate(()=>__srsRecover()),{added:1,unresolved:[]});
+  assert.deepEqual(await p.evaluate(()=>__srsRecover()),{added:0,unresolved:[]});
+  assert.deepEqual(await record(p,KEY),pending);
   const state=await record(p,KEY),attempt=state.attempts.at(-1),session=await record(p,STUDY);
   assert.equal(attempt.itemId,setup.id);assert.ok(session.sessions.find(s=>s.id===setup.session).attemptIds.includes(attempt.id));
   assert.equal(await p.evaluate(id=>AGUReview.reviewInfo(id).dueAt,setup.id),later);
@@ -57,11 +66,13 @@ try{
   const beforeOff=await record(p,KEY);assert.equal(beforeOff.attempts.length,2);
   await p.locator('#srs-pilot-toggle').click();await p.waitForFunction(()=>document.getElementById('srs-pilot-status').textContent.includes('agenda legada'));
   const off=await record(p,KEY);assert.deepEqual(off.attempts,beforeOff.attempts);assert.deepEqual(off.cards,beforeOff.cards);
-  const pack=await p.evaluate(()=>AGUBackup20.capture());assert.ok(pack.items[KEY]&&pack.items[STUDY]&&pack.items[READER]);
-  const other=await browser.newContext({timezoneId:'America/Sao_Paulo'}),t=await other.newPage();await boot(t);await t.evaluate(pack=>AGUBackup20.restore(pack),pack);
+  const pack=await p.evaluate(()=>__srsRollbackExport());assert.ok(pack.items[KEY]&&pack.items[STUDY]&&pack.items[READER]);
+  const other=await browser.newContext({timezoneId:'America/Sao_Paulo'}),t=await other.newPage();await boot(t);await t.evaluate(pack=>__srsMigrate(pack),pack);
+  assert.equal(await t.evaluate(pack=>__srsMigrate(pack).added,pack),0);
+  const conflict=structuredClone(pack);const cs=JSON.parse(conflict.items[KEY]);cs.created='different';conflict.items[KEY]=JSON.stringify(cs);assert.equal(await t.evaluate(pack=>{try{__srsMigrate(pack);return false}catch{return true}},conflict),true);
   assert.deepEqual((await t.evaluate(()=>AGUBackup20.capture())).items,pack.items);
-  assert.deepEqual(errors,[]);results.push({width,standaloneEntry:true,defaultDisabled:true,automaticClock:true,integratedAttempt:true,notebookDue:true,homeDue:true,plannerGeneration:true,allCategoryIsolation:true,secondTabDenied:true,rollback:true,s20:true});console.log('FLASH_SRS_004_STANDALONE_OK',width);
+  assert.deepEqual(errors,[]);results.push({width,standaloneEntry:true,defaultDisabled:true,automaticClock:true,integratedAttempt:true,notebookDue:true,homeDue:true,plannerGeneration:true,allCategoryIsolation:true,secondTabDenied:true,rollback:true,s20:true,complementaryQuotaRecovery:true,idempotentLink:true,migrationConflictRejected:true});console.log('FLASH_SRS_004_STANDALONE_OK',width);
   await other.close();await ctx.close();
  }
- writeFileSync(path.join(OUT,'standalone-results.json'),JSON.stringify({results,limitations:['dedicated loopback candidate only','no public deployment','cross-category failure recovery not atomic','historical profile migration not authorized','no physical Android test']},null,2));
+ writeFileSync(path.join(OUT,'standalone-results.json'),JSON.stringify({results,limitations:['dedicated loopback candidate only','no public deployment','durable attempt link recovery; cross-category writes not atomic','portable isolated copy only; no overwrite of original profile','no physical Android test']},null,2));
 }finally{await browser?.close();await new Promise(r=>server.close(r));}

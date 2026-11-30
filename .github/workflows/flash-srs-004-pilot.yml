@@ -61,6 +61,7 @@ jobs:
           node lab/flash-srs-004/native-browser.mjs
           cp lab/flash-srs-004/srs-bootstrap.js "$SRS_OUT/srs-bootstrap.js"
           cp lab/flash-srs-004/srs-mount.mjs "$SRS_OUT/srs-mount.js"
+          cp lab/flash-srs-004/profile-migration.mjs "$SRS_OUT/profile-migration.mjs"
           node lab/flash-srs-004/standalone-browser.mjs
       - uses: actions/upload-artifact@v4
         if: always()

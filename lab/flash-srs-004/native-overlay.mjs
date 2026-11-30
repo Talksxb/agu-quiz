@@ -38,13 +38,15 @@ async function pilotRate(grade,keyboard,session){
  try{
   const id=active.id,mode=currentMode,raw=storage.getItem(KEY);
   if(raw!==JSON.stringify(state))throw Error('stale native snapshot');
-  const result=await pilot.rate(raw,id,grade,new Date().toISOString(),{session:!!session});
+  const integrated=mode==='integrated'?global.AGUStudy?.active?.():null;
+  if(mode==='integrated'&&(!integrated||integrated.status!=='em_andamento'||integrated.topic!==active.code||!integrated.cardsSeen.includes(id)))throw Error('Sessão integrada incompatível');
+  const result=await pilot.rate(raw,id,grade,new Date().toISOString(),{session:!!session,integratedSessionId:integrated?.id??null});
   committed=true;await pilotRefresh();
   if(session){const s=savedSession();active=s.status==='concluida'?null:INDEX.get(s.order[s.index]);revealed=false;global.render?.();focusAfter(s.status==='concluida'?'#agu-deck-done':'#agu-deck-face',keyboard);}
-  else if(mode==='integrated'){global.AGUStudy?.onRated?.({itemId:id,attemptId:result.attempt.id,due:result.legacyDue,rating:grade,at:result.attempt.at});active=null;revealed=false;pick='';global.render?.();}
+  else if(mode==='integrated'){if(typeof global.AGUStudy?.recoverPilotLinks!=='function')throw Error('Recuperador integrado indisponível');global.AGUStudy.recoverPilotLinks();active=null;revealed=false;pick='';global.render?.();}
   else{choose(mode);global.render?.();focusAfter('button[onclick^="AGUReview.reveal("]',keyboard);}
   return true;
- }catch(e){global.alert?.((committed?'Avaliação salva; atualização complementar pendente: ':'Avaliação não gravada: ')+e.message);return committed;}finally{pilotBusy=false;}
+ }catch(e){if(committed){active=null;revealed=false;pick='';}global.alert?.((committed?'Avaliação salva; atualização complementar pendente: ':'Avaliação não gravada: ')+e.message);return committed;}finally{pilotBusy=false;}
 }
 let active=null,revealed=false,pick='',currentMode='auto';`);
 review=sub(review,"const s=stat(x.id);\n if(!(s.seen>0))","const s=stat(x.id);\n if(adapted(x))return isDue(x)?(effectiveDate(x)<today()?'vencidos':'hoje'):'futuros';\n if(!(s.seen>0))");
@@ -70,3 +72,34 @@ put('native-review.js',review);put('native-s20.js',backup);
 // Separate executable candidate entry. Native checkout is untouched.
 const html=read('index.html');
 put('pilot-index.html',sub(sub(html,'<head>','<head><script src="/__srs_boot.js"><\/script>'),'</body>','<script type="module" src="/__srs_mount.js"><\/script></body>'));
+
+// Additive native Study delta: a committed attempt is the durable outbox.
+// Do not infer links from dates or the currently selected session.
+let study=read('estudo-integrado.js');
+if(hash(study)!=='1dc5473c9be16149b2948c382850e10036df334d')throw Error('study base drift');
+study=sub(study,'root.AGUStudy={html,',String.raw`function recoverPilotLinks(){
+ if(!root.__srsStorage?.owner())throw Error('Perfil somente leitura');
+ const review=JSON.parse(localStorage.getItem('agu_quiz_revisao_inteligente_v1')||'null');
+ if(!review?.flashSrsPilotV1)return {added:0,unresolved:[]};
+ if(root.__srsValidate?.(review)!==true)throw Error('Histórico FSRS inválido');
+ const raw=localStorage.getItem(KEY),next=raw?JSON.parse(raw):blank();
+ if(next.schema!==VERSION||!Array.isArray(next.sessions))throw Error('Sessões incompatíveis');
+ const byId=new Map(next.sessions.map(s=>[s.id,s])),ledger=new Set(review.flashSrsPilotV1.ledger.map(r=>r.id)),unresolved=[];
+ let added=0;
+ for(const a of review.attempts){
+  if(!ledger.has(a.id)||!a.integratedSessionId)continue;
+  const s=byId.get(a.integratedSessionId);
+  if(!s||s.topic!==a.code||!s.cardsSeen?.includes(a.itemId)||!Array.isArray(s.attemptIds)){unresolved.push(a.id);continue;}
+  if(s.attemptIds.includes(a.id))continue;
+  if(s.attemptIds.length>=3000){unresolved.push(a.id);continue;}
+  s.attemptIds.push(a.id);if(s.status==='em_andamento'){s.stage='revisao';if(s.updatedAt<a.at)s.updatedAt=a.at;}added++;
+ }
+ if(added){
+  if(localStorage.getItem(KEY)!==raw)throw Error('Sessões alteradas');
+  localStorage.setItem(KEY,JSON.stringify(next)); // quota failure leaves previous bytes and in-memory state intact
+  state=next;
+ }
+ return {added,unresolved};
+}
+root.AGUStudy={recoverPilotLinks,html,`);
+put('native-study.js',study);

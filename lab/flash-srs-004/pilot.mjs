@@ -68,6 +68,7 @@ export function validatePilotBackup(s){
   for(const row of p.ledger){
    if(!exactKeys(row,['id','itemId','mode','at']))return false;
    const {a,i}=byId.get(row.id);
+   if(own(a,'integratedSessionId')&&(typeof a.integratedSessionId!=='string'||!/^ags-[a-zA-Z0-9-]{1,126}$/.test(a.integratedSessionId)))return false;
    if(i<=index||a.correct!==null||a.selected!==null||!Number.isInteger(a.stage)||a.stage<0||a.stage>3||a.origin!=='flashcard_autoral'||typeof a.code!=='string'||a.due!==dayPlus(civil(a.at,zone),[1,7,21,45][a.stage]))return false;
    index=i;
   }
@@ -150,7 +151,8 @@ export async function createPilot({storage,locks,catalog,synthetic,hostname,idFa
    return commit(expected,{...s,[EXT]:{...p,enabled}});
   });
  }
- async function rate(expected,id,grade,at,{session=false}={}){
+ async function rate(expected,id,grade,at,{session=false,integratedSessionId=null}={}){
+  if(integratedSessionId!==null&&(session||typeof integratedSessionId!=='string'||!/^ags-[a-zA-Z0-9-]{1,126}$/.test(integratedSessionId)))fail('invalid integrated session reference');
   if(!grades.includes(grade))fail('invalid grade');instant(at);
   return transact(expected,async s=>{
    const p=extension(s);if(!p.enabled)fail('pilot disabled');
@@ -162,7 +164,7 @@ export async function createPilot({storage,locks,catalog,synthetic,hostname,idFa
    const old=s.cards[id]??{stage:0,seen:0,errors:0};
    const step=legacy(old.stage??0,grade),attemptId=idFactory();
    if(!validId(attemptId)||!attemptId.startsWith('rv-')||s.attempts.some(a=>a.id===attemptId))fail('duplicate attempt');
-   const due=dayPlus(civil(at,zone),step.days),attempt={...(item.editorialVersion?{editorialCardVersion:item.editorialVersion}:{}),id:attemptId,itemId:id,kind:'flashcard',code:item.code,at,rating:grade,selected:null,correct:null,sourceStatus:item.validation??'synthetic',due,stage:step.stage,origin:'flashcard_autoral'};
+   const due=dayPlus(civil(at,zone),step.days),attempt={...(item.editorialVersion?{editorialCardVersion:item.editorialVersion}:{}),id:attemptId,itemId:id,kind:'flashcard',code:item.code,at,rating:grade,selected:null,correct:null,sourceStatus:item.validation??'synthetic',due,stage:step.stage,origin:'flashcard_autoral',...(integratedSessionId?{integratedSessionId}:{})};
    const st={stage:step.stage,due,seen:(old.seen??0)+1,errors:(old.errors??0)+(grade==='errei'?1:0),ease:grade,last:at,lastCorrect:null};
    let dueAt=null,cohort={...p.cohort};
    if(entry.mode!=='legacy-review'){
