@@ -132,6 +132,7 @@
   ],
   "collections": [
     "livros/colecoes/ambiental.json",
-    "livros/colecoes/constitucional.json"
+    "livros/colecoes/constitucional.json",
+    "livros/colecoes/administrativo.json"
   ]
 }
