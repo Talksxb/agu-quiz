@@ -1,0 +1,407 @@
+{
+  "schema": 1,
+  "lote": "BACKLOG-TRAB-003-A",
+  "status": "candidato_nao_integrado_nao_publicado",
+  "consultedAt": "2026-11-30",
+  "notes": [
+    "Não carregar diretamente na interface. O campo topic foi deixado para mapeamento após confirmação do contrato de integração e dos grupos legados; não inventar grupo.",
+    "Conteúdo original; não reproduz enunciados oficiais nem altera gabaritos históricos.",
+    "Conferência pontual dos fundamentos indicados, sem auditoria jurisprudencial exaustiva ou homologação independente.",
+    "Fontes complementares: CPC art. 15 e CF art. 114 VIII; https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm ; https://portal.stf.jus.br/constituicao-supremo/artigo.asp?abrirArtigo=114&abrirBase=CF"
+  ],
+  "questions": [
+    {
+      "id": "bkl-trab20-01",
+      "curricularIds": [
+        "TRAB-20"
+      ],
+      "title": "Subsidiariedade e compatibilidade",
+      "type": "ce",
+      "dim": "aplicação",
+      "level": 2,
+      "stem": "Em reclamação trabalhista, há regra específica da CLT disciplinando determinado ato processual. A União pretende afastá-la apenas porque considera mais conveniente uma disposição incompatível do CPC. A subsidiariedade do processo comum autoriza essa substituição.",
+      "opts": [
+        "Certo",
+        "Errado"
+      ],
+      "right": 1,
+      "why": "ERRADO. O CPC não é uma via para substituir livremente regra específica da CLT. A utilização subsidiária pressupõe lacuna e compatibilidade com o regime processual trabalhista.",
+      "reviewCode": "TRAB-20",
+      "source": {
+        "label": "CLT, art. 769; CPC, art. 15",
+        "url": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm",
+        "verified": "2026-11-30",
+        "status": "conferência pontual; candidato autoral não homologado e não integrado"
+      },
+      "evidence": {
+        "ref": "CLT, art. 769; CPC, art. 15",
+        "url": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm",
+        "checked": "2026-11-30",
+        "basis": "O art. 769 exige omissão e compatibilidade; o art. 15 do CPC prevê aplicação supletiva e subsidiária na ausência de normas.",
+        "limit": "O caso pressupõe norma especial existente e incompatibilidade; não decide hipóteses de complementação supletiva ou de aplicação de norma constitucional.",
+        "kind": "norma"
+      },
+      "style": "autoral_estilo_cebraspe",
+      "error": "aplicação"
+    },
+    {
+      "id": "bkl-trab21-01",
+      "curricularIds": [
+        "TRAB-21"
+      ],
+      "title": "Multa administrativa trabalhista",
+      "type": "ce",
+      "dim": "aplicação",
+      "level": 2,
+      "stem": "Uma empresa privada ajuíza ação anulatória contra a União para discutir exclusivamente multa aplicada pela fiscalização federal das relações de trabalho. A Justiça do Trabalho é competente para julgar essa ação.",
+      "opts": [
+        "Certo",
+        "Errado"
+      ],
+      "right": 0,
+      "why": "CERTO. A matéria da penalidade administrativa trabalhista atrai a competência expressa do art. 114, VII, da Constituição, ainda que a União figure no polo passivo.",
+      "reviewCode": "TRAB-21",
+      "source": {
+        "label": "CF, art. 114, VII",
+        "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
+        "verified": "2026-11-30",
+        "status": "conferência pontual; candidato autoral não homologado e não integrado"
+      },
+      "evidence": {
+        "ref": "CF, art. 114, VII",
+        "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
+        "checked": "2026-11-30",
+        "basis": "O inciso VII atribui à Justiça do Trabalho as ações relativas a penalidades impostas pela fiscalização trabalhista aos empregadores.",
+        "limit": "O caso é de sanção administrativa trabalhista contra empregador privado; não abrange sanções de outra natureza, regime estatutário ou competência criminal.",
+        "kind": "norma"
+      },
+      "style": "autoral_estilo_cebraspe",
+      "error": "aplicação"
+    },
+    {
+      "id": "bkl-trab22-01",
+      "curricularIds": [
+        "TRAB-22"
+      ],
+      "title": "Rito sumaríssimo e Administração direta",
+      "type": "ce",
+      "dim": "aplicação",
+      "level": 2,
+      "stem": "Em demanda trabalhista cuja parte reclamada é a União, o valor atribuído à causa é de vinte salários mínimos. O juiz deve adotar o rito sumaríssimo exclusivamente por estar abaixo do limite de quarenta salários mínimos.",
+      "opts": [
+        "Certo",
+        "Errado"
+      ],
+      "right": 1,
+      "why": "ERRADO. A faixa de valor não basta: a CLT exclui do sumaríssimo as demandas com participação da Administração direta, autárquica e fundacional.",
+      "reviewCode": "TRAB-22",
+      "source": {
+        "label": "CLT, art. 852-A, caput e parágrafo único",
+        "url": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm",
+        "verified": "2026-11-30",
+        "status": "conferência pontual; candidato autoral não homologado e não integrado"
+      },
+      "evidence": {
+        "ref": "CLT, art. 852-A, caput e parágrafo único",
+        "url": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm",
+        "checked": "2026-11-30",
+        "basis": "O caput define o teto geral e o parágrafo único traz a exclusão subjetiva.",
+        "limit": "O caso é de Administração direta, não de empresa pública ou sociedade de economia mista; não confundir com regras de outros procedimentos.",
+        "kind": "norma"
+      },
+      "style": "autoral_estilo_cebraspe",
+      "error": "aplicação"
+    },
+    {
+      "id": "bkl-trab23-01",
+      "curricularIds": [
+        "TRAB-23"
+      ],
+      "title": "Prerrogativa recursal da União",
+      "type": "ce",
+      "dim": "aplicação",
+      "level": 2,
+      "stem": "A União, reclamada perante a Justiça do Trabalho, interpõe recurso ordinário em hipótese que normalmente exigiria depósito recursal de empregador privado. A União goza de prazo recursal em dobro e é dispensada do depósito recursal.",
+      "opts": [
+        "Certo",
+        "Errado"
+      ],
+      "right": 0,
+      "why": "CERTO. O Decreto-Lei 779/1969 estabelece ambas as prerrogativas para a União: prazo dobrado para recorrer e dispensa do depósito exigido para interposição.",
+      "reviewCode": "TRAB-23",
+      "source": {
+        "label": "Decreto-Lei 779/1969, art. 1º, III e IV",
+        "url": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del0779.htm",
+        "verified": "2026-11-30",
+        "status": "conferência pontual; candidato autoral não homologado e não integrado"
+      },
+      "evidence": {
+        "ref": "Decreto-Lei 779/1969, art. 1º, III e IV",
+        "url": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del0779.htm",
+        "checked": "2026-11-30",
+        "basis": "Conferidos os incisos III e IV e o âmbito subjetivo do caput.",
+        "limit": "A questão trata exclusivamente de prazo e depósito para recurso, não de depósito de ação rescisória, de garantia do juízo ou de todo prazo processual.",
+        "kind": "norma"
+      },
+      "style": "autoral_estilo_cebraspe",
+      "error": "aplicação"
+    },
+    {
+      "id": "bkl-trab24-01",
+      "curricularIds": [
+        "TRAB-24"
+      ],
+      "title": "Limites da liquidação",
+      "type": "ce",
+      "dim": "aplicação",
+      "level": 2,
+      "stem": "Na liquidação de sentença trabalhista transitada em julgado contra uma autarquia, o credor requer nova parcela que não foi deferida no título, sem pretender corrigir mero erro material. O juízo pode incluí-la nessa fase por considerá-la juridicamente devida.",
+      "opts": [
+        "Certo",
+        "Errado"
+      ],
+      "right": 1,
+      "why": "ERRADO. A liquidação quantifica a obrigação reconhecida; não permite acrescentar parcela nova ao título ou rediscutir a causa principal.",
+      "reviewCode": "TRAB-24",
+      "source": {
+        "label": "CLT, art. 879, § 1º",
+        "url": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm",
+        "verified": "2026-11-30",
+        "status": "conferência pontual; candidato autoral não homologado e não integrado"
+      },
+      "evidence": {
+        "ref": "CLT, art. 879, § 1º",
+        "url": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm",
+        "checked": "2026-11-30",
+        "basis": "O § 1º veda modificação ou inovação da decisão liquidanda e discussão de matéria da causa principal.",
+        "limit": "Hipótese de parcela efetivamente não deferida; não resolve interpretação do título, correção de erro material, inexigibilidade ou regime de precatórios.",
+        "kind": "norma"
+      },
+      "style": "autoral_estilo_cebraspe",
+      "error": "aplicação"
+    },
+    {
+      "id": "bkl-trab24-02",
+      "curricularIds": [
+        "TRAB-24"
+      ],
+      "title": "Contribuições fora do objeto da condenação",
+      "type": "ce",
+      "dim": "aplicação",
+      "level": 2,
+      "stem": "Uma sentença trabalhista reconhece vínculo de emprego, mas não contém condenação a pagar remunerações referentes ao período reconhecido. Pretende-se executar de ofício, nesse mesmo processo e apenas com base no vínculo, contribuições incidentes sobre salários anteriormente pagos. Essa cobrança está abrangida pela competência executória definida na Súmula Vinculante 53.",
+      "opts": [
+        "Certo",
+        "Errado"
+      ],
+      "right": 1,
+      "why": "ERRADO. A competência executória trabalhista se restringe às contribuições relativas ao objeto da condenação ou do acordo homologado. O simples reconhecimento do vínculo não amplia esse objeto para remunerações pretéritas pagas.",
+      "reviewCode": "TRAB-24",
+      "source": {
+        "label": "STF, Súmula Vinculante 53; CF, art. 114, VIII",
+        "url": "https://portal.stf.jus.br/jurisprudencia/sumariosumulas.asp?base=26&sumula=1184",
+        "verified": "2026-11-30",
+        "status": "conferência pontual; candidato autoral não homologado e não integrado"
+      },
+      "evidence": {
+        "ref": "STF, Súmula Vinculante 53; CF, art. 114, VIII",
+        "url": "https://portal.stf.jus.br/jurisprudencia/sumariosumulas.asp?base=26&sumula=1184",
+        "checked": "2026-11-30",
+        "basis": "Conferido o enunciado oficial da SV 53 e a delimitação constitucional; o portal constitucional do STF também registra o Tema 36.",
+        "limit": "Não nega a existência de eventual crédito tributário nem sua cobrança por via própria. Não examina contribuições sobre parcelas efetivamente condenadas ou homologadas.",
+        "kind": "jurisprudencia"
+      },
+      "style": "autoral_estilo_cebraspe",
+      "error": "aplicação"
+    },
+    {
+      "id": "bkl-trab25-01",
+      "curricularIds": [
+        "TRAB-25"
+      ],
+      "title": "Manifestação da União nos cálculos",
+      "type": "ce",
+      "dim": "aplicação",
+      "level": 2,
+      "stem": "Em liquidação trabalhista que inclui contribuição previdenciária, a conta é elaborada pela parte e não existe ato de dispensa aplicável ao caso. O juízo deve intimar a União para se manifestar em dez dias, sob pena de preclusão.",
+      "opts": [
+        "Certo",
+        "Errado"
+      ],
+      "right": 0,
+      "why": "CERTO. A CLT prevê manifestação da União em dez dias após a elaboração da conta. A ressalva de dispensa foi expressamente excluída dos fatos do caso.",
+      "reviewCode": "TRAB-25",
+      "source": {
+        "label": "CLT, art. 879, §§ 3º e 5º",
+        "url": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm",
+        "verified": "2026-11-30",
+        "status": "conferência pontual; candidato autoral não homologado e não integrado"
+      },
+      "evidence": {
+        "ref": "CLT, art. 879, §§ 3º e 5º",
+        "url": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm",
+        "checked": "2026-11-30",
+        "basis": "Conferida a redação dada pela Lei 11.457/2007 ao § 3º e a autorização de dispensa do § 5º.",
+        "limit": "Não determina qual ato infralegal vigente dispensa manifestação, nem seu limite monetário. Não confundir com os oito dias das partes do § 2º.",
+        "kind": "norma"
+      },
+      "style": "autoral_estilo_cebraspe",
+      "error": "aplicação"
+    },
+    {
+      "id": "bkl-trab26-01",
+      "curricularIds": [
+        "TRAB-26"
+      ],
+      "title": "Execução da decisão rescisória",
+      "type": "ce",
+      "dim": "aplicação",
+      "level": 2,
+      "stem": "Julgada ação rescisória trabalhista com trânsito em julgado do acórdão que a decidiu, a União sustenta que a decisão necessariamente será executada em autos novos e autônomos, mesmo quando a CLT disciplina expressamente a execução.",
+      "opts": [
+        "Certo",
+        "Errado"
+      ],
+      "right": 1,
+      "why": "ERRADO. A CLT prevê que a decisão da rescisória seja executada nos autos da ação originária, instruída com o acórdão e a certidão de trânsito em julgado.",
+      "reviewCode": "TRAB-26",
+      "source": {
+        "label": "CLT, art. 836, parágrafo único",
+        "url": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm",
+        "verified": "2026-11-30",
+        "status": "conferência pontual; candidato autoral não homologado e não integrado"
+      },
+      "evidence": {
+        "ref": "CLT, art. 836, parágrafo único",
+        "url": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm",
+        "checked": "2026-11-30",
+        "basis": "Conferida a regra específica do parágrafo único relativa à execução da decisão rescisória.",
+        "limit": "A questão não examina pressupostos de admissibilidade, prazo decadencial, competência originária ou depósito prévio.",
+        "kind": "norma"
+      },
+      "style": "autoral_estilo_cebraspe",
+      "error": "aplicação"
+    }
+  ],
+  "cards": [
+    {
+      "kind": "flashcard",
+      "code": "TRAB-20",
+      "origin": "flashcard_autoral_fundamento_juridico",
+      "validation": "candidato_conferido_pontualmente_nao_integrado",
+      "reviewedAt": "2026-11-30",
+      "notOfficial": true,
+      "version": 1,
+      "id": "trab003-flc-001",
+      "sourceKind": "norma_oficial",
+      "front": "Quando o processo comum pode suprir lacuna trabalhista?",
+      "back": "Quando houver lacuna e compatibilidade com as normas processuais trabalhistas.",
+      "source": "CLT, art. 769; CPC, art. 15",
+      "link": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm",
+      "trap": "Não tratar o CPC como regra que automaticamente revoga a CLT.",
+      "caseNote": "Antes de invocar o CPC, identificar a regra especial e justificar a lacuna e a compatibilidade."
+    },
+    {
+      "kind": "flashcard",
+      "code": "TRAB-21",
+      "origin": "flashcard_autoral_fundamento_juridico",
+      "validation": "candidato_conferido_pontualmente_nao_integrado",
+      "reviewedAt": "2026-11-30",
+      "notOfficial": true,
+      "version": 1,
+      "id": "trab003-flc-002",
+      "sourceKind": "norma_oficial",
+      "front": "Qual justiça julga a ação contra multa da fiscalização trabalhista aplicada ao empregador?",
+      "back": "Justiça do Trabalho, nos termos do art. 114, VII, da CF.",
+      "source": "CF, art. 114, VII",
+      "link": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
+      "trap": "A presença da União não desloca automaticamente a causa para a Justiça Federal comum.",
+      "caseNote": "Na defesa da multa, verificar a natureza da sanção antes de suscitar incompetência."
+    },
+    {
+      "kind": "flashcard",
+      "code": "TRAB-22",
+      "origin": "flashcard_autoral_fundamento_juridico",
+      "validation": "candidato_conferido_pontualmente_nao_integrado",
+      "reviewedAt": "2026-11-30",
+      "notOfficial": true,
+      "version": 1,
+      "id": "trab003-flc-003",
+      "sourceKind": "norma_oficial",
+      "front": "Por que causa trabalhista de baixo valor contra a União não segue o sumaríssimo?",
+      "back": "Porque a Administração direta é excluída expressamente pelo art. 852-A da CLT.",
+      "source": "CLT, art. 852-A, caput e parágrafo único",
+      "link": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm",
+      "trap": "O critério de valor não elimina a exceção subjetiva.",
+      "caseNote": "Conferir a pessoa jurídica demandada antes de definir rito e estratégia de defesa."
+    },
+    {
+      "kind": "flashcard",
+      "code": "TRAB-23",
+      "origin": "flashcard_autoral_fundamento_juridico",
+      "validation": "candidato_conferido_pontualmente_nao_integrado",
+      "reviewedAt": "2026-11-30",
+      "notOfficial": true,
+      "version": 1,
+      "id": "trab003-flc-004",
+      "sourceKind": "norma_oficial",
+      "front": "Quais duas prerrogativas recursais da União constam do DL 779/1969, art. 1º, III e IV?",
+      "back": "Prazo recursal em dobro e dispensa do depósito recursal.",
+      "source": "Decreto-Lei 779/1969, art. 1º, III e IV",
+      "link": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del0779.htm",
+      "trap": "Não estender prazo dobrado a todo ato nem equiparar depósito recursal a garantia de execução.",
+      "caseNote": "Na triagem do recurso, separar tempestividade, preparo e requisitos de mérito."
+    },
+    {
+      "kind": "flashcard",
+      "code": "TRAB-24",
+      "origin": "flashcard_autoral_fundamento_juridico",
+      "validation": "candidato_conferido_pontualmente_nao_integrado",
+      "reviewedAt": "2026-11-30",
+      "notOfficial": true,
+      "version": 1,
+      "id": "trab003-flc-005",
+      "sourceKind": "norma_oficial",
+      "front": "Qual é o limite da liquidação diante do título trabalhista?",
+      "back": "Quantificar o título sem inovar a condenação ou reabrir a causa principal.",
+      "source": "CLT, art. 879, § 1º",
+      "link": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm",
+      "trap": "Não confundir cálculo com novo julgamento do mérito.",
+      "caseNote": "Comparar a memória de cálculo com o dispositivo e os limites do título."
+    },
+    {
+      "kind": "flashcard",
+      "code": "TRAB-25",
+      "origin": "flashcard_autoral_fundamento_juridico",
+      "validation": "candidato_conferido_pontualmente_nao_integrado",
+      "reviewedAt": "2026-11-30",
+      "notOfficial": true,
+      "version": 1,
+      "id": "trab003-flc-006",
+      "sourceKind": "norma_oficial",
+      "front": "Sem dispensa aplicável, qual prazo a CLT prevê para manifestação da União sobre a conta previdenciária?",
+      "back": "Dez dias, sob pena de preclusão (art. 879, § 3º).",
+      "source": "CLT, art. 879, §§ 3º e 5º",
+      "link": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm",
+      "trap": "Distinguir o prazo de oito dias das partes e a dispensa do § 5º.",
+      "caseNote": "Verificar se há ato de dispensa aplicável antes de definir a providência fiscal."
+    },
+    {
+      "kind": "flashcard",
+      "code": "TRAB-26",
+      "origin": "flashcard_autoral_fundamento_juridico",
+      "validation": "candidato_conferido_pontualmente_nao_integrado",
+      "reviewedAt": "2026-11-30",
+      "notOfficial": true,
+      "version": 1,
+      "id": "trab003-flc-007",
+      "sourceKind": "norma_oficial",
+      "front": "Em quais autos se executa a decisão da ação rescisória trabalhista?",
+      "back": "Nos autos originários, com acórdão e certidão de trânsito da rescisória.",
+      "source": "CLT, art. 836, parágrafo único",
+      "link": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm",
+      "trap": "Não confundir a autonomia da ação rescisória com o local de execução da decisão.",
+      "caseNote": "Ao requerer execução, identificar os autos de origem e juntar as peças exigidas."
+    }
+  ]
+}
