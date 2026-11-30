@@ -373,7 +373,7 @@
   ],
   "propositions": [
     {
-      "id": "adm54-servidor-estatuto",
+      "id": "metodo-adm54-servidor-estatuto",
       "sectionId": "adm-54-s05",
       "activityId": "adm-54-recuperacao",
       "sourceRefs": [
@@ -381,14 +381,14 @@
       ],
       "category": "conceito_distincao",
       "cognitiveType": "recuperacao_fundamentada",
-      "semanticKey": "adm54-servidor-estatuto",
+      "semanticKey": "metodo-adm54-servidor-estatuto",
       "front": "Quem é servidor para os efeitos da Lei 8.112/1990?",
       "back": "A pessoa legalmente investida em cargo público; a categoria geral de agente público é mais ampla.",
       "version": "1.0",
       "relation": "recuperacao_da_secao"
     },
     {
-      "id": "adm54-emprego-concurso",
+      "id": "metodo-adm54-emprego-concurso",
       "sectionId": "adm-54-s06",
       "activityId": "adm-54-recuperacao",
       "sourceRefs": [
@@ -396,14 +396,14 @@
       ],
       "category": "regra_excecao",
       "cognitiveType": "recuperacao_fundamentada",
-      "semanticKey": "adm54-emprego-concurso",
+      "semanticKey": "metodo-adm54-emprego-concurso",
       "front": "A adoção de regime celetista dispensa concurso para ingresso em emprego público?",
       "back": "Não. O art. 37, II, exige concurso para cargo ou emprego; ressalva nomeação comissionada legal, sem transformar emprego em comissão.",
       "version": "1.0",
       "relation": "recuperacao_da_secao"
     },
     {
-      "id": "adm54-funcao-confianca",
+      "id": "metodo-adm54-funcao-confianca",
       "sectionId": "adm-54-s09",
       "activityId": "adm-54-recuperacao",
       "sourceRefs": [
@@ -411,7 +411,7 @@
       ],
       "category": "competencia_requisito",
       "cognitiveType": "recuperacao_fundamentada",
-      "semanticKey": "adm54-funcao-confianca",
+      "semanticKey": "metodo-adm54-funcao-confianca",
       "front": "Quem pode exercer função de confiança e quais atribuições são admitidas?",
       "back": "Somente ocupante de cargo efetivo. Funções de confiança e cargos em comissão destinam-se a direção, chefia e assessoramento.",
       "version": "1.0",
@@ -423,10 +423,10 @@
   ],
   "approval": {
     "status": "aprovado",
-    "inputSha256": "2332fe8980c6c59198efa3b10d7659e7d995150f5c726ab13e723deb480bef70",
-    "record": "ADM-PUB-001: delta de metadados, prosa e edição intactas; revisão documental pontual assistida por IA; docs/ADM-PUB-001-ADM54.json; SHA-256 9e04196f8d2399427ace8433e70649f6f368b6fc36d2ac74452657739ddd9d32"
+    "inputSha256": "45936ac230f4dcb2666a97b68d35da9009da3a2c3eb7df13cdc9a249cc3a7929",
+    "record": "ADM-PUB-001: delta de metadados, prosa e edição intactas; revisão documental pontual assistida por IA; docs/ADM-PUB-001-ADM54.json; SHA-256 04220d6e3481389c288767f1abd15079e7ccb4eeb0e5454b2a68af630b6ae5e8"
   },
-  "inputSha256": "2332fe8980c6c59198efa3b10d7659e7d995150f5c726ab13e723deb480bef70",
+  "inputSha256": "45936ac230f4dcb2666a97b68d35da9009da3a2c3eb7df13cdc9a249cc3a7929",
   "sourceSha256": "4f654c0a9d93afdbc71eecce58796cccc5c030cc5dc8ec1814a910582e862dea",
   "reviewCards": [
     {
@@ -474,7 +474,7 @@
       }
     },
     {
-      "cardId": "adm54-servidor-estatuto",
+      "cardId": "metodo-adm54-servidor-estatuto",
       "sectionId": "adm-54-s05",
       "relation": "proposicao_editorial_revisada",
       "label": "Cartão da edição 1.0",
@@ -483,11 +483,11 @@
         "reviewer": "Revisão documental jurídico-editorial assistida por IA — ADM-PUB-001",
         "at": "2026-11-30",
         "scope": "Proposição autoral individual conferida na fonte primária e seção publicada; aprovação delimitada, não certificação integral ou revisão humana independente.",
-        "evidenceSha256": "9e04196f8d2399427ace8433e70649f6f368b6fc36d2ac74452657739ddd9d32"
+        "evidenceSha256": "04220d6e3481389c288767f1abd15079e7ccb4eeb0e5454b2a68af630b6ae5e8"
       }
     },
     {
-      "cardId": "adm54-emprego-concurso",
+      "cardId": "metodo-adm54-emprego-concurso",
       "sectionId": "adm-54-s06",
       "relation": "proposicao_editorial_revisada",
       "label": "Cartão da edição 1.0",
@@ -496,11 +496,11 @@
         "reviewer": "Revisão documental jurídico-editorial assistida por IA — ADM-PUB-001",
         "at": "2026-11-30",
         "scope": "Proposição autoral individual conferida na fonte primária e seção publicada; aprovação delimitada, não certificação integral ou revisão humana independente.",
-        "evidenceSha256": "9e04196f8d2399427ace8433e70649f6f368b6fc36d2ac74452657739ddd9d32"
+        "evidenceSha256": "04220d6e3481389c288767f1abd15079e7ccb4eeb0e5454b2a68af630b6ae5e8"
       }
     },
     {
-      "cardId": "adm54-funcao-confianca",
+      "cardId": "metodo-adm54-funcao-confianca",
       "sectionId": "adm-54-s09",
       "relation": "proposicao_editorial_revisada",
       "label": "Cartão da edição 1.0",
@@ -509,7 +509,7 @@
         "reviewer": "Revisão documental jurídico-editorial assistida por IA — ADM-PUB-001",
         "at": "2026-11-30",
         "scope": "Proposição autoral individual conferida na fonte primária e seção publicada; aprovação delimitada, não certificação integral ou revisão humana independente.",
-        "evidenceSha256": "9e04196f8d2399427ace8433e70649f6f368b6fc36d2ac74452657739ddd9d32"
+        "evidenceSha256": "04220d6e3481389c288767f1abd15079e7ccb4eeb0e5454b2a68af630b6ae5e8"
       }
     }
   ]
