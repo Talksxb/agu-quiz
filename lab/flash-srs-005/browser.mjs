@@ -18,9 +18,11 @@ const keys=['agu_quiz_mvp1_2026',KEY,'agu_quiz_planejamento_semanal_v1','agu_cad
 const axe=path.resolve(process.env.SRS_AXE);
 let browser;const results=[];
 async function boot(p){
- await p.clock.install({time:new Date('2026-11-30T14:59:00.000Z')});
- await p.clock.pauseAt(new Date(at));await p.goto(url);await ready(p);
+ // Freeze only Date, not timers: axe and accessibility/UI tasks require a live event loop.
+ await p.clock.setFixedTime(new Date(at));await p.goto(url);await ready(p);
 }
+const milestone=(scope,stage)=>console.log('FLASH_SRS_005_STAGE',scope,stage);
+async function bounded(p,label,fn,ms=25000){let timer;try{return await Promise.race([fn(),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('Real-time deadline: '+label)),ms)})]);}catch(e){console.error('FLASH_SRS_005_FAILURE',label,e);try{await p.screenshot({path:path.join(OUT,'005-failure-'+label.replace(/[^a-zA-Z0-9-]/g,'-')+'.png'),timeout:5000});}catch{}throw e;}finally{clearTimeout(timer);}}
 async function ready(p){await p.locator('#srs-pilot-status').waitFor();await p.waitForFunction(()=>window.__srsReady===true);}
 const snap=p=>p.evaluate(()=>AGUBackup20.capture());
 async function rejects(p,expr,arg){assert.equal(await p.evaluate(expr,arg),true);}
@@ -29,11 +31,12 @@ try{
  for(const width of [320,360,390,768,1280]){
   const ctx=await browser.newContext({viewport:{width,height:900},timezoneId:'America/Sao_Paulo',hasTouch:width<500});
   const p=await ctx.newPage(),errors=[];p.on('pageerror',e=>errors.push(e.message));p.on('dialog',d=>d.accept());
-  await boot(p);
+  p.setDefaultTimeout(15000);p.on('console',m=>{if(m.type()==='error')console.error('browser',width,m.text());});
+  milestone(width,'boot');await bounded(p,width+'-boot',()=>boot(p));
   assert.ok((await p.locator('#srs-pilot-status').innerText()).includes('agenda legada'));
   await p.locator('#srs-pilot-toggle').click();await p.waitForFunction(()=>document.getElementById('srs-pilot-status').textContent.includes('FSRS ativo'));
   await p.evaluate(()=>setView('review'));
-  const panel=p.locator('#srs005-heading');
+  milestone(width,'panel');const panel=p.locator('#srs005-heading');
   await panel.waitFor();assert.ok((await p.locator('.srs005-panel').first().innerText()).includes('não mede domínio'));
   const q=await p.evaluate(()=>AGUReview.pilotRefresh());
   assert.equal(q.newCount,0);assert.ok(q.slots<=6);assert.ok(q.entries.length>=5);
@@ -43,7 +46,7 @@ try{
   await p.evaluate(()=>AGUReview.rate('facil'));
   assert.deepEqual((await snap(p)).items,before.items);
   assert.equal(await p.locator('[data-srs005-preview]').count(),0);
-  const face=p.locator('#agu-deck-face');await face.focus();
+  milestone(width,'reveal');const face=p.locator('#agu-deck-face');await face.focus();
   if(width<500)await face.tap();else await face.press('Space');
   await p.locator('[data-srs005-preview] li').first().waitFor();
   assert.equal(await p.locator('[data-srs005-preview] li').count(),4);
@@ -52,27 +55,27 @@ try{
   const shown=await p.evaluate(id=>AGUReview.pilotPreview(id),first);
   assert.equal(shown.estimates.errei.due,later);
   assert.deepEqual((await snap(p)).items,previewBefore.items);
-  await p.addScriptTag({path:axe});
-  const violations=await p.evaluate(async()=> (await axe.run(document.querySelector('.srs005-feedback'),{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}})).violations.map(v=>v.id));
+  milestone(width,'axe');await p.addScriptTag({path:axe});
+  const violations=await bounded(p,width+'-axe',()=>p.evaluate(async()=> (await axe.run(document.querySelector('.srs005-feedback'),{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}})).violations.map(v=>v.id)));
   assert.deepEqual(violations,[]);
-  await p.evaluate(()=>{document.documentElement.style.zoom='2'});
+  milestone(width,'zoom');await p.evaluate(()=>{document.documentElement.style.zoom='2'});
   const reflow=await p.evaluate(()=>[...document.querySelectorAll('.srs005-panel')].every(e=>e.scrollWidth<=e.clientWidth+2));
   assert.equal(reflow,true);
   await p.screenshot({path:path.join(OUT,'005-zoom-'+width+'.png'),animations:'disabled'});
   await p.evaluate(()=>{document.documentElement.style.zoom='1'});
-  await p.locator('#agu-deck-rating-errei').focus();await p.locator('#agu-deck-rating-errei').press('Enter');
+  milestone(width,'rate');await p.locator('#agu-deck-rating-errei').focus();await p.locator('#agu-deck-rating-errei').press('Enter');
   await p.waitForFunction(id=>AGUReview.reviewInfo(id).seen===1,first);
   assert.equal((await p.evaluate(id=>AGUReview.reviewInfo(id),first)).dueAt,later);
   assert.equal(await p.evaluate(()=>document.activeElement.id),'agu-deck-face');
   const saved=await p.evaluate(()=>AGUReview.deckSession());
   assert.equal(Object.keys(saved.ratings).length,1);
-  await p.evaluate(()=>AGUReview.deckPause(true));await p.reload();await ready(p);await p.evaluate(()=>setView('review'));
+  milestone(width,'resume');await p.evaluate(()=>AGUReview.deckPause(true));await p.reload();await ready(p);await p.evaluate(()=>setView('review'));
   assert.equal(await p.evaluate(()=>AGUReview.deckResume(true)),true);
   assert.deepEqual(await p.evaluate(()=>AGUReview.deckSession().ratings),saved.ratings);
   assert.equal(await p.evaluate(()=>document.activeElement.id),'agu-deck-face');
   const after=await p.evaluate(()=>AGUReview.pilotRefresh());
   assert.equal(after.newCount,1);assert.equal(after.usedSeconds,45);
-  await p.clock.fastForward(600000);
+  milestone(width,'due');await p.clock.setFixedTime(new Date(later));
   const overdue=await p.evaluate(()=>AGUReview.pilotRefresh());
   assert.equal(overdue.slots,0);assert.equal(overdue.entries[0].id,first);
   assert.deepEqual(errors,[]);
@@ -80,6 +83,7 @@ try{
   console.log('FLASH_SRS_005_UX_OK',width);
   await ctx.close();
  }
+ milestone('profile','legacy-fixture');
  // Real legacy app generates the five historically tested categories.
  // Four extra categories are populated with explicitly synthetic structural fixtures; no personal data.
  const originCtx=await browser.newContext({timezoneId:'America/Sao_Paulo'}),origin=await originCtx.newPage();
@@ -99,7 +103,7 @@ try{
   return AGUBackup20.capture();
  });
  for(const k of keys)assert.ok(base.items[k],k);
- const destCtx=await browser.newContext({timezoneId:'America/Sao_Paulo'}),dest=await destCtx.newPage();
+ milestone('profile','migration');const destCtx=await browser.newContext({timezoneId:'America/Sao_Paulo'}),dest=await destCtx.newPage();
  await boot(dest);
  const empty=await snap(dest);
  await rejects(dest,b=>{const x=structuredClone(b);x.version=99;try{__srsMigrate(x);return false}catch{return true}},base);
@@ -130,7 +134,7 @@ try{
   const st=JSON.parse(localStorage.getItem('agu_quiz_revisao_inteligente_v1')),c=AGUReview.deckList().flatMap(d=>d.cards).find(x=>x.id!==excluded&&!st.cards[x.id]);
   AGUReview.select(c.id);AGUReview.reveal();AGUReview.rate('facil');return AGUBackup20.capture();
  },newCard);
- const plan=await dest.evaluate(({base,pilot,origin2})=>__srsPlanReturn(base,pilot,origin2),{base,pilot,origin2});
+ milestone('profile','return');const plan=await dest.evaluate(({base,pilot,origin2})=>__srsPlanReturn(base,pilot,origin2),{base,pilot,origin2});
  assert.equal(plan.status,'ready',JSON.stringify(plan.conflicts));
  assert.equal(JSON.parse(plan.bundle.items[KEY]).attempts.length,3);
  for(const k of keys.filter(k=>k!==KEY))assert.equal(plan.bundle.items[k],base.items[k],k);
@@ -142,4 +146,4 @@ try{
  writeFileSync(path.join(OUT,'005-results.json'),JSON.stringify({results,profile:{historicalCategories:keys,actualCategories:Object.keys(base.items),nativeCategories:5,structuralFixtureCategories:4,quotaRollback:true,invalidVersionRejected:true,corruptionRejected:true,fullAndSpecificIncompatibleRejected:true,secondTabRejected:true,idempotent:true,divergentReturn:true,attemptsPreserved:3,postReturnReload:true,originalsUnchanged:true},limitations:['loopback only','CSS zoom and Chromium emulation, not physical Android or assistive technology','synthetic structural matrix fixture, not curricular evidence','no causal retention or mastery measurement','no production safety or cross-category atomicity claim']},null,2));
  console.log('FLASH_SRS_005_NINE_CATEGORY_RETURN_OK');
  await returnedCtx.close();await destCtx.close();await originCtx.close();
-}finally{await browser?.close();await new Promise(r=>server.close(r));}
+}catch(e){console.error('FLASH_SRS_005_FATAL',e);writeFileSync(path.join(OUT,'005-incomplete.json'),JSON.stringify({results,error:String(e)},null,2));throw e;}finally{await browser?.close();server.closeAllConnections();await new Promise(r=>server.close(r));}
