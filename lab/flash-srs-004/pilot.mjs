@@ -55,6 +55,43 @@ async function replay(engine,s,p,item){
 function legacyDue(s,id,day){
  const st=s.cards[id];return !!st&&Number.isInteger(st.seen)&&st.seen>0&&Number.isInteger(st.stage)&&st.stage>=0&&st.stage<=3&&/^\d{4}-\d\d-\d\d$/.test(st.due)&&st.due<=day;
 }
+// Independent, synchronous validation of the additive backup extension.
+// Disabled extensions retain provenance even when subsequent legacy ratings exist.
+export function validatePilotBackup(s){
+ try{
+  if(!obj(s)||!own(s,EXT))return true;
+  const state=parse(JSON.stringify(s)),p=extension(state);
+  const byId=new Map(state.attempts.map((a,i)=>[a.id,{a,i}]));
+  const exactKeys=(o,ks)=>Object.keys(o).length===ks.length&&ks.every(k=>own(o,k));
+  if(!exactKeys(p,['schema','model','retention','enabled','cohort','ledger','lastAt']))return false;
+  let index=-1;
+  for(const row of p.ledger){
+   if(!exactKeys(row,['id','itemId','mode','at']))return false;
+   const {a,i}=byId.get(row.id);
+   if(i<=index||a.correct!==null||a.selected!==null||!Number.isInteger(a.stage)||a.stage<0||a.stage>3||a.origin!=='flashcard_autoral'||typeof a.code!=='string'||a.due!==dayPlus(civil(a.at,zone),[1,7,21,45][a.stage]))return false;
+   index=i;
+  }
+  for(const [id,c] of Object.entries(p.cohort)){
+   if(!exactKeys(c,['fingerprint','ids'])||c.fingerprint.length>30000)return false;
+   const f=JSON.parse(c.fingerprint);
+   if(!Array.isArray(f)||f.length!==6||f[0]!==id||typeof f[1]!=='string'||typeof f[2]!=='string'||typeof f[3]!=='string')return false;
+   const ev=events(state,id),prefix=ev.slice(0,c.ids.length);
+   if(!eq(prefix.map(a=>a.id),c.ids))return false;
+   let prior=0,last=-Infinity,errors=0;
+   for(const a of prefix){
+    const t=+instant(a.at),step=legacy(prior,a.rating);
+    if(t<=last||a.code!==f[1]||a.stage!==step.stage||a.due!==dayPlus(civil(a.at,zone),step.days))return false;
+    last=t;prior=step.stage;errors+=a.rating==='errei'?1:0;
+   }
+   if(p.enabled){
+    const st=state.cards[id],a=prefix.at(-1);
+    if(ev.length!==prefix.length||!obj(st)||st.seen!==prefix.length||st.errors!==errors||st.stage!==a.stage||st.due!==a.due||st.last!==a.at||st.ease!==a.rating||st.lastCorrect!==null)return false;
+   }
+  }
+  return true;
+ }catch{return false;}
+}
+
 export async function createPilot({storage,locks,catalog,synthetic,hostname,idFactory=()=> 'rv-'+crypto.randomUUID()}){
  // Production deliberately cannot opt in. This is a loopback CI lab, not a public pilot.
  if(synthetic!==true||!['127.0.0.1','localhost'].includes(hostname)||typeof locks?.request!=='function')fail('synthetic loopback and Web Locks required');
@@ -86,6 +123,7 @@ export async function createPilot({storage,locks,catalog,synthetic,hostname,idFa
  const raw=()=>storage.getItem(KEY);
  function commit(expected,s){
   if(raw()!==expected)fail('stale snapshot');
+  if(!validatePilotBackup(s))fail('invalid pilot extension');
   const bytes=JSON.stringify(s);
   if(new TextEncoder().encode(bytes).length>MAX_BYTES)fail('pilot category exceeds 3 MB safety limit');
   storage.setItem(KEY,bytes); // exactly one category write, atomic on quota failure

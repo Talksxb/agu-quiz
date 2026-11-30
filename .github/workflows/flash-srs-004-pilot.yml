@@ -35,13 +35,14 @@ jobs:
           npm ci --ignore-scripts --engine-strict --no-audit --no-fund
           npm test
       - name: Sombra e piloto transacional
-        run: node --test lab/flash-srs-003/shadow.test.mjs lab/flash-srs-004/pilot.test.mjs
+        run: node --test lab/flash-srs-003/shadow.test.mjs lab/flash-srs-004/pilot.test.mjs lab/flash-srs-004/backup-guard.test.mjs
       - name: Bundle e Chromium
         run: |
           npm install --prefix "$RUNNER_TEMP/srs-tools" --ignore-scripts --no-audit --no-fund --no-save esbuild@0.25.12 playwright@1.56.1
           "$RUNNER_TEMP/srs-tools/node_modules/.bin/playwright" install --with-deps chromium
           mkdir -p "$RUNNER_TEMP/srs-evidence"
           "$RUNNER_TEMP/srs-tools/node_modules/.bin/esbuild" lab/flash-srs-004/pilot.mjs --bundle --platform=browser --format=esm --target=es2022 --minify --metafile="$RUNNER_TEMP/srs-evidence/bundle-meta.json" --outfile="$RUNNER_TEMP/srs-evidence/pilot.js"
+          "$RUNNER_TEMP/srs-tools/node_modules/.bin/esbuild" lab/flash-srs-004/backup-guard.mjs --bundle --platform=browser --format=esm --target=es2022 --minify --outfile="$RUNNER_TEMP/srs-evidence/backup-guard.js"
           wc -c "$RUNNER_TEMP/srs-evidence/pilot.js"
           sha256sum "$RUNNER_TEMP/srs-evidence/pilot.js"
           npm ls --prefix "$RUNNER_TEMP/srs-tools" --all --json > "$RUNNER_TEMP/srs-evidence/build-tools.json"
