@@ -26,7 +26,7 @@
   ],
   "dates": {
     "edition": "2026-11-18",
-    "legalConsultation": "Declarada na obra: 2026-11-18; não reconferida nesta migração",
+    "legalConsultation": "Edição original preservada; reconsulta pontual de três proposições ADM-PUB-001 em 30/11/2026. Sem revalidação integral.",
     "auditCutoff": "2026-11-04",
     "migration": "2026-11-22"
   },
@@ -246,6 +246,33 @@
       "status": "parcial",
       "scope": "Conferência declarada na edição original; não revalidada pelo compilador",
       "revision": "1"
+    },
+    {
+      "id": "t940",
+      "url": "https://portal.stf.jus.br/jurisprudenciaRepercussao/verAndamentoProcesso.asp?classeProcesso=RE&incidente=5136782&numeroProcesso=1027633&numeroTema=940",
+      "locator": "STF, Tema 940, RE 1.027.633, tese de repercussão geral",
+      "consultedAt": "2026-11-30",
+      "status": "confirmado_pontualmente",
+      "scope": "Legitimidade passiva e regresso; não abrange outras espécies de responsabilização individual.",
+      "revision": "1"
+    },
+    {
+      "id": "t130",
+      "url": "https://portal.stf.jus.br/jurisprudenciaRepercussao/verAndamentoProcesso.asp?classeProcesso=RE&incidente=2635450&numeroTema=130",
+      "locator": "STF, Tema 130, RE 591.874, tese de repercussão geral",
+      "consultedAt": "2026-11-30",
+      "status": "confirmado_pontualmente",
+      "scope": "Terceiros não usuários e limite causal.",
+      "revision": "1"
+    },
+    {
+      "id": "t592",
+      "url": "https://portal.stf.jus.br/jurisprudenciaRepercussao/verAndamentoProcesso.asp?classeProcesso=RE&incidente=4645403&numeroProcesso=841526&numeroTema=592",
+      "locator": "STF, Tema 592, RE 841.526, tese de repercussão geral",
+      "consultedAt": "2026-11-30",
+      "status": "confirmado_pontualmente",
+      "scope": "Dever específico de proteção; não extrapolar para toda omissão administrativa.",
+      "revision": "1"
     }
   ],
   "resources": [],
@@ -269,17 +296,63 @@
       "answer": "Respostas para autocorreção\n  1.   Porque continuam exigíveis atuação funcional, dano, nexo e análise de excludentes\n       e concorrência causal.\n  2.   A vítima demanda a pessoa jurídica em regime objetivo; o regresso contra agente\n       depende de dolo/culpa e prova própria.\n  3.   Exclusividade rompe o nexo estatal; concorrência causal permite, conforme prova,\n       moderação proporcional da reparação.\n  4.   Dever jurídico individualizado, possibilidade concreta de agir, falha relevante, dano\n       e nexo entre omissão e resultado.\n  5.   O primeiro trata da proteção do detento sob custódia; o segundo nega automatismo\n       causal em crime posterior de foragido sem nexo direto.\n  6.   Não basta competência abstrata para fiscalizar; é preciso identificar licença\n       irregular, conhecimento de risco ou outra violação específica.\n  7.   Não basta para exonerar o ente por si só; deve-se confrontar todo o conjunto\n       probatório e as excludentes.\n  8.   A Administração pode ser corresponsável, mas não se executa sua responsabilidade\n       indiscriminadamente antes do poluidor direto nas condições da súmula.\n  9.   Em regra, cinco anos conforme Decreto nº 20.910/1932 e Tema 553/STJ, observado\n       caso, termo inicial e eventual regime especial.\n  10. Vídeo original, croqui, semáforo, velocidades, laudo, informações do deslocamento,\n       prontuário, gastos documentados, renda anterior e posterior, evidências de\n       participação causal."
     }
   ],
-  "propositions": [],
+  "propositions": [
+    {
+      "id": "adm53-tema940-polo-passivo",
+      "sectionId": "adm-53-s07",
+      "activityId": "adm-53-recuperacao",
+      "sourceRefs": [
+        "t940"
+      ],
+      "category": "jurisprudencia_limites",
+      "cognitiveType": "recuperacao_fundamentada",
+      "semanticKey": "adm53-tema940-polo-passivo",
+      "front": "Quem deve responder à ação indenizatória por dano funcional de agente público, segundo o Tema 940?",
+      "back": "O Estado ou a pessoa jurídica privada prestadora de serviço público; o agente é parte ilegítima nessa ação, com regresso por dolo ou culpa.",
+      "version": "1.0",
+      "relation": "recuperacao_da_secao"
+    },
+    {
+      "id": "adm53-tema130-nao-usuario",
+      "sectionId": "adm-53-s08",
+      "activityId": "adm-53-recuperacao",
+      "sourceRefs": [
+        "t130"
+      ],
+      "category": "aplicacao",
+      "cognitiveType": "recuperacao_fundamentada",
+      "semanticKey": "adm53-tema130-nao-usuario",
+      "front": "Pedestre não usuário atingido por ônibus concessionado está fora da responsabilidade objetiva?",
+      "back": "Não. O Tema 130 alcança usuários e não usuários; continuam necessários dano, nexo e exame das excludentes.",
+      "version": "1.0",
+      "relation": "recuperacao_da_secao"
+    },
+    {
+      "id": "adm53-tema592-custodia",
+      "sectionId": "adm-53-s08",
+      "activityId": "adm-53-recuperacao",
+      "sourceRefs": [
+        "t592"
+      ],
+      "category": "jurisprudencia_limites",
+      "cognitiveType": "recuperacao_fundamentada",
+      "semanticKey": "adm53-tema592-custodia",
+      "front": "Qual condição do Tema 592 vincula a morte de detento à responsabilidade estatal?",
+      "back": "A inobservância do dever específico de proteção constitucional do preso, previsto no art. 5º, XLIX; sem automatismo para qualquer óbito.",
+      "version": "1.0",
+      "relation": "recuperacao_da_secao"
+    }
+  ],
   "visualDifferences": [
     "Ajustes de tipografia e paginação web; texto integral preservado por bloco.",
     "Fonte estruturada recuperada da transcrição pública; cabeçalhos, rodapés e quebras preservados. Hierarquia e imagens do PDF não certificadas; não se afirma fidelidade visual ao PDF/Word."
   ],
   "approval": {
     "status": "aprovado",
-    "record": "Transposição de edição já pública na main 423c54c7; sem mudança jurídica. Gate de novas edições permanece explícito.",
-    "inputSha256": "3ed14bb32099b2f3d5d6455de5f36c50a4aba515c37ef0e01867505c1831b932"
+    "inputSha256": "80af819c9d92c741a6d0de51fc3ee203745f920913a1fe9597b684630707d5d6",
+    "record": "ADM-PUB-001: delta de metadados, prosa e edição intactas; revisão documental pontual assistida por IA; docs/ADM-PUB-001-ADM53.json; SHA-256 71be40eef2df38622cfd77b5089373cae78fa669e4b058580f2b09c8ee438316"
   },
-  "inputSha256": "3ed14bb32099b2f3d5d6455de5f36c50a4aba515c37ef0e01867505c1831b932",
+  "inputSha256": "80af819c9d92c741a6d0de51fc3ee203745f920913a1fe9597b684630707d5d6",
   "sourceSha256": "acd63c54e9eb5500c5486dc91be537df88be8d7efccd4beea00f9876271eb604",
   "reviewCards": [
     {
@@ -302,6 +375,45 @@
         "at": "2026-11-22",
         "scope": "Âmbito institucional da consultoria da AGU",
         "evidence": "Consulta pública da fonte oficial e cotejo com cartão; corpo/ID históricos intactos"
+      }
+    },
+    {
+      "cardId": "adm53-tema940-polo-passivo",
+      "sectionId": "adm-53-s07",
+      "relation": "proposicao_editorial_revisada",
+      "label": "Cartão da edição 1.0",
+      "status": "aprovado",
+      "approval": {
+        "reviewer": "Revisão documental jurídico-editorial assistida por IA — ADM-PUB-001",
+        "at": "2026-11-30",
+        "scope": "Proposição autoral individual conferida na fonte primária e seção publicada; aprovação delimitada, não certificação integral ou revisão humana independente.",
+        "evidenceSha256": "71be40eef2df38622cfd77b5089373cae78fa669e4b058580f2b09c8ee438316"
+      }
+    },
+    {
+      "cardId": "adm53-tema130-nao-usuario",
+      "sectionId": "adm-53-s08",
+      "relation": "proposicao_editorial_revisada",
+      "label": "Cartão da edição 1.0",
+      "status": "aprovado",
+      "approval": {
+        "reviewer": "Revisão documental jurídico-editorial assistida por IA — ADM-PUB-001",
+        "at": "2026-11-30",
+        "scope": "Proposição autoral individual conferida na fonte primária e seção publicada; aprovação delimitada, não certificação integral ou revisão humana independente.",
+        "evidenceSha256": "71be40eef2df38622cfd77b5089373cae78fa669e4b058580f2b09c8ee438316"
+      }
+    },
+    {
+      "cardId": "adm53-tema592-custodia",
+      "sectionId": "adm-53-s08",
+      "relation": "proposicao_editorial_revisada",
+      "label": "Cartão da edição 1.0",
+      "status": "aprovado",
+      "approval": {
+        "reviewer": "Revisão documental jurídico-editorial assistida por IA — ADM-PUB-001",
+        "at": "2026-11-30",
+        "scope": "Proposição autoral individual conferida na fonte primária e seção publicada; aprovação delimitada, não certificação integral ou revisão humana independente.",
+        "evidenceSha256": "71be40eef2df38622cfd77b5089373cae78fa669e4b058580f2b09c8ee438316"
       }
     }
   ]
