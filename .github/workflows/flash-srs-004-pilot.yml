@@ -1,8 +1,8 @@
-name: FLASH-SRS-005 · homologação sintética cumulativa
+name: FLASH-SRS-006 · integração candidata estática
 on:
   pull_request:
     branches: [main]
-    paths: ['lab/flash-srs-002/**', 'lab/flash-srs-003/**', 'lab/flash-srs-004/**', 'lab/flash-srs-005/**', 'docs/CHECKPOINT_FLASH-SRS-005.md', '.github/workflows/flash-srs-004-pilot.yml']
+    paths: ['lab/flash-srs-002/**', 'lab/flash-srs-003/**', 'lab/flash-srs-004/**', 'lab/flash-srs-005/**', 'lab/flash-srs-006/**', 'docs/CHECKPOINT_FLASH-SRS-006.md', 'docs/CHECKPOINT_FLASH-SRS-005.md', '.github/workflows/flash-srs-004-pilot.yml']
 permissions:
   contents: read
 jobs:
@@ -22,9 +22,9 @@ jobs:
           test "$(git rev-parse HEAD)" = "$HEAD_SHA"
           git diff --name-status b74ba990436c08ba10b298b8c0eaf696d6c996c0 HEAD | while IFS="$(printf '\t')" read -r status p; do
             test "$status" = A
-            case "$p" in lab/flash-srs-002/*|lab/flash-srs-003/*|lab/flash-srs-004/*|lab/flash-srs-005/*|docs/CHECKPOINT_FLASH-SRS-00[2345].md|.github/workflows/flash-srs-004-pilot.yml) ;; *) exit 1;; esac
+            case "$p" in lab/flash-srs-002/*|lab/flash-srs-003/*|lab/flash-srs-004/*|lab/flash-srs-005/*|lab/flash-srs-006/*|docs/CHECKPOINT_FLASH-SRS-00[23456].md|.github/workflows/flash-srs-004-pilot.yml) ;; *) exit 1;; esac
           done
-          git diff --exit-code 1d4506d2fb984e91d5959697479b2dd7b6f64d6b HEAD -- . ':!lab/flash-srs-005/**' ':!docs/CHECKPOINT_FLASH-SRS-005.md' ':!.github/workflows/flash-srs-004-pilot.yml'
+          git diff --exit-code 182b8711884ce03d83ec2820068f2056f5b8b035 HEAD -- . ':!lab/flash-srs-006/**' ':!docs/CHECKPOINT_FLASH-SRS-006.md' ':!.github/workflows/flash-srs-004-pilot.yml'
           test "$(git hash-object revisao-inteligente.js)" = c6320b53427e95df14cd3ccc455f20504f921846
           echo "3d6d4e4a37ae8749c5c15ed2520a948afad968a79eaed098cdc8d98af4cfdb64  lab/flash-srs-002/package-lock.json" | sha256sum -c -
       - uses: actions/setup-node@v4
@@ -83,11 +83,33 @@ jobs:
           "$RUNNER_TEMP/srs-tools/node_modules/.bin/esbuild" "$SRS_OUT/pilot-005-source.mjs" --bundle --platform=browser --format=esm --target=es2022 --minify --outfile="$SRS_OUT/pilot.js"
           sha256sum "$SRS_OUT/pilot.js" "$SRS_OUT/native-review.js" "$SRS_OUT/ui.mjs"
           node lab/flash-srs-005/browser.mjs
+      - name: FLASH-SRS-006 — pacote estático, ergonomia e coexistência
+        env:
+          SRS_PLAYWRIGHT: ${{ runner.temp }}/srs-tools/node_modules/playwright
+          SRS005_OUT: ${{ runner.temp }}/srs005-evidence
+          SRS006_OUT: ${{ runner.temp }}/srs006-evidence
+        run: |
+          set -eu
+          mkdir -p "$SRS006_OUT"
+          node --check lab/flash-srs-006/build.mjs
+          node --check lab/flash-srs-006/browser.mjs
+          node lab/flash-srs-006/build.mjs
+          node --check "$SRS006_OUT/candidate/srs006/entry.js"
+          node --check "$SRS006_OUT/candidate/srs006/bootstrap.js"
+          node --check "$SRS006_OUT/candidate/srs006/mount.mjs"
+          node lab/flash-srs-006/browser.mjs
+          # Only the candidate is packaged; legacy copies are validated by manifest.
+          tar -C "$SRS006_OUT" -czf "$SRS006_OUT/candidate-static.tar.gz" candidate
+          sha256sum "$SRS006_OUT/candidate-static.tar.gz" > "$SRS006_OUT/candidate-static.sha256"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: flash-srs-005-${{ github.event.pull_request.head.sha }}
+          name: flash-srs-006-${{ github.event.pull_request.head.sha }}
           path: |
             ${{ runner.temp }}/srs-evidence/
             ${{ runner.temp }}/srs005-evidence/
+            ${{ runner.temp }}/srs006-evidence/*.json
+            ${{ runner.temp }}/srs006-evidence/*.png
+            ${{ runner.temp }}/srs006-evidence/candidate-static.tar.gz
+            ${{ runner.temp }}/srs006-evidence/candidate-static.sha256
             lab/flash-srs-002/package-lock.json
