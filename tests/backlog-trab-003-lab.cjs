@@ -34,11 +34,13 @@ let browser,oldServer,newServer;
 const group=code=>{let n=Number(code.slice(-2));return n===3||n===5?'Relação de emprego':n===4?'Empregador e grupo econômico':n<=2?'Fontes e princípios':n===19?'Direito coletivo':n>=20?'Processo do trabalho':'Direitos individuais';};
 const additions=['Empregador e grupo econômico','Fontes e princípios','Direito coletivo','Processo do trabalho','Direitos individuais'];
 const projection=questions.map(q=>({...q,topic:'TRAB/'+group(q.curricularIds[0])}));
-const js='window.AGU_AUTHORED_BACKLOG.push(...'+JSON.stringify(projection)+');\nwindow.AGU_TRAB003_LAB_CARDS='+JSON.stringify(cards)+';\n';
+const js='window.AGU_AUTHORED_BACKLOG.push(...'+JSON.stringify(projection)+');\n';
+const cardJS='window.AGU_TRAB003_LAB_CARDS='+JSON.stringify(cards)+';\n';
 function materialize(){
  for(const x of tracked){const f=path.join(scratch,x.file);fs.mkdirSync(path.dirname(f),{recursive:true});if(x.mode==='120000')fs.symlinkSync(fs.readlinkSync(path.join(ROOT,x.file)),f);else fs.copyFileSync(path.join(ROOT,x.file),f)}
- const f='dados/trab003-lab-projection.js';fs.writeFileSync(path.join(scratch,f),js);
+ const f='dados/trab003-lab-projection.js',cf='dados/trab003-lab-cards.js';fs.writeFileSync(path.join(scratch,f),js);fs.writeFileSync(path.join(scratch,cf),cardJS);
  let html=replace(baselineIndex,'<script src="dados/questoes-autorais-backlog-trab002.js"></script>','<script src="dados/questoes-autorais-backlog-trab002.js"></script>\n<script src="'+f+'"></script>');
+ html=replace(html,'<script src="dados/flashcards-trab002.js"></script>','<script src="dados/flashcards-trab002.js"></script>\n<script src="'+cf+'"></script>');
  const old="['TRAB','Direito do Trabalho',['Relação de emprego','Responsabilidade estatal']]";
  const next="['TRAB','Direito do Trabalho',['Relação de emprego','Responsabilidade estatal',"+additions.map(x=>JSON.stringify(x)).join(',')+']]';
  html=replace(html,old,next);
@@ -67,8 +69,7 @@ async function answer(p,choice,width){const b=p.getByRole('button',{name:choice?
   for(const t of baseline.topics){const next=got.topics.find(x=>x.id===t.id);assert.ok(next);for(const key of ['historical','official','books','laws'])assert.deepEqual(next[key],t[key]);for(const a of t.authored)assert.ok(next.authored.some(q=>q.id===a.id));}
   for(const c of cards)assert.ok(now[c.id]);
   for(const code of codes){const t=got.topics.find(x=>x.id===code);assert.ok(t);const qs=questions.filter(q=>q.curricularIds[0]===code),cs=cards.filter(c=>c.code===code);assert.ok(qs.every(q=>t.authored.some(x=>x.id===q.id)));assert.ok(cs.every(c=>t.cards.some(x=>x.id===c.id)));assert.equal(await p.evaluate(code=>!!AGUReview.exactDeck(code),code),true);}
-  for(const c of cards)assert.equal(await p.evaluate(id=>AGUReview.notebookEligibleCard(id)?.id,idArg(c)),c.id);
-  function idArg(c){return c.id}
+  for(const c of cards)assert.equal(await p.evaluate(id=>AGUReview.notebookEligibleCard(id)?.id,c.id),c.id);
   await p.evaluate(()=>setView('curriculum'));await p.locator('#agu-curricular-discipline').selectOption('TRAB');await p.locator('#agu-curricular-topic').selectOption('TRAB-13');
   const scans={resources:await u.scan(p)};
   const chosen=width===1280?projection:projection.filter(q=>['bkl-trab003-13-02','bkl-trab21-01','bkl-trab003-03-01'].includes(q.id));
