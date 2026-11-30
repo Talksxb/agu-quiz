@@ -295,7 +295,7 @@
   ],
   "propositions": [
     {
-      "id": "adm64b-art23-finalidade",
+      "id": "metodo-adm64b-art23-finalidade",
       "sectionId": "lgpd-adm64b-s06",
       "activityId": "lgpd-adm64b-recuperacao",
       "sourceRefs": [
@@ -303,14 +303,14 @@
       ],
       "category": "regra_excecao",
       "cognitiveType": "recuperacao_fundamentada",
-      "semanticKey": "adm64b-art23-finalidade",
+      "semanticKey": "metodo-adm64b-art23-finalidade",
       "front": "O interesse público, isoladamente, basta para tratar dados pessoais pelo Estado?",
       "back": "Não. O tratamento deve servir à finalidade pública e às competências ou atribuições legais, com transparência nos termos do art. 23.",
       "version": "1.0",
       "relation": "recuperacao_da_secao"
     },
     {
-      "id": "adm64b-art26-compartilhamento",
+      "id": "metodo-adm64b-art26-compartilhamento",
       "sectionId": "lgpd-adm64b-s07",
       "activityId": "lgpd-adm64b-recuperacao",
       "sourceRefs": [
@@ -318,14 +318,14 @@
       ],
       "category": "aplicacao",
       "cognitiveType": "recuperacao_fundamentada",
-      "semanticKey": "adm64b-art26-compartilhamento",
+      "semanticKey": "metodo-adm64b-art26-compartilhamento",
       "front": "Um convênio genérico permite compartilhar qualquer base de dados entre órgãos?",
       "back": "Não. O art. 26 exige finalidades específicas de políticas públicas e atribuição legal, respeitados os princípios da LGPD.",
       "version": "1.0",
       "relation": "recuperacao_da_secao"
     },
     {
-      "id": "adm64b-art20-revisao",
+      "id": "metodo-adm64b-art20-revisao",
       "sectionId": "lgpd-adm64b-s09",
       "activityId": "lgpd-adm64b-recuperacao",
       "sourceRefs": [
@@ -333,7 +333,7 @@
       ],
       "category": "requisito",
       "cognitiveType": "recuperacao_fundamentada",
-      "semanticKey": "adm64b-art20-revisao",
+      "semanticKey": "metodo-adm64b-art20-revisao",
       "front": "Que decisão permite solicitar revisão nos termos do art. 20 da LGPD?",
       "back": "A tomada exclusivamente com base em tratamento automatizado de dados pessoais e que afete interesses do titular.",
       "version": "1.0",
@@ -346,7 +346,7 @@
   ],
   "approval": {
     "status": "aprovado",
-    "inputSha256": "ff319eaf8edabef05559f806e6a138826bf678c6a3107d8d375817b28bf831c8",
-    "record": "ADM-PUB-001: delta de metadados, prosa e edição intactas; revisão documental pontual assistida por IA; docs/ADM-PUB-001-LGPD.json; SHA-256 014687f29125d9b6d13131ae19f09fb0df077197a8b85da1e38f13f609232309"
+    "inputSha256": "7a6c1816a2553ab9aaea4b74c89bd3071f63213b8bc653b72296801e7ec0d700",
+    "record": "ADM-PUB-001: delta de metadados, prosa e edição intactas; revisão documental pontual assistida por IA; docs/ADM-PUB-001-LGPD.json; SHA-256 55ab75f40f307548917efa9770fe110a335be9b67f06bc96259c1ac845390a3b"
   }
 }
