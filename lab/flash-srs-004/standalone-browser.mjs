@@ -8,7 +8,8 @@ const map={'/':'pilot-index.html','/revisao-inteligente.js':'native-review.js','
 const server=createServer((req,res)=>{
  const u=new URL(req.url,'http://localhost');
  if(u.pathname==='/__old'){res.writeHead(200,{'content-type':'text/html'});res.end('<!doctype html><title>Legacy tab</title>');return;}
- const f=map[u.pathname]?path.join(OUT,map[u.pathname]):path.resolve(ROOT,'.'+u.pathname);
+ const legacyPath=u.pathname.startsWith('/__legacy/')?u.pathname.slice('/__legacy'.length):null;
+ const f=legacyPath?path.resolve(ROOT,'.'+legacyPath):map[u.pathname]?path.join(OUT,map[u.pathname]):path.resolve(ROOT,'.'+u.pathname);
  if(!map[u.pathname]&&!f.startsWith(ROOT+path.sep)){res.writeHead(403);res.end();return;}
  try{if(!statSync(f).isFile())throw Error();res.writeHead(200,{'cache-control':'no-store','content-type':{'.js':'application/javascript','.mjs':'application/javascript','.html':'text/html;charset=utf-8','.css':'text/css','.json':'application/json'}[path.extname(f)]||'application/octet-stream'});res.end(readFileSync(f));}catch{res.writeHead(404);res.end();}
 });
@@ -89,6 +90,53 @@ try{
   assert.deepEqual((await t.evaluate(()=>AGUBackup20.capture())).items,pack.items);
   assert.deepEqual(errors,[]);results.push({width,standaloneEntry:true,defaultDisabled:true,automaticClock:true,integratedAttempt:true,notebookDue:true,homeDue:true,plannerGeneration:true,allCategoryIsolation:true,secondTabDenied:true,rollback:true,s20:true,complementaryQuotaRecovery:true,persistentQuotaAfterReload:true,automaticRecoveryAfterReload:true,idempotentLink:true,migrationReload:true,migrationConflictRejected:true});console.log('FLASH_SRS_004_STANDALONE_OK',width);
   await other.close();await ctx.close();
+  // Genuine legacy application (not an invented S20 fixture), isolated context.
+  const legacyContext=await browser.newContext({viewport:{width,height:900},timezoneId:'America/Sao_Paulo'}),origin=await legacyContext.newPage(),dest=await legacyContext.newPage();
+  await origin.clock.setFixedTime(new Date(at));await origin.goto(url+'__legacy/index.html');
+  const base=await origin.evaluate(()=>{
+   const s=AGUStudy.start('L9784:art12:caput'),c=AGUReview.availableForTopic(s.topic)[0];
+   AGUStudy.focus(c.id);AGUReview.reveal();AGUReview.rate('facil');
+   AGULegal.notebookSaveStudy('Hipótese legada sintética');
+   const n=AGUCaderno.create({deviceId:s.deviceId,title:'Registro legado',content:'Hipótese sintética',type:'hipotese',stage:'hipotese'});AGUStudy.attachNote(n.id);
+   AGUStudy.finish();AGUPlanner.ensure();
+   return AGUBackup20.capture();
+  });
+  assert.ok(Object.keys(base.items).length>=5);assert.equal(JSON.parse(base.items[KEY]).attempts.length,1);
+  await boot(dest);await dest.evaluate(base=>__srsMigrate(base),base);await dest.reload();await ready(dest);
+  assert.deepEqual((await dest.evaluate(()=>AGUBackup20.capture())).items,base.items);
+  await dest.locator('#srs-pilot-toggle').click();await dest.waitForFunction(()=>document.getElementById('srs-pilot-status').textContent.includes('FSRS ativo'));
+  const next=await dest.evaluate(async()=>{const q=await AGUReview.pilotRefresh();return q.entries.find(e=>e.mode==='pilot-new')?.id});
+  assert.ok(next);await dest.evaluate(id=>{AGUReview.select(id);AGUReview.reveal()},next);
+  assert.equal(await dest.evaluate(()=>AGUReview.rate('facil')),true);
+  await dest.locator('#srs-pilot-toggle').click();await dest.waitForFunction(()=>document.getElementById('srs-pilot-status').textContent.includes('agenda legada'));
+  const pilot=await dest.evaluate(()=>__srsRollbackExport());
+  const origin2=await origin.evaluate(excluded=>{
+   const s=JSON.parse(localStorage.getItem('agu_quiz_revisao_inteligente_v1')),c=AGUReview.deckList().flatMap(d=>d.cards).find(x=>x.id!==excluded&&!s.cards[x.id]);
+   AGUReview.select(c.id);AGUReview.reveal();AGUReview.rate('facil');return AGUBackup20.capture();
+  },next);
+  assert.equal(JSON.parse(origin2.items[KEY]).attempts.length,2);
+  const planReturn=await dest.evaluate(({base,pilot,origin2})=>__srsPlanReturn(base,pilot,origin2),{base,pilot,origin2});
+  assert.equal(planReturn.status,'ready',JSON.stringify(planReturn.conflicts));
+  const merged=JSON.parse(planReturn.bundle.items[KEY]);
+  assert.equal(merged.attempts.length,3);assert.deepEqual(merged.attempts.slice(0,1),JSON.parse(base.items[KEY]).attempts);
+  assert.deepEqual(merged.attempts.slice(1,2),JSON.parse(pilot.items[KEY]).attempts.slice(1));
+  assert.deepEqual(merged.attempts.slice(2),JSON.parse(origin2.items[KEY]).attempts.slice(1));
+  assert.deepEqual((await origin.evaluate(()=>AGUBackup20.capture())).items,origin2.items);
+  assert.deepEqual((await dest.evaluate(()=>AGUBackup20.capture())).items,pilot.items);
+  const conflictOrigin=structuredClone(origin2),cs2=JSON.parse(conflictOrigin.items[KEY]);cs2.attempts[1].itemId=next;conflictOrigin.items[KEY]=JSON.stringify(cs2);
+  const conflictPlan=await dest.evaluate(({base,pilot,conflictOrigin})=>__srsPlanReturn(base,pilot,conflictOrigin),{base,pilot,conflictOrigin});
+  assert.equal(conflictPlan.status,'blocked');assert.deepEqual(conflictPlan.sources.origin.items,conflictOrigin.items);
+  const returnContext=await browser.newContext({timezoneId:'America/Sao_Paulo'}),returned=await returnContext.newPage();await boot(returned);
+  await returned.evaluate(bundle=>__srsMigrate(bundle),planReturn.bundle);await returned.reload();await ready(returned);
+  assert.deepEqual((await returned.evaluate(()=>AGUBackup20.capture())).items,planReturn.bundle.items);
+  assert.equal(await returned.evaluate(()=>AGUReview.attemptsInfo().length),3);
+  assert.deepEqual(await returned.evaluate(()=>AGUCaderno.peek().records),JSON.parse(base.items['agu_caderno_contextual_s15_v1']).records);
+  // Invalid extension must be rejected by specific import too; valid attempts-only import stays additive.
+  const invalid=structuredClone(planReturn.bundle),badReview=JSON.parse(invalid.items[KEY]);badReview.flashSrsPilotV1.schema=99;
+  assert.equal(await returned.evaluate(data=>{try{AGUReview.mergeBackupObject({schema:'agu-review-backup-v1',data});return false}catch{return true}},badReview),true);
+  assert.deepEqual((await returned.evaluate(()=>AGUBackup20.capture())).items,planReturn.bundle.items);
+  Object.assign(results.at(-1),{nativeLegacyMigration:true,legacyCategories:Object.keys(base.items).length,divergentReturn:true,sameCardConflictPreserved:true,postReturnReload:true,incompatibleSpecificImportRejected:true});console.log('FLASH_SRS_004_LEGACY_RETURN_OK',width);
+  await returnContext.close();await legacyContext.close();
  }
  writeFileSync(path.join(OUT,'standalone-results.json'),JSON.stringify({results,limitations:['dedicated loopback candidate only','no public deployment','durable attempt link recovery; cross-category writes not atomic','portable isolated copy only; no overwrite of original profile','no physical Android test']},null,2));
 }finally{await browser?.close();await new Promise(r=>server.close(r));}
