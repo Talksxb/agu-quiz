@@ -49,7 +49,7 @@ async function main(){
    assert.equal(await link(p).count(),1);assert.equal(await link(p).getAttribute('href'),'livros-agu.html?livro='+chapter+'&secao='+section);assert.equal(await link(p).getAttribute('target'),'_blank');assert.equal(await raw(p),before);
   }
   // Um cartão legado com o mesmo ID curricular não herda o vínculo.
-  await p.evaluate(()=>AGUReview.select('ri-con-03'));if(await p.getByRole('button',{name:'Mostrar resposta',exact:true}).count()){await p.getByRole('button',{name:'Mostrar resposta',exact:true}).press('Enter');assert.equal(await link(p).count(),0)}
+  await p.evaluate(()=>AGUReview.select('aud02-2015-flc-008'));await p.getByRole('button',{name:'Mostrar resposta',exact:true}).press('Enter');assert.match(await p.locator('#agu-review-active').innerText(),/CON-24/);assert.equal(await link(p).count(),0);
   // Metadados alterados recusam o vínculo; nenhuma escrita.
   const original=await p.evaluate(()=>AGU_METHOD_BOOK_REFERENCES.chapters['con-v1'].edition);
   await p.evaluate(()=>{AGU_METHOD_BOOK_REFERENCES.chapters['con-v1'].edition='9.9.9'});await p.evaluate(id=>AGUReview.select(id),rows[0][0]);await p.getByRole('button',{name:'Mostrar resposta',exact:true}).press('Enter');assert.equal(await link(p).count(),0);
@@ -57,7 +57,7 @@ async function main(){
   await p.evaluate(()=>AGUReview.deckStart('CON-06'));assert.equal(await link(p).count(),0);await p.locator('#agu-deck-face').press('Space');
   const session=await p.evaluate(()=>AGUReview.deckSession()),id=session.order[session.index],row=rows.find(r=>r[0]===id);assert.ok(row);assert.equal(await link(p).count(),1);const state=await raw(p),attempts=await p.evaluate(()=>AGUReview.attemptsInfo().length);
   await accessibility(p,'verso',width);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
-  const popupPromise=p.waitForEvent('popup');if(width<=430)await link(p).tap();else await link(p).press('Enter');const reader=await popupPromise;
+  const popupPromise=context.waitForEvent('page');if(width<=430)await link(p).tap();else await link(p).press('Enter');const reader=await popupPromise;
   await reader.locator('#book[data-chapter-id="con-v1"]').waitFor({state:'visible'});assert.equal(new URL(reader.url()).searchParams.get('secao'),row[3]);assert.equal(await reader.locator('#page').inputValue(),String(Number(row[3].slice(-2))));assert.equal(await reader.evaluate(()=>window.opener===null),true);
   assert.equal(await raw(p),state);await reader.close();await p.bringToFront();assert.deepEqual(await p.evaluate(()=>AGUReview.deckSession()),session);assert.equal(await p.evaluate(()=>AGUReview.attemptsInfo().length),attempts);
   assert.equal(await p.evaluate(()=>AGUReview.deckHide()),true);assert.equal(await link(p).count(),0);await p.locator('#agu-deck-face').press('Enter');assert.equal(await link(p).count(),1);assert.equal(await raw(p),state);
