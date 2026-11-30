@@ -11,7 +11,7 @@ const tracked=execFileSync('git',['ls-tree','-r','-z','HEAD'],{cwd:ROOT,encoding
 function verifyCheckout(){for(const x of tracked){const f=path.join(ROOT,x.file);const b=x.mode==='120000'?Buffer.from(fs.readlinkSync(f)):fs.readFileSync(f);assert.equal(blob(b),x.sha,'checkout bytes '+x.file)}assert.equal(git('status','--porcelain','--untracked-files=no'),'');}
 verifyCheckout();
 const sourcePaths=['docs/candidatos/BACKLOG-TRAB-003-A.json','docs/candidatos/BACKLOG-TRAB-003-BC.json'];
-const expectedBlobs=['a626b4140a58b16c2f163d71bbada7a0d5aa2124','d8eb9044b8d1167fc0f0dfbc2b00d2d6206d0fdb'];
+const expectedBlobs=['a626b4140a58b16c2f163d71bbada7a0d5aa2124','4fd1f365c39a8710b14ae941dff671e09781250d'];
 for(const [i,f] of sourcePaths.entries())assert.equal(blob(fs.readFileSync(path.join(ROOT,f))),expectedBlobs[i],'candidate blob changed; re-review required');
 const lots=sourcePaths.map(f=>JSON.parse(read(f))), questions=lots.flatMap(x=>x.questions),cards=lots.flatMap(x=>x.cards);
 const codes=Array.from({length:26},(_,i)=>'TRAB-'+String(i+1).padStart(2,'0'));
@@ -54,7 +54,7 @@ function materialize(){
 }
 const snapshot=p=>p.evaluate(()=>({q:AGUAuthoredQuestions.count(),cards:AGUReview.deckList().flatMap(d=>d.cards),topics:AGUCurriculum.collect().topics,deckCount:AGUReview.deckList().length}));
 const index=xs=>Object.fromEntries(xs.map(x=>[x.id,x]));
-const CORE='agu_quiz_mvp1_2026',SRS='agu_quiz_revisao_inteligente_v1';
+const CORE='agu_quiz_mvp1_2026',SRS='agu_quiz_revisao_inteligente_v1',READER='agu_leitor_juridico_s13_v1';
 const record=(p,key)=>p.evaluate(k=>JSON.parse(localStorage.getItem(k)),key);
 async function answer(p,choice,width){const b=p.getByRole('button',{name:choice?'Errado':'Certo',exact:true});if(width<500)await b.tap();else await b.press('Space');await p.getByRole('button',{name:'Conferir resposta',exact:true}).press('Enter')}
 (async()=>{
@@ -80,12 +80,14 @@ async function answer(p,choice,width){const b=p.getByRole('button',{name:choice?
     if(q.id==='bkl-trab003-13-02')scans.feedback=await u.scan(p);
   }
   await p.evaluate(()=>{setView('review');AGUReview.deckStart('TRAB-13',true)});
+  await p.getByText('Para meu caderno · flashcard',{exact:true}).press('Enter');await p.locator('#agu-deck-notebook-input').fill('Nota sintética: distinguir cronograma geral de cautelar.');await p.getByRole('button',{name:'Guardar para meu caderno',exact:true}).press('Enter');const notebook=await record(p,READER);assert.ok(cards.filter(c=>c.code==='TRAB-13').some(c=>JSON.stringify(notebook).includes(c.id)));assert.equal((await record(p,SRS))?.attempts?.length||0,0);scans.notebook=await u.scan(p);
   await p.locator('#agu-deck-face').press('Enter');scans.revealed=await u.scan(p);
   await p.locator('#agu-deck-rating-lembrei').press('Space');
   const srs=await record(p,SRS);assert.equal(srs.attempts.length,1);
   assert.ok(cards.some(c=>c.id===srs.attempts[0].itemId&&c.code==='TRAB-13'));
-  await p.reload();assert.deepEqual(await record(p,SRS),srs);
-  assert.deepEqual(errors,[]);report.results.push({width,questionsAnswered:chosen.length,all26ExactIds:true,all57VisibleInProjection:true,legacyCardsAndHistoricalPreserved:true,reviewReload:true,scans});await ctx.close();
+  await p.reload();assert.deepEqual(await record(p,SRS),srs);const core=await record(p,CORE);
+  await p.goto(newServer.base+'?abrir=backup');const dl=p.waitForEvent('download');await p.getByRole('button',{name:'Exportar cópia completa',exact:true}).click();const bytes=fs.readFileSync(await(await dl).path());const other=await browser.newContext({viewport:{width,height:900},timezoneId:'America/Sao_Paulo'}),rest=await other.newPage();rest.on('dialog',d=>d.accept());await rest.goto(newServer.base+'?abrir=backup');await rest.locator('#agu-s20-backup-file').setInputFiles({name:'trab003-sintetico.json',mimeType:'application/json',buffer:bytes});await rest.waitForFunction(k=>!!localStorage.getItem(k),CORE);assert.deepEqual((await record(rest,CORE)).answers,core.answers);assert.deepEqual((await record(rest,SRS)).cards,srs.cards);assert.deepEqual((await record(rest,SRS)).attempts,srs.attempts);assert.deepEqual(await record(rest,READER),notebook);scans.backup=await u.scan(rest);await other.close();
+  assert.deepEqual(errors,[]);report.results.push({width,questionsAnswered:chosen.length,all26ExactIds:true,all57VisibleInProjection:true,legacyCardsAndHistoricalPreserved:true,reviewReload:true,notebookAndBackup:true,scans});await ctx.close();
  }
  verifyCheckout();report.browser=browser.version();report.projectionOnly=true;report.status='technical_lab_passed_not_publication';save('browser.json');
  console.log('TRAB003_LAB_BROWSER_OK',JSON.stringify({head,widths:report.results.map(x=>x.width),status:report.status}));

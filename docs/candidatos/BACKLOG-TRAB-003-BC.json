@@ -9,7 +9,8 @@
     "Complementação pontual dos IDs TRAB-04 e TRAB-05 sem repetir os recortes anteriores.",
     "EC 141/2026: publicação 16/10/2026, edição extra; observar arts. 6, 8, 9, 10; casos de 30/11/2026 não antecipam efeitos futuros.",
     "Não representa certificação jurídica integral dos subitens, nem revalidação de questões oficiais.",
-    "Gate jurídico 30/11/2026: cotejo da EC 141/2026 com a cautelar de 12/11/2026 nas ADIs 8041/8042 (dispositivos VII e VIII, pp. 31–32 da ADI 8041). Correções limitadas aos recortes TRAB-13/15; não equivalem a homologação. Referendo objeto de destaque; AGU pediu perda de objeto/revogação após Decreto 13.173/2026; Portaria MTE 2.041/2026 e ADI 8051 exigem revalidação. Fontes: https://portal.stf.jus.br/processos/downloadPeca.asp?ext=.pdf&id=15392248509 ; https://portal.stf.jus.br/processos/detalhe.asp?incidente=7740896 ; https://www.gov.br/agu/pt-br/comunicacao/noticias/agu-defende-improcedencia-de-adis-que-questionam-fim-da-escala-6x1"
+    "Gate jurídico 30/11/2026: cotejo da EC 141/2026 com a cautelar de 12/11/2026 nas ADIs 8041/8042 (dispositivos VII e VIII, pp. 31–32 da ADI 8041). Correções limitadas aos recortes TRAB-13/15; não equivalem a homologação. Referendo objeto de destaque; AGU pediu perda de objeto/revogação após Decreto 13.173/2026; Portaria MTE 2.041/2026 e ADI 8051 exigem revalidação. Fontes: https://portal.stf.jus.br/processos/downloadPeca.asp?ext=.pdf&id=15392248509 ; https://portal.stf.jus.br/processos/detalhe.asp?incidente=7740896 ; https://www.gov.br/agu/pt-br/comunicacao/noticias/agu-defende-improcedencia-de-adis-que-questionam-fim-da-escala-6x1",
+    "GATE FINAL 03: TRAB-02 corrigido para explicitar interpretação conforme do STF sobre CCP, sem alterar resposta ou identidade. Informativo 909: https://www.stf.jus.br/arquivo/informativo/documento/informativo909.htm"
   ],
   "questions": [
     {
@@ -61,21 +62,21 @@
         "Errado"
       ],
       "right": 1,
-      "why": "ERRADO. A ressalva expressa conserva a parcela excluída da quitação; o alcance geral do termo não apaga a exceção.",
+      "why": "ERRADO. A parcela expressamente ressalvada não é quitada. Além disso, nas ADIs 2139, 2160 e 2237, o STF delimitou a eficácia liberatória ao objeto da conciliação; a passagem pela CCP é facultativa. Não presumir quitação de todo o contrato.",
       "reviewCode": "TRAB-02",
       "source": {
-        "label": "CLT, art. 625-E, parágrafo único",
-        "url": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm",
+        "label": "CLT, arts. 625-D/E; STF, ADIs 2139, 2160 e 2237 (Pleno, 01/08/2018)",
+        "url": "https://www.stf.jus.br/arquivo/informativo/documento/informativo909.htm",
         "verified": "2026-11-30",
         "status": "conferência pontual; candidato autoral não homologado e não integrado"
       },
       "evidence": {
-        "ref": "CLT, art. 625-E, parágrafo único",
-        "url": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm",
+        "ref": "CLT, arts. 625-D/E; STF, ADIs 2139, 2160 e 2237 (Pleno, 01/08/2018)",
+        "url": "https://www.stf.jus.br/arquivo/informativo/documento/informativo909.htm",
         "checked": "2026-11-30",
-        "basis": "Conferida a exceção expressa à eficácia liberatória geral e a natureza de título extrajudicial.",
-        "limit": "Não decide vícios de consentimento, extensão de ressalvas ambíguas nem obrigatoriedade de passar pela comissão.",
-        "kind": "norma"
+        "basis": "Cotejo do art. 625-E com o Informativo STF 909 e o resultado do controle concentrado. A quitação limita-se às verbas conciliadas, respeitadas as ressalvas; CCP facultativa. Texto CLT: https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm",
+        "limit": "Não resolve vício de consentimento, alcance de ressalva ambígua ou acordo extrajudicial dos arts. 855-B e seguintes. Recorte pontual, sem certificação integral.",
+        "kind": "jurisprudencia"
       },
       "style": "autoral_estilo_cebraspe",
       "error": "aplicação"
@@ -786,15 +787,15 @@
       "validation": "candidato_conferido_pontualmente_nao_integrado",
       "reviewedAt": "2026-11-30",
       "notOfficial": true,
-      "version": 1,
+      "version": 2,
       "id": "trab003-flc-b002",
-      "sourceKind": "norma_oficial",
+      "sourceKind": "jurisprudencia_oficial",
       "front": "Como fica a parcela expressamente ressalvada em termo de conciliação prévia?",
-      "back": "Fica fora da eficácia liberatória geral.",
-      "source": "CLT, art. 625-E, parágrafo único",
-      "link": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm",
+      "back": "Não é quitada; a eficácia liberatória limita-se ao objeto da conciliação.",
+      "source": "CLT, arts. 625-D/E; STF, ADIs 2139, 2160 e 2237 (Pleno, 01/08/2018)",
+      "link": "https://www.stf.jus.br/arquivo/informativo/documento/informativo909.htm",
       "trap": "Conciliação não equivale a quitação de parcela reservada.",
-      "caseNote": "Ler o teor do termo antes de alegar quitação."
+      "caseNote": "Confrontar a literalidade da CLT com as ADIs 2139, 2160 e 2237: CCP facultativa e quitação circunscrita às verbas conciliadas."
     },
     {
       "kind": "flashcard",
