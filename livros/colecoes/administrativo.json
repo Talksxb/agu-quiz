@@ -1,0 +1,1432 @@
+{
+  "schema": "agu-collection-v1",
+  "id": "administrativo",
+  "title": "Direito Administrativo",
+  "planningNote": "Fundamentos e cinco livros temáticos. 42 capítulos candidatos aguardam revisão; apenas três obras preexistentes possuem leitura disponível. Planejamento não equivale a certificação.",
+  "program": {
+    "url": "https://cdn.cebraspe.org.br/concursos/agu_22_advogado/arquivos/ED_1_2022_AGU_ADVOGADO_ABERTURA.PDF",
+    "locator": "17.2.1; Direito Administrativo, pp. 38–40; editais 2 e 5/2023",
+    "consultedAt": "2026-11-29",
+    "status": "edital_de_abertura_e_duas_retificacoes_consultados",
+    "gaps": [
+      "Outras retificações não exaustivamente inventariadas; títulos operacionais não substituem literalidade."
+    ]
+  },
+  "coveragePolicy": "Planejamento não é cobertura. A cobertura delimitada do capítulo existente não certifica o ID nem amplia a vizinhos. ADM-25 só fecha após conciliar os cinco recortes com o literal; preservar status jurídico, editorial, publicação e aprendizagem separados.",
+  "sharedFoundations": [
+    {
+      "key": "cf-131-consultoria-executivo",
+      "cardId": "aud03-flc-013",
+      "relation": "Vínculo editorial complementar já existente; não altera ID primário."
+    }
+  ],
+  "chapters": [
+    {
+      "editorialId": "ADM-COLECAO-001-01",
+      "chapterId": "adm-fundamentos-01",
+      "title": "Fundamentos, fontes e relação jurídico-administrativa",
+      "order": 1,
+      "curricular": [
+        {
+          "id": "ADM-01",
+          "subitems": [
+            "Os diferentes critérios adotados para a conceituação do direito administrativo.",
+            "Direito administrativo como direito público.",
+            "Objeto do direito administrativo.",
+            "Conceito de Administração Pública sob os aspectos orgânico, formal e material."
+          ],
+          "coverage": "planejada_nao_contabilizar"
+        },
+        {
+          "id": "ADM-02",
+          "subitems": [
+            "Fontes do direito administrativo: doutrina e jurisprudência na formação do direito administrativo.",
+            "Lei formal.",
+            "Regulamentos administrativos, estatutos e regimentos; instruções;",
+            "princípios gerais;",
+            "tratados internacionais;",
+            "costume."
+          ],
+          "coverage": "planejada_nao_contabilizar"
+        },
+        {
+          "id": "ADM-03",
+          "subitems": [
+            "Relação jurídico-administrativa.",
+            "Personalidade de direito público.",
+            "Conceito de pessoa administrativa."
+          ],
+          "coverage": "planejada_nao_contabilizar"
+        }
+      ],
+      "connections": [],
+      "status": {
+        "production": "produzido",
+        "review": "pendente",
+        "publication": "nao_publicado"
+      },
+      "edition": "0.9-candidata",
+      "evidence": "Produção candidata local; revisão e ingresso pendentes.",
+      "resources": null,
+      "bookGroup": "fundamentos"
+    },
+    {
+      "editorialId": "ADM-COLECAO-001-02",
+      "chapterId": "adm-orgaos-02",
+      "title": "Teoria do órgão e funções administrativas",
+      "order": 2,
+      "curricular": [
+        {
+          "id": "ADM-04",
+          "subitems": [
+            "Teoria do órgão da pessoa jurídica: aplicação no campo do direito administrativo."
+          ],
+          "coverage": "planejada_nao_contabilizar"
+        },
+        {
+          "id": "ADM-05",
+          "subitems": [
+            "Classificação dos órgãos e funções da Administração Pública."
+          ],
+          "coverage": "planejada_nao_contabilizar"
+        }
+      ],
+      "connections": [],
+      "status": {
+        "production": "produzido",
+        "review": "pendente",
+        "publication": "nao_publicado"
+      },
+      "edition": "0.9-candidata",
+      "evidence": "Produção candidata local; revisão e ingresso pendentes.",
+      "resources": null,
+      "bookGroup": "fundamentos"
+    },
+    {
+      "editorialId": "ADM-COLECAO-001-03",
+      "chapterId": "adm-competencia-03",
+      "title": "Competência, agente de fato e hierarquia",
+      "order": 3,
+      "curricular": [
+        {
+          "id": "ADM-06",
+          "subitems": [
+            "Competência administrativa: conceito e critérios de distribuição. Avocação e delegação de competência."
+          ],
+          "coverage": "planejada_nao_contabilizar"
+        },
+        {
+          "id": "ADM-07",
+          "subitems": [
+            "Ausência de competência: agente de fato."
+          ],
+          "coverage": "planejada_nao_contabilizar"
+        },
+        {
+          "id": "ADM-08",
+          "subitems": [
+            "Hierarquia. Poder hierárquico e suas manifestações."
+          ],
+          "coverage": "planejada_nao_contabilizar"
+        }
+      ],
+      "connections": [],
+      "status": {
+        "production": "produzido",
+        "review": "pendente",
+        "publication": "nao_publicado"
+      },
+      "edition": "0.9-candidata",
+      "evidence": "Produção candidata local; revisão e ingresso pendentes.",
+      "resources": null,
+      "bookGroup": "fundamentos"
+    },
+    {
+      "editorialId": "ADM-COLECAO-001-04",
+      "chapterId": "adm-estrutura-04",
+      "title": "Estrutura administrativa: centralização, descentralização e desconcentração",
+      "order": 4,
+      "curricular": [
+        {
+          "id": "ADM-09",
+          "subitems": [
+            "Centralização e descentralização da atividade administrativa do Estado. Administração Pública direta e indireta."
+          ],
+          "coverage": "planejada_nao_contabilizar"
+        },
+        {
+          "id": "ADM-10",
+          "subitems": [
+            "Concentração e desconcentração de competência."
+          ],
+          "coverage": "planejada_nao_contabilizar"
+        }
+      ],
+      "connections": [],
+      "status": {
+        "production": "produzido",
+        "review": "pendente",
+        "publication": "nao_publicado"
+      },
+      "edition": "0.9-candidata",
+      "evidence": "Produção candidata local; revisão e ingresso pendentes.",
+      "resources": null,
+      "bookGroup": "fundamentos"
+    },
+    {
+      "editorialId": "ADM-COLECAO-001-05",
+      "chapterId": "adm-l01-u01",
+      "title": "Autarquias e agências",
+      "order": 5,
+      "curricular": [
+        {
+          "id": "ADM-11",
+          "subitems": [
+            "Autarquias. Agências reguladoras e executivas. Lei nº 13.848, de 2019."
+          ],
+          "coverage": "planejada_nao_contabilizar"
+        }
+      ],
+      "connections": [],
+      "status": {
+        "production": "produzido",
+        "review": "pendente",
+        "publication": "nao_publicado"
+      },
+      "edition": "0.9-candidata",
+      "evidence": "Produção candidata local; revisão e ingresso pendentes.",
+      "resources": null,
+      "bookGroup": "livro-i"
+    },
+    {
+      "editorialId": "ADM-COLECAO-001-06",
+      "chapterId": "adm-l01-u02",
+      "title": "Fundações, estatais e supervisão",
+      "order": 6,
+      "curricular": [
+        {
+          "id": "ADM-12",
+          "subitems": [
+            "Fundações públicas. Empresas públicas e sociedades de economia mista. Lei nº 13.303, de 2016."
+          ],
+          "coverage": "planejada_nao_contabilizar"
+        },
+        {
+          "id": "ADM-13",
+          "subitems": [
+            "Supervisão ministerial."
+          ],
+          "coverage": "planejada_nao_contabilizar"
+        }
+      ],
+      "connections": [],
+      "status": {
+        "production": "produzido",
+        "review": "pendente",
+        "publication": "nao_publicado"
+      },
+      "edition": "0.9-candidata",
+      "evidence": "Produção candidata local; revisão e ingresso pendentes.",
+      "resources": null,
+      "bookGroup": "livro-i"
+    },
+    {
+      "editorialId": "ADM-COLECAO-001-07",
+      "chapterId": "adm-l01-u03",
+      "title": "Consórcios e terceiro setor",
+      "order": 7,
+      "curricular": [
+        {
+          "id": "ADM-14",
+          "subitems": [
+            "Consórcios Públicos."
+          ],
+          "coverage": "planejada_nao_contabilizar"
+        },
+        {
+          "id": "ADM-15",
+          "subitems": [
+            "Terceiro setor. Lei nº 13.019, de 2014. Lei nº 9.790, de 1999. Lei nº 9.637, de 1998."
+          ],
+          "coverage": "planejada_nao_contabilizar"
+        }
+      ],
+      "connections": [],
+      "status": {
+        "production": "produzido",
+        "review": "pendente",
+        "publication": "nao_publicado"
+      },
+      "edition": "0.9-candidata",
+      "evidence": "Produção candidata local; revisão e ingresso pendentes.",
+      "resources": null,
+      "bookGroup": "livro-i"
+    },
+    {
+      "editorialId": "ADM-COLECAO-001-08",
+      "chapterId": "adm-l01-u04",
+      "title": "Fatos, formação e atributos dos atos",
+      "order": 8,
+      "curricular": [
+        {
+          "id": "ADM-16",
+          "subitems": [
+            "Fatos da Administração Pública: atos da Administração Pública e fatos administrativos."
+          ],
+          "coverage": "planejada_nao_contabilizar"
+        },
+        {
+          "id": "ADM-17",
+          "subitems": [
+            "Formação do ato administrativo: elementos; procedimento administrativo."
+          ],
+          "coverage": "planejada_nao_contabilizar"
+        },
+        {
+          "id": "ADM-18a",
+          "subitems": [
+            "Validade, eficácia e autoexecutoriedade do ato administrativo."
+          ],
+          "coverage": "planejada_nao_contabilizar"
+        }
+      ],
+      "connections": [],
+      "status": {
+        "production": "produzido",
+        "review": "pendente",
+        "publication": "nao_publicado"
+      },
+      "edition": "0.9-candidata",
+      "evidence": "Produção candidata local; revisão e ingresso pendentes.",
+      "resources": null,
+      "bookGroup": "livro-i"
+    },
+    {
+      "editorialId": "ADM-COLECAO-001-09",
+      "chapterId": "adm-l01-u05",
+      "title": "Classificação dos atos",
+      "order": 9,
+      "curricular": [
+        {
+          "id": "ADM-18b",
+          "subitems": [
+            "Atos administrativos simples, complexos e compostos."
+          ],
+          "coverage": "planejada_nao_contabilizar"
+        },
+        {
+          "id": "ADM-19",
+          "subitems": [
+            "Atos administrativos unilaterais, bilaterais e multilaterais."
+          ],
+          "coverage": "planejada_nao_contabilizar"
+        },
+        {
+          "id": "ADM-20",
+          "subitems": [
+            "Atos administrativos gerais e individuais."
+          ],
+          "coverage": "planejada_nao_contabilizar"
+        }
+      ],
+      "connections": [],
+      "status": {
+        "production": "produzido",
+        "review": "pendente",
+        "publication": "nao_publicado"
+      },
+      "edition": "0.9-candidata",
+      "evidence": "Produção candidata local; revisão e ingresso pendentes.",
+      "resources": null,
+      "bookGroup": "livro-i"
+    },
+    {
+      "editorialId": "ADM-COLECAO-001-10",
+      "chapterId": "adm-l01-u06",
+      "title": "Mérito, invalidades e motivos",
+      "order": 10,
+      "curricular": [
+        {
+          "id": "ADM-21",
+          "subitems": [
+            "Atos administrativos vinculados e discricionários. Mérito do ato administrativo, discricionariedade."
+          ],
+          "coverage": "planejada_nao_contabilizar"
+        },
+        {
+          "id": "ADM-22",
+          "subitems": [
+            "Ato administrativo inexistente. Teoria das nulidades no direito administrativo."
+          ],
+          "coverage": "planejada_nao_contabilizar"
+        },
+        {
+          "id": "ADM-23",
+          "subitems": [
+            "Atos administrativos nulos e anuláveis. Vícios do ato administrativo. Teoria dos motivos determinantes."
+          ],
+          "coverage": "planejada_nao_contabilizar"
+        }
+      ],
+      "connections": [],
+      "status": {
+        "production": "produzido",
+        "review": "pendente",
+        "publication": "nao_publicado"
+      },
+      "edition": "0.9-candidata",
+      "evidence": "Produção candidata local; revisão e ingresso pendentes.",
+      "resources": null,
+      "bookGroup": "livro-i"
+    },
+    {
+      "editorialId": "ADM-COLECAO-001-11",
+      "chapterId": "adm-l01-u07",
+      "title": "Desfazimento e convalidação",
+      "order": 11,
+      "curricular": [
+        {
+          "id": "ADM-24",
+          "subitems": [
+            "Revogação, anulação e convalidação do ato administrativo."
+          ],
+          "coverage": "planejada_nao_contabilizar"
+        }
+      ],
+      "connections": [],
+      "status": {
+        "production": "produzido",
+        "review": "pendente",
+        "publication": "nao_publicado"
+      },
+      "edition": "0.9-candidata",
+      "evidence": "Produção candidata local; revisão e ingresso pendentes.",
+      "resources": null,
+      "bookGroup": "livro-i"
+    },
+    {
+      "editorialId": "ADM-COLECAO-001-12",
+      "chapterId": "adm-l01-u08",
+      "title": "Poder de polícia e regulação",
+      "order": 12,
+      "curricular": [
+        {
+          "id": "ADM-26",
+          "subitems": [
+            "Poder de polícia: conceito; polícia judiciária e polícia administrativa; liberdades públicas e poder de polícia. Limites, extensão e controle. Poder de polícia e regulação. Distinções. Lei nº 9.873, de 1999."
+          ],
+          "coverage": "planejada_nao_contabilizar"
+        }
+      ],
+      "connections": [],
+      "status": {
+        "production": "produzido",
+        "review": "pendente",
+        "publication": "nao_publicado"
+      },
+      "edition": "0.9-candidata",
+      "evidence": "Produção candidata local; revisão e ingresso pendentes.",
+      "resources": null,
+      "bookGroup": "livro-i"
+    },
+    {
+      "editorialId": "ADM-COLECAO-001-13",
+      "chapterId": "adm-l01-u09",
+      "title": "Poder regulamentar",
+      "order": 13,
+      "curricular": [
+        {
+          "id": "ADM-27",
+          "subitems": [
+            "Principais setores de atuação da polícia administrativa. Poder Regulamentar. Regulamentos administrativos de execução e autônomos. O poder normativo não legislativo e o princípio da legalidade. Regulamentação e regulação. Análise do art. 84 da CF/1988 quanto aos limites do poder regulamentar."
+          ],
+          "coverage": "planejada_nao_contabilizar"
+        }
+      ],
+      "connections": [],
+      "status": {
+        "production": "produzido",
+        "review": "pendente",
+        "publication": "nao_publicado"
+      },
+      "edition": "0.9-candidata",
+      "evidence": "Produção candidata local; revisão e ingresso pendentes.",
+      "resources": null,
+      "bookGroup": "livro-i"
+    },
+    {
+      "editorialId": "ADM-COLECAO-001-14",
+      "chapterId": "adm-l02-u01",
+      "title": "Contratações I: regime, modalidades, planejamento e SRP",
+      "order": 14,
+      "curricular": [
+        {
+          "id": "ADM-25",
+          "subitems": [
+            "Contratações I: regime, modalidades, planejamento e SRP"
+          ],
+          "coverage": "planejada_nao_contabilizar"
+        }
+      ],
+      "connections": [],
+      "status": {
+        "production": "produzido",
+        "review": "pendente",
+        "publication": "nao_publicado"
+      },
+      "edition": "0.9-candidata",
+      "evidence": "Produção candidata local; revisão e ingresso pendentes.",
+      "resources": null,
+      "bookGroup": "livro-ii"
+    },
+    {
+      "editorialId": "ADM-COLECAO-001-15",
+      "chapterId": "adm-l02-u02",
+      "title": "Contratações II: contratação direta e desfazimento",
+      "order": 15,
+      "curricular": [
+        {
+          "id": "ADM-25",
+          "subitems": [
+            "Contratações II: contratação direta e desfazimento"
+          ],
+          "coverage": "planejada_nao_contabilizar"
+        }
+      ],
+      "connections": [],
+      "status": {
+        "production": "produzido",
+        "review": "pendente",
+        "publication": "nao_publicado"
+      },
+      "edition": "0.9-candidata",
+      "evidence": "Produção candidata local; revisão e ingresso pendentes.",
+      "resources": null,
+      "bookGroup": "livro-ii"
+    },
+    {
+      "editorialId": "ADM-COLECAO-001-16",
+      "chapterId": "adm-l02-u03",
+      "title": "Contratações III: contratos, execução e sanções",
+      "order": 16,
+      "curricular": [
+        {
+          "id": "ADM-25",
+          "subitems": [
+            "Contratações III: contratos, execução e sanções"
+          ],
+          "coverage": "planejada_nao_contabilizar"
+        }
+      ],
+      "connections": [],
+      "status": {
+        "production": "produzido",
+        "review": "pendente",
+        "publication": "nao_publicado"
+      },
+      "edition": "0.9-candidata",
+      "evidence": "Produção candidata local; revisão e ingresso pendentes.",
+      "resources": null,
+      "bookGroup": "livro-ii"
+    },
+    {
+      "editorialId": "ADM-COLECAO-001-17",
+      "chapterId": "adm-l02-u04",
+      "title": "Contratações IV: convênios e cooperação",
+      "order": 17,
+      "curricular": [
+        {
+          "id": "ADM-25",
+          "subitems": [
+            "Contratações IV: convênios e cooperação"
+          ],
+          "coverage": "planejada_nao_contabilizar"
+        }
+      ],
+      "connections": [],
+      "status": {
+        "production": "produzido",
+        "review": "pendente",
+        "publication": "nao_publicado"
+      },
+      "edition": "0.9-candidata",
+      "evidence": "Produção candidata local; revisão e ingresso pendentes.",
+      "resources": null,
+      "bookGroup": "livro-ii"
+    },
+    {
+      "editorialId": "ADM-COLECAO-001-18",
+      "chapterId": "adm-l02-u05",
+      "title": "Contratações V: sustentabilidade e acessibilidade",
+      "order": 18,
+      "curricular": [
+        {
+          "id": "ADM-25",
+          "subitems": [
+            "Contratações V: sustentabilidade e acessibilidade"
+          ],
+          "coverage": "planejada_nao_contabilizar"
+        }
+      ],
+      "connections": [],
+      "status": {
+        "production": "produzido",
+        "review": "pendente",
+        "publication": "nao_publicado"
+      },
+      "edition": "0.9-candidata",
+      "evidence": "Produção candidata local; revisão e ingresso pendentes.",
+      "resources": null,
+      "bookGroup": "livro-ii"
+    },
+    {
+      "editorialId": "ADM-COLECAO-001-19",
+      "chapterId": "adm-l02-u06",
+      "title": "Serviços públicos",
+      "order": 19,
+      "curricular": [
+        {
+          "id": "ADM-28",
+          "subitems": [
+            "Serviços públicos"
+          ],
+          "coverage": "planejada_nao_contabilizar"
+        }
+      ],
+      "connections": [],
+      "status": {
+        "production": "produzido",
+        "review": "pendente",
+        "publication": "nao_publicado"
+      },
+      "edition": "0.9-candidata",
+      "evidence": "Produção candidata local; revisão e ingresso pendentes.",
+      "resources": null,
+      "bookGroup": "livro-ii"
+    },
+    {
+      "editorialId": "ADM-COLECAO-001-20",
+      "chapterId": "adm-l02-u07",
+      "title": "Concessão e sua extinção",
+      "order": 20,
+      "curricular": [
+        {
+          "id": "ADM-29",
+          "subitems": [
+            "Concessão de serviço público"
+          ],
+          "coverage": "planejada_nao_contabilizar"
+        },
+        {
+          "id": "ADM-30",
+          "subitems": [
+            "Extinção de concessões"
+          ],
+          "coverage": "planejada_nao_contabilizar"
+        }
+      ],
+      "connections": [],
+      "status": {
+        "production": "produzido",
+        "review": "pendente",
+        "publication": "nao_publicado"
+      },
+      "edition": "0.9-candidata",
+      "evidence": "Produção candidata local; revisão e ingresso pendentes.",
+      "resources": null,
+      "bookGroup": "livro-ii"
+    },
+    {
+      "editorialId": "ADM-COLECAO-001-21",
+      "chapterId": "adm-l02-u08",
+      "title": "Permissões, autorizações e PPP",
+      "order": 21,
+      "curricular": [
+        {
+          "id": "ADM-31",
+          "subitems": [
+            "Permissão e autorização"
+          ],
+          "coverage": "planejada_nao_contabilizar"
+        },
+        {
+          "id": "ADM-32",
+          "subitems": [
+            "Parcerias público-privadas"
+          ],
+          "coverage": "planejada_nao_contabilizar"
+        }
+      ],
+      "connections": [],
+      "status": {
+        "production": "produzido",
+        "review": "pendente",
+        "publication": "nao_publicado"
+      },
+      "edition": "0.9-candidata",
+      "evidence": "Produção candidata local; revisão e ingresso pendentes.",
+      "resources": null,
+      "bookGroup": "livro-ii"
+    },
+    {
+      "editorialId": "ADM-COLECAO-001-22",
+      "chapterId": "adm-l03-u01",
+      "title": "Bens públicos e patrimônio federal",
+      "order": 22,
+      "curricular": [
+        {
+          "id": "ADM-33",
+          "subitems": [
+            "Bens públicos: espécies e regime"
+          ],
+          "coverage": "planejada_nao_contabilizar"
+        },
+        {
+          "id": "ADM-34",
+          "subitems": [
+            "Bens da União e patrimônio"
+          ],
+          "coverage": "planejada_nao_contabilizar"
+        }
+      ],
+      "connections": [],
+      "status": {
+        "production": "produzido",
+        "review": "pendente",
+        "publication": "nao_publicado"
+      },
+      "edition": "0.9-candidata",
+      "evidence": "Produção candidata local; revisão e ingresso pendentes.",
+      "resources": null,
+      "bookGroup": "livro-iii"
+    },
+    {
+      "editorialId": "ADM-COLECAO-001-23",
+      "chapterId": "adm-l03-u02",
+      "title": "Domínio hídrico e aéreo",
+      "order": 23,
+      "curricular": [
+        {
+          "id": "ADM-35",
+          "subitems": [
+            "Domínio hídrico"
+          ],
+          "coverage": "planejada_nao_contabilizar"
+        },
+        {
+          "id": "ADM-36",
+          "subitems": [
+            "Domínio aéreo"
+          ],
+          "coverage": "planejada_nao_contabilizar"
+        }
+      ],
+      "connections": [],
+      "status": {
+        "production": "produzido",
+        "review": "pendente",
+        "publication": "nao_publicado"
+      },
+      "edition": "0.9-candidata",
+      "evidence": "Produção candidata local; revisão e ingresso pendentes.",
+      "resources": null,
+      "bookGroup": "livro-iii"
+    },
+    {
+      "editorialId": "ADM-COLECAO-001-24",
+      "chapterId": "adm-l03-u03",
+      "title": "Terras públicas, minerais e potenciais hidráulicos",
+      "order": 24,
+      "curricular": [
+        {
+          "id": "ADM-37",
+          "subitems": [
+            "Domínio terrestre e terras públicas"
+          ],
+          "coverage": "planejada_nao_contabilizar"
+        },
+        {
+          "id": "ADM-38",
+          "subitems": [
+            "Recursos minerais e energia hidráulica"
+          ],
+          "coverage": "planejada_nao_contabilizar"
+        }
+      ],
+      "connections": [],
+      "status": {
+        "production": "produzido",
+        "review": "pendente",
+        "publication": "nao_publicado"
+      },
+      "edition": "0.9-candidata",
+      "evidence": "Produção candidata local; revisão e ingresso pendentes.",
+      "resources": null,
+      "bookGroup": "livro-iii"
+    },
+    {
+      "editorialId": "ADM-COLECAO-001-25",
+      "chapterId": "adm-l03-u04",
+      "title": "Uso de bens públicos",
+      "order": 25,
+      "curricular": [
+        {
+          "id": "ADM-39",
+          "subitems": [
+            "Uso de bens públicos"
+          ],
+          "coverage": "planejada_nao_contabilizar"
+        }
+      ],
+      "connections": [],
+      "status": {
+        "production": "produzido",
+        "review": "pendente",
+        "publication": "nao_publicado"
+      },
+      "edition": "0.9-candidata",
+      "evidence": "Produção candidata local; revisão e ingresso pendentes.",
+      "resources": null,
+      "bookGroup": "livro-iii"
+    },
+    {
+      "editorialId": "ADM-COLECAO-001-26",
+      "chapterId": "adm-l03-u05",
+      "title": "Limitações, tombamento, servidão, requisição e ocupação",
+      "order": 26,
+      "curricular": [
+        {
+          "id": "ADM-40",
+          "subitems": [
+            "Limitações administrativas e tombamento"
+          ],
+          "coverage": "planejada_nao_contabilizar"
+        },
+        {
+          "id": "ADM-41",
+          "subitems": [
+            "Servidões administrativas"
+          ],
+          "coverage": "planejada_nao_contabilizar"
+        },
+        {
+          "id": "ADM-42",
+          "subitems": [
+            "Requisição e ocupação temporária"
+          ],
+          "coverage": "planejada_nao_contabilizar"
+        }
+      ],
+      "connections": [],
+      "status": {
+        "production": "produzido",
+        "review": "pendente",
+        "publication": "nao_publicado"
+      },
+      "edition": "0.9-candidata",
+      "evidence": "Produção candidata local; revisão e ingresso pendentes.",
+      "resources": null,
+      "bookGroup": "livro-iii"
+    },
+    {
+      "editorialId": "ADM-COLECAO-001-27",
+      "chapterId": "adm-l03-u06",
+      "title": "Desapropriação por utilidade e modalidades correlatas",
+      "order": 27,
+      "curricular": [
+        {
+          "id": "ADM-43",
+          "subitems": [
+            "Desapropriação por utilidade pública"
+          ],
+          "coverage": "planejada_nao_contabilizar"
+        },
+        {
+          "id": "ADM-44",
+          "subitems": [
+            "Desapropriação por zona, indireta e retrocessão"
+          ],
+          "coverage": "planejada_nao_contabilizar"
+        }
+      ],
+      "connections": [],
+      "status": {
+        "production": "produzido",
+        "review": "pendente",
+        "publication": "nao_publicado"
+      },
+      "edition": "0.9-candidata",
+      "evidence": "Produção candidata local; revisão e ingresso pendentes.",
+      "resources": null,
+      "bookGroup": "livro-iii"
+    },
+    {
+      "editorialId": "ADM-COLECAO-001-28",
+      "chapterId": "adm-l03-u07",
+      "title": "Desapropriação por interesse social",
+      "order": 28,
+      "curricular": [
+        {
+          "id": "ADM-45",
+          "subitems": [
+            "Desapropriação por interesse social"
+          ],
+          "coverage": "planejada_nao_contabilizar"
+        }
+      ],
+      "connections": [],
+      "status": {
+        "production": "produzido",
+        "review": "pendente",
+        "publication": "nao_publicado"
+      },
+      "edition": "0.9-candidata",
+      "evidence": "Produção candidata local; revisão e ingresso pendentes.",
+      "resources": null,
+      "bookGroup": "livro-iii"
+    },
+    {
+      "editorialId": "ADM-COLECAO-001-29",
+      "chapterId": "adm-l04-u01",
+      "title": "Controle administrativo e sistemas jurisdicionais",
+      "order": 29,
+      "curricular": [
+        {
+          "id": "ADM-46",
+          "subitems": [
+            "Controle interno e externo"
+          ],
+          "coverage": "planejada_nao_contabilizar"
+        },
+        {
+          "id": "ADM-47",
+          "subitems": [
+            "Sistemas de controle jurisdicional"
+          ],
+          "coverage": "planejada_nao_contabilizar"
+        }
+      ],
+      "connections": [],
+      "status": {
+        "production": "produzido",
+        "review": "pendente",
+        "publication": "nao_publicado"
+      },
+      "edition": "0.9-candidata",
+      "evidence": "Produção candidata local; revisão e ingresso pendentes.",
+      "resources": null,
+      "bookGroup": "livro-iv"
+    },
+    {
+      "editorialId": "ADM-COLECAO-001-30",
+      "chapterId": "adm-l04-u02",
+      "title": "Controle judicial e políticas públicas",
+      "order": 30,
+      "curricular": [
+        {
+          "id": "ADM-48",
+          "subitems": [
+            "Controle judicial da administração"
+          ],
+          "coverage": "planejada_nao_contabilizar"
+        },
+        {
+          "id": "ADM-49",
+          "subitems": [
+            "Ciclo e implementação de políticas públicas"
+          ],
+          "coverage": "planejada_nao_contabilizar"
+        }
+      ],
+      "connections": [],
+      "status": {
+        "production": "produzido",
+        "review": "pendente",
+        "publication": "nao_publicado"
+      },
+      "edition": "0.9-candidata",
+      "evidence": "Produção candidata local; revisão e ingresso pendentes.",
+      "resources": null,
+      "bookGroup": "livro-iv"
+    },
+    {
+      "editorialId": "ADM-COLECAO-001-31",
+      "chapterId": "adm-l04-u03",
+      "title": "Controle financeiro e TCU",
+      "order": 31,
+      "curricular": [
+        {
+          "id": "ADM-50",
+          "subitems": [
+            "Controle da atividade financeira"
+          ],
+          "coverage": "planejada_nao_contabilizar"
+        },
+        {
+          "id": "ADM-51",
+          "subitems": [
+            "TCU e suas atribuições"
+          ],
+          "coverage": "planejada_nao_contabilizar"
+        }
+      ],
+      "connections": [],
+      "status": {
+        "production": "produzido",
+        "review": "pendente",
+        "publication": "nao_publicado"
+      },
+      "edition": "0.9-candidata",
+      "evidence": "Produção candidata local; revisão e ingresso pendentes.",
+      "resources": null,
+      "bookGroup": "livro-iv"
+    },
+    {
+      "editorialId": "ADM-COLECAO-001-32",
+      "chapterId": "adm-l04-u04",
+      "title": "Fundamentos e evolução da responsabilidade estatal",
+      "order": 32,
+      "curricular": [
+        {
+          "id": "ADM-52",
+          "subitems": [
+            "Responsabilidade estatal: evolução e teorias"
+          ],
+          "coverage": "planejada_nao_contabilizar"
+        }
+      ],
+      "connections": [],
+      "status": {
+        "production": "produzido",
+        "review": "pendente",
+        "publication": "nao_publicado"
+      },
+      "edition": "0.9-candidata",
+      "evidence": "Produção candidata local; revisão e ingresso pendentes.",
+      "resources": null,
+      "bookGroup": "livro-iv"
+    },
+    {
+      "editorialId": "LIVRO-PIL-001",
+      "chapterId": "adm-53",
+      "title": "Responsabilidade estatal no direito brasileiro — reuso",
+      "order": 33,
+      "curricular": [
+        {
+          "id": "ADM-53",
+          "subitems": [
+            "Responsabilidade estatal no direito brasileiro"
+          ],
+          "coverage": "delimitada_no_capitulo_publico"
+        }
+      ],
+      "connections": [],
+      "status": {
+        "production": "produzido",
+        "review": "edicao_publica_preservada",
+        "publication": "publicado"
+      },
+      "edition": "1.0",
+      "evidence": "Obra preexistente no catálogo; delta substantivo pendente.",
+      "resources": "livros/metodo/adm-53.json",
+      "bookGroup": "livro-iv"
+    },
+    {
+      "editorialId": "LIVRO-ADM-002",
+      "chapterId": "adm-54",
+      "title": "Agentes públicos e vínculo — reuso",
+      "order": 34,
+      "curricular": [
+        {
+          "id": "ADM-54",
+          "subitems": [
+            "Agentes públicos e vínculo"
+          ],
+          "coverage": "delimitada_no_capitulo_publico"
+        }
+      ],
+      "connections": [],
+      "status": {
+        "production": "produzido",
+        "review": "edicao_publica_preservada",
+        "publication": "publicado"
+      },
+      "edition": "1.0",
+      "evidence": "Obra preexistente no catálogo; delta substantivo pendente.",
+      "resources": "livros/metodo/adm-54.json",
+      "bookGroup": "livro-v"
+    },
+    {
+      "editorialId": "ADM-COLECAO-001-35",
+      "chapterId": "adm-l05-u02",
+      "title": "Garantias, cargos em comissão, direitos e deveres",
+      "order": 35,
+      "curricular": [
+        {
+          "id": "ADM-55",
+          "subitems": [
+            "Estabilidade, vitaliciedade e cargos em comissão"
+          ],
+          "coverage": "planejada_nao_contabilizar"
+        },
+        {
+          "id": "ADM-56",
+          "subitems": [
+            "Direitos e deveres dos servidores"
+          ],
+          "coverage": "planejada_nao_contabilizar"
+        }
+      ],
+      "connections": [],
+      "status": {
+        "production": "produzido",
+        "review": "pendente",
+        "publication": "nao_publicado"
+      },
+      "edition": "0.9-candidata",
+      "evidence": "Produção candidata local; revisão e ingresso pendentes.",
+      "resources": null,
+      "bookGroup": "livro-v"
+    },
+    {
+      "editorialId": "ADM-COLECAO-001-36",
+      "chapterId": "adm-l05-u03",
+      "title": "Estatuto dos servidores federais",
+      "order": 36,
+      "curricular": [
+        {
+          "id": "ADM-57",
+          "subitems": [
+            "Lei 8.112/1990"
+          ],
+          "coverage": "planejada_nao_contabilizar"
+        }
+      ],
+      "connections": [],
+      "status": {
+        "production": "produzido",
+        "review": "pendente",
+        "publication": "nao_publicado"
+      },
+      "edition": "0.9-candidata",
+      "evidence": "Produção candidata local; revisão e ingresso pendentes.",
+      "resources": null,
+      "bookGroup": "livro-v"
+    },
+    {
+      "editorialId": "ADM-COLECAO-001-37",
+      "chapterId": "adm-l05-u04",
+      "title": "Provimento e vacância",
+      "order": 37,
+      "curricular": [
+        {
+          "id": "ADM-60",
+          "subitems": [
+            "Provimento e vacância"
+          ],
+          "coverage": "planejada_nao_contabilizar"
+        }
+      ],
+      "connections": [],
+      "status": {
+        "production": "produzido",
+        "review": "pendente",
+        "publication": "nao_publicado"
+      },
+      "edition": "0.9-candidata",
+      "evidence": "Produção candidata local; revisão e ingresso pendentes.",
+      "resources": null,
+      "bookGroup": "livro-v"
+    },
+    {
+      "editorialId": "ADM-COLECAO-001-38",
+      "chapterId": "adm-l05-u05",
+      "title": "Concurso, previdência e regras de transição",
+      "order": 38,
+      "curricular": [
+        {
+          "id": "ADM-61",
+          "subitems": [
+            "Concurso, previdência do servidor e transição"
+          ],
+          "coverage": "planejada_nao_contabilizar"
+        }
+      ],
+      "connections": [],
+      "status": {
+        "production": "produzido",
+        "review": "pendente",
+        "publication": "nao_publicado"
+      },
+      "edition": "0.9-candidata",
+      "evidence": "Produção candidata local; revisão e ingresso pendentes.",
+      "resources": null,
+      "bookGroup": "livro-v"
+    },
+    {
+      "editorialId": "ADM-COLECAO-001-39",
+      "chapterId": "adm-l04-u06",
+      "title": "Improbidade administrativa",
+      "order": 39,
+      "curricular": [
+        {
+          "id": "ADM-58",
+          "subitems": [
+            "Improbidade administrativa"
+          ],
+          "coverage": "planejada_nao_contabilizar"
+        }
+      ],
+      "connections": [],
+      "status": {
+        "production": "produzido",
+        "review": "pendente",
+        "publication": "nao_publicado"
+      },
+      "edition": "0.9-candidata",
+      "evidence": "Produção candidata local; revisão e ingresso pendentes.",
+      "resources": null,
+      "bookGroup": "livro-iv"
+    },
+    {
+      "editorialId": "ADM-COLECAO-001-40",
+      "chapterId": "adm-l04-u07",
+      "title": "Responsabilidade de pessoas jurídicas e integridade",
+      "order": 40,
+      "curricular": [
+        {
+          "id": "ADM-59",
+          "subitems": [
+            "Responsabilização de pessoas jurídicas"
+          ],
+          "coverage": "planejada_nao_contabilizar"
+        }
+      ],
+      "connections": [],
+      "status": {
+        "production": "produzido",
+        "review": "pendente",
+        "publication": "nao_publicado"
+      },
+      "edition": "0.9-candidata",
+      "evidence": "Produção candidata local; revisão e ingresso pendentes.",
+      "resources": null,
+      "bookGroup": "livro-iv"
+    },
+    {
+      "editorialId": "ADM-COLECAO-001-41",
+      "chapterId": "adm-l05-u06",
+      "title": "Procedimento e processo administrativo federal",
+      "order": 41,
+      "curricular": [
+        {
+          "id": "ADM-62",
+          "subitems": [
+            "Procedimento e instância administrativa"
+          ],
+          "coverage": "planejada_nao_contabilizar"
+        },
+        {
+          "id": "ADM-66",
+          "subitems": [
+            "Processo administrativo; Lei 9.784/1999"
+          ],
+          "coverage": "planejada_nao_contabilizar"
+        }
+      ],
+      "connections": [],
+      "status": {
+        "production": "produzido",
+        "review": "pendente",
+        "publication": "nao_publicado"
+      },
+      "edition": "0.9-candidata",
+      "evidence": "Produção candidata local; revisão e ingresso pendentes.",
+      "resources": null,
+      "bookGroup": "livro-v"
+    },
+    {
+      "editorialId": "ADM-COLECAO-001-42",
+      "chapterId": "adm-l05-u07",
+      "title": "Recursos e prescrição administrativa",
+      "order": 42,
+      "curricular": [
+        {
+          "id": "ADM-63",
+          "subitems": [
+            "Recursos e prescrição administrativa"
+          ],
+          "coverage": "planejada_nao_contabilizar"
+        }
+      ],
+      "connections": [],
+      "status": {
+        "production": "produzido",
+        "review": "pendente",
+        "publication": "nao_publicado"
+      },
+      "edition": "0.9-candidata",
+      "evidence": "Produção candidata local; revisão e ingresso pendentes.",
+      "resources": null,
+      "bookGroup": "livro-v"
+    },
+    {
+      "editorialId": "ADM-COLECAO-001-43",
+      "chapterId": "adm-l05-u08",
+      "title": "LINDB e decisão administrativa",
+      "order": 43,
+      "curricular": [
+        {
+          "id": "ADM-65",
+          "subitems": [
+            "LINDB e regulamento na Administração"
+          ],
+          "coverage": "planejada_nao_contabilizar"
+        }
+      ],
+      "connections": [],
+      "status": {
+        "production": "produzido",
+        "review": "pendente",
+        "publication": "nao_publicado"
+      },
+      "edition": "0.9-candidata",
+      "evidence": "Produção candidata local; revisão e ingresso pendentes.",
+      "resources": null,
+      "bookGroup": "livro-v"
+    },
+    {
+      "editorialId": "ADM-COLECAO-001-44",
+      "chapterId": "adm-l05-u09",
+      "title": "Acesso à informação",
+      "order": 44,
+      "curricular": [
+        {
+          "id": "ADM-64a",
+          "subitems": [
+            "Acesso à informação"
+          ],
+          "coverage": "planejada_nao_contabilizar"
+        }
+      ],
+      "connections": [],
+      "status": {
+        "production": "produzido",
+        "review": "pendente",
+        "publication": "nao_publicado"
+      },
+      "edition": "0.9-candidata",
+      "evidence": "Produção candidata local; revisão e ingresso pendentes.",
+      "resources": null,
+      "bookGroup": "livro-v"
+    },
+    {
+      "editorialId": "LIVRO-DIG-001",
+      "chapterId": "lgpd-adm64b",
+      "title": "LGPD no setor público — reuso",
+      "order": 45,
+      "curricular": [
+        {
+          "id": "ADM-64b",
+          "subitems": [
+            "LGPD"
+          ],
+          "coverage": "delimitada_no_capitulo_publico"
+        }
+      ],
+      "connections": [],
+      "status": {
+        "production": "produzido",
+        "review": "edicao_publica_preservada",
+        "publication": "publicado"
+      },
+      "edition": "2.0",
+      "evidence": "Obra preexistente no catálogo; delta substantivo pendente.",
+      "resources": "livros/metodo/lgpd-adm64b.json",
+      "bookGroup": "livro-v"
+    }
+  ],
+  "groups": [
+    {
+      "id": "fundamentos",
+      "title": "Fundamentos",
+      "slots": [
+        "ADM-COLECAO-001-01",
+        "ADM-COLECAO-001-02",
+        "ADM-COLECAO-001-03",
+        "ADM-COLECAO-001-04"
+      ]
+    },
+    {
+      "id": "livro-i",
+      "title": "Organização administrativa, atos e poderes",
+      "slots": [
+        "ADM-COLECAO-001-05",
+        "ADM-COLECAO-001-06",
+        "ADM-COLECAO-001-07",
+        "ADM-COLECAO-001-08",
+        "ADM-COLECAO-001-09",
+        "ADM-COLECAO-001-10",
+        "ADM-COLECAO-001-11",
+        "ADM-COLECAO-001-12",
+        "ADM-COLECAO-001-13"
+      ]
+    },
+    {
+      "id": "livro-ii",
+      "title": "Licitações, contratos e serviços públicos",
+      "slots": [
+        "ADM-COLECAO-001-14",
+        "ADM-COLECAO-001-15",
+        "ADM-COLECAO-001-16",
+        "ADM-COLECAO-001-17",
+        "ADM-COLECAO-001-18",
+        "ADM-COLECAO-001-19",
+        "ADM-COLECAO-001-20",
+        "ADM-COLECAO-001-21"
+      ]
+    },
+    {
+      "id": "livro-iii",
+      "title": "Bens públicos e intervenção estatal na propriedade",
+      "slots": [
+        "ADM-COLECAO-001-22",
+        "ADM-COLECAO-001-23",
+        "ADM-COLECAO-001-24",
+        "ADM-COLECAO-001-25",
+        "ADM-COLECAO-001-26",
+        "ADM-COLECAO-001-27",
+        "ADM-COLECAO-001-28"
+      ]
+    },
+    {
+      "id": "livro-iv",
+      "title": "Controle, responsabilidade estatal e integridade",
+      "slots": [
+        "ADM-COLECAO-001-29",
+        "ADM-COLECAO-001-30",
+        "ADM-COLECAO-001-31",
+        "ADM-COLECAO-001-32",
+        "LIVRO-PIL-001",
+        "ADM-COLECAO-001-39",
+        "ADM-COLECAO-001-40"
+      ]
+    },
+    {
+      "id": "livro-v",
+      "title": "Agentes públicos, processo e informação",
+      "slots": [
+        "LIVRO-ADM-002",
+        "ADM-COLECAO-001-35",
+        "ADM-COLECAO-001-36",
+        "ADM-COLECAO-001-37",
+        "ADM-COLECAO-001-38",
+        "ADM-COLECAO-001-41",
+        "ADM-COLECAO-001-42",
+        "ADM-COLECAO-001-43",
+        "ADM-COLECAO-001-44",
+        "LIVRO-DIG-001"
+      ]
+    }
+  ]
+}
