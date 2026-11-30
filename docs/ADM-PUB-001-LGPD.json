@@ -12,7 +12,7 @@
   "cards": [
     {
       "schema": "agu-card-candidate-v1",
-      "id": "adm64b-art23-finalidade",
+      "id": "metodo-adm64b-art23-finalidade",
       "chapterId": "lgpd-adm64b",
       "sectionId": "lgpd-adm64b-s06",
       "curricularIds": [
@@ -37,7 +37,7 @@
       "nature": "autoral",
       "cognitiveType": "recuperacao_fundamentada",
       "category": "regra_excecao",
-      "semanticKey": "adm64b-art23-finalidade",
+      "semanticKey": "metodo-adm64b-art23-finalidade",
       "relation": "recuperacao_da_secao",
       "dependencies": {
         "sections": {
@@ -50,7 +50,7 @@
     },
     {
       "schema": "agu-card-candidate-v1",
-      "id": "adm64b-art26-compartilhamento",
+      "id": "metodo-adm64b-art26-compartilhamento",
       "chapterId": "lgpd-adm64b",
       "sectionId": "lgpd-adm64b-s07",
       "curricularIds": [
@@ -75,7 +75,7 @@
       "nature": "autoral",
       "cognitiveType": "recuperacao_fundamentada",
       "category": "aplicacao",
-      "semanticKey": "adm64b-art26-compartilhamento",
+      "semanticKey": "metodo-adm64b-art26-compartilhamento",
       "relation": "recuperacao_da_secao",
       "dependencies": {
         "sections": {
@@ -88,7 +88,7 @@
     },
     {
       "schema": "agu-card-candidate-v1",
-      "id": "adm64b-art20-revisao",
+      "id": "metodo-adm64b-art20-revisao",
       "chapterId": "lgpd-adm64b",
       "sectionId": "lgpd-adm64b-s09",
       "curricularIds": [
@@ -113,7 +113,7 @@
       "nature": "autoral",
       "cognitiveType": "recuperacao_fundamentada",
       "category": "requisito",
-      "semanticKey": "adm64b-art20-revisao",
+      "semanticKey": "metodo-adm64b-art20-revisao",
       "relation": "recuperacao_da_secao",
       "dependencies": {
         "sections": {
