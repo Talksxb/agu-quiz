@@ -661,12 +661,133 @@ function contextQuestionHTML(x){
  const p=contextPair(x);
  return p?'<details class="agu-card-detail"><summary>Questão vigente relacionada</summary><p>AGU 2015 · Q'+p.n+' · '+esc(p.code)+'. Vínculo documental pontual com este fundamento; classificação curricular referencial. A questão e o flashcard têm avaliações independentes.</p><a href="questoes-vigentes.html?questao='+encodeURIComponent(p.id)+'" target="_blank" rel="noopener noreferrer">Abrir questão vigente em nova aba</a></details>':'';
 }
+// AUD-UX-011 FC-08: recorte fechado de snapshots aprovados; sem inferência por código.
+// Tuplas verificadas contra catálogo, índice publicado e dependências editoriais (teste Node).
+const BOOK_CARD_LINKS=Object.freeze([
+  [
+    "metodo-con-v1-fecha003-cand-01",
+    "CON-06",
+    "con-v1",
+    "con-v1-s03",
+    "0.9.7",
+    "1.2",
+    "d460f2a80ca0b63a1d8323f4cc53539cc705c0ee42c90b8ef3a4b79223570858",
+    "26296b999810046aa52f4a4820528a4fb7d6caf5129f4313a7e1d8c72b33799f",
+    "Capítulo 2 — Teoria das normas constitucionais",
+    "d732d30e740ffe5021fd81c2360555b6df767e13c31395e93bfbdfd7943b1282"
+  ],
+  [
+    "metodo-con-v1-fecha003-cand-02",
+    "CON-06",
+    "con-v1",
+    "con-v1-s03",
+    "0.9.7",
+    "1.2",
+    "3c3ac960a47af20d5223cf20fbb416ca7ded8fc575e3ceceea08269372d6e47c",
+    "26296b999810046aa52f4a4820528a4fb7d6caf5129f4313a7e1d8c72b33799f",
+    "Capítulo 2 — Teoria das normas constitucionais",
+    "d732d30e740ffe5021fd81c2360555b6df767e13c31395e93bfbdfd7943b1282"
+  ],
+  [
+    "metodo-con-v1-fecha003-cand-03",
+    "CON-22",
+    "con-v1",
+    "con-v1-s07",
+    "0.9.7",
+    "1.2",
+    "c51a4a89524947bc568c68cfeff8c332122c697b676066245f8a7cf7ba735041",
+    "7e1c7f82aca8db38f88fdb1ee0d84463d987c0af67288f6fb7021c9c784b9a19",
+    "Capítulo 6 — Igualdade, diversidade e liberdades",
+    "d732d30e740ffe5021fd81c2360555b6df767e13c31395e93bfbdfd7943b1282"
+  ],
+  [
+    "metodo-con-v1-fecha003-cand-04",
+    "CON-22",
+    "con-v1",
+    "con-v1-s07",
+    "0.9.7",
+    "1.2",
+    "a4eae1fdbcce33bc81dd8d91c523baa1048b12505b5601c18cc75055570d36a6",
+    "7e1c7f82aca8db38f88fdb1ee0d84463d987c0af67288f6fb7021c9c784b9a19",
+    "Capítulo 6 — Igualdade, diversidade e liberdades",
+    "d732d30e740ffe5021fd81c2360555b6df767e13c31395e93bfbdfd7943b1282"
+  ],
+  [
+    "metodo-con-v1-fecha003-cand-05",
+    "CON-23",
+    "con-v1",
+    "con-v1-s08",
+    "0.9.7",
+    "1.2",
+    "5dfa30f784601b10e7c9d237f0922ca9255af2fa5f8676a029a283da0e336a6f",
+    "6c677a62a255990915aff059b56ecb406393046d51ebfa58e0422dcb6692d46c",
+    "Capítulo 7 — Propriedade e função social",
+    "d732d30e740ffe5021fd81c2360555b6df767e13c31395e93bfbdfd7943b1282"
+  ],
+  [
+    "metodo-con-v1-fecha003-cand-06",
+    "CON-23",
+    "con-v1",
+    "con-v1-s08",
+    "0.9.7",
+    "1.2",
+    "77e31adf9d77c2f32db39e597d759fc4479c35b7eb6aae524a492c19b1727d2a",
+    "6c677a62a255990915aff059b56ecb406393046d51ebfa58e0422dcb6692d46c",
+    "Capítulo 7 — Propriedade e função social",
+    "d732d30e740ffe5021fd81c2360555b6df767e13c31395e93bfbdfd7943b1282"
+  ],
+  [
+    "metodo-con-v1-fecha003-cand-07",
+    "CON-24",
+    "con-v1",
+    "con-v1-s09",
+    "0.9.7",
+    "1.2",
+    "ae9696ca1ff44d7ae02bd7a4f5a5564f2440cd7035578f4441acbacca0809883",
+    "45c7931c47a276bacb7f4ef76fd04550670bac6d508ca82a1a7fff35cbe90098",
+    "Capítulo 8 — Garantias e remédios constitucionais",
+    "d732d30e740ffe5021fd81c2360555b6df767e13c31395e93bfbdfd7943b1282"
+  ],
+  [
+    "metodo-con-v1-fecha003-cand-08",
+    "CON-24",
+    "con-v1",
+    "con-v1-s09",
+    "0.9.7",
+    "1.2",
+    "59da9e08dcf9492cd02e29e075c6d44e98490cc7f9b1d4b948ca1a7962f03ea3",
+    "45c7931c47a276bacb7f4ef76fd04550670bac6d508ca82a1a7fff35cbe90098",
+    "Capítulo 8 — Garantias e remédios constitucionais",
+    "d732d30e740ffe5021fd81c2360555b6df767e13c31395e93bfbdfd7943b1282"
+  ],
+  [
+    "metodo-con-v1-fecha003-cand-09",
+    "CON-24",
+    "con-v1",
+    "con-v1-s09",
+    "0.9.7",
+    "1.2",
+    "b2ca9fe3140cd9977d3a3c2fe082bdf9b73145bfbc831af3a444cd25ebf2c4ad",
+    "45c7931c47a276bacb7f4ef76fd04550670bac6d508ca82a1a7fff35cbe90098",
+    "Capítulo 8 — Garantias e remédios constitucionais",
+    "d732d30e740ffe5021fd81c2360555b6df767e13c31395e93bfbdfd7943b1282"
+  ]
+]);
+function chapterCardHTML(x){
+ const row=BOOK_CARD_LINKS.find(r=>r[0]===x?.id);
+ if(!row||x.kind!=='flashcard'||x.editorialStatus!=='aprovado'||x.notOfficial!==true||x.origin!=='flashcard_editorial_autoral')return '';
+ const [,code,chapter,section,edition,version,contentHash,,title,evidence]=row;
+ const book=global.AGU_METHOD_BOOK_REFERENCES?.chapters?.[chapter];
+ if(x.code!==code||x.chapterId!==chapter||x.sectionId!==section||x.editorialVersion!==version||x.contentSha256!==contentHash||x.approval?.evidenceSha256!==evidence||book?.edition!==edition||!Array.isArray(book.sections)||!book.sections.includes(section)||!Array.isArray(book.curricularIds)||!book.curricularIds.includes(code))return '';
+ return '<div class="agu-card-detail"><p><b>Aprofundar no livro</b> · '+esc(title)+' · edição '+esc(edition)+'</p><a class="agu-card-chapter-link" style="display:inline-flex;align-items:center;min-height:44px" href="livros-agu.html?livro='+encodeURIComponent(chapter)+'&amp;secao='+encodeURIComponent(section)+'" target="_blank" rel="noopener noreferrer">Abrir seção do livro em nova aba</a><p class="small muted">Volte à aba do flashcard para continuar. A leitura não registra avaliação de revisão nem domínio.</p></div>';
+}
 function flashDetails(x){
  return [
    x.caseNote?'<details class="agu-card-detail"><summary>Aplicação AGU</summary><p>'+esc(x.caseNote)+'</p></details>':'',
    x.trap?'<details class="agu-card-detail"><summary>Armadilha de prova</summary><p>'+esc(x.trap)+'</p></details>':'',
    x.historicalExam?'<details class="agu-card-detail"><summary>Referência histórica · prova AGU 2015</summary><p>Questão '+esc(x.historicalExam.number)+' · caderno '+esc(x.historicalExam.exam)+' · gabarito definitivo histórico: '+esc(x.historicalExam.key)+'. Este flashcard é autoral e aborda fundamento normativo atual. O gabarito de 2015 não certifica a interpretação jurídica atual.</p><a href="'+esc(x.historicalExam.examUrl)+'" target="_blank" rel="noopener noreferrer">Caderno original (PDF)</a> · <a href="'+esc(x.historicalExam.keyUrl)+'" target="_blank" rel="noopener noreferrer">Gabarito definitivo (PDF)</a></details>':'',
    contextQuestionHTML(x),
+   chapterCardHTML(x),
    x.audit?'<details class="agu-card-detail"><summary>Rastreabilidade da evidência</summary><p>'+esc(x.audit.round)+' / '+esc(x.audit.lot)+' · '+esc(x.audit.item_id)+' · '+esc(x.audit.localizer)+' · status: '+esc(x.audit.evidenceStatus)+' (verificação pontual)</p></details>':'',
    '<details class="agu-card-detail"><summary>Fonte e estado jurídico</summary><p>'+esc(x.source)+(x.checked?' · '+esc(x.checked):'')+(x.reviewedAt?' · '+esc(x.reviewedAt):'')+'</p>'+(x.link?'<a href="'+esc(x.link)+'" target="_blank" rel="noopener noreferrer">Consultar fonte oficial</a>':'<p>Fonte de aula/Caderno; conferência independente pendente.</p>')+'<p>Cartão de recuperação ativa. A verificação pontual não equivale a certificação integral do tema.</p></details>'
  ].filter(Boolean).join('');
