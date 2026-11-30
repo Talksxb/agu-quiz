@@ -263,7 +263,7 @@
   ],
   "propositions": [
     {
-      "id": "adm53-tema940-polo-passivo",
+      "id": "metodo-adm53-tema940-polo-passivo",
       "sectionId": "adm-53-s07",
       "activityId": "adm-53-recuperacao",
       "sourceRefs": [
@@ -271,14 +271,14 @@
       ],
       "category": "jurisprudencia_limites",
       "cognitiveType": "recuperacao_fundamentada",
-      "semanticKey": "adm53-tema940-polo-passivo",
+      "semanticKey": "metodo-adm53-tema940-polo-passivo",
       "front": "Quem deve responder à ação indenizatória por dano funcional de agente público, segundo o Tema 940?",
       "back": "O Estado ou a pessoa jurídica privada prestadora de serviço público; o agente é parte ilegítima nessa ação, com regresso por dolo ou culpa.",
       "version": "1.0",
       "relation": "recuperacao_da_secao"
     },
     {
-      "id": "adm53-tema130-nao-usuario",
+      "id": "metodo-adm53-tema130-nao-usuario",
       "sectionId": "adm-53-s08",
       "activityId": "adm-53-recuperacao",
       "sourceRefs": [
@@ -286,14 +286,14 @@
       ],
       "category": "aplicacao",
       "cognitiveType": "recuperacao_fundamentada",
-      "semanticKey": "adm53-tema130-nao-usuario",
+      "semanticKey": "metodo-adm53-tema130-nao-usuario",
       "front": "Pedestre não usuário atingido por ônibus concessionado está fora da responsabilidade objetiva?",
       "back": "Não. O Tema 130 alcança usuários e não usuários; continuam necessários dano, nexo e exame das excludentes.",
       "version": "1.0",
       "relation": "recuperacao_da_secao"
     },
     {
-      "id": "adm53-tema592-custodia",
+      "id": "metodo-adm53-tema592-custodia",
       "sectionId": "adm-53-s08",
       "activityId": "adm-53-recuperacao",
       "sourceRefs": [
@@ -301,7 +301,7 @@
       ],
       "category": "jurisprudencia_limites",
       "cognitiveType": "recuperacao_fundamentada",
-      "semanticKey": "adm53-tema592-custodia",
+      "semanticKey": "metodo-adm53-tema592-custodia",
       "front": "Qual condição do Tema 592 vincula a morte de detento à responsabilidade estatal?",
       "back": "A inobservância do dever específico de proteção constitucional do preso, previsto no art. 5º, XLIX; sem automatismo para qualquer óbito.",
       "version": "1.0",
@@ -314,7 +314,7 @@
   ],
   "approval": {
     "status": "aprovado",
-    "inputSha256": "80af819c9d92c741a6d0de51fc3ee203745f920913a1fe9597b684630707d5d6",
-    "record": "ADM-PUB-001: delta de metadados, prosa e edição intactas; revisão documental pontual assistida por IA; docs/ADM-PUB-001-ADM53.json; SHA-256 71be40eef2df38622cfd77b5089373cae78fa669e4b058580f2b09c8ee438316"
+    "inputSha256": "a96980c03f5e5eec8fef2a6b44512373c9639e464129ae2d5d22c19c32e575ae",
+    "record": "ADM-PUB-001: delta de metadados, prosa e edição intactas; revisão documental pontual assistida por IA; docs/ADM-PUB-001-ADM53.json; SHA-256 ca70474ebc81edd37ac335fe679a2a53a25d05712da89f6e1df8aeaa0fe24e32"
   }
 }
