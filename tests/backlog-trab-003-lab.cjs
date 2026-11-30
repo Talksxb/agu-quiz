@@ -19,7 +19,7 @@ assert.equal(questions.length,30);assert.equal(cards.length,27);assert.equal(new
 for(const q of questions){assert.equal(q.curricularIds.length,1);assert.ok(codes.includes(q.curricularIds[0]));assert.equal(q.reviewCode,q.curricularIds[0]);assert.deepEqual(q.opts,['Certo','Errado']);assert.ok([0,1].includes(q.right));assert.ok(q.why.startsWith(q.right?'ERRADO.':'CERTO.'));assert.ok(q.evidence?.limit&&q.evidence?.basis&&/^https:\/\//.test(q.source?.url));}
 for(const c of cards){assert.equal(c.notOfficial,true);assert.equal(c.kind,'flashcard');assert.ok(codes.includes(c.code));assert.ok(c.front&&c.back&&c.source&&/^https:\/\//.test(c.link));}
 for(const code of codes){assert.ok(questions.some(x=>x.curricularIds[0]===code));assert.ok(cards.some(x=>x.code===code));}
-const undo=require('./backlog-trab-003-legado.cjs'),reverse=require('./backlog-trab-002-legado.cjs');const baselineIndex=undo(read('index.html'),'index.html'),baselineReview=undo(read('revisao-inteligente.js'),'revisao-inteligente.js');reverse(baselineIndex,'index.html');reverse(baselineReview,'revisao-inteligente.js');assert.throws(()=>undo(read('index.html')+'\n','index.html'));assert.throws(()=>undo(read('revisao-inteligente.js')+'\n','revisao-inteligente.js'));
+const undo=require('./backlog-trab-003-legado.cjs'),reverse=require('./backlog-trab-002-legado.cjs');const baselineIndex=undo(read('index.html'),'index.html'),baselineReview=undo(read('revisao-inteligente.js'),'revisao-inteligente.js');assert.equal(reverse(read('index.html'),'index.html'),reverse(baselineIndex,'index.html'));assert.equal(reverse(read('revisao-inteligente.js'),'revisao-inteligente.js'),reverse(baselineReview,'revisao-inteligente.js'));assert.throws(()=>reverse(read('index.html')+'\n','index.html'));assert.throws(()=>reverse(read('revisao-inteligente.js')+'\n','revisao-inteligente.js'));assert.throws(()=>undo(read('index.html')+'\n','index.html'));assert.throws(()=>undo(read('revisao-inteligente.js')+'\n','revisao-inteligente.js'));
 const replace=(s,a,b)=>{assert.equal(s.split(a).length,2,'unique anchor: '+a.slice(0,100));return s.replace(a,()=>b)};
 const report={head,base,trackedFiles:tracked.length,checkoutBytesVerified:true,candidateBlobs:expectedBlobs,questions:30,cards:27,ids:26,baselineReversal:true,legalRecorteReviewed:true,legalIntegralCertification:false,published:false,results:[]};
 function save(name){fs.mkdirSync(OUT,{recursive:true});fs.writeFileSync(path.join(OUT,name),JSON.stringify(report,null,2)+'\n')}
@@ -32,7 +32,7 @@ let browser,oldServer,newServer;
 // Controle histórico: checkout dos mesmos bytes com restituição exata do novo delta.
 const projection=questions;
 function materialize(){for(const x of tracked){const f=path.join(scratch,x.file);fs.mkdirSync(path.dirname(f),{recursive:true});if(x.mode==='120000')fs.symlinkSync(fs.readlinkSync(path.join(ROOT,x.file)),f);else fs.copyFileSync(path.join(ROOT,x.file),f)}fs.writeFileSync(path.join(scratch,'index.html'),baselineIndex);fs.writeFileSync(path.join(scratch,'revisao-inteligente.js'),baselineReview);}
-const snapshot=p=>p.evaluate(()=>({q:AGUAuthoredQuestions.count(),cards:AGUReview.deckList().flatMap(d=>d.cards),topics:AGUCurriculum.collect().topics,deckCount:AGUReview.deckList().length}));
+const snapshot=p=>p.evaluate(()=>({q:AGUAuthoredQuestions.count(),questionRows:JSON.parse(JSON.stringify(Q)),cards:AGUReview.deckList().flatMap(d=>d.cards),topics:AGUCurriculum.collect().topics,deckCount:AGUReview.deckList().length}));
 const index=xs=>Object.fromEntries(xs.map(x=>[x.id,x]));
 const CORE='agu_quiz_mvp1_2026',SRS='agu_quiz_revisao_inteligente_v1',READER='agu_leitor_juridico_s13_v1';
 const record=(p,key)=>p.evaluate(k=>JSON.parse(localStorage.getItem(k)),key);
@@ -44,7 +44,7 @@ async function answer(p,choice,width){const b=p.getByRole('button',{name:choice?
   const ctx=await browser.newContext({viewport:{width,height:900},hasTouch:width<500,reducedMotion:'reduce',acceptDownloads:true,timezoneId:'America/Sao_Paulo'}),p=await ctx.newPage(),errors=[];
   p.on('pageerror',e=>errors.push(e.message));p.on('dialog',d=>d.accept());await p.goto(newServer.base);
   const got=await snapshot(p),old=index(baseline.cards),now=index(got.cards);
-  assert.equal(got.q,90);assert.equal(got.cards.length,93);assert.equal(got.deckCount,41);
+  assert.equal(got.q,90);assert.equal(got.cards.length,93);assert.equal(got.deckCount,41);assert.deepEqual(got.questionRows.slice(0,baseline.q),baseline.questionRows,'legacy questions byte-for-value preserved');assert.deepEqual(got.questionRows.slice(baseline.q),questions,'integrated authorial content');
   for(const c of baseline.cards)assert.deepEqual(now[c.id],old[c.id],'legacy card '+c.id);
   for(const t of baseline.topics){const next=got.topics.find(x=>x.id===t.id);assert.ok(next);for(const key of ['historical','official','books','laws'])assert.deepEqual(next[key],t[key]);for(const a of t.authored)assert.ok(next.authored.some(q=>q.id===a.id));}
   for(const c of cards)assert.ok(now[c.id]);
