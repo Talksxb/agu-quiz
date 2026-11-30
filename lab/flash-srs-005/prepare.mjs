@@ -45,12 +45,17 @@ review=sub(review,"const legacyDue=active?(stat(active.id).due?'próxima '+esc(s
 write('native-review.js',review);
 let html=read(path.join(out,'pilot-index.html'));
 html=sub(html,'</head>',`<style>
-.srs005-panel{box-sizing:border-box;margin:12px 0;padding:14px;background:#fffaf0;color:#542744;border:1px solid #8b6681;border-radius:12px;max-width:100%;overflow-wrap:anywhere}
+/* The legacy body floor (280 CSS px) clips this pilot at 200% CSS zoom on small screens. */
+html:has(.srs005-panel) body{min-width:0}
+html:has(.srs005-panel) .app,html:has(.srs005-panel) #main{min-width:0;max-width:100%}
+.srs005-panel{box-sizing:border-box;min-width:0;margin:12px 0;padding:clamp(6px,3vw,14px);background:#fffaf0;color:#542744;border:1px solid #8b6681;border-radius:12px;max-width:100%;overflow-wrap:anywhere}
 .srs005-panel h2{color:#542744;font-size:1.1rem;margin:0 0 8px}
 .srs005-panel dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:8px;margin:12px 0}
 .srs005-panel dt,.srs005-small{font-size:.875rem;color:#60475b}
-.srs005-panel dd{font-weight:700;font-size:1.15rem;margin:0}
-.srs005-feedback ul{margin:8px 0;padding-inline-start:20px}
+.srs005-panel dd{min-width:0;overflow-wrap:anywhere;font-weight:700;font-size:1.15rem;margin:0}
+.srs005-feedback ul{margin:8px 0;padding-inline-start:clamp(10px,3vw,20px)}
+.srs005-panel :is(p,dt,dd,li,h2){min-width:0;max-width:100%;overflow-wrap:anywhere}
+html:has(.srs005-panel) .side .nav>span{white-space:normal;overflow-wrap:anywhere}
 .agu-deck-session button:focus-visible,#agu-review-active button:focus-visible{outline:3px solid #542744;outline-offset:3px}
 .agu-deck-session button,.srs005-panel button{min-height:44px}
 </style></head>`);
