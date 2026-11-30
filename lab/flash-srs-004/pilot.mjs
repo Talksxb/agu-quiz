@@ -103,14 +103,14 @@ export async function createPilot({storage,locks,catalog,synthetic,hostname,idFa
  const eligible=[...all.values()].filter(x=>x.kind==='flashcard'&&!x.suspended&&x.status!=='suspenso'&&x.status!=='anulada'&&typeof x.front==='string'&&typeof x.back==='string');
  const eligibleIds=new Set(eligible.map(x=>x.id)),engine=await makeAdapter('FSRS-6',.9);
  async function queue(s,p,at){
-  const t=+instant(at),day=civil(at,zone),week=monday(day),due=[],fresh=[];
+  const t=+instant(at),day=civil(at,zone),week=monday(day),due=[],fresh=[],schedule={};
   if(p.enabled&&p.lastAt!==null&&t<+instant(p.lastAt))fail('clock regression');
   if(p.enabled&&Object.keys(p.cohort).some(id=>!eligibleIds.has(id)))fail('cohort unavailable: disable pilot');
   for(const x of eligible){
    const st=s.cards[x.id],ev=events(s,x.id);
    if(p.enabled&&own(p.cohort,x.id)){
     const card=await replay(engine,s,p,x);
-    if(+card.dueAt<=t)due.push({id:x.id,mode:'pilot-review',dueAt:card.dueAt.toISOString()});
+    schedule[x.id]=card.dueAt.toISOString();if(+card.dueAt<=t)due.push({id:x.id,mode:'pilot-review',dueAt:schedule[x.id]});
    }else if(legacyDue(s,x.id,day))due.push({id:x.id,mode:'legacy-review',dueAt:st.due});
    else if(!own(s.cards,x.id)&&ev.length===0)fresh.push({id:x.id,mode:'pilot-new',dueAt:null});
   }
@@ -118,7 +118,7 @@ export async function createPilot({storage,locks,catalog,synthetic,hostname,idFa
   const rows=p.ledger.filter(r=>monday(civil(r.at,zone))===week),newCount=rows.filter(r=>r.mode==='pilot-new').length;
   const usedSeconds=rows.reduce((n,r)=>n+(r.mode==='pilot-new'?45:25),0);
   const slots=p.enabled&&!due.length?Math.max(0,Math.min(6-newCount,Math.floor((3600-usedSeconds)/45))):0;
-  return {enabled:p.enabled,entries:[...due.sort((a,b)=>a.dueAt.localeCompare(b.dueAt)||a.id.localeCompare(b.id)),...fresh.slice(0,slots)],newCount,usedSeconds,slots};
+  return {enabled:p.enabled,entries:[...due.sort((a,b)=>a.dueAt.localeCompare(b.dueAt)||a.id.localeCompare(b.id)),...fresh.slice(0,slots)],newCount,usedSeconds,slots,schedule};
  }
  const raw=()=>storage.getItem(KEY);
  function commit(expected,s){
@@ -150,11 +150,13 @@ export async function createPilot({storage,locks,catalog,synthetic,hostname,idFa
    return commit(expected,{...s,[EXT]:{...p,enabled}});
   });
  }
- async function rate(expected,id,grade,at){
+ async function rate(expected,id,grade,at,{session=false}={}){
   if(!grades.includes(grade))fail('invalid grade');instant(at);
   return transact(expected,async s=>{
    const p=extension(s);if(!p.enabled)fail('pilot disabled');
-   if(s.librarySession?.status==='em_andamento')fail('legacy session in progress');
+   const round=s.librarySession?.status==='em_andamento'?s.librarySession:null;
+   if(round&&(!session||round.order[round.index]!==id||!round.revealed||round.ratings[id]))fail('legacy session in progress or invalid evaluation');
+   if(session&&!round)fail('session missing');
    const q=await queue(s,p,at),entry=q.entries.find(e=>e.id===id),item=all.get(id);
    if(!entry||!item)fail('not in effective queue');
    const old=s.cards[id]??{stage:0,seen:0,errors:0};
@@ -170,6 +172,7 @@ export async function createPilot({storage,locks,catalog,synthetic,hostname,idFa
     cohort[id]={fingerprint:fingerprint(item),ids:[...(cohort[id]?.ids??[]),attemptId]};
    }
    const next={...s,cards:{...s.cards,[id]:st},attempts:[...s.attempts,attempt],[EXT]:{...p,cohort,ledger:[...p.ledger,{id:attemptId,itemId:id,mode:entry.mode,at}],lastAt:at}};
+   if(round){const ratings={...round.ratings,[id]:attemptId},pending=round.order.findIndex((v,i)=>i>round.index&&!ratings[v]),wrap=round.order.findIndex(v=>!ratings[v]);next.librarySession={...round,ratings,index:pending>=0?pending:wrap>=0?wrap:round.index,revealed:false,status:wrap<0?'concluida':'em_andamento',updatedAt:at};}
    const bytes=commit(expected,next);
    return {attempt,legacyDue:due,dueAt,expected:bytes};
   });

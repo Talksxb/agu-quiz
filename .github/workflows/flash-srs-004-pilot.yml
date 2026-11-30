@@ -51,6 +51,14 @@ jobs:
           SRS_PLAYWRIGHT: ${{ runner.temp }}/srs-tools/node_modules/playwright
           SRS_OUT: ${{ runner.temp }}/srs-evidence
         run: node lab/flash-srs-004/browser.mjs
+      - name: Gerar overlay nativo isolado e testar jornada real
+        env:
+          SRS_PLAYWRIGHT: ${{ runner.temp }}/srs-tools/node_modules/playwright
+          SRS_OUT: ${{ runner.temp }}/srs-evidence
+        run: |
+          node lab/flash-srs-004/native-overlay.mjs
+          cp lab/flash-srs-004/isolated-storage.mjs "$SRS_OUT/storage.js"
+          node lab/flash-srs-004/native-browser.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
