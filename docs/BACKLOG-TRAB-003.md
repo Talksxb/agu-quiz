@@ -70,3 +70,50 @@ AU15/AU23 = Advogado da União 2015/2023; PF23 = Procurador Federal 2023. Contag
 ### Gate residual
 
 Ambiente local não conseguiu resolver github.com (git ls-remote falhou); não há checkout integral executável confirmado. O guardião de reversão TRAB-002 já encadeia AUD-UX-011; preservar essa ordem e todas as âncoras/hash históricos. Não alterar dados legados, motores ou contagens até dispor do checkout e validar o novo delta. Próximos passos: completar B e C com verificação individual, mapear recursos e integrar todos os candidatos aprovados em delta controlado, repetir CI e Pages no SHA exato. NO-GO permanece para fechamento e merge; nenhuma execução de navegador, publicação ou alteração de dados do aluno realizada.
+
+## Retomada — Blocos B e C
+
+Acrescentado `docs/candidatos/BACKLOG-TRAB-003-BC.json`: 22 questões autorais e 20 cartões cobrindo recortes dos 19 IDs TRAB-01–19. São complementares, inclusive grupo econômico em TRAB-04 e contrato intermitente em TRAB-05, sem repetição das questões dos lotes já publicados. Fontes públicas decisivas conferidas em 30/11/2026: CLT arts. 620, 625-E, 3º, 2º §3º, 443 e 452-A, 457 §2º, 468, 501, 484-A §2º, 134 e 137, 193 §1º, 373-A IV; CF arts. 7º XXXIII e 8º VIII; Lei 14.020/2020 art. 29 (caso histórico delimitado); Lei 8.036/1990 art. 15; CP art. 149; STF Tema 1046 (tese e andamentos); EC 141/2026 arts. 6º, 8º, 9º e 10. Cada candidato traz fonte, data, fundamento e limite. Nenhuma questão oficial nova reproduzida.
+
+### Atualização crítica: EC 141/2026
+
+Conforme texto oficial do [Planalto](https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc141.htm), publicação em 16/10/2026, edição extra: implementação progressiva da duração semanal normal (42 horas após dois meses e 40 horas um ano após o primeiro marco); vigência diferida da alteração do repouso semanal; exceção de jornada do art. 8º não extensível aos empregados públicos; regra particular de aditamento e prazo máximo para contratos administrativos abrangidos pelo art. 9º, observada a vigência do § 3º. Casos explicitamente datados não antecipam efeitos jurídicos. Revalidar questões históricas sobre jornada e repouso individualmente antes de eventual promoção a treino vigente. Não modificar seus gabaritos.
+
+### Inventário consolidado de candidatos (substitui a coluna de candidatos da tabela anterior)
+
+| ID | Questões candidatas | Cartões candidatos | Status |
+|---|---:|---:|---|
+| TRAB-01 | 1 | 1 | conferência pontual, integração pendente |
+| TRAB-02 | 1 | 1 | conferência pontual, integração pendente |
+| TRAB-03 | 1 | 1 | conferência pontual, integração pendente |
+| TRAB-04 | 1 | 1 | conferência pontual, integração pendente |
+| TRAB-05 | 1 | 1 | conferência pontual, integração pendente |
+| TRAB-06 | 1 | 1 | conferência pontual, integração pendente |
+| TRAB-07 | 1 | 1 | conferência pontual, integração pendente |
+| TRAB-08 | 1 | 1 | conferência pontual, integração pendente |
+| TRAB-09 | 1 | 1 | conferência pontual, integração pendente |
+| TRAB-10 | 1 | 1 | conferência pontual, integração pendente |
+| TRAB-11 | 1 | 1 | conferência pontual, integração pendente |
+| TRAB-12 | 1 | 1 | conferência pontual, integração pendente |
+| TRAB-13 | 3 | 2 | conferência pontual, integração pendente |
+| TRAB-14 | 1 | 1 | conferência pontual, integração pendente |
+| TRAB-15 | 1 | 1 | conferência pontual, integração pendente |
+| TRAB-16 | 1 | 1 | conferência pontual, integração pendente |
+| TRAB-17 | 1 | 1 | conferência pontual, integração pendente |
+| TRAB-18 | 2 | 1 | conferência pontual, integração pendente |
+| TRAB-19 | 1 | 1 | conferência pontual, integração pendente |
+| TRAB-20 | 1 | 1 | conferência pontual, integração pendente |
+| TRAB-21 | 1 | 1 | conferência pontual, integração pendente |
+| TRAB-22 | 1 | 1 | conferência pontual, integração pendente |
+| TRAB-23 | 1 | 1 | conferência pontual, integração pendente |
+| TRAB-24 | 2 | 1 | conferência pontual, integração pendente |
+| TRAB-25 | 1 | 1 | conferência pontual, integração pendente |
+| TRAB-26 | 1 | 1 | conferência pontual, integração pendente |
+
+Total dos três blocos: **30 questões e 27 cartões candidatos novos**, todos os 26 IDs com ao menos um recorte autoral e um cartão preparado. Somados ao acervo existente de Trabalho, após eventual integração: 38 questões autorais e 31 cartões. Ainda publicados neste recorte: 8 questões e 4 cartões. A cobertura por existência de candidato não equivale a cobertura material de todos os subitens, revisão de todas as fontes ou domínio. Nenhum livro criado.
+
+Checagem estrutural em memória e releitura dos dois arquivos persistidos: 57 identificadores novos distintos entre candidatos, 26 códigos nos dois conjuntos, contagens corretas, resposta coerente com início do comentário, correspondência do cartão com ID, fontes e limites preenchidos. Delta da branch limitado a três arquivos documentais; nenhum arquivo anterior do produto alterado. Não se atribui aprovação de Node, Chromium, axe, CI ou Pages a essa checagem. A integração deve verificar colisões com todo o acervo, selecionar/mapejar grupos legados, adaptar sem enfraquecer as proteções e testar o produto completo.
+
+### Encerramento condicionado
+
+Candidatos redigidos em todos os 26 IDs; pendentes revisão de escopo jurídico por subitem e análise de lacunas materiais, mapeamento e integração real, homologação individual se promover questões oficiais, preservação por hashes, testes integrais, CI no HEAD exato, merge protegido e validação pós-merge e Pages. A limitação de checkout executável local permanece. Manter a PR #139 como draft e não publicar enquanto os gates não forem comprovados. Não iniciar outra disciplina.
