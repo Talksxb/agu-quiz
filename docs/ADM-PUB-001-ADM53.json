@@ -12,7 +12,7 @@
   "cards": [
     {
       "schema": "agu-card-candidate-v1",
-      "id": "adm53-tema940-polo-passivo",
+      "id": "metodo-adm53-tema940-polo-passivo",
       "chapterId": "adm-53",
       "sectionId": "adm-53-s07",
       "curricularIds": [
@@ -37,7 +37,7 @@
       "nature": "autoral",
       "cognitiveType": "recuperacao_fundamentada",
       "category": "jurisprudencia_limites",
-      "semanticKey": "adm53-tema940-polo-passivo",
+      "semanticKey": "metodo-adm53-tema940-polo-passivo",
       "relation": "recuperacao_da_secao",
       "dependencies": {
         "sections": {
@@ -50,7 +50,7 @@
     },
     {
       "schema": "agu-card-candidate-v1",
-      "id": "adm53-tema130-nao-usuario",
+      "id": "metodo-adm53-tema130-nao-usuario",
       "chapterId": "adm-53",
       "sectionId": "adm-53-s08",
       "curricularIds": [
@@ -75,7 +75,7 @@
       "nature": "autoral",
       "cognitiveType": "recuperacao_fundamentada",
       "category": "aplicacao",
-      "semanticKey": "adm53-tema130-nao-usuario",
+      "semanticKey": "metodo-adm53-tema130-nao-usuario",
       "relation": "recuperacao_da_secao",
       "dependencies": {
         "sections": {
@@ -88,7 +88,7 @@
     },
     {
       "schema": "agu-card-candidate-v1",
-      "id": "adm53-tema592-custodia",
+      "id": "metodo-adm53-tema592-custodia",
       "chapterId": "adm-53",
       "sectionId": "adm-53-s08",
       "curricularIds": [
@@ -113,7 +113,7 @@
       "nature": "autoral",
       "cognitiveType": "recuperacao_fundamentada",
       "category": "jurisprudencia_limites",
-      "semanticKey": "adm53-tema592-custodia",
+      "semanticKey": "metodo-adm53-tema592-custodia",
       "relation": "recuperacao_da_secao",
       "dependencies": {
         "sections": {
