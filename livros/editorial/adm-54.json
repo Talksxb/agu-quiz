@@ -8,7 +8,7 @@
     "name": "Direito Administrativo"
   },
   "edition": "1.0",
-  "metadataVersion": "1.0",
+  "metadataVersion": "1.1",
   "canonical": "livros/fontes/adm-54.md",
   "readerPath": "livros/adm-54.json",
   "reader": {
@@ -26,7 +26,7 @@
   ],
   "dates": {
     "edition": "2026-11-18",
-    "legalConsultation": "Declarada na obra: 2026-11-18; não reconferida nesta migração",
+    "legalConsultation": "Edição original preservada; reconsulta pontual de três proposições ADM-PUB-001 em 30/11/2026. Sem revalidação integral.",
     "auditCutoff": "2026-11-04",
     "migration": "2026-11-22"
   },
@@ -168,6 +168,33 @@
       "status": "parcial",
       "scope": "Conferência declarada na edição original; não revalidada pelo compilador",
       "revision": "1"
+    },
+    {
+      "id": "l8112-art2",
+      "url": "https://www.planalto.gov.br/ccivil_03/leis/l8112cons.htm?lang=pt",
+      "locator": "Lei 8.112/1990, art. 2º",
+      "consultedAt": "2026-11-30",
+      "status": "confirmado_pontualmente",
+      "scope": "Definição legal estrita e distinção conceitual.",
+      "revision": "1"
+    },
+    {
+      "id": "cf37-ii",
+      "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm",
+      "locator": "CF, art. 37, II",
+      "consultedAt": "2026-11-30",
+      "status": "confirmado_pontualmente",
+      "scope": "Âmbito de cargo e emprego e ressalva constitucional.",
+      "revision": "1"
+    },
+    {
+      "id": "cf37-v",
+      "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm",
+      "locator": "CF, art. 37, V",
+      "consultedAt": "2026-11-30",
+      "status": "confirmado_pontualmente",
+      "scope": "Exclusividade do cargo efetivo nas funções e âmbito material.",
+      "revision": "1"
     }
   ],
   "resources": [],
@@ -214,13 +241,59 @@
       ]
     }
   ],
-  "propositions": [],
+  "propositions": [
+    {
+      "id": "adm54-servidor-estatuto",
+      "sectionId": "adm-54-s05",
+      "activityId": "adm-54-recuperacao",
+      "sourceRefs": [
+        "l8112-art2"
+      ],
+      "category": "conceito_distincao",
+      "cognitiveType": "recuperacao_fundamentada",
+      "semanticKey": "adm54-servidor-estatuto",
+      "front": "Quem é servidor para os efeitos da Lei 8.112/1990?",
+      "back": "A pessoa legalmente investida em cargo público; a categoria geral de agente público é mais ampla.",
+      "version": "1.0",
+      "relation": "recuperacao_da_secao"
+    },
+    {
+      "id": "adm54-emprego-concurso",
+      "sectionId": "adm-54-s06",
+      "activityId": "adm-54-recuperacao",
+      "sourceRefs": [
+        "cf37-ii"
+      ],
+      "category": "regra_excecao",
+      "cognitiveType": "recuperacao_fundamentada",
+      "semanticKey": "adm54-emprego-concurso",
+      "front": "A adoção de regime celetista dispensa concurso para ingresso em emprego público?",
+      "back": "Não. O art. 37, II, exige concurso para cargo ou emprego; ressalva nomeação comissionada legal, sem transformar emprego em comissão.",
+      "version": "1.0",
+      "relation": "recuperacao_da_secao"
+    },
+    {
+      "id": "adm54-funcao-confianca",
+      "sectionId": "adm-54-s09",
+      "activityId": "adm-54-recuperacao",
+      "sourceRefs": [
+        "cf37-v"
+      ],
+      "category": "competencia_requisito",
+      "cognitiveType": "recuperacao_fundamentada",
+      "semanticKey": "adm54-funcao-confianca",
+      "front": "Quem pode exercer função de confiança e quais atribuições são admitidas?",
+      "back": "Somente ocupante de cargo efetivo. Funções de confiança e cargos em comissão destinam-se a direção, chefia e assessoramento.",
+      "version": "1.0",
+      "relation": "recuperacao_da_secao"
+    }
+  ],
   "visualDifferences": [
     "Ajustes de tipografia e paginação web; texto integral preservado por bloco."
   ],
   "approval": {
     "status": "aprovado",
-    "record": "Transposição de edição já pública na main 423c54c7; sem mudança jurídica. Gate de novas edições permanece explícito.",
-    "inputSha256": "4c9362bc5ac01b6f85cb82d99f1cdc717a45865d0c87e28bd5a30e3e04e5db25"
+    "inputSha256": "2332fe8980c6c59198efa3b10d7659e7d995150f5c726ab13e723deb480bef70",
+    "record": "ADM-PUB-001: delta de metadados, prosa e edição intactas; revisão documental pontual assistida por IA; docs/ADM-PUB-001-ADM54.json; SHA-256 9e04196f8d2399427ace8433e70649f6f368b6fc36d2ac74452657739ddd9d32"
   }
 }
