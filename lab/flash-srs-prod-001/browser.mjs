@@ -16,9 +16,18 @@ function serve(legacy=false){return createServer((req,res)=>{
  try{
   let u=decodeURIComponent(new URL(req.url,'http://localhost').pathname);
   if(u.endsWith('/'))u+='index.html';
-  // wrong-origin probe deliberately serves exact release on the legacy origin.
-  const f=path.resolve(OUT,legacy&&!/^\/v[123]\//.test(u)?'./legacy'+u:'.'+u);
-  if(!f.startsWith(OUT+path.sep)||!statSync(f).isFile())throw Error();
+  // Serve only manifest-approved runtime assets. Never expose evidence or the other profile's app.
+  let dir,rel;
+  const v=u.match(/^\/(v[123])\/(.+)$/);
+  if(legacy){
+   // Intentionally expose ONLY the inert entry and loader for the wrong-origin negative probe.
+   if(v){if(v[1]!=='v1'||!['index.html','srs006/entry.js'].includes(v[2]))throw Error();dir=v[1];rel=v[2];}
+   else{dir='legacy';rel=u.slice(1);if(!Object.hasOwn(manifest.legacy,rel))throw Error();}
+  }else{
+   if(!v||!Object.hasOwn(manifest.releases[v[1]].files,v[2]))throw Error();dir=v[1];rel=v[2];
+  }
+  const root=path.join(OUT,dir),f=path.resolve(root,rel);
+  if(!f.startsWith(root+path.sep)||!statSync(f).isFile())throw Error();
   res.writeHead(200,{'cache-control':'no-store','referrer-policy':'no-referrer','x-frame-options':'DENY','x-content-type-options':'nosniff','content-type':{'.js':'application/javascript','.mjs':'application/javascript','.html':'text/html;charset=utf-8','.css':'text/css','.json':'application/json','.pdf':'application/pdf','.svg':'image/svg+xml','.png':'image/png'}[path.extname(f)]||'application/octet-stream'});res.end(readFileSync(f));
  }catch{res.writeHead(404);res.end();}
 });}
@@ -42,6 +51,7 @@ try{
  await old.evaluate(()=>{const s=AGUStudy.start('L9784:art12:caput'),c=AGUReview.availableForTopic(s.topic)[0];AGUStudy.focus(c.id);AGUReview.reveal();AGUReview.rate('facil');AGULegal.notebookSaveStudy('Hipótese sintética de homologação');const n=AGUCaderno.create({deviceId:s.deviceId,title:'Registro sintético',content:'Distinção sintética',type:'hipotese',stage:'hipotese'});AGUStudy.attachNote(n.id);AGUStudy.finish();AGUPlanner.ensure();});
  const original=await old.evaluate(()=>AGUBackup20.capture());assert.equal(attempts(original.items),1);
  const originBefore=await raw(old);
+ for(const denied of [SRS+'/legacy/index.html',SRS+'/prod-synthetic-export.json',SRS+'/promotion-manifest.json',LEGACY+'/v1/revisao-inteligente.js',LEGACY+'/v2/index.html'])assert.equal((await ctx.request.get(denied)).status(),404,denied);
  const p=await ctx.newPage(),errors=[],bad=[];p.on('pageerror',e=>errors.push(e.message));p.on('response',r=>{if(r.status()>=400&&r.url().startsWith(SRS))bad.push(r.url())});
  await landing(p,'v1');assert.deepEqual(await raw(p),{});assert.equal(await p.evaluate(()=>typeof window.AGUReview),'undefined');
  await p.screenshot({path:path.join(OUT,'prod-landing.png')});
@@ -76,7 +86,7 @@ try{
  // Cross-origin misplacement of identical static bytes must fail before any storage write.
  const wrong=await ctx.newPage();await wrong.goto(LEGACY+'/v1/');assert.ok((await wrong.locator('#gate').innerText()).includes('Bloqueado'));assert.equal(await wrong.locator('#enter').isDisabled(),true);assert.equal(await wrong.evaluate(()=>typeof window.AGUReview),'undefined');assert.deepEqual(await items(old),origin2.items);
  assert.deepEqual(errors,[]);assert.deepEqual(bad,[]);
- report.tests={optInNoWrites:true,defaultOff:true,originalMigratedExplicitly:true,distinctOrigins:true,legacyUnchangedByMigration:true,compatibleUpdatePreservesActiveChoice:true,secondReleaseLock:true,olderReleaseLock:true,incompatibleReleaseRejectedBeforeBoot:true,compatibleRollbackBytes:true,activeExportRejected:true,downloadedCurrentS20:true,originDivergentReturnNewProfile:true,attemptsOriginal:2,attemptsCandidate:3,attemptsReturned:4,wrongOriginBlocked:true,sourceCategories:Object.keys(original.items),noAutomaticImport:true};
+ report.tests={optInNoWrites:true,defaultOff:true,originalMigratedExplicitly:true,distinctOrigins:true,legacyUnchangedByMigration:true,compatibleUpdatePreservesActiveChoice:true,secondReleaseLock:true,olderReleaseLock:true,incompatibleReleaseRejectedBeforeBoot:true,compatibleRollbackBytes:true,activeExportRejected:true,downloadedCurrentS20:true,originDivergentReturnNewProfile:true,attemptsOriginal:2,attemptsCandidate:3,attemptsReturned:4,wrongOriginBlocked:true,distributionBoundary404:true,sourceCategories:Object.keys(original.items),noAutomaticImport:true};
  await ctx.close();
  for(const width of [320,360,390]){
   const c=await browser.newContext({viewport:{width,height:900},hasTouch:true,timezoneId:'America/Sao_Paulo'}),q=await c.newPage();
