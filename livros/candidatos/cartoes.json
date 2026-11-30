@@ -3,7 +3,7 @@
   "cards": [
     {
       "schema": "agu-card-candidate-v1",
-      "id": "adm64b-art23-finalidade",
+      "id": "metodo-adm64b-art23-finalidade",
       "chapterId": "lgpd-adm64b",
       "sectionId": "lgpd-adm64b-s06",
       "curricularIds": [
@@ -28,7 +28,7 @@
       "nature": "autoral",
       "cognitiveType": "recuperacao_fundamentada",
       "category": "regra_excecao",
-      "semanticKey": "adm64b-art23-finalidade",
+      "semanticKey": "metodo-adm64b-art23-finalidade",
       "relation": "recuperacao_da_secao",
       "dependencies": {
         "sections": {
@@ -43,7 +43,7 @@
     },
     {
       "schema": "agu-card-candidate-v1",
-      "id": "adm64b-art26-compartilhamento",
+      "id": "metodo-adm64b-art26-compartilhamento",
       "chapterId": "lgpd-adm64b",
       "sectionId": "lgpd-adm64b-s07",
       "curricularIds": [
@@ -68,7 +68,7 @@
       "nature": "autoral",
       "cognitiveType": "recuperacao_fundamentada",
       "category": "aplicacao",
-      "semanticKey": "adm64b-art26-compartilhamento",
+      "semanticKey": "metodo-adm64b-art26-compartilhamento",
       "relation": "recuperacao_da_secao",
       "dependencies": {
         "sections": {
@@ -83,7 +83,7 @@
     },
     {
       "schema": "agu-card-candidate-v1",
-      "id": "adm64b-art20-revisao",
+      "id": "metodo-adm64b-art20-revisao",
       "chapterId": "lgpd-adm64b",
       "sectionId": "lgpd-adm64b-s09",
       "curricularIds": [
@@ -108,7 +108,7 @@
       "nature": "autoral",
       "cognitiveType": "recuperacao_fundamentada",
       "category": "requisito",
-      "semanticKey": "adm64b-art20-revisao",
+      "semanticKey": "metodo-adm64b-art20-revisao",
       "relation": "recuperacao_da_secao",
       "dependencies": {
         "sections": {
@@ -123,7 +123,7 @@
     },
     {
       "schema": "agu-card-candidate-v1",
-      "id": "adm53-tema940-polo-passivo",
+      "id": "metodo-adm53-tema940-polo-passivo",
       "chapterId": "adm-53",
       "sectionId": "adm-53-s07",
       "curricularIds": [
@@ -148,7 +148,7 @@
       "nature": "autoral",
       "cognitiveType": "recuperacao_fundamentada",
       "category": "jurisprudencia_limites",
-      "semanticKey": "adm53-tema940-polo-passivo",
+      "semanticKey": "metodo-adm53-tema940-polo-passivo",
       "relation": "recuperacao_da_secao",
       "dependencies": {
         "sections": {
@@ -163,7 +163,7 @@
     },
     {
       "schema": "agu-card-candidate-v1",
-      "id": "adm53-tema130-nao-usuario",
+      "id": "metodo-adm53-tema130-nao-usuario",
       "chapterId": "adm-53",
       "sectionId": "adm-53-s08",
       "curricularIds": [
@@ -188,7 +188,7 @@
       "nature": "autoral",
       "cognitiveType": "recuperacao_fundamentada",
       "category": "aplicacao",
-      "semanticKey": "adm53-tema130-nao-usuario",
+      "semanticKey": "metodo-adm53-tema130-nao-usuario",
       "relation": "recuperacao_da_secao",
       "dependencies": {
         "sections": {
@@ -203,7 +203,7 @@
     },
     {
       "schema": "agu-card-candidate-v1",
-      "id": "adm53-tema592-custodia",
+      "id": "metodo-adm53-tema592-custodia",
       "chapterId": "adm-53",
       "sectionId": "adm-53-s08",
       "curricularIds": [
@@ -228,7 +228,7 @@
       "nature": "autoral",
       "cognitiveType": "recuperacao_fundamentada",
       "category": "jurisprudencia_limites",
-      "semanticKey": "adm53-tema592-custodia",
+      "semanticKey": "metodo-adm53-tema592-custodia",
       "relation": "recuperacao_da_secao",
       "dependencies": {
         "sections": {
@@ -243,7 +243,7 @@
     },
     {
       "schema": "agu-card-candidate-v1",
-      "id": "adm54-servidor-estatuto",
+      "id": "metodo-adm54-servidor-estatuto",
       "chapterId": "adm-54",
       "sectionId": "adm-54-s05",
       "curricularIds": [
@@ -268,7 +268,7 @@
       "nature": "autoral",
       "cognitiveType": "recuperacao_fundamentada",
       "category": "conceito_distincao",
-      "semanticKey": "adm54-servidor-estatuto",
+      "semanticKey": "metodo-adm54-servidor-estatuto",
       "relation": "recuperacao_da_secao",
       "dependencies": {
         "sections": {
@@ -283,7 +283,7 @@
     },
     {
       "schema": "agu-card-candidate-v1",
-      "id": "adm54-emprego-concurso",
+      "id": "metodo-adm54-emprego-concurso",
       "chapterId": "adm-54",
       "sectionId": "adm-54-s06",
       "curricularIds": [
@@ -308,7 +308,7 @@
       "nature": "autoral",
       "cognitiveType": "recuperacao_fundamentada",
       "category": "regra_excecao",
-      "semanticKey": "adm54-emprego-concurso",
+      "semanticKey": "metodo-adm54-emprego-concurso",
       "relation": "recuperacao_da_secao",
       "dependencies": {
         "sections": {
@@ -323,7 +323,7 @@
     },
     {
       "schema": "agu-card-candidate-v1",
-      "id": "adm54-funcao-confianca",
+      "id": "metodo-adm54-funcao-confianca",
       "chapterId": "adm-54",
       "sectionId": "adm-54-s09",
       "curricularIds": [
@@ -348,7 +348,7 @@
       "nature": "autoral",
       "cognitiveType": "recuperacao_fundamentada",
       "category": "competencia_requisito",
-      "semanticKey": "adm54-funcao-confianca",
+      "semanticKey": "metodo-adm54-funcao-confianca",
       "relation": "recuperacao_da_secao",
       "dependencies": {
         "sections": {
