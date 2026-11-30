@@ -1,0 +1,59 @@
+name: FLASH-SRS-004 · piloto reversível sintético
+on:
+  pull_request:
+    branches: [main]
+    paths: ['lab/flash-srs-002/**', 'lab/flash-srs-003/**', 'lab/flash-srs-004/**', '.github/workflows/flash-srs-004-pilot.yml']
+permissions:
+  contents: read
+jobs:
+  pilot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+      - name: Preservar base e lock
+        env:
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -eu
+          test "$(git rev-parse HEAD)" = "$HEAD_SHA"
+          git diff --name-status b74ba990436c08ba10b298b8c0eaf696d6c996c0 HEAD | while IFS="$(printf '\t')" read -r status p; do
+            test "$status" = A
+            case "$p" in lab/flash-srs-002/*|lab/flash-srs-003/*|lab/flash-srs-004/*|docs/CHECKPOINT_FLASH-SRS-00[234].md|.github/workflows/flash-srs-004-pilot.yml) ;; *) exit 1;; esac
+          done
+          test "$(git hash-object revisao-inteligente.js)" = c6320b53427e95df14cd3ccc455f20504f921846
+          echo "3d6d4e4a37ae8749c5c15ed2520a948afad968a79eaed098cdc8d98af4cfdb64  lab/flash-srs-002/package-lock.json" | sha256sum -c -
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Contratos e FSRS
+        working-directory: lab/flash-srs-002
+        run: |
+          npm ci --ignore-scripts --engine-strict --no-audit --no-fund
+          npm test
+      - name: Sombra e piloto transacional
+        run: node --test lab/flash-srs-003/shadow.test.mjs lab/flash-srs-004/pilot.test.mjs
+      - name: Bundle e Chromium
+        run: |
+          npm install --prefix "$RUNNER_TEMP/srs-tools" --ignore-scripts --no-audit --no-fund --no-save esbuild@0.25.12 playwright@1.56.1
+          "$RUNNER_TEMP/srs-tools/node_modules/.bin/playwright" install --with-deps chromium
+          mkdir -p "$RUNNER_TEMP/srs-evidence"
+          "$RUNNER_TEMP/srs-tools/node_modules/.bin/esbuild" lab/flash-srs-004/pilot.mjs --bundle --platform=browser --format=esm --target=es2022 --minify --metafile="$RUNNER_TEMP/srs-evidence/bundle-meta.json" --outfile="$RUNNER_TEMP/srs-evidence/pilot.js"
+          wc -c "$RUNNER_TEMP/srs-evidence/pilot.js"
+          sha256sum "$RUNNER_TEMP/srs-evidence/pilot.js"
+          npm ls --prefix "$RUNNER_TEMP/srs-tools" --all --json > "$RUNNER_TEMP/srs-evidence/build-tools.json"
+      - name: Perfis sintéticos, duas abas, S20 e consumidores legados
+        env:
+          SRS_PLAYWRIGHT: ${{ runner.temp }}/srs-tools/node_modules/playwright
+          SRS_OUT: ${{ runner.temp }}/srs-evidence
+        run: node lab/flash-srs-004/browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: flash-srs-004-${{ github.event.pull_request.head.sha }}
+          path: |
+            ${{ runner.temp }}/srs-evidence/
+            lab/flash-srs-002/package-lock.json
