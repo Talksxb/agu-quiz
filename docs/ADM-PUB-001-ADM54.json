@@ -12,7 +12,7 @@
   "cards": [
     {
       "schema": "agu-card-candidate-v1",
-      "id": "adm54-servidor-estatuto",
+      "id": "metodo-adm54-servidor-estatuto",
       "chapterId": "adm-54",
       "sectionId": "adm-54-s05",
       "curricularIds": [
@@ -37,7 +37,7 @@
       "nature": "autoral",
       "cognitiveType": "recuperacao_fundamentada",
       "category": "conceito_distincao",
-      "semanticKey": "adm54-servidor-estatuto",
+      "semanticKey": "metodo-adm54-servidor-estatuto",
       "relation": "recuperacao_da_secao",
       "dependencies": {
         "sections": {
@@ -50,7 +50,7 @@
     },
     {
       "schema": "agu-card-candidate-v1",
-      "id": "adm54-emprego-concurso",
+      "id": "metodo-adm54-emprego-concurso",
       "chapterId": "adm-54",
       "sectionId": "adm-54-s06",
       "curricularIds": [
@@ -75,7 +75,7 @@
       "nature": "autoral",
       "cognitiveType": "recuperacao_fundamentada",
       "category": "regra_excecao",
-      "semanticKey": "adm54-emprego-concurso",
+      "semanticKey": "metodo-adm54-emprego-concurso",
       "relation": "recuperacao_da_secao",
       "dependencies": {
         "sections": {
@@ -88,7 +88,7 @@
     },
     {
       "schema": "agu-card-candidate-v1",
-      "id": "adm54-funcao-confianca",
+      "id": "metodo-adm54-funcao-confianca",
       "chapterId": "adm-54",
       "sectionId": "adm-54-s09",
       "curricularIds": [
@@ -113,7 +113,7 @@
       "nature": "autoral",
       "cognitiveType": "recuperacao_fundamentada",
       "category": "competencia_requisito",
-      "semanticKey": "adm54-funcao-confianca",
+      "semanticKey": "metodo-adm54-funcao-confianca",
       "relation": "recuperacao_da_secao",
       "dependencies": {
         "sections": {
