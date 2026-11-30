@@ -30,6 +30,13 @@ function choose(base,a,b,path){
  if(eq(base,b))return a;
  throw Error('Conflito: '+path);
 }
+function checkReviewContinuation(base,next){
+ if(!base||!next||base.schema!=='agu-review-v1'||next.schema!==base.schema||!Array.isArray(base.attempts)||!Array.isArray(next.attempts)||!base.cards||!next.cards||Array.isArray(base.cards)||Array.isArray(next.cards))throw Error('Revisão incompatível');
+ if(next.attempts.length<base.attempts.length||!eq(next.attempts.slice(0,base.attempts.length),base.attempts))throw Error('Histórico anterior alterado');
+ for(const id of Object.keys(base.cards))if(!Object.hasOwn(next.cards,id))throw Error('Agenda anterior removida: '+id);
+ if(base[EXT]&&!next[EXT])throw Error('Proveniência anterior removida');
+ if(base[EXT]&&!eq(next[EXT].ledger?.slice(0,base[EXT].ledger.length),base[EXT].ledger))throw Error('Ledger anterior alterado');
+}
 function mergeReview(base,a,b){
  for(const x of [base,a,b])if(!x||x.schema!=='agu-review-v1'||!Array.isArray(x.attempts)||!x.cards||Array.isArray(x.cards)||x[EXT]?.enabled)throw Error('Revisão incompatível ou piloto ativo');
  const prefix=base.attempts,n=prefix.length;
@@ -63,6 +70,7 @@ export function planReturn(s20,baseRaw,pilotRaw,originRaw){
   try{
    if(c!==undefined&&(a===undefined||b===undefined))throw Error('Categoria anterior ausente');
    let value;
+   if(k===KEY&&c){checkReviewContinuation(JSON.parse(c),JSON.parse(a));checkReviewContinuation(JSON.parse(c),JSON.parse(b));}
    if(eq(a,b)||eq(c,a)||eq(c,b))value=choose(c,a,b,k);
    else if(k===KEY&&c&&a&&b)value=JSON.stringify(mergeReview(JSON.parse(c),JSON.parse(a),JSON.parse(b)));
    else throw Error('Divergência de categoria: '+k);

@@ -126,6 +126,12 @@ try{
   const conflictOrigin=structuredClone(origin2),cs2=JSON.parse(conflictOrigin.items[KEY]);cs2.attempts[1].itemId=next;conflictOrigin.items[KEY]=JSON.stringify(cs2);
   const conflictPlan=await dest.evaluate(({base,pilot,conflictOrigin})=>__srsPlanReturn(base,pilot,conflictOrigin),{base,pilot,conflictOrigin});
   assert.equal(conflictPlan.status,'blocked');assert.deepEqual(conflictPlan.sources.origin.items,conflictOrigin.items);
+  // One-sided change must also be append-only (actual S20 validation permits an empty attempts array).
+  const deleted=structuredClone(base),oldReview=JSON.parse(deleted.items[KEY]);oldReview.attempts=[];deleted.items[KEY]=JSON.stringify(oldReview);
+  const deletion=await dest.evaluate(({base,deleted})=>__srsPlanReturn(base,base,deleted),{base,deleted});
+  assert.equal(deletion.status,'blocked');assert.deepEqual(deletion.sources.base.items,base.items);assert.deepEqual(deletion.sources.origin.items,deleted.items);
+  const removedCard=structuredClone(base),removedReview=JSON.parse(removedCard.items[KEY]);delete removedReview.cards[removedReview.attempts[0].itemId];removedCard.items[KEY]=JSON.stringify(removedReview);
+  assert.equal(await dest.evaluate(({base,removedCard})=>__srsPlanReturn(base,base,removedCard).status,{base,removedCard}),'blocked');
   const returnContext=await browser.newContext({timezoneId:'America/Sao_Paulo'}),returned=await returnContext.newPage();await boot(returned);
   await returned.evaluate(bundle=>__srsMigrate(bundle),planReturn.bundle);await returned.reload();await ready(returned);
   assert.deepEqual((await returned.evaluate(()=>AGUBackup20.capture())).items,planReturn.bundle.items);
@@ -135,7 +141,7 @@ try{
   const invalid=structuredClone(planReturn.bundle),badReview=JSON.parse(invalid.items[KEY]);badReview.flashSrsPilotV1.schema=99;
   assert.equal(await returned.evaluate(data=>{try{AGUReview.mergeBackupObject({schema:'agu-review-backup-v1',data});return false}catch{return true}},badReview),true);
   assert.deepEqual((await returned.evaluate(()=>AGUBackup20.capture())).items,planReturn.bundle.items);
-  Object.assign(results.at(-1),{nativeLegacyMigration:true,legacyCategories:Object.keys(base.items).length,divergentReturn:true,sameCardConflictPreserved:true,postReturnReload:true,incompatibleSpecificImportRejected:true});console.log('FLASH_SRS_004_LEGACY_RETURN_OK',width);
+  Object.assign(results.at(-1),{nativeLegacyMigration:true,legacyCategories:Object.keys(base.items).length,divergentReturn:true,sameCardConflictPreserved:true,unilateralHistoryDeletionRejected:true,unilateralScheduleDeletionRejected:true,postReturnReload:true,incompatibleSpecificImportRejected:true});console.log('FLASH_SRS_004_LEGACY_RETURN_OK',width);
   await returnContext.close();await legacyContext.close();
  }
  writeFileSync(path.join(OUT,'standalone-results.json'),JSON.stringify({results,limitations:['dedicated loopback candidate only','no public deployment','durable attempt link recovery; cross-category writes not atomic','portable isolated copy only; no overwrite of original profile','no physical Android test']},null,2));
