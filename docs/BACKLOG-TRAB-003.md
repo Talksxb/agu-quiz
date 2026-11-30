@@ -131,3 +131,82 @@ Correção persistida no commit 4c6207de6ab6157258750685ace8596ac4a1d356, blob B
 ### CI e bloqueio operacional
 
 No HEAD inicial, quatro workflows PR retornaram sucesso: 46465096337, 46465096401, 46465096342, 46465096339. No último, jobs Node e Chromium com regressões de legado constam como sucesso, mas não há gate próprio de integração BACKLOG-TRAB-003; pages-publicado skipped e passos de cotejo público skipped. Estes resultados não aprovam os candidatos ou o novo HEAD. Frentes concorrentes abertas observadas (FLASH-SRS, ADM-PUB, livros, Biblioteca); não alteradas. Não executar merge nem retirar draft; checkout integral, integração, classificação temporal individual de questões oficiais, lacunas materiais, testes próprios, CI no novo HEAD e Pages ainda pendentes. Continuar exclusivamente nesta PR.
+
+
+## GATE FINAL 02 — 30/11/2026 (America/Sao_Paulo)
+
+**NO-GO para integração/merge/fechamento.** PR #139, branch `work/backlog-trab-003`, retomada em `37b4fc6b04fe3fea4d0fac80d5ff32f712702be2`, main `b74ba990436c08ba10b298b8c0eaf696d6c996c0`. Quatro workflows do HEAD de retomada concluíram com sucesso (46479072829, 46479072889, 46479073032, 46479072989); isso não testa candidatos integrados. PR concorrente #140 FLASH-SRS-005 observada, intocada. Checkout local: git ls-remote falhou por DNS de github.com; Node/Chromium presentes, mas sem checkout integral executável. Árvore Git remota consultada (607 entradas). Sem execução própria dos testes integrados ou Pages.
+
+### Revalidação EC 141
+Preservado commit 4c6207de6ab6157258750685ace8596ac4a1d356. Alterações pontuais no BC, commit 4964016f92922414615f28b0d56e381aecbf6cae, blob d8eb9044b8d1167fc0f0dfbc2b00d2d6206d0fdb: esclarecimento de datas, divergência entre cautelar VIII e art. 9º §3 da Portaria MTE 2.041, e classificação da fonte do cartão b014 como jurisprudência. Todos os IDs e respostas dos candidatos preservados. Referendo destacado; pedido da AGU de revogação/perda de objeto não equivale a decisão; ADI 8051 com conclusão ao relator em 26/11. Não pressupor revogação nem trânsito.
+- EC: https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc141.htm
+- Cautelar, dispositivo VII–VIII, pp. 31–32: https://portal.stf.jus.br/processos/downloadPeca.asp?ext=.pdf&id=15392248509
+- Decreto: https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d13173.htm
+- Portaria retificada, arts. 9 e 16: https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/legislacao/portarias-1/portarias-vigentes-3/copy2_of_Portaria_MTE_2041_2026_retificada.pdf/@@download/file
+- ADI 8051: https://portal.stf.jus.br/processos/detalhe.asp?incidente=7759706
+- AGU: https://www.gov.br/agu/pt-br/comunicacao/noticias/agu-defende-improcedencia-de-adis-que-questionam-fim-da-escala-6x1/
+
+### Histórico — conferência das 22 chaves oficiais e triagem temporal
+AU2015, variante 187AGU_001_07, prova https://cdn.cebraspe.org.br/concursos/AGU_15_ADV/arquivos/187AGU_001_07.pdf : leitura visual pp.85–90 e extração textual p.91 (captura visual falhou por cache miss). Grades oficiais AU2015, AU2023 e PF2023 consultadas visualmente e comparadas aos catálogos da base. AU2023 pp.16–17 e PF2023 p.19 consultadas visualmente. Nenhum gabarito histórico alterado; nenhuma questão promovida. Chaves correspondentes à sequência dos itens. X = anulação. O cotejo de chaves NÃO certifica direito vigente.
+
+| Prova/item | Chave | Recorte e triagem temporal |
+|---|---|---|
+| AU15 171 | E | Abono pecuniário de férias, FGTS e contribuição previdenciária; distinguir terço constitucional, verificar exclusões atuais. |
+| AU15 172 | C | Privatização e vínculo sem concurso: revisar Súmula 430 e precedentes STF atuais. |
+| AU15 173 | C | CCP e homologação: revisar CLT 625-A, revogação art. 477 §1 e facultatividade de acesso à Justiça. |
+| AU15 174 | E | Aviso prévio em contrato a termo; verificar cláusula assecuratória art. 481 e Súmula 163. |
+| AU15 175 | C | Tema 608 STF: modulação histórica 13/11/2014, cinco anos/30 anos conforme primeiro termo. Janela geral de transição encerrada em 13/11/2019; não ensinar como regra nova, ressalvadas situações concretas. |
+| AU15 176 | E | Aprendizagem e vínculo: revisar CLT 428 e regulamentação atual. |
+| AU15 177 | C | Súmula 423 TST cancelada pela Res. 225/2025; CF art. 7 XIV, negociação e novos limites EC 141/Decreto 13.173 a cotejar; fundamento histórico superado. |
+| AU15 178 | E | Interdição/embargo: confrontar CLT art.161 com delegação/regulamentação NR-3, que prevê atuação do auditor; não inverter automaticamente. |
+| AU15 179 | X | Anulada; manter. |
+| AU15 180 | C | Quota de solidariedade: Tema 935 STF superveniente (assistencial, oposição, ED 2025); distinguir confederativa/SV40 e outras espécies. Não inverter automaticamente. |
+| AU15 181 | E | Embargos divergência, SDI versus Pleno; revisar CLT 894 e Lei 7.701. |
+| AU15 182 | E | Preposto União e assinatura da defesa; revisar representação judicial AGU, CLT 843/847 e atos internos. |
+| AU15 183 | C | Procuração específica em rescisória: extração textual, OJ 151 SDI-II a conferir na versão atual. |
+| AU15 184 | E | Competência de ofício sobre contribuições do objeto de acordo: SV 53 e Tema 36 confirmam o fundamento contrário ao enunciado. |
+| AU15 185 | C | SUPERADA para aplicação geral atual: art. 879 §2 CLT mudou pela Lei 13.467/2017, impugnação obrigatória às partes em oito dias comuns; §3 União em dez dias, ressalva §5. Preservar C de 2015. |
+| AU23 86 | D | Redução à condição análoga à escravidão; revisar CP 149 e precedentes. |
+| AU23 87 | D | Teletrabalho, art. 75-B CLT; distinguir jornada/produção e EC 141. |
+| AU23 88 | D | Terceirização e vínculo com Administração; confrontar CF 37 II, Temas 725, 246 e 1118 e jurisprudência TST atual. |
+| AU23 89 | E | Recurso de revista em competência originária TRT; cotejar CLT 896 e Lei 7.701. |
+| AU23 90 | C | Greve servidores públicos celetistas: Tema 544 STF; distinguir serviço público e demais relações. |
+| PF23 91 | C | Prazo rescisória, prorrogação em dia não útil: conferir CPC 975 §1 e Súmula 100 IX. |
+| PF23 92 | C | Ausência de custas versus insuficiência do preparo; cotejar OJ 140 e regras atuais. |
+
+Fontes adicionais verificadas pontualmente: Tema 608 STF; Res. TST 225/2025 https://juslaboris.tst.jus.br/handle/20.500.12178/251919 ; NR-3 https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-partitaria-permanente/normas-regulamentadoras/normas-regulamentadoras-vigentes/norma-regulamentadora-no-3-nr-3 ; Tema 935 https://portal.stf.jus.br/jurisprudenciaRepercussao/verAndamentoProcesso.asp?incidente=5112803&numeroTema=935 ; Lei 13.467 https://planalto.gov.br/ccivil_03/_ato2015-2018/2017/lei/l13467.htm ; Lei 11.457 https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2007/lei/l11457.htm ; SV 53 https://portal.stf.jus.br/jurisprudencia/sumariosumulas.asp?base=26&sumula=2613 . Triagem não constitui homologação individual completa; demais fontes específicas pendentes.
+
+### Matriz residual nominal — recorte público e candidatos existentes
+Q/C = candidatos novos, não publicados. IDs 04 e 05 possuem ainda 4 questões e 2 cartões publicados cada. Cobertura nominal 26/26, sem certificação integral ou inferência de domínio. Lacunas abaixo são prioridades materiais identificadas, não lista exaustiva nem importação de matriz privada.
+
+| ID | Q/C | Recorte candidato | Complementação necessária |
+|---|---:|---|---|
+| TRAB-01 | 1/1 | ACT/CCT | princípios, fontes e conflitos |
+| TRAB-02 | 1/1 | ressalva CCP | renúncia, transação, facultatividade |
+| TRAB-03 | 1/1 | habitualidade e vínculo | modalidades e terceirização |
+| TRAB-04 | 1/1 | grupo econômico | sucessão, responsabilização e IDPJ |
+| TRAB-05 | 1/1 | intermitente | demais contratos, cooperativas |
+| TRAB-06 | 1/1 | auxílio-alimentação | equiparação, PLR, décimo terceiro |
+| TRAB-07 | 1/1 | alteração contratual | suspensão e interrupção |
+| TRAB-08 | 1/1 | COVID e factum principis | regra geral art. 486 e pressupostos |
+| TRAB-09 | 1/1 | força maior | efeitos e indenizações |
+| TRAB-10 | 1/1 | extinção consensual | justa causa, indireta, aviso, PDV |
+| TRAB-11 | 1/1 | FGTS 8% | prescrição e hipóteses de saque |
+| TRAB-12 | 1/1 | suplente sindical | demais garantias, reintegração |
+| TRAB-13 | 3/2 | EC 141 e cautelar | horas extras, turnos, intervalos, 12x36, divisores |
+| TRAB-14 | 1/1 | férias fora do prazo | aquisição, fracionamento, ADPF 501 |
+| TRAB-15 | 1/1 | repouso diferido | feriados, remuneração, compensação |
+| TRAB-16 | 1/1 | periculosidade | insalubridade, NR-3, embargo |
+| TRAB-17 | 1/1 | exame de gravidez | maternidade, igualdade remuneratória |
+| TRAB-18 | 2/1 | aprendiz e CP 149 | fiscalização, proteção, cartão sobre escravidão |
+| TRAB-19 | 1/1 | Tema 1046 | Tema 935, greve, arbitragem, atos antissindicais |
+| TRAB-20 | 1/1 | subsidiariedade CPC | princípios e jus postulandi |
+| TRAB-21 | 1/1 | multa trabalhista | organização, competência, ADI 3395/Tema 544 |
+| TRAB-22 | 1/1 | sumaríssimo | atos, comunicações, nulidades, conciliação |
+| TRAB-23 | 1/1 | prazo e depósito União | demais recursos, pressupostos |
+| TRAB-24 | 2/1 | limites da liquidação e SV53 | precatórios, RPV, defesa, execução provisória |
+| TRAB-25 | 1/1 | União na liquidação | art. 879 §§2–5, dispensa e prerrogativas |
+| TRAB-26 | 1/1 | execução da rescisória | hipóteses, prazo, depósito |
+
+### Próximo gate impeditivo
+Preservar os 57 candidatos e a documentação, realizar revisão legal individual integral e saneamento material, obter checkout integral executável ou runner capaz de testar o lote realmente integrado; não enfraquecer fixtures/contratos de reversão antigos (inclusive cadeia AUD-UX-011), não modificar acervo legado. Integração ainda não feita: index.html, recursos-curriculares.js, revisao-inteligente.js, registros de baralho e testes com contagens legadas exigem tratamento aditivo e reversível. CI documental verde não habilita merge. Exigir Node/Chromium/axe estrito nas cinco larguras, CI exato, merge protegido e gates pós-merge/Pages. Não iniciar outra disciplina.
