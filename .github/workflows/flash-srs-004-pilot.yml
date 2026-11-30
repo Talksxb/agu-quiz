@@ -1,8 +1,8 @@
-name: FLASH-SRS-006 · integração candidata estática
+name: FLASH-SRS-PROD-001 · preparação para promoção
 on:
   pull_request:
     branches: [main]
-    paths: ['lab/flash-srs-002/**', 'lab/flash-srs-003/**', 'lab/flash-srs-004/**', 'lab/flash-srs-005/**', 'lab/flash-srs-006/**', 'docs/CHECKPOINT_FLASH-SRS-006.md', 'docs/CHECKPOINT_FLASH-SRS-005.md', '.github/workflows/flash-srs-004-pilot.yml']
+    paths: ['lab/flash-srs-002/**', 'lab/flash-srs-003/**', 'lab/flash-srs-004/**', 'lab/flash-srs-005/**', 'lab/flash-srs-006/**', 'lab/flash-srs-prod-001/**', 'docs/CHECKPOINT_FLASH-SRS-PROD-001.md', 'docs/CHECKPOINT_FLASH-SRS-006.md', 'docs/CHECKPOINT_FLASH-SRS-005.md', '.github/workflows/flash-srs-004-pilot.yml']
 permissions:
   contents: read
 jobs:
@@ -22,9 +22,9 @@ jobs:
           test "$(git rev-parse HEAD)" = "$HEAD_SHA"
           git diff --name-status b74ba990436c08ba10b298b8c0eaf696d6c996c0 HEAD | while IFS="$(printf '\t')" read -r status p; do
             test "$status" = A
-            case "$p" in lab/flash-srs-002/*|lab/flash-srs-003/*|lab/flash-srs-004/*|lab/flash-srs-005/*|lab/flash-srs-006/*|docs/CHECKPOINT_FLASH-SRS-00[23456].md|.github/workflows/flash-srs-004-pilot.yml) ;; *) exit 1;; esac
+            case "$p" in lab/flash-srs-002/*|lab/flash-srs-003/*|lab/flash-srs-004/*|lab/flash-srs-005/*|lab/flash-srs-006/*|lab/flash-srs-prod-001/*|docs/CHECKPOINT_FLASH-SRS-PROD-001.md|docs/CHECKPOINT_FLASH-SRS-00[23456].md|.github/workflows/flash-srs-004-pilot.yml) ;; *) exit 1;; esac
           done
-          git diff --exit-code 182b8711884ce03d83ec2820068f2056f5b8b035 HEAD -- . ':!lab/flash-srs-006/**' ':!docs/CHECKPOINT_FLASH-SRS-006.md' ':!.github/workflows/flash-srs-004-pilot.yml'
+          git diff --exit-code 2f6ed1f8d97569b9a308d2c3a27a8afd8ddc8b4f HEAD -- . ':!lab/flash-srs-prod-001/**' ':!docs/CHECKPOINT_FLASH-SRS-PROD-001.md' ':!.github/workflows/flash-srs-004-pilot.yml'
           test "$(git hash-object revisao-inteligente.js)" = c6320b53427e95df14cd3ccc455f20504f921846
           echo "3d6d4e4a37ae8749c5c15ed2520a948afad968a79eaed098cdc8d98af4cfdb64  lab/flash-srs-002/package-lock.json" | sha256sum -c -
       - uses: actions/setup-node@v4
@@ -101,10 +101,29 @@ jobs:
           # Only the candidate is packaged; legacy copies are validated by manifest.
           tar -C "$SRS006_OUT" -czf "$SRS006_OUT/candidate-static.tar.gz" candidate
           sha256sum "$SRS006_OUT/candidate-static.tar.gz" > "$SRS006_OUT/candidate-static.sha256"
+      - name: FLASH-SRS-PROD-001 — releases e origens distintas em homologação
+        env:
+          SRS_PLAYWRIGHT: ${{ runner.temp }}/srs-tools/node_modules/playwright
+          SRS006_OUT: ${{ runner.temp }}/srs006-evidence
+          SRSPROD_OUT: ${{ runner.temp }}/srsprod-evidence
+        run: |
+          set -eu
+          mkdir -p "$SRSPROD_OUT"
+          node --check lab/flash-srs-prod-001/build.mjs
+          node --check lab/flash-srs-prod-001/browser.mjs
+          node lab/flash-srs-prod-001/build.mjs
+          for v in v1 v2 v3; do
+            node --check "$SRSPROD_OUT/$v/srs006/entry.js"
+            node --check "$SRSPROD_OUT/$v/srs006/bootstrap.js"
+            node --check "$SRSPROD_OUT/$v/srs006/mount.mjs"
+          done
+          node lab/flash-srs-prod-001/browser.mjs
+          tar -C "$SRSPROD_OUT" -czf "$SRSPROD_OUT/promotion-staging.tar.gz" v1 v2 v3
+          sha256sum "$SRSPROD_OUT/promotion-staging.tar.gz" > "$SRSPROD_OUT/promotion-staging.sha256"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: flash-srs-006-${{ github.event.pull_request.head.sha }}
+          name: flash-srs-prod-001-${{ github.event.pull_request.head.sha }}
           path: |
             ${{ runner.temp }}/srs-evidence/
             ${{ runner.temp }}/srs005-evidence/
@@ -112,4 +131,8 @@ jobs:
             ${{ runner.temp }}/srs006-evidence/*.png
             ${{ runner.temp }}/srs006-evidence/candidate-static.tar.gz
             ${{ runner.temp }}/srs006-evidence/candidate-static.sha256
+            ${{ runner.temp }}/srsprod-evidence/*.json
+            ${{ runner.temp }}/srsprod-evidence/*.png
+            ${{ runner.temp }}/srsprod-evidence/promotion-staging.tar.gz
+            ${{ runner.temp }}/srsprod-evidence/promotion-staging.sha256
             lab/flash-srs-002/package-lock.json
