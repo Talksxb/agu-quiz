@@ -658,7 +658,7 @@ window.AGU_EDITORIAL_CARDS = [
     ]
   },
   {
-    "id": "adm64b-art23-finalidade",
+    "id": "metodo-adm64b-art23-finalidade",
     "kind": "flashcard",
     "code": "ADM-64b",
     "front": "O interesse público, isoladamente, basta para tratar dados pessoais pelo Estado?",
@@ -677,13 +677,13 @@ window.AGU_EDITORIAL_CARDS = [
       "reviewer": "Revisão documental jurídico-editorial assistida por IA — ADM-PUB-001",
       "at": "2026-11-30",
       "scope": "Proposição autoral individual conferida na fonte primária e seção publicada; aprovação delimitada, não certificação integral ou revisão humana independente.",
-      "evidenceSha256": "014687f29125d9b6d13131ae19f09fb0df077197a8b85da1e38f13f609232309"
+      "evidenceSha256": "55ab75f40f307548917efa9770fe110a335be9b67f06bc96259c1ac845390a3b"
     },
     "contentSha256": "e077941824601085bb2b2c241900cc47930d3b07786fa55c128113440bc0c081",
     "previousVersions": []
   },
   {
-    "id": "adm64b-art26-compartilhamento",
+    "id": "metodo-adm64b-art26-compartilhamento",
     "kind": "flashcard",
     "code": "ADM-64b",
     "front": "Um convênio genérico permite compartilhar qualquer base de dados entre órgãos?",
@@ -702,13 +702,13 @@ window.AGU_EDITORIAL_CARDS = [
       "reviewer": "Revisão documental jurídico-editorial assistida por IA — ADM-PUB-001",
       "at": "2026-11-30",
       "scope": "Proposição autoral individual conferida na fonte primária e seção publicada; aprovação delimitada, não certificação integral ou revisão humana independente.",
-      "evidenceSha256": "014687f29125d9b6d13131ae19f09fb0df077197a8b85da1e38f13f609232309"
+      "evidenceSha256": "55ab75f40f307548917efa9770fe110a335be9b67f06bc96259c1ac845390a3b"
     },
     "contentSha256": "c2502e6934fc5f3217b337e6373ae33873318828e327c4b9f9dc4f904d5222dd",
     "previousVersions": []
   },
   {
-    "id": "adm64b-art20-revisao",
+    "id": "metodo-adm64b-art20-revisao",
     "kind": "flashcard",
     "code": "ADM-64b",
     "front": "Que decisão permite solicitar revisão nos termos do art. 20 da LGPD?",
@@ -727,13 +727,13 @@ window.AGU_EDITORIAL_CARDS = [
       "reviewer": "Revisão documental jurídico-editorial assistida por IA — ADM-PUB-001",
       "at": "2026-11-30",
       "scope": "Proposição autoral individual conferida na fonte primária e seção publicada; aprovação delimitada, não certificação integral ou revisão humana independente.",
-      "evidenceSha256": "014687f29125d9b6d13131ae19f09fb0df077197a8b85da1e38f13f609232309"
+      "evidenceSha256": "55ab75f40f307548917efa9770fe110a335be9b67f06bc96259c1ac845390a3b"
     },
     "contentSha256": "59a85ab0905a7f70751da755a0e0c1ad5b1b81e8b41135ca90e3cca7a987ecf4",
     "previousVersions": []
   },
   {
-    "id": "adm53-tema940-polo-passivo",
+    "id": "metodo-adm53-tema940-polo-passivo",
     "kind": "flashcard",
     "code": "ADM-53",
     "front": "Quem deve responder à ação indenizatória por dano funcional de agente público, segundo o Tema 940?",
@@ -752,13 +752,13 @@ window.AGU_EDITORIAL_CARDS = [
       "reviewer": "Revisão documental jurídico-editorial assistida por IA — ADM-PUB-001",
       "at": "2026-11-30",
       "scope": "Proposição autoral individual conferida na fonte primária e seção publicada; aprovação delimitada, não certificação integral ou revisão humana independente.",
-      "evidenceSha256": "71be40eef2df38622cfd77b5089373cae78fa669e4b058580f2b09c8ee438316"
+      "evidenceSha256": "ca70474ebc81edd37ac335fe679a2a53a25d05712da89f6e1df8aeaa0fe24e32"
     },
     "contentSha256": "e58201f54727516495793646b3bb3300d9361601656b0849884215a586bd77b9",
     "previousVersions": []
   },
   {
-    "id": "adm53-tema130-nao-usuario",
+    "id": "metodo-adm53-tema130-nao-usuario",
     "kind": "flashcard",
     "code": "ADM-53",
     "front": "Pedestre não usuário atingido por ônibus concessionado está fora da responsabilidade objetiva?",
@@ -777,13 +777,13 @@ window.AGU_EDITORIAL_CARDS = [
       "reviewer": "Revisão documental jurídico-editorial assistida por IA — ADM-PUB-001",
       "at": "2026-11-30",
       "scope": "Proposição autoral individual conferida na fonte primária e seção publicada; aprovação delimitada, não certificação integral ou revisão humana independente.",
-      "evidenceSha256": "71be40eef2df38622cfd77b5089373cae78fa669e4b058580f2b09c8ee438316"
+      "evidenceSha256": "ca70474ebc81edd37ac335fe679a2a53a25d05712da89f6e1df8aeaa0fe24e32"
     },
     "contentSha256": "3e2bed57850f1f05cba4f984efdc189fd1fea8e22a0597da7d55a90a27017664",
     "previousVersions": []
   },
   {
-    "id": "adm53-tema592-custodia",
+    "id": "metodo-adm53-tema592-custodia",
     "kind": "flashcard",
     "code": "ADM-53",
     "front": "Qual condição do Tema 592 vincula a morte de detento à responsabilidade estatal?",
@@ -802,13 +802,13 @@ window.AGU_EDITORIAL_CARDS = [
       "reviewer": "Revisão documental jurídico-editorial assistida por IA — ADM-PUB-001",
       "at": "2026-11-30",
       "scope": "Proposição autoral individual conferida na fonte primária e seção publicada; aprovação delimitada, não certificação integral ou revisão humana independente.",
-      "evidenceSha256": "71be40eef2df38622cfd77b5089373cae78fa669e4b058580f2b09c8ee438316"
+      "evidenceSha256": "ca70474ebc81edd37ac335fe679a2a53a25d05712da89f6e1df8aeaa0fe24e32"
     },
     "contentSha256": "4d7907f6066abb20335918ca960af8ba9e46f7b224b47bd8df576cf8f5f0c6e5",
     "previousVersions": []
   },
   {
-    "id": "adm54-servidor-estatuto",
+    "id": "metodo-adm54-servidor-estatuto",
     "kind": "flashcard",
     "code": "ADM-54",
     "front": "Quem é servidor para os efeitos da Lei 8.112/1990?",
@@ -827,13 +827,13 @@ window.AGU_EDITORIAL_CARDS = [
       "reviewer": "Revisão documental jurídico-editorial assistida por IA — ADM-PUB-001",
       "at": "2026-11-30",
       "scope": "Proposição autoral individual conferida na fonte primária e seção publicada; aprovação delimitada, não certificação integral ou revisão humana independente.",
-      "evidenceSha256": "9e04196f8d2399427ace8433e70649f6f368b6fc36d2ac74452657739ddd9d32"
+      "evidenceSha256": "04220d6e3481389c288767f1abd15079e7ccb4eeb0e5454b2a68af630b6ae5e8"
     },
     "contentSha256": "47bf9eb003c3070a7e3bc5361d2ae808371180853ce73a79dd2b53bd204a122e",
     "previousVersions": []
   },
   {
-    "id": "adm54-emprego-concurso",
+    "id": "metodo-adm54-emprego-concurso",
     "kind": "flashcard",
     "code": "ADM-54",
     "front": "A adoção de regime celetista dispensa concurso para ingresso em emprego público?",
@@ -852,13 +852,13 @@ window.AGU_EDITORIAL_CARDS = [
       "reviewer": "Revisão documental jurídico-editorial assistida por IA — ADM-PUB-001",
       "at": "2026-11-30",
       "scope": "Proposição autoral individual conferida na fonte primária e seção publicada; aprovação delimitada, não certificação integral ou revisão humana independente.",
-      "evidenceSha256": "9e04196f8d2399427ace8433e70649f6f368b6fc36d2ac74452657739ddd9d32"
+      "evidenceSha256": "04220d6e3481389c288767f1abd15079e7ccb4eeb0e5454b2a68af630b6ae5e8"
     },
     "contentSha256": "48caf849383d33ed5f4adf63f76cf413b60ae20076336fbad5e743349a647fe7",
     "previousVersions": []
   },
   {
-    "id": "adm54-funcao-confianca",
+    "id": "metodo-adm54-funcao-confianca",
     "kind": "flashcard",
     "code": "ADM-54",
     "front": "Quem pode exercer função de confiança e quais atribuições são admitidas?",
@@ -877,7 +877,7 @@ window.AGU_EDITORIAL_CARDS = [
       "reviewer": "Revisão documental jurídico-editorial assistida por IA — ADM-PUB-001",
       "at": "2026-11-30",
       "scope": "Proposição autoral individual conferida na fonte primária e seção publicada; aprovação delimitada, não certificação integral ou revisão humana independente.",
-      "evidenceSha256": "9e04196f8d2399427ace8433e70649f6f368b6fc36d2ac74452657739ddd9d32"
+      "evidenceSha256": "04220d6e3481389c288767f1abd15079e7ccb4eeb0e5454b2a68af630b6ae5e8"
     },
     "contentSha256": "714998ad8db90b622bb3ee937139dda5c2b76d29f7017358b3bba426d1106f95",
     "previousVersions": []
