@@ -395,3 +395,24 @@ HEAD f1d56747eb4da7b12ba768ed7ace96f6ee1cf20a confirmou seis recortes novos em e
 | TRAB-21 | trab003-flc-002 v6 | Competência funcional TRT/TST e demais fronteiras do art.114, com precedentes específicos. |
 
 17 IDs sem novo complemento nesta rodada: TRAB-01, TRAB-02, TRAB-03, TRAB-05, TRAB-06, TRAB-07, TRAB-08, TRAB-09, TRAB-11, TRAB-13, TRAB-15, TRAB-16, TRAB-20, TRAB-22, TRAB-24, TRAB-25, TRAB-26. NO-GO material e CI integral no novo HEAD.
+
+### GATE FINAL 08 — saneamento residual adicional (01/12/2026)
+
+Partida real 707c2cd9f6345af3e5cd85db04bdc54ee9c47df2, descendente direto de f1d56747, main 035f13392521cb2fd29db1cd3aa2e02a541b4cbf. Cinco workflows do HEAD de partida verdes (46676792264,46676792182,46676792305,46676792356,46676792112); três complementos concorrentes recuperados sem repetição. 12 novos recortes substantivos, total 21/26. Preservados Gate05–07, nove linhas anteriores, versões e identidades fora do lote. Limites: IRR234 conferido visualmente; RR1000360 screenshot 403, IRR33 sem imagem; portaria2041 texto retificado indisponível, catálogo e notícia oficial conferidos; Res.CNJ586 direta 403. MPs1331/1355 caducas, sem decreto no prazo; ADI8041 destaque, sem confirmação final.
+
+| ID | Cartão | Residual |
+|---|---|---|
+| TRAB-01 | trab003-flc-b001 v5 | Referendo após destaque, inteiro teor retificado da portaria e demais conflitos de fontes/princípios. |
+| TRAB-02 | trab003-flc-b002 v6 | Posições divergentes e supervenientes de Turmas/SBDI, íntegra vigente Res.586 e limites materiais de indisponibilidade. |
+| TRAB-03 | trab003-flc-b003 v5 | Demais vínculos especiais e aplicação individual dos precedentes; mérito Tema1389 pendente de reconfirmação. |
+| TRAB-05 | trab003-flc-b005 v5 | Demais profissões regulamentadas e jurisprudência individualizada; mérito Tema1389. |
+| TRAB-06 | trab003-flc-b006 v5 | Salário complessivo, demais adicionais e incidências tributárias específicas; publicação/trânsito do Tema234 não preenchidos na ficha. |
+| TRAB-07 | trab003-flc-b007 v5 | Demais afastamentos especiais, efeitos previdenciários e jurisprudência específica. |
+| TRAB-09 | trab003-flc-b009 v5 | Precedentes específicos sobre recepção do art.503 e requisitos de acordos nos atos regulamentares concretos. |
+| TRAB-11 | trab003-flc-b011 v6 | Antecipação, demais hipóteses de saque e interação integral com MP1382/2026. |
+| TRAB-13 | trab003-flc-b013 v6 | Íntegra retificada da Portaria2041, atos especiais e eventual portaria conjunta, referendo e metodologia integral de cálculo. |
+| TRAB-15 | trab003-flc-b016 v6 | Íntegra da portaria retificada, ato conjunto e regras complementares, referendo e cálculo por tarefa/peça/comissão. |
+| TRAB-16 | trab003-flc-b017 v5 | Mérito atualizado Tema33, íntegra NRs e portaria retificada, demais hipóteses periciais. |
+| TRAB-24 | trab003-flc-005 v5 | Competência e legitimidade na execução fiscal por natureza do crédito, atualização pré-expedição, precedentes e controle superveniente da EC136. |
+
+Sem novo complemento Gate08: TRAB-08, TRAB-20, TRAB-22, TRAB-25, TRAB-26. NO-GO material e CI exato.

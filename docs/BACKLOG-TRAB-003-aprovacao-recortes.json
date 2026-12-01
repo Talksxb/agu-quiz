@@ -316,7 +316,7 @@
       "code": "TRAB-24",
       "source": "CLT, art. 879, § 1º",
       "url": "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
-      "version": 4,
+      "version": 5,
       "status": "aprovado_recorte_autoral"
     },
     {
@@ -340,7 +340,7 @@
       "code": "TRAB-01",
       "source": "CLT, art. 620 (Lei 13.467/2017)",
       "url": "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
-      "version": 4,
+      "version": 5,
       "status": "aprovado_recorte_autoral"
     },
     {
@@ -348,7 +348,7 @@
       "code": "TRAB-02",
       "source": "CLT, arts. 625-D/E; STF, ADIs 2139, 2160 e 2237 (Pleno, 01/08/2018)",
       "url": "https://www.stf.jus.br/arquivo/informativo/documento/informativo909.htm",
-      "version": 5,
+      "version": 6,
       "status": "aprovado_recorte_autoral"
     },
     {
@@ -356,7 +356,7 @@
       "code": "TRAB-03",
       "source": "CLT, art. 3º",
       "url": "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
-      "version": 4,
+      "version": 5,
       "status": "aprovado_recorte_autoral"
     },
     {
@@ -372,7 +372,7 @@
       "code": "TRAB-05",
       "source": "CLT, arts. 443 e 452-A, caput",
       "url": "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
-      "version": 4,
+      "version": 5,
       "status": "aprovado_recorte_autoral"
     },
     {
@@ -380,7 +380,7 @@
       "code": "TRAB-06",
       "source": "CLT, art. 457, § 2º",
       "url": "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
-      "version": 4,
+      "version": 5,
       "status": "aprovado_recorte_autoral"
     },
     {
@@ -388,7 +388,7 @@
       "code": "TRAB-07",
       "source": "CLT, art. 468, caput",
       "url": "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
-      "version": 4,
+      "version": 5,
       "status": "aprovado_recorte_autoral"
     },
     {
@@ -404,7 +404,7 @@
       "code": "TRAB-09",
       "source": "CLT, art. 501, caput e § 1º",
       "url": "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
-      "version": 4,
+      "version": 5,
       "status": "aprovado_recorte_autoral"
     },
     {
@@ -420,7 +420,7 @@
       "code": "TRAB-11",
       "source": "Lei 8.036/1990, art. 15, caput (texto atualizado Câmara)",
       "url": "https://www2.camara.leg.br/legin/fed/lei/1990/lei-8036-11-maio-1990-365155-normaatualizada-pl.html",
-      "version": 5,
+      "version": 6,
       "status": "aprovado_recorte_autoral"
     },
     {
@@ -436,7 +436,7 @@
       "code": "TRAB-13",
       "source": "EC 141/2026, arts. 6º e 10",
       "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc141.htm",
-      "version": 5,
+      "version": 6,
       "status": "aprovado_recorte_autoral"
     },
     {
@@ -460,7 +460,7 @@
       "code": "TRAB-15",
       "source": "EC 141/2026, arts. 1º e 10, I",
       "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc141.htm",
-      "version": 5,
+      "version": 6,
       "status": "aprovado_recorte_autoral"
     },
     {
@@ -468,7 +468,7 @@
       "code": "TRAB-16",
       "source": "CLT, art. 193, § 1º",
       "url": "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
-      "version": 4,
+      "version": 5,
       "status": "aprovado_recorte_autoral"
     },
     {
@@ -522,7 +522,7 @@
       "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm"
     ]
   },
-  "remaining": "Gate 08: nove recortes complementados, 17 IDs sem novo complemento. Residuais materiais individualizados permanecem; NO-GO.",
+  "remaining": "Gate08: 21 complementos novos; 5 IDs sem novo complemento nesta rodada; remanesce saneamento material.",
   "gate05": {
     "checkedAt": "2026-11-30",
     "edital": "https://cdn.cebraspe.org.br/concursos/agu_22_advogado/arquivos/ED_1_2022_AGU_ADVOGADO_ABERTURA.PDF",
@@ -1586,7 +1586,7 @@
   "gate08": {
     "checkedAt": "2026-12-01",
     "parentHead": "ad2b6d2e72c950a4c88c731ea86e37e6bd865031",
-    "scope": "Seis complementos dirigidos aos residuais Gate07; sem certificar integralidade.",
+    "scope": "21 complementos dirigidos aos residuais Gate07; sem certificar integralidade.",
     "rows": [
       {
         "code": "TRAB-10",
@@ -1700,28 +1700,176 @@
         ],
         "residual": "Competência funcional TRT/TST e demais fronteiras do art.114, com precedentes específicos.",
         "status": "complemento_substantivo_integrado_residual_aberto"
+      },
+      {
+        "code": "TRAB-01",
+        "cardId": "trab003-flc-b001",
+        "previousVersion": 4,
+        "version": 5,
+        "complemento": "Andamento oficial da ADI 8041: no julgamento virtual do referendo, o relator votou por confirmar integralmente a cautelar, acompanhado por Alexandre de Moraes, Cármen Lúcia e Gilmar Mendes; houve destaque de Luiz Fux. Não tratar quatro votos como referendo final. A Portaria MTE 2.041, de 19/11/2026, publicada em 23/11, é listada no catálogo oficial; comunicação atualizada em 27/11 esclarece que as demais cláusulas coletivas e condições favoráveis são preservadas e saldo do banco de horas acumulado até 15/12 segue o instrumento originário. A partir de 16/12, o limite constitucional da etapa rege novas horas. Distinguir a eficácia temporal da norma, o controle judicial ainda pendente e a regulamentação administrativa. Exemplo: não apagar saldo adquirido pela alteração da jornada.",
+        "fontes": [
+          "https://portal.stf.jus.br/processos/listarProcessos.asp?classe=ADI&numeroProcesso=8041",
+          "https://www.gov.br/trabalho-e-emprego/pt-br/noticias-e-conteudo/2026/novembro/governo-federal-publica-portaria-com-regras-complementares-para-aplicacao-da-escala-5x2/",
+          "https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/legislacao/portarias-1/portarias-vigentes-3/portarias-avulsas"
+        ],
+        "residual": "Referendo após destaque, inteiro teor retificado da portaria e demais conflitos de fontes/princípios.",
+        "status": "complemento_substantivo_integrado_residual_aberto"
+      },
+      {
+        "code": "TRAB-02",
+        "cardId": "trab003-flc-b002",
+        "previousVersion": 5,
+        "version": 6,
+        "complemento": "RR-1000360-15.2020.5.02.0719, 4ª Turma TST, acórdão assinado em 13/03/2024: diante dos requisitos do negócio e de advogados distintos, sem vício de vontade demonstrado, reformou homologação parcial para conferir quitação geral. A faculdade judicial de homologar não justifica recusa baseada exclusivamente em impossibilidade abstrata de quitação geral. Diferenciar recusa motivada por defeito concreto do negócio de limitação genérica. Trata-se de julgado de Turma, não tese vinculante geral; texto oficial recuperado, screenshot p.15 retornou 403. Resolução CNJ 586/2024 dispõe sobre quitação ampla condicionada; página direta retornou 403, não certificadas as condições completas, alterações ou eventual controvérsia.",
+        "fontes": [
+          "https://consultadocumento.tst.jus.br/consultaDocumento/acordao.do?anoProcInt=2021&dtaPublicacaoStr=15%2F03%2F2024+07%3A00%3A00&nia=8299807&numProcInt=310020",
+          "https://atos.cnj.jus.br/atos/detalhar/5774"
+        ],
+        "residual": "Posições divergentes e supervenientes de Turmas/SBDI, íntegra vigente Res.586 e limites materiais de indisponibilidade.",
+        "status": "complemento_substantivo_integrado_residual_aberto"
+      },
+      {
+        "code": "TRAB-03",
+        "cardId": "trab003-flc-b003",
+        "previousVersion": 4,
+        "version": 5,
+        "complemento": "Lei 13.288/2016 art.2 §3: integração agroindustrial genuína é relação civil, não prestação de serviço ou vínculo de emprego entre integrador, integrado e respectivos prepostos/empregados. O contrato é de integração produtiva vertical, não simples prestação pessoal remunerada; verificar fornecimento de insumos e recebimento da produção segundo o objeto legal. ADC 48 reconheceu a constitucionalidade da Lei 11.442/2007 e condiciona afastamento do vínculo ao preenchimento dos requisitos legais do transporte autônomo. Não usar a mera etiqueta contratual como prova suficiente nem extrapolar para toda profissão. A página atual do Tema 1389 ainda identifica controvérsia sobre competência, ônus e licitude, sem tese definitiva exibida.",
+        "fontes": [
+          "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/lei/l13288.htm",
+          "https://portal.stf.jus.br/processos/listarProcessos.asp?classe=ADC&numeroProcesso=48",
+          "https://portal.stf.jus.br/jurisprudenciaRepercussao/tema.asp?num=1389"
+        ],
+        "residual": "Demais vínculos especiais e aplicação individual dos precedentes; mérito Tema1389 pendente de reconfirmação.",
+        "status": "complemento_substantivo_integrado_residual_aberto"
+      },
+      {
+        "code": "TRAB-05",
+        "cardId": "trab003-flc-b005",
+        "previousVersion": 4,
+        "version": 5,
+        "complemento": "Estatuto da Advocacia arts.18–21: independência técnica do advogado empregado não elimina subordinação jurídica; serviços de interesse pessoal do empregador estranhos ao vínculo não são exigíveis. A Lei 14.365/2022 acrescentou modalidades presencial, não presencial e mista. Distinguir honorários e vínculo de emprego pelo regime efetivo. Transporte: Lei 15.485/2026 alterou a Lei 11.442 e regras do CIOT; conferir redação atual do art.2 e registro RNTRC na ANTT, não usar apenas texto de 2007. O transportador que satisfaz regime específico da ADC48 não é automaticamente empregado por exercer atividade-fim. Não extrair conclusão geral sobre fraude para outros contratos antes do Tema1389.",
+        "fontes": [
+          "https://www.planalto.gov.br/ccivil_03/leis/l8906.htm",
+          "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15485.htm",
+          "https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2007/lei/l11442.htm",
+          "https://portal.stf.jus.br/processos/listarProcessos.asp?classe=ADC&numeroProcesso=48"
+        ],
+        "residual": "Demais profissões regulamentadas e jurisprudência individualizada; mérito Tema1389.",
+        "status": "complemento_substantivo_integrado_residual_aberto"
+      },
+      {
+        "code": "TRAB-06",
+        "cardId": "trab003-flc-b006",
+        "previousVersion": 4,
+        "version": 5,
+        "complemento": "Tema 234 TST, RR 0000860-07.2024.5.13.0023, Pleno, julgamento 22/08/2025: reafirma a Súmula 354. Gorjetas espontâneas ou cobradas na nota integram remuneração, mas não a base de aviso-prévio, adicional noturno, horas extras e DSR. Exemplo: gorjeta de R$500 não deve ser acrescida ao salário-hora para cálculo da hora extra somente por integrar remuneração. Separar base trabalhista da previdenciária já estudada. Ficha oficial p.1 visualmente conferida; publicação e trânsito não preenchidos.",
+        "fontes": [
+          "https://www.tst.jus.br/documents/d/guest/irr234-pdf"
+        ],
+        "residual": "Salário complessivo, demais adicionais e incidências tributárias específicas; publicação/trânsito do Tema234 não preenchidos na ficha.",
+        "status": "complemento_substantivo_integrado_residual_aberto"
+      },
+      {
+        "code": "TRAB-07",
+        "cardId": "trab003-flc-b007",
+        "previousVersion": 4,
+        "version": 5,
+        "complemento": "Lei 8.213 art.60 e Decreto 3.048 art.75: para empregado de empresa, os primeiros 15 dias consecutivos de afastamento por incapacidade são pagos pelo empregador; a partir do 16º, benefício se preenchidos os requisitos. Se houver novo benefício pela mesma causa em até 60 dias da cessação anterior, a empresa fica desobrigada de novo pagamento dos primeiros 15 dias, prorrogando-se o benefício anterior com desconto dos dias trabalhados, se for o caso. Não transpor ao doméstico indistintamente. Exemplo: retorno após benefício e recaída pela mesma causa em 40 dias requer aplicação da regra de continuidade, não simples reinício da carência salarial.",
+        "fontes": [
+          "https://www.planalto.gov.br/ccivil_03/leis/l8213compilado.htm",
+          "https://www.planalto.gov.br/ccivil_03/decreto/d3048compilado.htm"
+        ],
+        "residual": "Demais afastamentos especiais, efeitos previdenciários e jurisprudência específica.",
+        "status": "complemento_substantivo_integrado_residual_aberto"
+      },
+      {
+        "code": "TRAB-09",
+        "cardId": "trab003-flc-b009",
+        "previousVersion": 4,
+        "version": 5,
+        "complemento": "Lei 14.437 arts.29–32: redução emergencial preserva salário-hora; acordo individual escrito exige proposta com dois dias de antecedência e percentuais 25/50/70%, observados requisitos dos arts.33–34. Trabalho remoto durante suspensão descaracteriza-a, gerando remuneração e encargos do período. Empresa acima do teto da EPP no exercício anterior paga ajuda compensatória de 30% na suspensão. Quem recebe BEm tem garantia durante a medida e por período equivalente depois; na dispensa sem justa causa incide indenização de 50/75/100% conforme a faixa legal, além das verbas rescisórias. Exemplo: reduzir 50% por 60 dias sob regime habilitado gera garantia posterior de 60 dias e indenização de 75% do salário do período remanescente se dispensado sem justa causa. Não confundir esse regime legal excepcional com a redução constitucional de jornada sem redução salarial.",
+        "fontes": [
+          "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2022/lei/l14437.htm"
+        ],
+        "residual": "Precedentes específicos sobre recepção do art.503 e requisitos de acordos nos atos regulamentares concretos.",
+        "status": "complemento_substantivo_integrado_residual_aberto"
+      },
+      {
+        "code": "TRAB-11",
+        "cardId": "trab003-flc-b011",
+        "previousVersion": 5,
+        "version": 6,
+        "complemento": "Situação legislativa final confirmada no Congresso: MP 1.331/2025 perdeu eficácia em 01/06/2026, sem decreto legislativo até 31/07/2026; MP 1.355/2026 perdeu eficácia em 31/08/2026, sem decreto legislativo até 30/10/2026 (registro de 03/11). CF art.62 §11 conserva relações jurídicas constituídas e decorrentes de atos praticados durante a vigência na falta de decreto no prazo. Portanto, não conceder novo saque excepcional apenas com base na MP caduca nem concluir que pagamentos válidos anteriores se tornaram automaticamente indevidos. Distinguir a disciplina permanente, os fatos ocorridos na vigência e o período operacional de liberação; MP 1.382/2026 alterou parcialmente a MP 1.355, cujo impacto integral ainda deve ser cotejado.",
+        "fontes": [
+          "https://www.congressonacional.leg.br/pt_BR/materias/medidas-provisorias/-/mpv/172325",
+          "https://www.congressonacional.leg.br/materias/medidas-provisorias/-/mpv/173846",
+          "https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm"
+        ],
+        "residual": "Antecipação, demais hipóteses de saque e interação integral com MP1382/2026.",
+        "status": "complemento_substantivo_integrado_residual_aberto"
+      },
+      {
+        "code": "TRAB-13",
+        "cardId": "trab003-flc-b013",
+        "previousVersion": 5,
+        "version": 6,
+        "complemento": "Portaria MTE 2.041/2026 efetivamente publicada em 23/11, conforme catálogo e notícia institucional atualizada em 27/11; não confundir com portaria conjunta subsidiária da cautelar. A comunicação oficial estabelece apuração da média semanal por mês-calendário inclusive escalas especiais, distinta do divisor salarial, e manutenção de jornadas já iguais ou inferiores a 40h, sem redução proporcional adicional. Exemplo aritmético em janeiro/2027: escala 12x36 com 16 plantões de 12h em 31 dias totaliza 192h, média de 192*7/31 = 43,35h por semana; excede 42h, exigindo exame da compensação ou pagamento conforme instrumento coletivo e norma aplicável, sem confundir com divisor 210. O referendo ADI8041 foi destacado após quatro votos favoráveis; não há confirmação de julgamento final. PDF retificado do MTE indisponível, cálculo é ilustrativo, não liquidação oficial.",
+        "fontes": [
+          "https://www.gov.br/trabalho-e-emprego/pt-br/noticias-e-conteudo/2026/novembro/governo-federal-publica-portaria-com-regras-complementares-para-aplicacao-da-escala-5x2/",
+          "https://portal.stf.jus.br/processos/listarProcessos.asp?classe=ADI&numeroProcesso=8041",
+          "https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/legislacao/portarias-1/portarias-vigentes-3/portarias-avulsas"
+        ],
+        "residual": "Íntegra retificada da Portaria2041, atos especiais e eventual portaria conjunta, referendo e metodologia integral de cálculo.",
+        "status": "complemento_substantivo_integrado_residual_aberto"
+      },
+      {
+        "code": "TRAB-15",
+        "cardId": "trab003-flc-b016",
+        "previousVersion": 5,
+        "version": 6,
+        "complemento": "Portaria MTE 2.041/2026: segundo notícia institucional atualizada 27/11, dois repousos de 24h a partir de 16/12; mensalista já recebe DSR no salário mensal, sem acréscimo automático; para horistas, a comunicação admite incorporação ao valor da hora efetivamente trabalhada com 16,667% sobre salário-hora normal. Exemplo estritamente ilustrativo: R$18/h x 1,16667 = aproximadamente R$21/h, sem concluir que tal método substitui todas as regras de cálculo. Escala dominical: comércio a cada três semanas, demais atividades a cada quatro, mulheres revezamento quinzenal (CLT386), segundo MTE. A portaria individual não equivale ao ato conjunto subsidiário da cautelar. Não resolver a tensão entre regra administrativa mensal e flexibilização cautelar sem cotejo integral. PDF retificado indisponível.",
+        "fontes": [
+          "https://www.gov.br/trabalho-e-emprego/pt-br/noticias-e-conteudo/2026/novembro/governo-federal-publica-portaria-com-regras-complementares-para-aplicacao-da-escala-5x2/",
+          "https://portal.stf.jus.br/processos/listarProcessos.asp?classe=ADI&numeroProcesso=8041"
+        ],
+        "residual": "Íntegra da portaria retificada, ato conjunto e regras complementares, referendo e cálculo por tarefa/peça/comissão.",
+        "status": "complemento_substantivo_integrado_residual_aberto"
+      },
+      {
+        "code": "TRAB-16",
+        "cardId": "trab003-flc-b017",
+        "previousVersion": 4,
+        "version": 5,
+        "complemento": "Tema 33 TST (IncJulgRREmbRep 325-54.2017.5.21.0006), afetação 16/12/2024: discute reafirmação da Súmula 448 II e definição objetiva de grande circulação em sanitários comerciais, com base nos arts.189–190 CLT e Anexo14 NR15. Ficha oficial recuperada em texto indica afetação sem tese preenchida; captura visual redirecionou sem imagem. Não transformar número arbitrário de usuários em critério vinculante, nem equiparar automaticamente limpeza residencial à de sanitários coletivos de grande circulação. Em jornada prorrogada de atividade insalubre, notícia institucional de Portaria2041/2026 indica aplicação art.64 Portaria MTP671/2021 e distingue 12x36, autorização coletiva expressa ou autorização da unidade de segurança e saúde competente. Inteiro teor retificado não recuperado.",
+        "fontes": [
+          "https://www.tst.jus.br/documents/10157/0/IRR033%2B%281%29.pdf/9232fec5-b442-9653-7cb0-a058a3b7d9d1?download=true&t=1738756005520",
+          "https://www.gov.br/trabalho-e-emprego/pt-br/noticias-e-conteudo/2026/novembro/governo-federal-publica-portaria-com-regras-complementares-para-aplicacao-da-escala-5x2/"
+        ],
+        "residual": "Mérito atualizado Tema33, íntegra NRs e portaria retificada, demais hipóteses periciais.",
+        "status": "complemento_substantivo_integrado_residual_aberto"
+      },
+      {
+        "code": "TRAB-24",
+        "cardId": "trab003-flc-005",
+        "previousVersion": 4,
+        "version": 5,
+        "complemento": "EC136/2025 art.3 alterou art.3 EC113: para requisitórios federais, da expedição ao pagamento, IPCA e juros simples de 2% anuais, sem compensatórios, limitados conjuntamente à Selic do mesmo intervalo; nos processos tributários, aplicam-se os critérios com que a Fazenda remunera seu crédito tributário. Sem juros moratórios nos precatórios pagos no período constitucional do art.100 §5. Exemplo: se IPCA e mora legal totalizassem 8% e Selic 7% no mesmo intervalo, aplicar Selic substitutiva, não somá-la. Não aplicar indistintamente ao crédito pré-expedição ou ao regime privado trabalhista; a EC entrou em vigor na publicação (10/09/2025).",
+        "fontes": [
+          "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc136.htm",
+          "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc113.htm"
+        ],
+        "residual": "Competência e legitimidade na execução fiscal por natureza do crédito, atualização pré-expedição, precedentes e controle superveniente da EC136.",
+        "status": "complemento_substantivo_integrado_residual_aberto"
       }
     ],
     "remainingCodes": [
-      "TRAB-01",
-      "TRAB-02",
-      "TRAB-03",
-      "TRAB-05",
-      "TRAB-06",
-      "TRAB-07",
       "TRAB-08",
-      "TRAB-09",
-      "TRAB-11",
-      "TRAB-13",
-      "TRAB-15",
-      "TRAB-16",
       "TRAB-20",
       "TRAB-22",
-      "TRAB-24",
       "TRAB-25",
       "TRAB-26"
     ],
-    "sourceLimits": "Fichas IRR 125 e 96 visualmente conferidas, sem publicação/trânsito preenchidos na primeira, sem tese na segunda; Portal IN/Portaria 991 403. Não presumir inexistência de superveniência.",
+    "sourceLimits": "Fichas IRR 125 e 96 visualmente conferidas, sem publicação/trânsito preenchidos na primeira, sem tese na segunda; Portal IN/Portaria 991 403. Não presumir inexistência de superveniência. | Lote posterior: ficha IRR234 p.1 visual; RR1000360 p.15 screenshot 403; ficha IRR33 texto sem imagem; Portaria2041 íntegra retificada indisponível, catálogo e notícia oficial conferidos; Res.CNJ586 acesso direto 403. ADI8041 destaque, sem referendo final confirmado. MPs1331/1355 situação final confirmada no Congresso.",
     "continuation": {
       "parentHead": "f1d56747eb4da7b12ba768ed7ace96f6ee1cf20a",
       "addedCodes": [
