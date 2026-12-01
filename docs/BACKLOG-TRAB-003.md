@@ -318,3 +318,25 @@ Partida bf61f0321990a63f98134fea4a844473380d0b43. Mais oito cartões com versão
 | TRAB-24 | trab003-flc-005 v3 | Execução fiscal autônoma, competência e legitimidade específicas, precatórios/RPV vigentes, impugnação e atualização dos créditos conforme precedentes. |
 
 O manifesto discrimina os 26 recortes e seus limites; remainingCodes vazio significa apenas que todos receberam complemento nesta rodada, não que os residuais estejam encerrados. NO-GO: certificação jurídica integral pendente e CI obrigatório no HEAD exato. Não promover draft nem publicar.
+
+## GATE FINAL 07 — 01/12/2026 — primeiro lote residual e regressões
+
+HEAD 6c50c1ac0723b4d0c16c756fb6132aa52cb2e50c; main b74ba990436c08ba10b298b8c0eaf696d6c996c0; comentários 7311990992 e 7312001036 recuperados. Quatro workflows anteriores verdes (incluindo QUESTOES-001 após reexecução); geral 46651968391 falhou no Chromium 142658229918, CARTOES-AUD-02, linha 19, observados 93/41/4 em vez de 66/17/4. CARTOES-AUD-03 inspecionado e contém expectativas equivalentes obsoletas. Correção de duas expectativas por arquivo, sem mudança de lote 4/3, asserções de foco, axe, histórico, backup ou motores. Novo CI necessário.
+
+11 cartões receberam versão +1 e conteúdo aplicado aos residuais Gate 06. Gate 05/06 preservados. Fontes e limites no manifesto gate07; fichas IRR 236 e IAC 2 conferidas visualmente nos recortes indicados. Não houve certificação integral.
+
+| ID | Cartão | Residual |
+|---|---|---|
+| TRAB-02 | trab003-flc-b002 v5 | Jurisprudência atual TST de homologação parcial/quitação extrajudicial fora dos precedentes acima e indisponibilidade caso a caso. |
+| TRAB-04 | trab003-flc-b004 v4 | Regimes temporário e outras categorias, aplicação temporal dos precedentes e demais regras especiais. |
+| TRAB-05 | trab003-flc-b005 v4 | Profissões regulamentadas e demais distinções jurisprudenciais de fraude/competência, incluindo atualização Tema 1389. |
+| TRAB-06 | trab003-flc-b006 v4 | Súmulas atuais sobre gorjetas e salário complessivo, adicionais e demais incidências tributárias específicas. |
+| TRAB-09 | trab003-flc-b009 v4 | Precedentes concretos sobre recepção do art. 503 e condições detalhadas de regimes emergenciais específicos. |
+| TRAB-10 | trab003-flc-b010 v4 | Quadro integral de verbas por modalidade, jurisprudência de aviso proporcional e hipóteses específicas de dispensa anteriores ao marco. |
+| TRAB-12 | trab003-flc-b012 v4 | Andamento atualizado do incidente de superação IAC 2 além da ficha consultada; acidente pós-dispensa, suplente CIPA/extinção e demais efeitos. |
+| TRAB-14 | trab003-flc-b015 v5 | Justa causa (Tema 96 TST e evolução), dispensas de comunicação em regimes especiais e precedentes específicos. |
+| TRAB-17 | trab003-flc-b018 v4 | Demais proteções, carência após ADIs 2110/2111, regras de cálculo por categoria e jurisprudência superveniente. |
+| TRAB-21 | trab003-flc-002 v5 | Competência funcional TRT/TST, demais fronteiras do art. 114 e aplicação de precedentes por situação. |
+| TRAB-22 | trab003-flc-003 v4 | Atos CSJT, ritos restantes, precedentes de conciliação e aplicação concreta de prazos e duplicidade. |
+
+Restam sem complemento novo nesta rodada: TRAB-01, TRAB-03, TRAB-07, TRAB-08, TRAB-11, TRAB-13, TRAB-15, TRAB-16, TRAB-18, TRAB-19, TRAB-20, TRAB-23, TRAB-24, TRAB-25, TRAB-26. NO-GO: residual material e CI integral; sem merge ou Pages.

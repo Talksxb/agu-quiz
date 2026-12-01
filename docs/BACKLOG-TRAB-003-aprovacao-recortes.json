@@ -292,7 +292,7 @@
       "code": "TRAB-21",
       "source": "CF, art. 114, VII",
       "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
-      "version": 4,
+      "version": 5,
       "status": "aprovado_recorte_autoral"
     },
     {
@@ -300,7 +300,7 @@
       "code": "TRAB-22",
       "source": "CLT, art. 852-A, caput e parágrafo único",
       "url": "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
-      "version": 3,
+      "version": 4,
       "status": "aprovado_recorte_autoral"
     },
     {
@@ -348,7 +348,7 @@
       "code": "TRAB-02",
       "source": "CLT, arts. 625-D/E; STF, ADIs 2139, 2160 e 2237 (Pleno, 01/08/2018)",
       "url": "https://www.stf.jus.br/arquivo/informativo/documento/informativo909.htm",
-      "version": 4,
+      "version": 5,
       "status": "aprovado_recorte_autoral"
     },
     {
@@ -364,7 +364,7 @@
       "code": "TRAB-04",
       "source": "CLT, art. 2º, § 3º",
       "url": "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
-      "version": 3,
+      "version": 4,
       "status": "aprovado_recorte_autoral"
     },
     {
@@ -372,7 +372,7 @@
       "code": "TRAB-05",
       "source": "CLT, arts. 443 e 452-A, caput",
       "url": "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
-      "version": 3,
+      "version": 4,
       "status": "aprovado_recorte_autoral"
     },
     {
@@ -380,7 +380,7 @@
       "code": "TRAB-06",
       "source": "CLT, art. 457, § 2º",
       "url": "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
-      "version": 3,
+      "version": 4,
       "status": "aprovado_recorte_autoral"
     },
     {
@@ -404,7 +404,7 @@
       "code": "TRAB-09",
       "source": "CLT, art. 501, caput e § 1º",
       "url": "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
-      "version": 3,
+      "version": 4,
       "status": "aprovado_recorte_autoral"
     },
     {
@@ -412,7 +412,7 @@
       "code": "TRAB-10",
       "source": "CLT, art. 484-A, § 2º",
       "url": "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
-      "version": 3,
+      "version": 4,
       "status": "aprovado_recorte_autoral"
     },
     {
@@ -428,7 +428,7 @@
       "code": "TRAB-12",
       "source": "CF, art. 8º, VIII",
       "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
-      "version": 3,
+      "version": 4,
       "status": "aprovado_recorte_autoral"
     },
     {
@@ -452,7 +452,7 @@
       "code": "TRAB-14",
       "source": "CLT, arts. 134 e 137, caput",
       "url": "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
-      "version": 4,
+      "version": 5,
       "status": "aprovado_recorte_autoral"
     },
     {
@@ -476,7 +476,7 @@
       "code": "TRAB-17",
       "source": "CLT, art. 373-A, IV",
       "url": "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
-      "version": 3,
+      "version": 4,
       "status": "aprovado_recorte_autoral"
     },
     {
@@ -522,7 +522,7 @@
       "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm"
     ]
   },
-  "remaining": "GATE FINAL 06: 26 de 26 IDs com novo complemento substantivo e residual individual ainda aberto. Não há certificação integral, merge ou publicação.",
+  "remaining": "GATE FINAL 07: 11 novos complementos substantivos; 15 IDs sem novo complemento nesta rodada. Todos os 26 residuais ainda têm limites; não há certificação integral nem homologação de históricos.",
   "gate05": {
     "checkedAt": "2026-11-30",
     "edital": "https://cdn.cebraspe.org.br/concursos/agu_22_advogado/arquivos/ED_1_2022_AGU_ADVOGADO_ABERTURA.PDF",
@@ -1223,5 +1223,174 @@
     "sourceLimits": "Tema 1389 sem tese exibida; Portaria 47 publicada e listada no portal oficial, Intralegis 404, screenshot DOU 502; não se afirma exaustividade de vigência. reviewedAt original mantido pelo filtro histórico do motor; data da revisão adicional em caseNote e gate06. Tema 1022: tese confirmada, aplicação temporal específica ainda aberta. Tema 1444 confirmado no andamento STF. Resolução 165/2010: texto original recuperado; captura visual indisponível e consolidação atual não recuperada. Decreto 13.173: texto e etapas, eficácia condicionada a confronto judicial e atos complementares. TRAB-08 exemplo interpretativo, não precedente.",
     "secondBatchParentHead": "088097a2b5b2422303b89438ee845e786eea7600",
     "thirdBatchParentHead": "bf61f0321990a63f98134fea4a844473380d0b43"
+  },
+  "gate07": {
+    "checkedAt": "2026-12-01",
+    "parentHead": "6c50c1ac0723b4d0c16c756fb6132aa52cb2e50c",
+    "scope": "Saneamento parcial de 11 residuais individualizados Gate 06; preservados Gate 05 e Gate 06; sem certificar integralidade.",
+    "rows": [
+      {
+        "code": "TRAB-02",
+        "cardId": "trab003-flc-b002",
+        "previousVersion": 4,
+        "version": 5,
+        "complemento": "Cotejo do Tema 152 (RE 590415, mérito 30/04/2015): a adesão voluntária a plano incentivado encerra todas as parcelas contratuais quando a quitação geral está expressa no acordo coletivo e nos instrumentos individuais. Conferir esses documentos, não apenas o recibo; distinguir o precedente do art. 477-B posterior. Nas ADIs 2139, 2160 e 2237, o STF afastou a interpretação que impunha a CCP como condição de acesso à Justiça; o art. 625-D deve ser lido como facultativo. Assim, a ausência de tentativa não é preliminar automática de extinção. O termo de CCP, quando celebrado, tem disciplina própria no art. 625-E, inclusive ressalvas expressas; não equiparar ao PDV coletivo.",
+        "fontes": [
+          "https://portal.stf.jus.br/jurisprudenciaRepercussao/verAndamentoProcesso.asp?classeProcesso=RE&incidente=2629027&numeroProcesso=590415&numeroTema=152",
+          "https://portal.stf.jus.br/processos/detalhe.asp?incidente=1804602",
+          "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm"
+        ],
+        "residual": "Jurisprudência atual TST de homologação parcial/quitação extrajudicial fora dos precedentes acima e indisponibilidade caso a caso.",
+        "status": "complemento_substantivo_integrado_residual_aberto"
+      },
+      {
+        "code": "TRAB-04",
+        "cardId": "trab003-flc-b004",
+        "previousVersion": 3,
+        "version": 4,
+        "complemento": "Lei 12.815/2013, arts. 33 §§1–2 e 34: o OGMO não responde por prejuízos causados pelo avulso aos tomadores/terceiros, mas é solidário com os operadores pela remuneração e indenizações acidentárias; gestão não cria vínculo entre OGMO e avulso. Art. 37 §4: prescrição quinquenal limitada a dois anos depois do cancelamento de registro/cadastro, não contados da última escala isoladamente. No regime portuário, o art. 40 §3 veda a utilização de temporários da Lei 6.019 para as atividades do caput. Exemplo: acidente de avulso portuário exige examinar solidariedade específica, não aplicar automaticamente a responsabilidade do avulso não portuário.",
+        "fontes": [
+          "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2013/lei/l12815.htm"
+        ],
+        "residual": "Regimes temporário e outras categorias, aplicação temporal dos precedentes e demais regras especiais.",
+        "status": "complemento_substantivo_integrado_residual_aberto"
+      },
+      {
+        "code": "TRAB-05",
+        "cardId": "trab003-flc-b005",
+        "previousVersion": 3,
+        "version": 4,
+        "complemento": "Lei 4.886/1965 art. 27 j, redação de 1992: rescisão da representação comercial fora dos motivos do art. 35 assegura indenização mínima de um doze avos da retribuição acumulada; contrato a termo tem critério específico do §1. O Tema 550 do STF atribui à Justiça comum litígio representado/representante quando atendidos os requisitos legais de representação comercial autônoma; não transportar a solução automaticamente a alegação de fraude. Decreto 59.566/1966 distingue parceria rural (partilha de riscos e resultados) de arrendamento (retribuição pelo uso). Em revisão contratual, separar remuneração civil e salário, examinar efetiva repartição de riscos e identificar a competência à luz dos precedentes, sem inventar solução definitiva do Tema 1389.",
+        "fontes": [
+          "https://www.planalto.gov.br/ccivil_03/leis/l4886.htm",
+          "https://portal.stf.jus.br/jurisprudenciaRepercussao/tema.asp?num=550",
+          "https://www.planalto.gov.br/ccivil_03/decreto/antigos/d59566.htm"
+        ],
+        "residual": "Profissões regulamentadas e demais distinções jurisprudenciais de fraude/competência, incluindo atualização Tema 1389.",
+        "status": "complemento_substantivo_integrado_residual_aberto"
+      },
+      {
+        "code": "TRAB-06",
+        "cardId": "trab003-flc-b006",
+        "previousVersion": 3,
+        "version": 4,
+        "complemento": "Lei 8.212 art. 28 I e §9 d: gorjeta e utilidades habituais remuneratórias entram na base de contribuição de empregado/avulso; férias indenizadas, terço correspondente e dobra indenizada são excluídos. Compare folha com gorjeta de cliente e rescisão com férias indenizadas: não trate ambas como base previdenciária por aparecerem no mesmo documento. O limite mínimo do salário de contribuição do §3 acompanha piso da categoria ou mínimo legal proporcional ao tempo e regime, sem confundir com a regra constitucional de aproveitamento da competência previdenciária após EC 103. Classificar cada rubrica também para incidência patronal específica, não presumir que todo reflexo trabalhista é base tributária.",
+        "fontes": [
+          "https://www.planalto.gov.br/ccivil_03/leis/l8212compilado.htm",
+          "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc103.htm"
+        ],
+        "residual": "Súmulas atuais sobre gorjetas e salário complessivo, adicionais e demais incidências tributárias específicas.",
+        "status": "complemento_substantivo_integrado_residual_aberto"
+      },
+      {
+        "code": "TRAB-09",
+        "cardId": "trab003-flc-b009",
+        "previousVersion": 3,
+        "version": 4,
+        "complemento": "Lei 14.437/2022 arts. 1 e 24 e seguintes autoriza medidas emergenciais quando calamidade em âmbito nacional ou subnacional é reconhecida pelo Executivo federal e há regulamentação temporal aplicável. Redução proporcional de jornada/salário e suspensão no programa dependem dos requisitos desse regime, não de simples invocação do art. 503. A Lei 14.020/2020 tinha pressuposto temporal distinto: calamidade da COVID-19 reconhecida pelo DL 6/2020. Não transportar a autorização excepcional de 2020 para perda ordinária de faturamento em 2026. Em parecer, juntar reconhecimento formal, ato regulamentar, período, instrumento e prova de cumprimento das condições.",
+        "fontes": [
+          "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2022/lei/l14437.htm",
+          "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2020/lei/l14020.htm"
+        ],
+        "residual": "Precedentes concretos sobre recepção do art. 503 e condições detalhadas de regimes emergenciais específicos.",
+        "status": "complemento_substantivo_integrado_residual_aberto"
+      },
+      {
+        "code": "TRAB-10",
+        "cardId": "trab003-flc-b010",
+        "previousVersion": 3,
+        "version": 4,
+        "complemento": "Tema 1022: marco prospectivo confirmado pela publicação da ata da fixação da tese em 04/03/2024 (sessão 28/02/2024), não pela publicação do acórdão em 29/04/2024. Uma demissão de concursado de estatal após esse marco requer motivação formal razoável nos termos da tese; fato anterior exige examinar regime e precedentes específicos, sem aplicação retroativa automática. Registrar data da dispensa e natureza jurídica da entidade antes de definir defesa.",
+        "fontes": [
+          "https://portal.stf.jus.br/jurisprudenciaRepercussao/verAndamentoProcesso.asp?classeProcesso=RE&incidente=4245763&numeroTema=1022",
+          "https://portal.stf.jus.br/noticias/verNoticiaDetalhe.asp?idConteudo=528261&ori=1"
+        ],
+        "residual": "Quadro integral de verbas por modalidade, jurisprudência de aviso proporcional e hipóteses específicas de dispensa anteriores ao marco.",
+        "status": "complemento_substantivo_integrado_residual_aberto"
+      },
+      {
+        "code": "TRAB-12",
+        "cardId": "trab003-flc-b012",
+        "previousVersion": 3,
+        "version": 4,
+        "complemento": "IAC 2 do TST (5639-31.2013.5.12.0051) distinguiu a contratação temporária da Lei 6.019 do contrato a termo comum e afastou a garantia gestacional no regime temporário. A ficha oficial (p. 1 e 3, conferidas visualmente) registra ARE transitado e incidente de superação instaurado em 27/06/2024, PetCiv 1000059-12.2020.5.02.0382, à luz dos Temas 497 e 542 STF; registra vista em 30/06/2025, sem desfecho preenchido. Portanto, não aplicar a tese antiga como resposta atual incondicional sem reconfirmar o incidente. A dúvida é específica do trabalho temporário, não de todos os contratos com prazo.",
+        "fontes": [
+          "https://www.tst.jus.br/documents/10157/0/IAC002%2B%2815%29.pdf/9e34967f-6090-7d7e-40f5-fda760497d1c?t=1751321942017"
+        ],
+        "residual": "Andamento atualizado do incidente de superação IAC 2 além da ficha consultada; acidente pós-dispensa, suplente CIPA/extinção e demais efeitos.",
+        "status": "complemento_substantivo_integrado_residual_aberto"
+      },
+      {
+        "code": "TRAB-14",
+        "cardId": "trab003-flc-b015",
+        "previousVersion": 4,
+        "version": 5,
+        "complemento": "CLT 139–140: férias coletivas podem abranger empresa, estabelecimento ou setor, em até dois períodos anuais de no mínimo dez dias corridos; comunicações ao órgão trabalhista e sindicato e aviso nos locais com antecedência legal de 15 dias, ressalvadas dispensas legais específicas. Empregado com menos de 12 meses goza férias proporcionais e reinicia período aquisitivo. Art. 141 revogado em 2019. Tema 236 TST (RR 0001221-90.2024.5.13.0001, julgamento 22/08/2025, acórdão publicado 02/09/2025, ficha p. 1 conferida visualmente) reafirma férias proporcionais no pedido de demissão antes de um ano. Exemplo: pedido de demissão no oitavo mês não elimina férias proporcionais. A ficha não indica trânsito; a tese não decide justa causa.",
+        "fontes": [
+          "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
+          "https://www.tst.jus.br/documents/d/guest/irr236-1-pdf"
+        ],
+        "residual": "Justa causa (Tema 96 TST e evolução), dispensas de comunicação em regimes especiais e precedentes específicos.",
+        "status": "complemento_substantivo_integrado_residual_aberto"
+      },
+      {
+        "code": "TRAB-17",
+        "cardId": "trab003-flc-b018",
+        "previousVersion": 3,
+        "version": 4,
+        "complemento": "Lei 15.415/2026, publicada no DOU 26/05/2026 e vigente desde a publicação, acrescentou o art. 73-A à Lei 8.213: salário-maternidade pago diretamente pela Previdência deve ser concedido em até 30 dias do requerimento; atraso desencadeia concessão provisória automática, seguida de análise e confirmação ou cessação imediata. Valores provisórios não são repetíveis, salvo má-fé comprovada. Não confundir com benefício adiantado pelo empregador nem com extensão da licença CLT. Tema 72 STF afasta contribuição previdenciária patronal sobre salário-maternidade; não extrapolar a tese a toda contribuição pessoal. Exemplo AGU: atraso administrativo em benefício pago diretamente demanda verificar o prazo e a regra da irrepetibilidade, não apenas a carência.",
+        "fontes": [
+          "https://planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15415.htm",
+          "https://portal.stf.jus.br/jurisprudenciarepercussao/verandamentoprocesso.asp?classeprocesso=re&incidente=2591930&numeroprocesso=576967&numerotema=72"
+        ],
+        "residual": "Demais proteções, carência após ADIs 2110/2111, regras de cálculo por categoria e jurisprudência superveniente.",
+        "status": "complemento_substantivo_integrado_residual_aberto"
+      },
+      {
+        "code": "TRAB-21",
+        "cardId": "trab003-flc-002",
+        "previousVersion": 4,
+        "version": 5,
+        "complemento": "Tema 242 STF (RE 600091): ação de indenização por acidente proposta contra empregador, inclusive pelos sucessores de trabalhador falecido, compete à Justiça do Trabalho. Exceção temporal: sentença de mérito anterior à EC 45/2004 mantém Justiça comum até trânsito e execução. Tema 1092: complementação de aposentadoria instituída por lei e paga diretamente pela Administração direta/indireta é da Justiça comum; embargos modularam para preservar na JT até execução processos com sentença de mérito até 19/06/2020. Distinguir demanda indenizatória contra empregador de benefício acidentário previdenciário ou complementação legal; identificar título e data.",
+        "fontes": [
+          "https://portal.stf.jus.br/jurisprudenciaRepercussao/verAndamentoProcesso.asp?classeProcesso=RE&incidente=2678966&numeroProcesso=600091&numeroTema=242",
+          "https://portal.stf.jus.br/jurisprudenciaRepercussao/verAndamentoProcesso.asp?classeProcesso=RE&incidente=5891632&numeroProcesso=1265549&numeroTema=1092"
+        ],
+        "residual": "Competência funcional TRT/TST, demais fronteiras do art. 114 e aplicação de precedentes por situação.",
+        "status": "complemento_substantivo_integrado_residual_aberto"
+      },
+      {
+        "code": "TRAB-22",
+        "cardId": "trab003-flc-003",
+        "previousVersion": 3,
+        "version": 4,
+        "complemento": "Resolução CNJ 455/2022 consolidada, art. 20 §§3-A e 4, com Res. 569/2024: a Fazenda Pública não consultando citação em dez dias corridos é automaticamente citada ao término; intimações pessoais seguem regra própria de dez dias. Consulta CNJ publicada em 2025 (ato 6680) esclarece exclusão do dia do envio, contagem a partir do seguinte, e quinto dia útil após confirmação voluntária da citação como dia do começo do prazo (CPC 231 IX). Não confundir leitura, aperfeiçoamento e contagem de resposta. Consulta CNJ ato 7138 de 2026 distingue DJEN para publicações oficiais e Domicílio para comunicações individualizadas, notadamente pessoais. Examinar regra especial trabalhista e registro efetivo antes de calcular prazo.",
+        "fontes": [
+          "https://atos.cnj.jus.br/atos/detalhar/4509",
+          "https://atos.cnj.jus.br/atos/detalhar/6680",
+          "https://atos.cnj.jus.br/atos/detalhar/7138"
+        ],
+        "residual": "Atos CSJT, ritos restantes, precedentes de conciliação e aplicação concreta de prazos e duplicidade.",
+        "status": "complemento_substantivo_integrado_residual_aberto"
+      }
+    ],
+    "remainingCodes": [
+      "TRAB-01",
+      "TRAB-03",
+      "TRAB-07",
+      "TRAB-08",
+      "TRAB-11",
+      "TRAB-13",
+      "TRAB-15",
+      "TRAB-16",
+      "TRAB-18",
+      "TRAB-19",
+      "TRAB-20",
+      "TRAB-23",
+      "TRAB-24",
+      "TRAB-25",
+      "TRAB-26"
+    ],
+    "sourceLimits": "IAC 2 ficha visual pp. 1 e 3 sem desfecho de superação; IRR 236 p.1 visual sem trânsito preenchido. Demais fontes oficiais textuais consultadas. Não presumir atualidade integral ou encerramento de qualquer residual."
   }
 }
