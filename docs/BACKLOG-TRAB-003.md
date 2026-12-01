@@ -226,3 +226,40 @@ Integração aditiva no draft: dois scripts de dados, registro de cartões por I
 ### Gate 04 — primeira execução e encadeamento corretivo
 
 CI 46534831033 no HEAD e6466036e842f3229feda3e3b789181f58a01099: produto integrado (não projeção), Node e Chromium/axe nas cinco larguras verdes. CI geral 46534831037 e QUESTOES-001 46534831540 falharam na entrada do guardião AUD-UX-011 (novo SHA Git legítimo, esperado snapshot antigo). QUESTOES-002 46534831538 falhou em curl da release oficial PDF.js (HTTP 618), não um resultado de regressão do produto. QUESTOES-003 46534831474 verde. Não considerar CI integral verde. Adicionado encadeamento no ponto de entrada dos guardiões AUD-UX-011 e TRAB-002 apenas quando a entrada tem SHA exato do novo delta; os hashes e verificações históricas permanecem. Testes próprios também exigem equivalência da reversão encadeada e rejeição de entrada adulterada, e comparam todos os registros das 60 questões antigas e os 30 novos registros no navegador real. Novas execuções devem ser verificadas no HEAD atualizado. Não houve merge ou Pages.
+
+## GATE FINAL 05 — 30/11/2026 — complemento material e regressões
+
+Retomada bf1ca2d26448712ab9f876ff99ac8bebfcf47c15; main b74ba990436c08ba10b298b8c0eaf696d6c996c0. CI 46535822798, 46535822564, 46535822898 e 46535822893 verdes; 46535822578 falhou em Sprint19 (66 vs 93 cartões) e BACKLOG-ADM-002 (60 vs 90 questões). Commits 1c9818de27bf94ed89b9944cb7a908acd03fa2d8 e fb51d14dcd3e2c0abbc1befaff25e38e5411685f corrigem contagens legítimas e âncora de fixture de cartão único, sem trocar hashes históricos, excluir assertions ou alterar motor. No segundo, job Node geral 142319268851 verde, produto integrado 46552524721 verde; demais jobs devem ser conferidos no HEAD atualizado.
+
+Confronto visual do edital Cebraspe 2022 p.46 e matriz v3 blob 0952205a07818cda0a9ccca6dacdf340afcc6db8 (NAO_CERTIFICADA_COBERTURA_INTEGRAL). O item literal 18 é trabalho do menor; análogo ao escravo é complemento e não o substitui. Em 26 cartões existentes, acrescentadas notas de aplicação jurídica no caseNote e incrementadas versões, sem reconstrução, novo ID, mudança de enunciado/resposta/agenda ou promoção de históricos. Manifesto docs/BACKLOG-TRAB-003-aprovacao-recortes.json, gate05.rows, contém fonte, nota, versão e residual individual. Os 57 candidatos originais permanecem intactos. Tema 1232 RE 1387795: tese oficial e andamento 30/11/2026 (embargos contra suspensão prejudicados, não alteração da tese); EC 141 e cautelar VII/VIII p.31–32 novamente conferidas visualmente, referendo destacado e ADI 8051 sem decisão nova comprovada; não presumir revogação. Não atribuir certificação integral ao complemento. A aprovação recortada é distinta de cobertura material completa.
+
+| ID | Recorte do edital | Cartão atualizado | Residual ainda não encerrado |
+|---|---|---|---|
+| TRAB-01 | Fontes e princípios | trab003-flc-b001 v2 | Classificação e hierarquia completa das fontes; princípios e conflitos concretos. |
+| TRAB-02 | Renúncia e transação | trab003-flc-b002 v3 | Vícios de consentimento, alcance das quitações e hipóteses de indisponibilidade. |
+| TRAB-03 | Relação de trabalho, emprego e terceirização | trab003-flc-b003 v2 | Tema 1389 em tramitação; fraudes, vínculos especiais e cotejo individual de Tema 1118. |
+| TRAB-04 | Sujeitos, grupos, responsabilidade, sucessão e IDPJ | trab003-flc-b004 v2 | Espécies de trabalhadores e responsabilidade em todos os regimes; aplicação temporal casuística. |
+| TRAB-05 | Contrato e contratos afins | trab003-flc-b005 v2 | Locação de serviços, empreitada, sociedade, mandato, representação, parceria rural e profissões regulamentadas: tratamento específico ainda pendente. |
+| TRAB-06 | Remuneração e salário | trab003-flc-b006 v2 | Modalidades, componentes, reflexos, exceções e critérios próprios de cada parcela. |
+| TRAB-07 | Alteração, suspensão e interrupção | trab003-flc-b007 v2 | Todas as hipóteses legais, efeitos no FGTS e contagem de tempo. |
+| TRAB-08 | Factum principis | trab003-flc-b008 v2 | Jurisprudência sobre atos gerais, risco empresarial, imputação e alcance da indenização. |
+| TRAB-09 | Força maior | trab003-flc-b009 v2 | Compatibilização completa com CF, FGTS e regime de salários; precedentes concretos. |
+| TRAB-10 | Extinção contratual | trab003-flc-b010 v2 | Verbas por modalidade, aviso prévio proporcional e dispensa arbitrária em regimes especiais. |
+| TRAB-11 | FGTS | trab003-flc-b011 v3 | Enumeração e requisitos atuais de saques, regime doméstico e atualização monetária. |
+| TRAB-12 | Estabilidade e garantias | trab003-flc-b012 v2 | Gestante, acidente, CIPA e consequências da dispensa, reintegração/readmissão/indenização. |
+| TRAB-13 | Duração e jornada | trab003-flc-b013 v3 | Regimes especiais, divisores, turnos e efeitos da regulamentação ainda requerem confronto completo. |
+| TRAB-14 | Férias | trab003-flc-b015 v3 | Cálculo da remuneração, abono, férias coletivas e proporcionais. |
+| TRAB-15 | Descanso semanal | trab003-flc-b016 v3 | Cálculo do repouso/feriado, regimes especiais e aplicação temporal da regulamentação. |
+| TRAB-16 | Segurança e higiene | trab003-flc-b017 v2 | NR-3, NR-15, NR-16, embargo/interdição, bases de cálculo e jurisprudência. |
+| TRAB-17 | Trabalho da mulher | trab003-flc-b018 v2 | Maternidade, garantia provisória e alterações legislativas supervenientes; outras normas de proteção. |
+| TRAB-18 | Trabalho do menor | trab003-flc-b019 v3 | Demais requisitos, cotas, fiscalização, lista TIP e sanções. |
+| TRAB-19 | Direito coletivo | trab003-flc-b020 v3 | Lista atual de serviços essenciais, organização sindical, mediação, arbitragem e condutas antissindicais. |
+| TRAB-20 | Processo do trabalho | trab003-flc-001 v2 | Súmula 425 na consolidação atual do TST e limites específicos; princípios processuais completos. |
+| TRAB-21 | Justiça do Trabalho | trab003-flc-002 v3 | Competência territorial, funcional e demais hipóteses controvertidas do art. 114. |
+| TRAB-22 | Atos, procedimentos e conciliação | trab003-flc-003 v2 | Notificação/citação, atos eletrônicos, ritos e eficácia do termo judicial em todas as hipóteses. |
+| TRAB-23 | Recursos | trab003-flc-004 v2 | Cabimento, prazos, efeitos e pressupostos individuais de cada recurso, adesivo e regimental. |
+| TRAB-24 | Liquidação e execução | trab003-flc-005 v2 | Execução fiscal/contribuições, competência, legitimidade, Lei 10.035/2000 atualizada, precatórios/RPV e impugnações específicas. |
+| TRAB-25 | Prerrogativas do Fisco | trab003-flc-006 v3 | Ato de dispensa vigente e alçadas ainda não confirmados; representação fiscal, intimação e recursos. |
+| TRAB-26 | Ação rescisória | trab003-flc-007 v2 | Dispensas aplicáveis a entes públicos, termo inicial excepcional e jurisprudência específica. |
+
+NO-GO: ainda não concluído o saneamento integral dos subitens, nem verificado CI integral no novo HEAD. Não mesclar ou publicar enquanto os gates estiverem pendentes.

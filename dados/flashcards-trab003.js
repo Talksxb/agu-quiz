@@ -7,7 +7,7 @@
     "validation": "dispositivo_publico_conferido_pontualmente_sem_certificacao_integral",
     "reviewedAt": "2026-11-30",
     "notOfficial": true,
-    "version": 1,
+    "version": 2,
     "id": "trab003-flc-001",
     "sourceKind": "norma_oficial",
     "front": "Quando o processo comum pode suprir lacuna trabalhista?",
@@ -15,7 +15,7 @@
     "source": "CLT, art. 769; CPC, art. 15",
     "link": "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
     "trap": "Não tratar o CPC como regra que automaticamente revoga a CLT.",
-    "caseNote": "Antes de invocar o CPC, identificar a regra especial e justificar a lacuna e a compatibilidade."
+    "caseNote": "Antes de invocar o CPC, identificar a regra especial e justificar a lacuna e a compatibilidade. | Complemento Gate 05 (30/11/2026): CLT, 791: capacidade postulatória das partes não resolve todos os procedimentos; distinguir recursos e ações de competência originária. CPC, arts. 1–10: contraditório, cooperação, boa-fé e decisão fundamentada. Fontes: https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm ; https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm"
   },
   {
     "kind": "flashcard",
@@ -24,7 +24,7 @@
     "validation": "dispositivo_publico_conferido_pontualmente_sem_certificacao_integral",
     "reviewedAt": "2026-11-30",
     "notOfficial": true,
-    "version": 2,
+    "version": 3,
     "id": "trab003-flc-002",
     "sourceKind": "norma_oficial",
     "front": "Qual justiça julga a ação contra multa da fiscalização trabalhista aplicada ao empregador?",
@@ -32,7 +32,7 @@
     "source": "CF, art. 114, VII",
     "link": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
     "trap": "A presença da União não desloca automaticamente a causa para a Justiça Federal comum.",
-    "caseNote": "Na defesa da multa, verificar a natureza da sanção antes de suscitar incompetência. Tema 544: abusividade de greve de celetistas da Administração direta, autárquica e fundacional pública compete à Justiça comum, situação distinta da multa trabalhista. Fonte: https://portal.stf.jus.br/jurisprudenciaRepercussao/verAndamentoProcesso.asp?incidente=4659071&numeroTema=544"
+    "caseNote": "Na defesa da multa, verificar a natureza da sanção antes de suscitar incompetência. Tema 544: abusividade de greve de celetistas da Administração direta, autárquica e fundacional pública compete à Justiça comum, situação distinta da multa trabalhista. Fonte: https://portal.stf.jus.br/jurisprudenciaRepercussao/verAndamentoProcesso.asp?incidente=4659071&numeroTema=544 | Complemento Gate 05 (30/11/2026): CF, 111–114: TST, TRTs e juízes do trabalho; EC 45 ampliou competência. ADI 3395 exclui relações estatutárias/jurídico-administrativas; Tema 544 trata da greve de celetistas públicos, não de toda demanda de emprego público. Fontes: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm ; https://www.stf.jus.br/arquivo/informativo/documento/informativo1001.htm ; https://portal.stf.jus.br/jurisprudenciaRepercussao/verAndamentoProcesso.asp?incidente=4659071&numeroTema=544"
   },
   {
     "kind": "flashcard",
@@ -41,7 +41,7 @@
     "validation": "dispositivo_publico_conferido_pontualmente_sem_certificacao_integral",
     "reviewedAt": "2026-11-30",
     "notOfficial": true,
-    "version": 1,
+    "version": 2,
     "id": "trab003-flc-003",
     "sourceKind": "norma_oficial",
     "front": "Por que causa trabalhista de baixo valor contra a União não segue o sumaríssimo?",
@@ -49,7 +49,7 @@
     "source": "CLT, art. 852-A, caput e parágrafo único",
     "link": "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
     "trap": "O critério de valor não elimina a exceção subjetiva.",
-    "caseNote": "Conferir a pessoa jurídica demandada antes de definir rito e estratégia de defesa."
+    "caseNote": "Conferir a pessoa jurídica demandada antes de definir rito e estratégia de defesa. | Complemento Gate 05 (30/11/2026): CLT, 794–795: nulidade exige prejuízo e arguição tempestiva, com ressalvas legais. Art. 831: conciliação judicial e decisão após tentativa frustrada. Distinguir efeitos do termo judicial de acordo CCP. Fontes: https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm"
   },
   {
     "kind": "flashcard",
@@ -58,7 +58,7 @@
     "validation": "dispositivo_publico_conferido_pontualmente_sem_certificacao_integral",
     "reviewedAt": "2026-11-30",
     "notOfficial": true,
-    "version": 1,
+    "version": 2,
     "id": "trab003-flc-004",
     "sourceKind": "norma_oficial",
     "front": "Quais duas prerrogativas recursais da União constam do DL 779/1969, art. 1º, III e IV?",
@@ -66,7 +66,7 @@
     "source": "Decreto-Lei 779/1969, art. 1º, III e IV",
     "link": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del0779.htm",
     "trap": "Não estender prazo dobrado a todo ato nem equiparar depósito recursal a garantia de execução.",
-    "caseNote": "Na triagem do recurso, separar tempestividade, preparo e requisitos de mérito."
+    "caseNote": "Na triagem do recurso, separar tempestividade, preparo e requisitos de mérito. | Complemento Gate 05 (30/11/2026): CLT, 893–899: distinguir RO, revista, embargos, agravos e ED; ED em cinco dias (897-A), regra devolutiva (899). A prerrogativa da União não substitui exame de cabimento, transcendência e preparo. Fontes: https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm"
   },
   {
     "kind": "flashcard",
@@ -75,7 +75,7 @@
     "validation": "dispositivo_publico_conferido_pontualmente_sem_certificacao_integral",
     "reviewedAt": "2026-11-30",
     "notOfficial": true,
-    "version": 1,
+    "version": 2,
     "id": "trab003-flc-005",
     "sourceKind": "norma_oficial",
     "front": "Qual é o limite da liquidação diante do título trabalhista?",
@@ -83,7 +83,7 @@
     "source": "CLT, art. 879, § 1º",
     "link": "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
     "trap": "Não confundir cálculo com novo julgamento do mérito.",
-    "caseNote": "Comparar a memória de cálculo com o dispositivo e os limites do título."
+    "caseNote": "Comparar a memória de cálculo com o dispositivo e os limites do título. | Complemento Gate 05 (30/11/2026): CLT, 879 e 899: preservar título; distinguir execução definitiva de provisória, limitada em regra à penhora. Fazenda Pública: CPC, 534–535, impugnação e regime de requisição, conforme CF 100. SV53 delimita contribuições. Fontes: https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm ; https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm ; https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
   },
   {
     "kind": "flashcard",
@@ -92,7 +92,7 @@
     "validation": "dispositivo_publico_conferido_pontualmente_sem_certificacao_integral",
     "reviewedAt": "2026-11-30",
     "notOfficial": true,
-    "version": 2,
+    "version": 3,
     "id": "trab003-flc-006",
     "sourceKind": "norma_oficial",
     "front": "Sem dispensa aplicável, qual prazo a CLT prevê para manifestação da União sobre a conta previdenciária?",
@@ -100,7 +100,7 @@
     "source": "CLT, art. 879, §§ 3º e 5º",
     "link": "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
     "trap": "Distinguir o prazo de oito dias das partes e a dispensa do § 5º.",
-    "caseNote": "Verificar se há ato de dispensa aplicável antes de definir a providência fiscal. O §2º prevê prazo comum obrigatório de oito dias às partes para impugnação fundamentada; o §3º prevê dez dias à União quanto à contribuição, ressalvada dispensa do §5º. Fonte: https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm"
+    "caseNote": "Verificar se há ato de dispensa aplicável antes de definir a providência fiscal. O §2º prevê prazo comum obrigatório de oito dias às partes para impugnação fundamentada; o §3º prevê dez dias à União quanto à contribuição, ressalvada dispensa do §5º. Fonte: https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm | Complemento Gate 05 (30/11/2026): CLT, 879, §§2–5: distinguir manifestação da União de impugnação das partes. Não presumir dispensa infralegal; conferir ato vigente, competência e valor antes de aplicar. Fontes: https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm"
   },
   {
     "kind": "flashcard",
@@ -109,7 +109,7 @@
     "validation": "dispositivo_publico_conferido_pontualmente_sem_certificacao_integral",
     "reviewedAt": "2026-11-30",
     "notOfficial": true,
-    "version": 1,
+    "version": 2,
     "id": "trab003-flc-007",
     "sourceKind": "norma_oficial",
     "front": "Em quais autos se executa a decisão da ação rescisória trabalhista?",
@@ -117,7 +117,7 @@
     "source": "CLT, art. 836, parágrafo único",
     "link": "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
     "trap": "Não confundir a autonomia da ação rescisória com o local de execução da decisão.",
-    "caseNote": "Ao requerer execução, identificar os autos de origem e juntar as peças exigidas."
+    "caseNote": "Ao requerer execução, identificar os autos de origem e juntar as peças exigidas. | Complemento Gate 05 (30/11/2026): CLT, 836: depósito prévio geral de 20%, ressalvas legais; CPC, 966 e 975: hipóteses taxativas e prazo bienal desde trânsito da última decisão, com exceções legais. Não confundir depósito rescisório com recursal. Fontes: https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm ; https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm"
   },
   {
     "kind": "flashcard",
@@ -126,7 +126,7 @@
     "validation": "dispositivo_publico_conferido_pontualmente_sem_certificacao_integral",
     "reviewedAt": "2026-11-30",
     "notOfficial": true,
-    "version": 1,
+    "version": 2,
     "id": "trab003-flc-b001",
     "sourceKind": "norma_oficial",
     "front": "Qual instrumento prevalece no conflito regulado pelo art. 620 da CLT?",
@@ -134,7 +134,7 @@
     "source": "CLT, art. 620 (Lei 13.467/2017)",
     "link": "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
     "trap": "Não repetir a redação anterior à reforma como regra atual.",
-    "caseNote": "Identificar os dois instrumentos e o período de vigência."
+    "caseNote": "Identificar os dois instrumentos e o período de vigência. | Complemento Gate 05 (30/11/2026): CLT, arts. 8º e 9º: na lacuna, recorrer aos mecanismos integrativos previstos, sem validar fraude. Distinguir integração de conflito entre instrumentos coletivos válidos. Fontes: https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm"
   },
   {
     "kind": "flashcard",
@@ -143,7 +143,7 @@
     "validation": "dispositivo_publico_conferido_pontualmente_sem_certificacao_integral",
     "reviewedAt": "2026-11-30",
     "notOfficial": true,
-    "version": 2,
+    "version": 3,
     "id": "trab003-flc-b002",
     "sourceKind": "jurisprudencia_oficial",
     "front": "Como fica a parcela expressamente ressalvada em termo de conciliação prévia?",
@@ -151,7 +151,7 @@
     "source": "CLT, arts. 625-D/E; STF, ADIs 2139, 2160 e 2237 (Pleno, 01/08/2018)",
     "link": "https://www.stf.jus.br/arquivo/informativo/documento/informativo909.htm",
     "trap": "Conciliação não equivale a quitação de parcela reservada.",
-    "caseNote": "Confrontar a literalidade da CLT com as ADIs 2139, 2160 e 2237: CCP facultativa e quitação circunscrita às verbas conciliadas."
+    "caseNote": "Confrontar a literalidade da CLT com as ADIs 2139, 2160 e 2237: CCP facultativa e quitação circunscrita às verbas conciliadas. | Complemento Gate 05 (30/11/2026): A homologação judicial extrajudicial exige petição conjunta e advogados distintos; a petição suspende a prescrição dos direitos nela especificados (CLT, 855-B e 855-E). Não confundir com CCP. Fontes: https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm"
   },
   {
     "kind": "flashcard",
@@ -160,7 +160,7 @@
     "validation": "dispositivo_publico_conferido_pontualmente_sem_certificacao_integral",
     "reviewedAt": "2026-11-30",
     "notOfficial": true,
-    "version": 1,
+    "version": 2,
     "id": "trab003-flc-b003",
     "sourceKind": "norma_oficial",
     "front": "A prestação habitual, sozinha, configura emprego?",
@@ -168,7 +168,7 @@
     "source": "CLT, art. 3º",
     "link": "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
     "trap": "Não confundir relação de trabalho e relação de emprego.",
-    "caseNote": "Conferir fatos efetivos, não só o nome do instrumento."
+    "caseNote": "Conferir fatos efetivos, não só o nome do instrumento. | Complemento Gate 05 (30/11/2026): Trabalho temporário: Lei 6.019, art. 2º, destina-se à substituição transitória ou demanda complementar. Tema 725 admite terceirização de atividade-fim; distinguir vínculo com ente público, que exige concurso, e responsabilidade subsidiária. Fontes: https://www.planalto.gov.br/ccivil_03/leis/l6019.htm ; https://www.stf.jus.br/arquivo/informativo/documento/informativo913.htm ; https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
   },
   {
     "kind": "flashcard",
@@ -177,7 +177,7 @@
     "validation": "dispositivo_publico_conferido_pontualmente_sem_certificacao_integral",
     "reviewedAt": "2026-11-30",
     "notOfficial": true,
-    "version": 1,
+    "version": 2,
     "id": "trab003-flc-b004",
     "sourceKind": "norma_oficial",
     "front": "Sócios comuns bastam para grupo econômico trabalhista?",
@@ -185,7 +185,7 @@
     "source": "CLT, art. 2º, § 3º",
     "link": "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
     "trap": "Não confundir identidade societária com grupo materialmente demonstrado.",
-    "caseNote": "Solicitar documentos que revelem a atuação das empresas."
+    "caseNote": "Solicitar documentos que revelem a atuação das empresas. | Complemento Gate 05 (30/11/2026): CLT, 448-A: sucessor responde pelos débitos; sucedida solidária se comprovada fraude. Tema 1232: corresponsáveis devem integrar a cognição; redirecionamento excepcional por sucessão ou abuso, com IDPJ e ressalvas de situações definitivamente encerradas. Fontes: https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm ; https://portal.stf.jus.br/jurisprudenciarepercussao/verandamentoprocesso.asp?classeprocesso=re&incidente=6422105&numeroprocesso=1387795&numerotema=1232"
   },
   {
     "kind": "flashcard",
@@ -194,7 +194,7 @@
     "validation": "dispositivo_publico_conferido_pontualmente_sem_certificacao_integral",
     "reviewedAt": "2026-11-30",
     "notOfficial": true,
-    "version": 1,
+    "version": 2,
     "id": "trab003-flc-b005",
     "sourceKind": "norma_oficial",
     "front": "Qual formalidade distingue o contrato intermitente do contrato individual comum?",
@@ -202,7 +202,7 @@
     "source": "CLT, arts. 443 e 452-A, caput",
     "link": "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
     "trap": "Não generalizar a liberdade de forma do contrato comum.",
-    "caseNote": "Examinar o instrumento e a remuneração antes de enquadrar a modalidade."
+    "caseNote": "Examinar o instrumento e a remuneração antes de enquadrar a modalidade. | Complemento Gate 05 (30/11/2026): CLT, 442–443: contrato empregatício pode ser tácito ou expresso; cooperativa genuína não gera vínculo automático; fraude não é protegida pelo art. 9º. Contrato a termo depende das hipóteses legais, e intermitente exige escrito. Fontes: https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm"
   },
   {
     "kind": "flashcard",
@@ -211,7 +211,7 @@
     "validation": "dispositivo_publico_conferido_pontualmente_sem_certificacao_integral",
     "reviewedAt": "2026-11-30",
     "notOfficial": true,
-    "version": 1,
+    "version": 2,
     "id": "trab003-flc-b006",
     "sourceKind": "norma_oficial",
     "front": "A habitualidade torna salarial o auxílio-alimentação genuíno não pago em dinheiro?",
@@ -219,7 +219,7 @@
     "source": "CLT, art. 457, § 2º",
     "link": "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
     "trap": "Não confundir habitualidade com a natureza jurídica da parcela.",
-    "caseNote": "Separar forma de pagamento e realidade da verba."
+    "caseNote": "Separar forma de pagamento e realidade da verba. | Complemento Gate 05 (30/11/2026): Equiparação do art. 461: mesmo empregador e estabelecimento, igual função e valor, limites de quatro anos no emprego e dois na função. Décimo terceiro: 1/12 por mês, fração de 15 dias conta. PLR regular não substitui remuneração. Fontes: https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm ; https://www.planalto.gov.br/ccivil_03/leis/l4090.htm ; https://www.planalto.gov.br/ccivil_03/leis/l10101.htm"
   },
   {
     "kind": "flashcard",
@@ -228,7 +228,7 @@
     "validation": "dispositivo_publico_conferido_pontualmente_sem_certificacao_integral",
     "reviewedAt": "2026-11-30",
     "notOfficial": true,
-    "version": 1,
+    "version": 2,
     "id": "trab003-flc-b007",
     "sourceKind": "norma_oficial",
     "front": "Quais requisitos gerais regem a alteração individual contratual?",
@@ -236,7 +236,7 @@
     "source": "CLT, art. 468, caput",
     "link": "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
     "trap": "Não tomar assinatura como renúncia automática à proteção legal.",
-    "caseNote": "Comparar as condições anteriores e posteriores ao aditivo."
+    "caseNote": "Comparar as condições anteriores e posteriores ao aditivo. | Complemento Gate 05 (30/11/2026): CLT, 473: ausências justificadas sem perda salarial; 476: licença não remunerada durante benefício por incapacidade. 476-A: suspensão para qualificação exige instrumento coletivo e aquiescência formal. Fontes: https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm"
   },
   {
     "kind": "flashcard",
@@ -245,7 +245,7 @@
     "validation": "dispositivo_publico_conferido_pontualmente_sem_certificacao_integral",
     "reviewedAt": "2026-11-30",
     "notOfficial": true,
-    "version": 1,
+    "version": 2,
     "id": "trab003-flc-b008",
     "sourceKind": "norma_oficial",
     "front": "Qual foi a exceção da Lei 14.020/2020 ao factum principis na Covid-19?",
@@ -253,7 +253,7 @@
     "source": "Lei 14.020/2020, art. 29",
     "link": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2020/lei/l14020.htm",
     "trap": "Não transportar automaticamente a regra emergencial a outros períodos.",
-    "caseNote": "Fixar data e fundamento do ato administrativo impugnado."
+    "caseNote": "Fixar data e fundamento do ato administrativo impugnado. | Complemento Gate 05 (30/11/2026): CLT, 486: examinar nexo entre ato estatal impeditivo da atividade e paralisação; identificar ente responsável e procedimento de chamamento. A exceção COVID do caso é histórica, não regra geral. Fontes: https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm"
   },
   {
     "kind": "flashcard",
@@ -262,7 +262,7 @@
     "validation": "dispositivo_publico_conferido_pontualmente_sem_certificacao_integral",
     "reviewedAt": "2026-11-30",
     "notOfficial": true,
-    "version": 1,
+    "version": 2,
     "id": "trab003-flc-b009",
     "sourceKind": "norma_oficial",
     "front": "A imprevidência patronal é compatível com a força maior do art. 501?",
@@ -270,7 +270,7 @@
     "source": "CLT, art. 501, caput e § 1º",
     "link": "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
     "trap": "Não igualar dano econômico a força maior.",
-    "caseNote": "Identificar causalidade e medidas preventivas adotadas."
+    "caseNote": "Identificar causalidade e medidas preventivas adotadas. | Complemento Gate 05 (30/11/2026): CLT, 501–502: a força maior que extingue estabelecimento tem efeitos indenizatórios específicos; não aplicar automaticamente regime antigo de estabilidade. No FGTS, culpa recíproca ou força maior reconhecida judicialmente: indenização de 20% (Lei 8.036, art. 18, §2º). Fontes: https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm ; https://www.planalto.gov.br/ccivil_03/leis/l8036consol.htm"
   },
   {
     "kind": "flashcard",
@@ -279,7 +279,7 @@
     "validation": "dispositivo_publico_conferido_pontualmente_sem_certificacao_integral",
     "reviewedAt": "2026-11-30",
     "notOfficial": true,
-    "version": 1,
+    "version": 2,
     "id": "trab003-flc-b010",
     "sourceKind": "norma_oficial",
     "front": "A extinção consensual do art. 484-A habilita ao seguro-desemprego?",
@@ -287,7 +287,7 @@
     "source": "CLT, art. 484-A, § 2º",
     "link": "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
     "trap": "Não equiparar acordo extintivo à dispensa sem justa causa.",
-    "caseNote": "Conferir a modalidade real da rescisão."
+    "caseNote": "Conferir a modalidade real da rescisão. | Complemento Gate 05 (30/11/2026): CLT, 482–484: separar falta patronal, falta do empregado e culpa recíproca. PDV coletivo: 477-B, ressalva pactuada. Tema 638: intervenção sindical prévia na dispensa em massa, não autorização, com modulação. Fontes: https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm ; https://portal.stf.jus.br/jurisprudenciaRepercussao/verAndamentoProcesso.asp?incidente=5059065&numeroTema=638"
   },
   {
     "kind": "flashcard",
@@ -296,7 +296,7 @@
     "validation": "dispositivo_publico_conferido_pontualmente_sem_certificacao_integral",
     "reviewedAt": "2026-11-30",
     "notOfficial": true,
-    "version": 2,
+    "version": 3,
     "id": "trab003-flc-b011",
     "sourceKind": "norma_oficial",
     "front": "Quem suporta o depósito ordinário de FGTS de trabalhador comum e qual a alíquota geral?",
@@ -304,7 +304,7 @@
     "source": "Lei 8.036/1990, art. 15, caput (texto atualizado Câmara)",
     "link": "https://www2.camara.leg.br/legin/fed/lei/1990/lei-8036-11-maio-1990-365155-normaatualizada-pl.html",
     "trap": "Não confundir depósito patronal com desconto salarial.",
-    "caseNote": "Identificar regime, parcelas integrantes e competência do recolhimento. O art. 15, na redação da Lei 14.438/2022, prevê recolhimento até o dia 20, observadas as regras de produção de efeitos. Fonte: https://www.planalto.gov.br/ccivil_03/leis/l8036consol.htm"
+    "caseNote": "Identificar regime, parcelas integrantes e competência do recolhimento. O art. 15, na redação da Lei 14.438/2022, prevê recolhimento até o dia 20, observadas as regras de produção de efeitos. Fonte: https://www.planalto.gov.br/ccivil_03/leis/l8036consol.htm | Complemento Gate 05 (30/11/2026): Tema 608: prescrição quinquenal, com transição histórica; não ensinar prescrição trintenária como regra atual. Art. 20 da Lei 8.036 contém hipóteses de movimentação; distinguir saque-rescisão e saque-aniversário. Fontes: https://www.planalto.gov.br/ccivil_03/leis/l8036consol.htm ; https://portal.stf.jus.br/jurisprudenciaRepercussao/tema.asp?num=608"
   },
   {
     "kind": "flashcard",
@@ -313,7 +313,7 @@
     "validation": "dispositivo_publico_conferido_pontualmente_sem_certificacao_integral",
     "reviewedAt": "2026-11-30",
     "notOfficial": true,
-    "version": 1,
+    "version": 2,
     "id": "trab003-flc-b012",
     "sourceKind": "norma_oficial",
     "front": "O suplente eleito abrangido pelo art. 8º, VIII, tem garantia até quando?",
@@ -321,7 +321,7 @@
     "source": "CF, art. 8º, VIII",
     "link": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
     "trap": "Não excluir suplente pelo simples fato de não ser titular.",
-    "caseNote": "Verificar mandato e eventual falta grave."
+    "caseNote": "Verificar mandato e eventual falta grave. | Complemento Gate 05 (30/11/2026): Lei 8.213, art. 3º, §7º: representantes dos trabalhadores no CNPS, titulares e suplentes, têm garantia desde nomeação até um ano após mandato, com falta grave judicialmente comprovada. Distinguir de dirigente sindical. Fontes: https://www.planalto.gov.br/ccivil_03/leis/l8213cons.htm ; https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
   },
   {
     "kind": "flashcard",
@@ -330,7 +330,7 @@
     "validation": "dispositivo_publico_conferido_pontualmente_sem_certificacao_integral",
     "reviewedAt": "2026-11-30",
     "notOfficial": true,
-    "version": 2,
+    "version": 3,
     "id": "trab003-flc-b013",
     "sourceKind": "norma_oficial",
     "front": "Quais são os dois marcos da redução geral de jornada pela EC 141/2026?",
@@ -338,7 +338,7 @@
     "source": "EC 141/2026, arts. 6º e 10",
     "link": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc141.htm",
     "trap": "Não ler a nova redação do art. 7º XIII sem o art. 6º da emenda.",
-    "caseNote": "Distinguir vigência formal de implementação progressiva. Cautelar de 12/11/2026 preservou os marcos gerais; revalidar o estado processual antes de publicar. Portaria MTE 2.041/2026, art. 16: https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/legislacao/portarias-1/portarias-vigentes-3/copy2_of_Portaria_MTE_2041_2026_retificada.pdf/@@download/file"
+    "caseNote": "Distinguir vigência formal de implementação progressiva. Cautelar de 12/11/2026 preservou os marcos gerais; revalidar o estado processual antes de publicar. Portaria MTE 2.041/2026, art. 16: https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/legislacao/portarias-1/portarias-vigentes-3/copy2_of_Portaria_MTE_2041_2026_retificada.pdf/@@download/file | Complemento Gate 05 (30/11/2026): CLT, 58-A, 59, 59-A, 71 e 73: distinguir tempo parcial, extras, compensação, intervalo e adicional noturno; para 12x36 e divisores, confrontar EC 141 e sua regulamentação/cautelar, sem presumir manutenção de toda regra anterior. Fontes: https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm ; https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc141.htm ; https://portal.stf.jus.br/processos/downloadPeca.asp?ext=.pdf&id=15392248509"
   },
   {
     "kind": "flashcard",
@@ -364,7 +364,7 @@
     "validation": "dispositivo_publico_conferido_pontualmente_sem_certificacao_integral",
     "reviewedAt": "2026-11-30",
     "notOfficial": true,
-    "version": 2,
+    "version": 3,
     "id": "trab003-flc-b015",
     "sourceKind": "norma_oficial",
     "front": "Quando a concessão tardia de férias gera dobra pelo art. 137?",
@@ -372,7 +372,7 @@
     "source": "CLT, arts. 134 e 137, caput",
     "link": "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
     "trap": "Distinguir atraso na concessão de atraso apenas no pagamento.",
-    "caseNote": "Comparar data de aquisição e data efetiva de concessão. Na ADPF 501, o STF invalidou a Súmula 450 do TST: atraso exclusivo de pagamento, com gozo tempestivo, não autoriza a dobra do art. 137. Fonte: https://noticias.stf.jus.br/postsnoticias/supremo-invalida-sumula-do-tst-que-preve-pagamento-em-dobro-por-atraso-na-remuneracao-de-ferias/"
+    "caseNote": "Comparar data de aquisição e data efetiva de concessão. Na ADPF 501, o STF invalidou a Súmula 450 do TST: atraso exclusivo de pagamento, com gozo tempestivo, não autoriza a dobra do art. 137. Fonte: https://noticias.stf.jus.br/postsnoticias/supremo-invalida-sumula-do-tst-que-preve-pagamento-em-dobro-por-atraso-na-remuneracao-de-ferias/ | Complemento Gate 05 (30/11/2026): CLT, 130–137: separar período aquisitivo e concessivo; hipóteses de perda do direito no art. 133, fracionamento depende de consentimento (art. 134). Atraso no gozo é distinto do atraso exclusivo no pagamento. Fontes: https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm"
   },
   {
     "kind": "flashcard",
@@ -381,7 +381,7 @@
     "validation": "dispositivo_publico_conferido_pontualmente_sem_certificacao_integral",
     "reviewedAt": "2026-11-30",
     "notOfficial": true,
-    "version": 2,
+    "version": 3,
     "id": "trab003-flc-b016",
     "sourceKind": "norma_oficial",
     "front": "Quando passa a vigorar a alteração do repouso semanal pela EC 141/2026?",
@@ -389,7 +389,7 @@
     "source": "EC 141/2026, arts. 1º e 10, I",
     "link": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc141.htm",
     "trap": "Não confundir a vigência diferida do inciso XV com a dos demais dispositivos.",
-    "caseNote": "Fixar a data de referência antes de avaliar escalas. Cautelar de 12/11/2026 preservou os marcos gerais; revalidar o estado processual antes de publicar. Portaria MTE 2.041/2026, art. 16: https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/legislacao/portarias-1/portarias-vigentes-3/copy2_of_Portaria_MTE_2041_2026_retificada.pdf/@@download/file"
+    "caseNote": "Fixar a data de referência antes de avaliar escalas. Cautelar de 12/11/2026 preservou os marcos gerais; revalidar o estado processual antes de publicar. Portaria MTE 2.041/2026, art. 16: https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/legislacao/portarias-1/portarias-vigentes-3/copy2_of_Portaria_MTE_2041_2026_retificada.pdf/@@download/file | Complemento Gate 05 (30/11/2026): Lei 605/1949: disciplina anterior do repouso e feriados deve ser lida à luz da transição da EC 141, inclusive exceção de compensação coletiva do novo §2º do art. 7º. Fixar data antes de responder. Fontes: https://www2.camara.leg.br/legin/fed/lei/1940-1949/lei-605-5-janeiro-1949-367115-normaatualizada-pl.html ; https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc141.htm ; https://portal.stf.jus.br/processos/downloadPeca.asp?ext=.pdf&id=15392248509"
   },
   {
     "kind": "flashcard",
@@ -398,7 +398,7 @@
     "validation": "dispositivo_publico_conferido_pontualmente_sem_certificacao_integral",
     "reviewedAt": "2026-11-30",
     "notOfficial": true,
-    "version": 1,
+    "version": 2,
     "id": "trab003-flc-b017",
     "sourceKind": "norma_oficial",
     "front": "Qual o percentual geral do adicional de periculosidade na CLT?",
@@ -406,7 +406,7 @@
     "source": "CLT, art. 193, § 1º",
     "link": "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
     "trap": "Não confundir alíquota com base de cálculo ou caracterização do risco.",
-    "caseNote": "Conferir a hipótese regulamentar e o período de exposição."
+    "caseNote": "Conferir a hipótese regulamentar e o período de exposição. | Complemento Gate 05 (30/11/2026): CLT, 189 e seguintes: insalubridade pressupõe exposição nociva nos limites regulamentares; periculosidade exige enquadramento de risco distinto. Não presumir adicional apenas pelo cargo; verificar NR e prova técnica. Fontes: https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm"
   },
   {
     "kind": "flashcard",
@@ -415,7 +415,7 @@
     "validation": "dispositivo_publico_conferido_pontualmente_sem_certificacao_integral",
     "reviewedAt": "2026-11-30",
     "notOfficial": true,
-    "version": 1,
+    "version": 2,
     "id": "trab003-flc-b018",
     "sourceKind": "norma_oficial",
     "front": "Pode o empregador exigir comprovação de gravidez para admitir candidata?",
@@ -423,7 +423,7 @@
     "source": "CLT, art. 373-A, IV",
     "link": "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
     "trap": "Não confundir exame ocupacional lícito com controle discriminatório de gravidez.",
-    "caseNote": "Identificar finalidade e conteúdo da exigência."
+    "caseNote": "Identificar finalidade e conteúdo da exigência. | Complemento Gate 05 (30/11/2026): Lei 14.611/2023: igualdade salarial e remuneratória obrigatória; ADI 5938 invalidou a exigência de atestado como condição de afastamento de gestantes/lactantes de atividade insalubre. Fontes: https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14611.htm ; https://portal.stf.jus.br/peticaoInicial/verPeticaoInicial.asp?base=ADI&numProcesso=5938"
   },
   {
     "kind": "flashcard",
@@ -432,7 +432,7 @@
     "validation": "dispositivo_publico_conferido_pontualmente_sem_certificacao_integral",
     "reviewedAt": "2026-11-30",
     "notOfficial": true,
-    "version": 2,
+    "version": 3,
     "id": "trab003-flc-b019",
     "sourceKind": "norma_oficial",
     "front": "A exceção de aprendizagem desde os 14 anos permite atividade perigosa antes dos 18?",
@@ -440,7 +440,7 @@
     "source": "CF, art. 7º, XXXIII",
     "link": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
     "trap": "Não confundir exceção etária com autorização de atividade proibida.",
-    "caseNote": "Conferir idade, atividade e ambiente de execução. O art. 149 do CP distingue trabalho forçado, jornada exaustiva, condições degradantes e restrição de locomoção por dívida, modalidades alternativas. Fonte: https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm"
+    "caseNote": "Conferir idade, atividade e ambiente de execução. O art. 149 do CP distingue trabalho forçado, jornada exaustiva, condições degradantes e restrição de locomoção por dívida, modalidades alternativas. Fonte: https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm | Complemento Gate 05 (30/11/2026): CLT, 428 e 433: aprendizagem é contrato especial, com formação e extinção própria; limite de 24 anos ressalva pessoa com deficiência. CF, art. 7º, XXXIII: proteção etária. Trabalho escravo permanece complemento transversal, não substituto do item 18 literal. Fontes: https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm ; https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
   },
   {
     "kind": "flashcard",
@@ -449,7 +449,7 @@
     "validation": "dispositivo_publico_conferido_pontualmente_sem_certificacao_integral",
     "reviewedAt": "2026-11-30",
     "notOfficial": true,
-    "version": 2,
+    "version": 3,
     "id": "trab003-flc-b020",
     "sourceKind": "jurisprudencia_oficial",
     "front": "Qual limite central do Tema 1046 à negociação coletiva?",
@@ -457,7 +457,7 @@
     "source": "STF, ARE 1121633, Tema 1046",
     "link": "https://portal.stf.jus.br/jurisprudenciaRepercussao/verAndamentoProcesso.asp?classeProcesso=RE&incidente=5415427&numeroProcesso=1121633&numeroTema=1046",
     "trap": "Não transformar autonomia coletiva em autorização irrestrita.",
-    "caseNote": "Identificar o direito atingido e seu grau de disponibilidade. Tema 935: contribuição assistencial por ACT/CCT pode alcançar não filiados com oposição assegurada. ED de 2025 vedaram retroatividade no período de entendimento contrário e interferência de terceiros na oposição, exigindo valor razoável. Fonte: https://portal.stf.jus.br/jurisprudenciaRepercussao/verAndamentoProcesso.asp?incidente=5112803&numeroTema=935"
+    "caseNote": "Identificar o direito atingido e seu grau de disponibilidade. Tema 935: contribuição assistencial por ACT/CCT pode alcançar não filiados com oposição assegurada. ED de 2025 vedaram retroatividade no período de entendimento contrário e interferência de terceiros na oposição, exigindo valor razoável. Fonte: https://portal.stf.jus.br/jurisprudenciaRepercussao/verAndamentoProcesso.asp?incidente=5112803&numeroTema=935 | Complemento Gate 05 (30/11/2026): Lei 7.783, arts. 9–13: assegurar serviços indispensáveis e comunicação prévia de 72 horas em atividades essenciais. Distinguir greve privada, greve de celetistas públicos e servidores estatutários; negociação tem limites constitucionais. Fontes: https://www2.camara.leg.br/legin/fed/lei/1989/lei-7783-28-junho-1989-372139-publicacaooriginal-1-pl.html ; https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
   }
 ];
 })(typeof window!=='undefined'?window:globalThis);
