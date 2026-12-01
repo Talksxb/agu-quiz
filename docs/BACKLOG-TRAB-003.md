@@ -282,3 +282,22 @@ Oito cartões existentes receberam notas substantivas com fontes oficiais e vers
 | TRAB-26 | trab003-flc-007 v3 | Conferir jurisprudência trabalhista atual, dispensas específicas no TST e compatibilidade do regime do CPC com CLT em cada hipótese. |
 
 18 outros IDs permanecem nos residuais Gate 05, sem novo complemento nesta execução. Tema 1118 trânsito em 29/04/2025; Tema 1389 sem tese de mérito exibida. Portaria PGF/AGU 47/2023 localizada no texto oficial DOU 08/08/2023 p. 2 e catálogo AGU; Intralegis indisponível (404) e screenshot DOU falhou (502), não certificada vigência exaustiva. NO-GO: saneamento material e CI integral pendentes; sem merge, Pages ou nova disciplina.
+
+### GATE FINAL 06 — segundo lote substantivo (01/12/2026)
+
+Partida 088097a2b5b2422303b89438ee845e786eea7600. Mais 10 cartões receberam versão +1 e conteúdo jurídico aplicado, sem modificar Gate 05 ou primeiro lote; total 18/26. Mantidos todos os testes, com atualização apenas da cardinalidade esperada do manifesto.
+
+| ID | Cartão | Residual após complemento |
+|---|---|---|
+| TRAB-01 | trab003-flc-b001 v3 | Sistematização de todas as fontes, costumes, princípios e jurisprudência sobre conflitos concretos, inclusive alterações constitucionais supervenientes. |
+| TRAB-02 | trab003-flc-b002 v4 | Jurisprudência atual do TST sobre homologação parcial, quitação ampla, CCP, PDV e limites de indisponibilidade em situações específicas. |
+| TRAB-05 | trab003-flc-b005 v3 | Representação comercial, parceria rural, profissões regulamentadas e jurisprudência específica sobre contratos civis, inclusive Tema 1389. |
+| TRAB-07 | trab003-flc-b007 v3 | Demais hipóteses de suspensão/interrupção, contagem de férias e tempo, efeitos previdenciários e precedentes. |
+| TRAB-09 | trab003-flc-b009 v3 | Precedentes concretos, compatibilização do art. 503 com a CF e regimes excepcionais de redução salarial. |
+| TRAB-10 | trab003-flc-b010 v3 | Quadro integral de verbas por modalidade, jurisprudência de aviso proporcional e data exata/alcance da modulação Tema 1022 em cada caso. |
+| TRAB-11 | trab003-flc-b011 v4 | Hipóteses individualizadas de saque, mudanças recentes e regras operacionais de modalidades de movimentação. |
+| TRAB-12 | trab003-flc-b012 v3 | Súmulas e jurisprudência atuais sobre contratos a termo, acidente diagnosticado depois da dispensa, CIPA suplente/extinção do estabelecimento e consequências específicas. |
+| TRAB-16 | trab003-flc-b017 v3 | Anexos técnicos e atualizações das NRs, base do adicional de insalubridade e SV4, exceções e jurisprudência de perícia/adicionais. |
+| TRAB-17 | trab003-flc-b018 v3 | Demais proteções, salário-maternidade previdenciário, jurisprudência e interação com normas supervenientes. |
+
+Restam sem novo complemento: TRAB-04, TRAB-08, TRAB-13, TRAB-15, TRAB-20, TRAB-22, TRAB-23, TRAB-24. Todos os 18 recortes complementados ainda têm limites individualizados. NO-GO material e novo CI exato obrigatório.

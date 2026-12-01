@@ -340,7 +340,7 @@
       "code": "TRAB-01",
       "source": "CLT, art. 620 (Lei 13.467/2017)",
       "url": "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
-      "version": 2,
+      "version": 3,
       "status": "aprovado_recorte_autoral"
     },
     {
@@ -348,7 +348,7 @@
       "code": "TRAB-02",
       "source": "CLT, arts. 625-D/E; STF, ADIs 2139, 2160 e 2237 (Pleno, 01/08/2018)",
       "url": "https://www.stf.jus.br/arquivo/informativo/documento/informativo909.htm",
-      "version": 3,
+      "version": 4,
       "status": "aprovado_recorte_autoral"
     },
     {
@@ -372,7 +372,7 @@
       "code": "TRAB-05",
       "source": "CLT, arts. 443 e 452-A, caput",
       "url": "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
-      "version": 2,
+      "version": 3,
       "status": "aprovado_recorte_autoral"
     },
     {
@@ -388,7 +388,7 @@
       "code": "TRAB-07",
       "source": "CLT, art. 468, caput",
       "url": "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
-      "version": 2,
+      "version": 3,
       "status": "aprovado_recorte_autoral"
     },
     {
@@ -404,7 +404,7 @@
       "code": "TRAB-09",
       "source": "CLT, art. 501, caput e § 1º",
       "url": "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
-      "version": 2,
+      "version": 3,
       "status": "aprovado_recorte_autoral"
     },
     {
@@ -412,7 +412,7 @@
       "code": "TRAB-10",
       "source": "CLT, art. 484-A, § 2º",
       "url": "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
-      "version": 2,
+      "version": 3,
       "status": "aprovado_recorte_autoral"
     },
     {
@@ -420,7 +420,7 @@
       "code": "TRAB-11",
       "source": "Lei 8.036/1990, art. 15, caput (texto atualizado Câmara)",
       "url": "https://www2.camara.leg.br/legin/fed/lei/1990/lei-8036-11-maio-1990-365155-normaatualizada-pl.html",
-      "version": 3,
+      "version": 4,
       "status": "aprovado_recorte_autoral"
     },
     {
@@ -428,7 +428,7 @@
       "code": "TRAB-12",
       "source": "CF, art. 8º, VIII",
       "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
-      "version": 2,
+      "version": 3,
       "status": "aprovado_recorte_autoral"
     },
     {
@@ -468,7 +468,7 @@
       "code": "TRAB-16",
       "source": "CLT, art. 193, § 1º",
       "url": "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
-      "version": 2,
+      "version": 3,
       "status": "aprovado_recorte_autoral"
     },
     {
@@ -476,7 +476,7 @@
       "code": "TRAB-17",
       "source": "CLT, art. 373-A, IV",
       "url": "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
-      "version": 2,
+      "version": 3,
       "status": "aprovado_recorte_autoral"
     },
     {
@@ -522,7 +522,7 @@
       "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm"
     ]
   },
-  "remaining": "GATE FINAL 06: 8 complementos substantivos adicionais, 18 IDs sem novo complemento; todos os residuais ainda abertos nos limites de gate05/gate06. Sem certificação integral nem homologação de 22 históricos.",
+  "remaining": "GATE FINAL 06: 18 de 26 IDs com novo complemento substantivo e residual aberto; 8 IDs ainda sem complemento adicional. Não há certificação integral, merge ou publicação.",
   "gate05": {
     "checkedAt": "2026-11-30",
     "edital": "https://cdn.cebraspe.org.br/concursos/agu_22_advogado/arquivos/ED_1_2022_AGU_ADVOGADO_ABERTURA.PDF",
@@ -869,8 +869,35 @@
   "gate06": {
     "checkedAt": "2026-12-01",
     "parentHead": "1009efaed48948927224d49092290a880958b6c5",
-    "scope": "Complementação substantiva parcial de 8 residuais Gate 05; sem certificação integral, sem promoção de históricos; gate05 preservado como registro imutável.",
+    "scope": "Complementação substantiva parcial de 18 residuais Gate 05 em dois lotes; sem certificação integral, sem promoção de históricos; gate05 preservado como registro imutável.",
     "rows": [
+      {
+        "code": "TRAB-01",
+        "cardId": "trab003-flc-b001",
+        "previousVersion": 2,
+        "version": 3,
+        "complemento": "Distinguir fontes estatais (Constituição, lei e regulamento nos limites legais) de fontes negociadas (ACT e CCT) e estipulações individuais. A solução não é uma pirâmide mecânica de favorabilidade: CLT 620 dá prevalência ao ACT sobre a CCT; 611-A admite prevalência coletiva nos assuntos permitidos, respeitado o núcleo indisponível do 611-B e a Constituição. Tema 1046 do STF admite limitação coletiva de direitos trabalhistas, sem exigir explicitação de contrapartida, desde que preservados direitos absolutamente indisponíveis. Exemplo: não confundir negociação coletiva de intervalo intrajornada nos limites legais com supressão de norma inderrogável de segurança; identificar precisamente o objeto e a norma aplicável.",
+        "fontes": [
+          "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
+          "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
+          "https://portal.stf.jus.br/jurisprudenciaRepercussao/verAndamentoProcesso.asp?classeProcesso=RE&incidente=5415427&numeroProcesso=1121633&numeroTema=1046"
+        ],
+        "residual": "Sistematização de todas as fontes, costumes, princípios e jurisprudência sobre conflitos concretos, inclusive alterações constitucionais supervenientes.",
+        "status": "complemento_substantivo_integrado_residual_aberto"
+      },
+      {
+        "code": "TRAB-02",
+        "cardId": "trab003-flc-b002",
+        "previousVersion": 3,
+        "version": 4,
+        "complemento": "CC 840–844 e 849: transação pressupõe concessões mútuas sobre direitos patrimoniais privados; interpretar seu alcance restritivamente; dolo, coação ou erro essencial quanto à pessoa ou coisa controvertida permitem anulação, não mero erro de direito sobre a questão controvertida. Aplicar ao trabalho apenas de modo compatível com a proteção trabalhista (CLT 8 e 9). Em conciliação extrajudicial, distinguir parcelas identificadas, concessões efetivas, vontade livre e controle de indisponibilidade; não equiparar recibo unilateral de salário a transação global válida. Se a assinatura foi obtida mediante ameaça, investigar vício e nexo, em vez de presumir quitação definitiva.",
+        "fontes": [
+          "https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm",
+          "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm"
+        ],
+        "residual": "Jurisprudência atual do TST sobre homologação parcial, quitação ampla, CCP, PDV e limites de indisponibilidade em situações específicas.",
+        "status": "complemento_substantivo_integrado_residual_aberto"
+      },
       {
         "code": "TRAB-03",
         "cardId": "trab003-flc-b003",
@@ -882,6 +909,19 @@
           "https://portal.stf.jus.br/jurisprudenciarepercussao/verAndamentoProcesso.asp?classeProcesso=ARE&incidente=7138684&numeroProcesso=1532603&numeroTema=1389"
         ],
         "residual": "Vínculos especiais, demais critérios de fraude e aplicação individual das distinções do Tema 1389; conferir superveniência antes de cada uso.",
+        "status": "complemento_substantivo_integrado_residual_aberto"
+      },
+      {
+        "code": "TRAB-05",
+        "cardId": "trab003-flc-b005",
+        "previousVersion": 2,
+        "version": 3,
+        "complemento": "Contratos afins pelo CC: prestação de serviços (593–594) submete-se ao regime civil quando não regida pela lei trabalhista ou especial; empreitada (610–612) distingue obrigação de trabalho e fornecimento de materiais, com riscos correspondentes; mandato (653) confere poderes de representação; sociedade (981) exige contribuição para atividade econômica e partilha de resultados. Não inferir natureza do vínculo só pelo título: confrontar subordinação, pessoalidade, onerosidade, não eventualidade e fraude, nos termos da CLT 2, 3 e 9. Exemplo: procuração para atuar por terceiro não basta para caracterizar autonomia se a execução concreta revelar vínculo; examinar também os limites processuais de precedentes vigentes.",
+        "fontes": [
+          "https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm",
+          "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm"
+        ],
+        "residual": "Representação comercial, parceria rural, profissões regulamentadas e jurisprudência específica sobre contratos civis, inclusive Tema 1389.",
         "status": "complemento_substantivo_integrado_residual_aberto"
       },
       {
@@ -897,6 +937,74 @@
         "status": "complemento_substantivo_integrado_residual_aberto"
       },
       {
+        "code": "TRAB-07",
+        "cardId": "trab003-flc-b007",
+        "previousVersion": 2,
+        "version": 3,
+        "complemento": "CLT 468: alteração contratual individual requer consentimento mútuo e ausência de prejuízo direto ou indireto; assinatura do trabalhador não convalida redução lesiva. Arts. 471–472 asseguram retorno às vantagens atribuídas à categoria durante afastamento e impedem a alteração/rescisão pelo serviço militar ou encargo público, nos limites do texto. Lei 8.036 art. 15 §5: depósitos de FGTS continuam obrigatórios durante serviço militar obrigatório e licença por acidente do trabalho. Assim, suspensão remuneratória não implica automaticamente ausência de FGTS ou de todos os efeitos do tempo de serviço; distinguir causa, duração e obrigação específica.",
+        "fontes": [
+          "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
+          "https://www.planalto.gov.br/ccivil_03/leis/l8036compilada.htm"
+        ],
+        "residual": "Demais hipóteses de suspensão/interrupção, contagem de férias e tempo, efeitos previdenciários e precedentes.",
+        "status": "complemento_substantivo_integrado_residual_aberto"
+      },
+      {
+        "code": "TRAB-09",
+        "cardId": "trab003-flc-b009",
+        "previousVersion": 2,
+        "version": 3,
+        "complemento": "CLT 501 §§1–2: imprevidência do empregador exclui força maior; evento sem repercussão substancial na situação econômica e financeira não atrai as restrições do capítulo. Antes de aplicar 502, provar evento inevitável, ausência de contribuição empresarial e efetiva extinção quando exigida. A Constituição art. 7 VI protege irredutibilidade salarial, ressalvada negociação coletiva; não usar regra infraconstitucional antiga de redução unilateral como autorização automática. Exemplo: mera queda de vendas não demonstra força maior nem permite diminuir salários por decisão individual do empregador.",
+        "fontes": [
+          "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
+          "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
+        ],
+        "residual": "Precedentes concretos, compatibilização do art. 503 com a CF e regimes excepcionais de redução salarial.",
+        "status": "complemento_substantivo_integrado_residual_aberto"
+      },
+      {
+        "code": "TRAB-10",
+        "cardId": "trab003-flc-b010",
+        "previousVersion": 2,
+        "version": 3,
+        "complemento": "CLT 484-A: extinção por acordo implica metade do aviso se indenizado e metade da indenização sobre FGTS, demais verbas integrais, movimentação de até 80% da conta e ausência de seguro-desemprego. Lei 12.506/2011: aviso de 30 dias até um ano e acréscimo de três dias por ano de serviço na mesma empresa até 60 adicionais, total máximo 90. Tema 1022 STF: empresas públicas e sociedades de economia mista, inclusive em atividade concorrencial, devem motivar formalmente dispensa de empregados concursados por fundamento razoável, sem exigir PAD ou enquadramento em justa causa trabalhista. Não equiparar motivação à estabilidade estatutária; observar modulação para casos pretéritos.",
+        "fontes": [
+          "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
+          "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12506.htm",
+          "https://portal.stf.jus.br/jurisprudenciaRepercussao/verAndamentoProcesso.asp?classeProcesso=RE&incidente=4245763&numeroTema=1022"
+        ],
+        "residual": "Quadro integral de verbas por modalidade, jurisprudência de aviso proporcional e data exata/alcance da modulação Tema 1022 em cada caso.",
+        "status": "complemento_substantivo_integrado_residual_aberto"
+      },
+      {
+        "code": "TRAB-11",
+        "cardId": "trab003-flc-b011",
+        "previousVersion": 3,
+        "version": 4,
+        "complemento": "LC 150 arts. 21–22: FGTS obrigatório doméstico e recolhimento mensal de 3,2% destinado à indenização compensatória, em regime próprio distinto da multa comum do art. 18 §§1–3 da Lei 8.036. ADI 5090 e Tema 1444 (ARE 1573884, trânsito 14/03/2026): fórmula TR + 3% anuais + distribuição de resultados permanece constitucional desde que assegurado piso inflacionário; Conselho Curador determina compensação quando insuficiente. Aplicação prospectiva conforme modulação da ADI, sem recomposição retroativa pelo IPCA. Em demanda da União, distinguir depósitos faltantes, remuneração de saldo e revisão retroativa: não são pedidos equivalentes.",
+        "fontes": [
+          "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp150.htm",
+          "https://www.stf.jus.br/arquivo/informativo/documento/informativo1141.htm",
+          "https://portal.stf.jus.br/jurisprudenciaRepercussao/verAndamentoProcesso.asp?classeProcesso=ARE&incidente=7396529&numeroProcesso=1573884&numeroTema=1444"
+        ],
+        "residual": "Hipóteses individualizadas de saque, mudanças recentes e regras operacionais de modalidades de movimentação.",
+        "status": "complemento_substantivo_integrado_residual_aberto"
+      },
+      {
+        "code": "TRAB-12",
+        "cardId": "trab003-flc-b012",
+        "previousVersion": 2,
+        "version": 3,
+        "complemento": "ADCT art. 10 II: garantia da gestante da confirmação da gravidez até cinco meses após parto; Tema 497 STF exige anterioridade da gravidez à dispensa imotivada, não ciência do empregador. CIPA: garantia do empregado eleito desde registro de candidatura até um ano após fim do mandato, não de todo membro indicado. Lei 8.213 art. 118: manutenção do contrato por pelo menos doze meses após cessação de auxílio-doença acidentário, independentemente de auxílio-acidente. Ao analisar dispensa, identificar espécie de garantia, fato gerador, datas e eventual motivo legítimo; separar reintegração durante garantia de eventual indenização substitutiva, sem presumir solução idêntica para todas.",
+        "fontes": [
+          "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
+          "https://portal.stf.jus.br/jurisprudenciaRepercussao/verAndamentoProcesso.asp?classeProcesso=RE&incidente=3940408&numeroProcesso=629053&numeroTema=497",
+          "https://planalto.gov.br/ccivil_03/leis/l8213compilado.htm"
+        ],
+        "residual": "Súmulas e jurisprudência atuais sobre contratos a termo, acidente diagnosticado depois da dispensa, CIPA suplente/extinção do estabelecimento e consequências específicas.",
+        "status": "complemento_substantivo_integrado_residual_aberto"
+      },
+      {
         "code": "TRAB-14",
         "cardId": "trab003-flc-b015",
         "previousVersion": 3,
@@ -907,6 +1015,34 @@
           "https://www4.planalto.gov.br/legislacao/legis-federal/constituicao"
         ],
         "residual": "Cotejo atualizado da disciplina completa das férias coletivas, proporcionalidade em pedido de demissão/justa causa e precedentes específicos.",
+        "status": "complemento_substantivo_integrado_residual_aberto"
+      },
+      {
+        "code": "TRAB-16",
+        "cardId": "trab003-flc-b017",
+        "previousVersion": 2,
+        "version": 3,
+        "complemento": "CLT 161: embargo de obra e interdição de estabelecimento, setor, máquina ou equipamento enfrentam risco grave e iminente; durante paralisação, salários devidos como em efetivo exercício (§6). NR-3 disciplina avaliação de risco e medidas de embargo/interdição; NR-15 trata atividades e operações insalubres, NR-16 perigosas. CLT 195 exige caracterização/classificação técnica por médico ou engenheiro do trabalho habilitado, conforme normas ministeriais. Art. 193 §1: adicional de periculosidade de 30% sobre salário sem acréscimos de gratificações, prêmios ou participação nos lucros. Exemplo: interditar equipamento não significa reconhecer automaticamente adicional de insalubridade; são institutos com pressupostos diversos.",
+        "fontes": [
+          "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
+          "https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-partitaria-permanente/normas-regulamentadora/normas-regulamentadoras-vigentes/norma-regulamentadora-no-3-nr-3",
+          "https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-partitaria-permanente/normas-regulamentadora/normas-regulamentadoras-vigentes/norma-regulamentadora-no-15-nr-15",
+          "https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-partitaria-permanente/normas-regulamentadora/normas-regulamentadoras-vigentes/norma-regulamentadora-no-16-nr-16"
+        ],
+        "residual": "Anexos técnicos e atualizações das NRs, base do adicional de insalubridade e SV4, exceções e jurisprudência de perícia/adicionais.",
+        "status": "complemento_substantivo_integrado_residual_aberto"
+      },
+      {
+        "code": "TRAB-17",
+        "cardId": "trab003-flc-b018",
+        "previousVersion": 2,
+        "version": 3,
+        "complemento": "CLT 392: licença-maternidade de 120 dias; §7, incluído pela Lei 15.222/2025, prevê, quando internação superar duas semanas e guardar nexo com o parto, extensão da licença em até 120 dias após alta da mãe e do recém-nascido, descontado repouso anterior ao parto. Arts. 392-A e 392-B contemplam adoção/guarda judicial para adoção e licença do cônjuge ou companheiro empregado sobrevivente em caso de morte da genitora, nos limites legais. Art. 393 protege remuneração durante licença e média dos seis últimos meses para remuneração variável. Não confundir duração da licença com período da garantia de emprego do ADCT.",
+        "fontes": [
+          "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
+          "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
+        ],
+        "residual": "Demais proteções, salário-maternidade previdenciário, jurisprudência e interação com normas supervenientes.",
         "status": "complemento_substantivo_integrado_residual_aberto"
       },
       {
@@ -975,25 +1111,16 @@
       }
     ],
     "remainingCodes": [
-      "TRAB-01",
-      "TRAB-02",
       "TRAB-04",
-      "TRAB-05",
-      "TRAB-07",
       "TRAB-08",
-      "TRAB-09",
-      "TRAB-10",
-      "TRAB-11",
-      "TRAB-12",
       "TRAB-13",
       "TRAB-15",
-      "TRAB-16",
-      "TRAB-17",
       "TRAB-20",
       "TRAB-22",
       "TRAB-23",
       "TRAB-24"
     ],
-    "sourceLimits": "Tema 1389 sem tese exibida; Portaria 47 publicada e listada no portal oficial, Intralegis 404, screenshot DOU 502; não se afirma exaustividade de vigência. reviewedAt original mantido pelo filtro histórico do motor; data da revisão adicional em caseNote e gate06."
+    "sourceLimits": "Tema 1389 sem tese exibida; Portaria 47 publicada e listada no portal oficial, Intralegis 404, screenshot DOU 502; não se afirma exaustividade de vigência. reviewedAt original mantido pelo filtro histórico do motor; data da revisão adicional em caseNote e gate06. Tema 1022: tese confirmada, aplicação temporal específica ainda aberta. Tema 1444 confirmado no andamento STF.",
+    "secondBatchParentHead": "088097a2b5b2422303b89438ee845e786eea7600"
   }
 }

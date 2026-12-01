@@ -126,7 +126,7 @@
     "validation": "dispositivo_publico_conferido_pontualmente_sem_certificacao_integral",
     "reviewedAt": "2026-11-30",
     "notOfficial": true,
-    "version": 2,
+    "version": 3,
     "id": "trab003-flc-b001",
     "sourceKind": "norma_oficial",
     "front": "Qual instrumento prevalece no conflito regulado pelo art. 620 da CLT?",
@@ -134,7 +134,7 @@
     "source": "CLT, art. 620 (Lei 13.467/2017)",
     "link": "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
     "trap": "Não repetir a redação anterior à reforma como regra atual.",
-    "caseNote": "Identificar os dois instrumentos e o período de vigência. | Complemento Gate 05 (30/11/2026): CLT, arts. 8º e 9º: na lacuna, recorrer aos mecanismos integrativos previstos, sem validar fraude. Distinguir integração de conflito entre instrumentos coletivos válidos. Fontes: https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm"
+    "caseNote": "Identificar os dois instrumentos e o período de vigência. | Complemento Gate 05 (30/11/2026): CLT, arts. 8º e 9º: na lacuna, recorrer aos mecanismos integrativos previstos, sem validar fraude. Distinguir integração de conflito entre instrumentos coletivos válidos. Fontes: https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm | Complemento Gate 06 (01/12/2026): Distinguir fontes estatais (Constituição, lei e regulamento nos limites legais) de fontes negociadas (ACT e CCT) e estipulações individuais. A solução não é uma pirâmide mecânica de favorabilidade: CLT 620 dá prevalência ao ACT sobre a CCT; 611-A admite prevalência coletiva nos assuntos permitidos, respeitado o núcleo indisponível do 611-B e a Constituição. Tema 1046 do STF admite limitação coletiva de direitos trabalhistas, sem exigir explicitação de contrapartida, desde que preservados direitos absolutamente indisponíveis. Exemplo: não confundir negociação coletiva de intervalo intrajornada nos limites legais com supressão de norma inderrogável de segurança; identificar precisamente o objeto e a norma aplicável. Fontes: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm ; https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm ; https://portal.stf.jus.br/jurisprudenciaRepercussao/verAndamentoProcesso.asp?classeProcesso=RE&incidente=5415427&numeroProcesso=1121633&numeroTema=1046"
   },
   {
     "kind": "flashcard",
@@ -143,7 +143,7 @@
     "validation": "dispositivo_publico_conferido_pontualmente_sem_certificacao_integral",
     "reviewedAt": "2026-11-30",
     "notOfficial": true,
-    "version": 3,
+    "version": 4,
     "id": "trab003-flc-b002",
     "sourceKind": "jurisprudencia_oficial",
     "front": "Como fica a parcela expressamente ressalvada em termo de conciliação prévia?",
@@ -151,7 +151,7 @@
     "source": "CLT, arts. 625-D/E; STF, ADIs 2139, 2160 e 2237 (Pleno, 01/08/2018)",
     "link": "https://www.stf.jus.br/arquivo/informativo/documento/informativo909.htm",
     "trap": "Conciliação não equivale a quitação de parcela reservada.",
-    "caseNote": "Confrontar a literalidade da CLT com as ADIs 2139, 2160 e 2237: CCP facultativa e quitação circunscrita às verbas conciliadas. | Complemento Gate 05 (30/11/2026): A homologação judicial extrajudicial exige petição conjunta e advogados distintos; a petição suspende a prescrição dos direitos nela especificados (CLT, 855-B e 855-E). Não confundir com CCP. Fontes: https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm"
+    "caseNote": "Confrontar a literalidade da CLT com as ADIs 2139, 2160 e 2237: CCP facultativa e quitação circunscrita às verbas conciliadas. | Complemento Gate 05 (30/11/2026): A homologação judicial extrajudicial exige petição conjunta e advogados distintos; a petição suspende a prescrição dos direitos nela especificados (CLT, 855-B e 855-E). Não confundir com CCP. Fontes: https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm | Complemento Gate 06 (01/12/2026): CC 840–844 e 849: transação pressupõe concessões mútuas sobre direitos patrimoniais privados; interpretar seu alcance restritivamente; dolo, coação ou erro essencial quanto à pessoa ou coisa controvertida permitem anulação, não mero erro de direito sobre a questão controvertida. Aplicar ao trabalho apenas de modo compatível com a proteção trabalhista (CLT 8 e 9). Em conciliação extrajudicial, distinguir parcelas identificadas, concessões efetivas, vontade livre e controle de indisponibilidade; não equiparar recibo unilateral de salário a transação global válida. Se a assinatura foi obtida mediante ameaça, investigar vício e nexo, em vez de presumir quitação definitiva. Fontes: https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm ; https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm"
   },
   {
     "kind": "flashcard",
@@ -194,7 +194,7 @@
     "validation": "dispositivo_publico_conferido_pontualmente_sem_certificacao_integral",
     "reviewedAt": "2026-11-30",
     "notOfficial": true,
-    "version": 2,
+    "version": 3,
     "id": "trab003-flc-b005",
     "sourceKind": "norma_oficial",
     "front": "Qual formalidade distingue o contrato intermitente do contrato individual comum?",
@@ -202,7 +202,7 @@
     "source": "CLT, arts. 443 e 452-A, caput",
     "link": "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
     "trap": "Não generalizar a liberdade de forma do contrato comum.",
-    "caseNote": "Examinar o instrumento e a remuneração antes de enquadrar a modalidade. | Complemento Gate 05 (30/11/2026): CLT, 442–443: contrato empregatício pode ser tácito ou expresso; cooperativa genuína não gera vínculo automático; fraude não é protegida pelo art. 9º. Contrato a termo depende das hipóteses legais, e intermitente exige escrito. Fontes: https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm"
+    "caseNote": "Examinar o instrumento e a remuneração antes de enquadrar a modalidade. | Complemento Gate 05 (30/11/2026): CLT, 442–443: contrato empregatício pode ser tácito ou expresso; cooperativa genuína não gera vínculo automático; fraude não é protegida pelo art. 9º. Contrato a termo depende das hipóteses legais, e intermitente exige escrito. Fontes: https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm | Complemento Gate 06 (01/12/2026): Contratos afins pelo CC: prestação de serviços (593–594) submete-se ao regime civil quando não regida pela lei trabalhista ou especial; empreitada (610–612) distingue obrigação de trabalho e fornecimento de materiais, com riscos correspondentes; mandato (653) confere poderes de representação; sociedade (981) exige contribuição para atividade econômica e partilha de resultados. Não inferir natureza do vínculo só pelo título: confrontar subordinação, pessoalidade, onerosidade, não eventualidade e fraude, nos termos da CLT 2, 3 e 9. Exemplo: procuração para atuar por terceiro não basta para caracterizar autonomia se a execução concreta revelar vínculo; examinar também os limites processuais de precedentes vigentes. Fontes: https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm ; https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm"
   },
   {
     "kind": "flashcard",
@@ -228,7 +228,7 @@
     "validation": "dispositivo_publico_conferido_pontualmente_sem_certificacao_integral",
     "reviewedAt": "2026-11-30",
     "notOfficial": true,
-    "version": 2,
+    "version": 3,
     "id": "trab003-flc-b007",
     "sourceKind": "norma_oficial",
     "front": "Quais requisitos gerais regem a alteração individual contratual?",
@@ -236,7 +236,7 @@
     "source": "CLT, art. 468, caput",
     "link": "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
     "trap": "Não tomar assinatura como renúncia automática à proteção legal.",
-    "caseNote": "Comparar as condições anteriores e posteriores ao aditivo. | Complemento Gate 05 (30/11/2026): CLT, 473: ausências justificadas sem perda salarial; 476: licença não remunerada durante benefício por incapacidade. 476-A: suspensão para qualificação exige instrumento coletivo e aquiescência formal. Fontes: https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm"
+    "caseNote": "Comparar as condições anteriores e posteriores ao aditivo. | Complemento Gate 05 (30/11/2026): CLT, 473: ausências justificadas sem perda salarial; 476: licença não remunerada durante benefício por incapacidade. 476-A: suspensão para qualificação exige instrumento coletivo e aquiescência formal. Fontes: https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm | Complemento Gate 06 (01/12/2026): CLT 468: alteração contratual individual requer consentimento mútuo e ausência de prejuízo direto ou indireto; assinatura do trabalhador não convalida redução lesiva. Arts. 471–472 asseguram retorno às vantagens atribuídas à categoria durante afastamento e impedem a alteração/rescisão pelo serviço militar ou encargo público, nos limites do texto. Lei 8.036 art. 15 §5: depósitos de FGTS continuam obrigatórios durante serviço militar obrigatório e licença por acidente do trabalho. Assim, suspensão remuneratória não implica automaticamente ausência de FGTS ou de todos os efeitos do tempo de serviço; distinguir causa, duração e obrigação específica. Fontes: https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm ; https://www.planalto.gov.br/ccivil_03/leis/l8036compilada.htm"
   },
   {
     "kind": "flashcard",
@@ -262,7 +262,7 @@
     "validation": "dispositivo_publico_conferido_pontualmente_sem_certificacao_integral",
     "reviewedAt": "2026-11-30",
     "notOfficial": true,
-    "version": 2,
+    "version": 3,
     "id": "trab003-flc-b009",
     "sourceKind": "norma_oficial",
     "front": "A imprevidência patronal é compatível com a força maior do art. 501?",
@@ -270,7 +270,7 @@
     "source": "CLT, art. 501, caput e § 1º",
     "link": "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
     "trap": "Não igualar dano econômico a força maior.",
-    "caseNote": "Identificar causalidade e medidas preventivas adotadas. | Complemento Gate 05 (30/11/2026): CLT, 501–502: a força maior que extingue estabelecimento tem efeitos indenizatórios específicos; não aplicar automaticamente regime antigo de estabilidade. No FGTS, culpa recíproca ou força maior reconhecida judicialmente: indenização de 20% (Lei 8.036, art. 18, §2º). Fontes: https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm ; https://www.planalto.gov.br/ccivil_03/leis/l8036consol.htm"
+    "caseNote": "Identificar causalidade e medidas preventivas adotadas. | Complemento Gate 05 (30/11/2026): CLT, 501–502: a força maior que extingue estabelecimento tem efeitos indenizatórios específicos; não aplicar automaticamente regime antigo de estabilidade. No FGTS, culpa recíproca ou força maior reconhecida judicialmente: indenização de 20% (Lei 8.036, art. 18, §2º). Fontes: https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm ; https://www.planalto.gov.br/ccivil_03/leis/l8036consol.htm | Complemento Gate 06 (01/12/2026): CLT 501 §§1–2: imprevidência do empregador exclui força maior; evento sem repercussão substancial na situação econômica e financeira não atrai as restrições do capítulo. Antes de aplicar 502, provar evento inevitável, ausência de contribuição empresarial e efetiva extinção quando exigida. A Constituição art. 7 VI protege irredutibilidade salarial, ressalvada negociação coletiva; não usar regra infraconstitucional antiga de redução unilateral como autorização automática. Exemplo: mera queda de vendas não demonstra força maior nem permite diminuir salários por decisão individual do empregador. Fontes: https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm ; https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
   },
   {
     "kind": "flashcard",
@@ -279,7 +279,7 @@
     "validation": "dispositivo_publico_conferido_pontualmente_sem_certificacao_integral",
     "reviewedAt": "2026-11-30",
     "notOfficial": true,
-    "version": 2,
+    "version": 3,
     "id": "trab003-flc-b010",
     "sourceKind": "norma_oficial",
     "front": "A extinção consensual do art. 484-A habilita ao seguro-desemprego?",
@@ -287,7 +287,7 @@
     "source": "CLT, art. 484-A, § 2º",
     "link": "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
     "trap": "Não equiparar acordo extintivo à dispensa sem justa causa.",
-    "caseNote": "Conferir a modalidade real da rescisão. | Complemento Gate 05 (30/11/2026): CLT, 482–484: separar falta patronal, falta do empregado e culpa recíproca. PDV coletivo: 477-B, ressalva pactuada. Tema 638: intervenção sindical prévia na dispensa em massa, não autorização, com modulação. Fontes: https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm ; https://portal.stf.jus.br/jurisprudenciaRepercussao/verAndamentoProcesso.asp?incidente=5059065&numeroTema=638"
+    "caseNote": "Conferir a modalidade real da rescisão. | Complemento Gate 05 (30/11/2026): CLT, 482–484: separar falta patronal, falta do empregado e culpa recíproca. PDV coletivo: 477-B, ressalva pactuada. Tema 638: intervenção sindical prévia na dispensa em massa, não autorização, com modulação. Fontes: https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm ; https://portal.stf.jus.br/jurisprudenciaRepercussao/verAndamentoProcesso.asp?incidente=5059065&numeroTema=638 | Complemento Gate 06 (01/12/2026): CLT 484-A: extinção por acordo implica metade do aviso se indenizado e metade da indenização sobre FGTS, demais verbas integrais, movimentação de até 80% da conta e ausência de seguro-desemprego. Lei 12.506/2011: aviso de 30 dias até um ano e acréscimo de três dias por ano de serviço na mesma empresa até 60 adicionais, total máximo 90. Tema 1022 STF: empresas públicas e sociedades de economia mista, inclusive em atividade concorrencial, devem motivar formalmente dispensa de empregados concursados por fundamento razoável, sem exigir PAD ou enquadramento em justa causa trabalhista. Não equiparar motivação à estabilidade estatutária; observar modulação para casos pretéritos. Fontes: https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm ; https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12506.htm ; https://portal.stf.jus.br/jurisprudenciaRepercussao/verAndamentoProcesso.asp?classeProcesso=RE&incidente=4245763&numeroTema=1022"
   },
   {
     "kind": "flashcard",
@@ -296,7 +296,7 @@
     "validation": "dispositivo_publico_conferido_pontualmente_sem_certificacao_integral",
     "reviewedAt": "2026-11-30",
     "notOfficial": true,
-    "version": 3,
+    "version": 4,
     "id": "trab003-flc-b011",
     "sourceKind": "norma_oficial",
     "front": "Quem suporta o depósito ordinário de FGTS de trabalhador comum e qual a alíquota geral?",
@@ -304,7 +304,7 @@
     "source": "Lei 8.036/1990, art. 15, caput (texto atualizado Câmara)",
     "link": "https://www2.camara.leg.br/legin/fed/lei/1990/lei-8036-11-maio-1990-365155-normaatualizada-pl.html",
     "trap": "Não confundir depósito patronal com desconto salarial.",
-    "caseNote": "Identificar regime, parcelas integrantes e competência do recolhimento. O art. 15, na redação da Lei 14.438/2022, prevê recolhimento até o dia 20, observadas as regras de produção de efeitos. Fonte: https://www.planalto.gov.br/ccivil_03/leis/l8036consol.htm | Complemento Gate 05 (30/11/2026): Tema 608: prescrição quinquenal, com transição histórica; não ensinar prescrição trintenária como regra atual. Art. 20 da Lei 8.036 contém hipóteses de movimentação; distinguir saque-rescisão e saque-aniversário. Fontes: https://www.planalto.gov.br/ccivil_03/leis/l8036consol.htm ; https://portal.stf.jus.br/jurisprudenciaRepercussao/tema.asp?num=608"
+    "caseNote": "Identificar regime, parcelas integrantes e competência do recolhimento. O art. 15, na redação da Lei 14.438/2022, prevê recolhimento até o dia 20, observadas as regras de produção de efeitos. Fonte: https://www.planalto.gov.br/ccivil_03/leis/l8036consol.htm | Complemento Gate 05 (30/11/2026): Tema 608: prescrição quinquenal, com transição histórica; não ensinar prescrição trintenária como regra atual. Art. 20 da Lei 8.036 contém hipóteses de movimentação; distinguir saque-rescisão e saque-aniversário. Fontes: https://www.planalto.gov.br/ccivil_03/leis/l8036consol.htm ; https://portal.stf.jus.br/jurisprudenciaRepercussao/tema.asp?num=608 | Complemento Gate 06 (01/12/2026): LC 150 arts. 21–22: FGTS obrigatório doméstico e recolhimento mensal de 3,2% destinado à indenização compensatória, em regime próprio distinto da multa comum do art. 18 §§1–3 da Lei 8.036. ADI 5090 e Tema 1444 (ARE 1573884, trânsito 14/03/2026): fórmula TR + 3% anuais + distribuição de resultados permanece constitucional desde que assegurado piso inflacionário; Conselho Curador determina compensação quando insuficiente. Aplicação prospectiva conforme modulação da ADI, sem recomposição retroativa pelo IPCA. Em demanda da União, distinguir depósitos faltantes, remuneração de saldo e revisão retroativa: não são pedidos equivalentes. Fontes: https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp150.htm ; https://www.stf.jus.br/arquivo/informativo/documento/informativo1141.htm ; https://portal.stf.jus.br/jurisprudenciaRepercussao/verAndamentoProcesso.asp?classeProcesso=ARE&incidente=7396529&numeroProcesso=1573884&numeroTema=1444"
   },
   {
     "kind": "flashcard",
@@ -313,7 +313,7 @@
     "validation": "dispositivo_publico_conferido_pontualmente_sem_certificacao_integral",
     "reviewedAt": "2026-11-30",
     "notOfficial": true,
-    "version": 2,
+    "version": 3,
     "id": "trab003-flc-b012",
     "sourceKind": "norma_oficial",
     "front": "O suplente eleito abrangido pelo art. 8º, VIII, tem garantia até quando?",
@@ -321,7 +321,7 @@
     "source": "CF, art. 8º, VIII",
     "link": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
     "trap": "Não excluir suplente pelo simples fato de não ser titular.",
-    "caseNote": "Verificar mandato e eventual falta grave. | Complemento Gate 05 (30/11/2026): Lei 8.213, art. 3º, §7º: representantes dos trabalhadores no CNPS, titulares e suplentes, têm garantia desde nomeação até um ano após mandato, com falta grave judicialmente comprovada. Distinguir de dirigente sindical. Fontes: https://www.planalto.gov.br/ccivil_03/leis/l8213cons.htm ; https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
+    "caseNote": "Verificar mandato e eventual falta grave. | Complemento Gate 05 (30/11/2026): Lei 8.213, art. 3º, §7º: representantes dos trabalhadores no CNPS, titulares e suplentes, têm garantia desde nomeação até um ano após mandato, com falta grave judicialmente comprovada. Distinguir de dirigente sindical. Fontes: https://www.planalto.gov.br/ccivil_03/leis/l8213cons.htm ; https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm | Complemento Gate 06 (01/12/2026): ADCT art. 10 II: garantia da gestante da confirmação da gravidez até cinco meses após parto; Tema 497 STF exige anterioridade da gravidez à dispensa imotivada, não ciência do empregador. CIPA: garantia do empregado eleito desde registro de candidatura até um ano após fim do mandato, não de todo membro indicado. Lei 8.213 art. 118: manutenção do contrato por pelo menos doze meses após cessação de auxílio-doença acidentário, independentemente de auxílio-acidente. Ao analisar dispensa, identificar espécie de garantia, fato gerador, datas e eventual motivo legítimo; separar reintegração durante garantia de eventual indenização substitutiva, sem presumir solução idêntica para todas. Fontes: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm ; https://portal.stf.jus.br/jurisprudenciaRepercussao/verAndamentoProcesso.asp?classeProcesso=RE&incidente=3940408&numeroProcesso=629053&numeroTema=497 ; https://planalto.gov.br/ccivil_03/leis/l8213compilado.htm"
   },
   {
     "kind": "flashcard",
@@ -398,7 +398,7 @@
     "validation": "dispositivo_publico_conferido_pontualmente_sem_certificacao_integral",
     "reviewedAt": "2026-11-30",
     "notOfficial": true,
-    "version": 2,
+    "version": 3,
     "id": "trab003-flc-b017",
     "sourceKind": "norma_oficial",
     "front": "Qual o percentual geral do adicional de periculosidade na CLT?",
@@ -406,7 +406,7 @@
     "source": "CLT, art. 193, § 1º",
     "link": "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
     "trap": "Não confundir alíquota com base de cálculo ou caracterização do risco.",
-    "caseNote": "Conferir a hipótese regulamentar e o período de exposição. | Complemento Gate 05 (30/11/2026): CLT, 189 e seguintes: insalubridade pressupõe exposição nociva nos limites regulamentares; periculosidade exige enquadramento de risco distinto. Não presumir adicional apenas pelo cargo; verificar NR e prova técnica. Fontes: https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm"
+    "caseNote": "Conferir a hipótese regulamentar e o período de exposição. | Complemento Gate 05 (30/11/2026): CLT, 189 e seguintes: insalubridade pressupõe exposição nociva nos limites regulamentares; periculosidade exige enquadramento de risco distinto. Não presumir adicional apenas pelo cargo; verificar NR e prova técnica. Fontes: https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm | Complemento Gate 06 (01/12/2026): CLT 161: embargo de obra e interdição de estabelecimento, setor, máquina ou equipamento enfrentam risco grave e iminente; durante paralisação, salários devidos como em efetivo exercício (§6). NR-3 disciplina avaliação de risco e medidas de embargo/interdição; NR-15 trata atividades e operações insalubres, NR-16 perigosas. CLT 195 exige caracterização/classificação técnica por médico ou engenheiro do trabalho habilitado, conforme normas ministeriais. Art. 193 §1: adicional de periculosidade de 30% sobre salário sem acréscimos de gratificações, prêmios ou participação nos lucros. Exemplo: interditar equipamento não significa reconhecer automaticamente adicional de insalubridade; são institutos com pressupostos diversos. Fontes: https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm ; https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-partitaria-permanente/normas-regulamentadora/normas-regulamentadoras-vigentes/norma-regulamentadora-no-3-nr-3 ; https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-partitaria-permanente/normas-regulamentadora/normas-regulamentadoras-vigentes/norma-regulamentadora-no-15-nr-15 ; https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-partitaria-permanente/normas-regulamentadora/normas-regulamentadoras-vigentes/norma-regulamentadora-no-16-nr-16"
   },
   {
     "kind": "flashcard",
@@ -415,7 +415,7 @@
     "validation": "dispositivo_publico_conferido_pontualmente_sem_certificacao_integral",
     "reviewedAt": "2026-11-30",
     "notOfficial": true,
-    "version": 2,
+    "version": 3,
     "id": "trab003-flc-b018",
     "sourceKind": "norma_oficial",
     "front": "Pode o empregador exigir comprovação de gravidez para admitir candidata?",
@@ -423,7 +423,7 @@
     "source": "CLT, art. 373-A, IV",
     "link": "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
     "trap": "Não confundir exame ocupacional lícito com controle discriminatório de gravidez.",
-    "caseNote": "Identificar finalidade e conteúdo da exigência. | Complemento Gate 05 (30/11/2026): Lei 14.611/2023: igualdade salarial e remuneratória obrigatória; ADI 5938 invalidou a exigência de atestado como condição de afastamento de gestantes/lactantes de atividade insalubre. Fontes: https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14611.htm ; https://portal.stf.jus.br/peticaoInicial/verPeticaoInicial.asp?base=ADI&numProcesso=5938"
+    "caseNote": "Identificar finalidade e conteúdo da exigência. | Complemento Gate 05 (30/11/2026): Lei 14.611/2023: igualdade salarial e remuneratória obrigatória; ADI 5938 invalidou a exigência de atestado como condição de afastamento de gestantes/lactantes de atividade insalubre. Fontes: https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14611.htm ; https://portal.stf.jus.br/peticaoInicial/verPeticaoInicial.asp?base=ADI&numProcesso=5938 | Complemento Gate 06 (01/12/2026): CLT 392: licença-maternidade de 120 dias; §7, incluído pela Lei 15.222/2025, prevê, quando internação superar duas semanas e guardar nexo com o parto, extensão da licença em até 120 dias após alta da mãe e do recém-nascido, descontado repouso anterior ao parto. Arts. 392-A e 392-B contemplam adoção/guarda judicial para adoção e licença do cônjuge ou companheiro empregado sobrevivente em caso de morte da genitora, nos limites legais. Art. 393 protege remuneração durante licença e média dos seis últimos meses para remuneração variável. Não confundir duração da licença com período da garantia de emprego do ADCT. Fontes: https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm ; https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
   },
   {
     "kind": "flashcard",
