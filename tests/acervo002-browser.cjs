@@ -6,6 +6,7 @@ const record=(p,key=CORE)=>p.evaluate(k=>JSON.parse(localStorage.getItem(k)),key
 async function resources(p){await p.evaluate(()=>setView('curriculum'));await p.locator('#agu-curricular-discipline').selectOption('PEN');await p.locator('#agu-curricular-topic').selectOption('PEN-03')}
 async function answer(p,choice,touch=false){const b=p.getByRole('button',{name:choice?'Errado':'Certo',exact:true});if(touch)await b.tap();else await b.press('Space');await p.getByRole('button',{name:'Conferir resposta',exact:true}).press('Enter')}
 async function zoomScan(p){
+ if(!await p.evaluate(()=>typeof axe!=='undefined'))await p.addScriptTag({content:require('axe-core').source});
  const report=await p.evaluate(async()=>{const r=await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}});return {violations:r.violations.map(x=>({id:x.id,targets:x.nodes.map(n=>n.target)})),incomplete:r.incomplete.map(x=>({id:x.id,targets:x.nodes.map(n=>n.target)}))}});A.deepEqual(report.violations,[]);report.rechecks=[];
  for(const rule of report.incomplete)for(const target of rule.targets){
   A.equal(target.length,1);const loc=p.locator(target[0]);A.equal(await loc.count(),1);await loc.scrollIntoViewIfNeeded();
