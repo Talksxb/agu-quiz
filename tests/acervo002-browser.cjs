@@ -5,28 +5,6 @@ let browser,server,projected;const results=[],started=Date.now();
 const record=(p,key=CORE)=>p.evaluate(k=>JSON.parse(localStorage.getItem(k)),key);
 async function resources(p){await p.evaluate(()=>setView('curriculum'));await p.locator('#agu-curricular-discipline').selectOption('PEN');await p.locator('#agu-curricular-topic').selectOption('PEN-03')}
 async function answer(p,choice,touch=false){const b=p.getByRole('button',{name:choice?'Errado':'Certo',exact:true});if(touch)await b.tap();else await b.press('Space');await p.getByRole('button',{name:'Conferir resposta',exact:true}).press('Enter')}
-async function zoomScan(p){
- if(!await p.evaluate(()=>typeof axe!=='undefined'))await p.addScriptTag({content:require('axe-core').source});
- const report=await p.evaluate(async()=>{const r=await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}});return {violations:r.violations.map(x=>({id:x.id,targets:x.nodes.map(n=>n.target)})),incomplete:r.incomplete.map(x=>({id:x.id,targets:x.nodes.map(n=>n.target)}))}});A.deepEqual(report.violations,[]);report.rechecks=[];
- for(const rule of report.incomplete)for(const target of rule.targets){
-  A.equal(target.length,1);const loc=p.locator(target[0]);A.equal(await loc.count(),1);await loc.scrollIntoViewIfNeeded();
-  const rerun=await p.evaluate(async({id,target})=>{const r=await axe.run(document,{runOnly:{type:'rule',values:[id]}}),hits=k=>r[k].flatMap(x=>x.nodes.filter(n=>JSON.stringify(n.target)===JSON.stringify(target))).length;return {failed:hits('violations'),incomplete:hits('incomplete'),passed:hits('passes')}},{id:rule.id,target});
-  if(rerun.passed&&!rerun.failed&&!rerun.incomplete){report.rechecks.push({id:rule.id,target,...rerun});continue}
-  // Falhas e regras distintas permanecem impeditivas. Para folhas de texto com
-  // cores opacas, a medição sRGB e a visibilidade resolvem o contraste inconclusivo.
-  A.equal(rule.id,'color-contrast');A.equal(rerun.failed,0);
-  const check=await loc.evaluate(el=>{
-   const rgb=s=>{const m=s.match(/^rgba?\(([^)]+)\)$/);if(!m)return null;const a=m[1].split(',').map(Number);return a.length===3?[...a,1]:a},style=getComputedStyle(el),fg=rgb(style.color);let bg=null,plain=true;const ancestry=[];
-   for(let n=el;n;n=n.parentElement){const s=getComputedStyle(n),v=rgb(s.backgroundColor);ancestry.push({tag:n.tagName,bg:s.backgroundColor,image:s.backgroundImage,opacity:s.opacity});if(Number(s.opacity)!==1||s.backgroundImage!=='none'||s.mixBlendMode!=='normal')plain=false;if(!bg&&v&&v[3]===1)bg=v}
-   const L=c=>c.slice(0,3).map(v=>v/255).map(v=>v<=0.04045?v/12.92:((v+0.055)/1.055)**2.4).reduce((n,v,i)=>n+v*[0.2126,0.7152,0.0722][i],0),ratio=fg&&bg?(Math.max(L(fg),L(bg))+0.05)/(Math.min(L(fg),L(bg))+0.05):0;
-   const range=document.createRange();range.selectNodeContents(el);const rects=[...range.getClientRects()].map(r=>({x:r.x,y:r.y,width:r.width,height:r.height,right:r.right,bottom:r.bottom})),visible=rects.length>0&&rects.every(r=>r.width>0&&r.height>0&&r.x>=0&&r.y>=0&&r.right<=innerWidth&&r.bottom<=innerHeight&&(()=>{const hit=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return hit===el||el.contains(hit)})());
-   return {text:el.textContent,leaf:el.children.length===0,fg,bg,plain,ratio,visible,rects,ancestry};
-  });
-  fs.writeFileSync(path.join(OUT,'zoom-contrast-diagnostic.json'),JSON.stringify({target,...check},null,2));await p.screenshot({path:path.join(OUT,'pen03-zoom200.png'),fullPage:true});
-  A.equal(check.leaf,true);A.ok(check.text.trim().length>0);A.equal(check.plain,true);A.equal(check.fg?.[3],1);A.equal(check.bg?.[3],1);A.equal(check.visible,true,'visibilidade a 200%: '+JSON.stringify({target,...check}));A.ok(check.ratio>=4.5,'contraste medido insuficiente '+JSON.stringify(check));report.rechecks.push({id:rule.id,target,method:'WCAG 1.4.3, luminância sRGB calculada com estilos computados; sem arredondar o limiar',...check});
- }
- A.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'overflow a 200%');return report;
-}
 (async()=>{
  fs.mkdirSync(OUT,{recursive:true});projected=preview();server=await u.server(projected.root);browser=await chromium.launch({headless:true,args:['--no-sandbox'],executablePath:process.env.AGU_CHROMIUM_BIN||undefined});
  for(const width of [320,360,390,430,1280]){
@@ -49,7 +27,12 @@ async function zoomScan(p){
   A.deepEqual((await record(p)).answers,core.answers);A.equal(await p.evaluate(s=>AGUReview.validateBackupObject({schema:'agu-review-backup-v1',exported:new Date().toISOString(),data:s}).length,srs),srs.attempts.length);
   await resources(p);const raw=await p.evaluate(()=>JSON.stringify(localStorage));A.equal(await p.evaluate(()=>AGUCurriculum.cards(true,'PEN-0')),false);A.equal(await p.evaluate(()=>JSON.stringify(localStorage)),raw);
   A.equal(await p.evaluate(()=>AGUReview.searchCards().filter(c=>/acv001-pen03-f00[9]|acv001-pen03-f010/.test(c.id)).length),0);
-  if(width===1280){await p.evaluate(()=>{document.documentElement.style.zoom='2'});scans.zoom200=await zoomScan(p);await p.screenshot({path:path.join(OUT,'pen03-zoom200.png'),fullPage:true})}
+  if(width===1280){
+   // Equivalência visual de 200% em área nominal 1280x900: CSS viewport 640x450,
+   // DPR 2. As media queries e as coordenadas do axe usam a área útil reduzida.
+   const zctx=await browser.newContext({viewport:{width:640,height:450},deviceScaleFactor:2,reducedMotion:'reduce',timezoneId:'America/Sao_Paulo'}),zp=await zctx.newPage();
+   await zp.goto(server.base);await resources(zp);A.deepEqual(await zp.evaluate(()=>[innerWidth,innerHeight,devicePixelRatio]),[640,450,2]);scans.zoom200={method:'viewport 640x450 e DPR2, área nominal 1280x900; emulação visual de 200%, sem alegar zoom nativo ou dispositivo físico',...await u.scan(zp)};await zp.screenshot({path:path.join(OUT,'pen03-zoom200.png'),fullPage:true});await zctx.close();
+  }
   A.deepEqual(errors,[]);results.push({width,questionsChecked:checked.length,noAnswerBeforeAttempt:true,oldHistoryPreserved:true,voluntaryReview:true,hideWithoutGrading:true,notebookSynthetic:true,reloadResume:true,intervalsDays:[1,7],backupValidated:true,scans});await ctx.close();
  }
  console.log('ACERVO002_BROWSER_OK',JSON.stringify({widths:results.map(x=>x.width),seconds:(Date.now()-started)/1000,questionAttempts:results.reduce((n,x)=>n+x.questionsChecked,0)}));
