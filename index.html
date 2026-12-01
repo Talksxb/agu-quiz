@@ -56,6 +56,7 @@ select,input{max-width:100%}
 <script src="dados/flashcards-seg001.js"></script>
 <script src="dados/flashcards-trab001.js"></script>
 <script src="dados/flashcards-trab002.js"></script>
+<script src="dados/flashcards-trab003.js"></script>
 <script src="dados/questoes-auditadas-s18.js?v=20261112-s18a"></script>
 <script src="dados/questoes-auditadas-s19.js?v=20261112-s19a"></script>
 <script src="catalogo-disciplinas.js?v=20261115-ux01"></script>
@@ -80,6 +81,7 @@ select,input{max-width:100%}
 <script src="dados/questoes-autorais-backlog-seg001.js"></script>
 <script src="dados/questoes-autorais-backlog-trab001.js"></script>
 <script src="dados/questoes-autorais-backlog-trab002.js"></script>
+<script src="dados/questoes-autorais-backlog-trab003.js"></script>
 <script src="recursos-curriculares.js"></script>
 <script src="backup-local-s20.js?v=20261123-metodo03"></script>
 <script src="meu-estudo.js?v=20261115-leg12"></script>
@@ -90,7 +92,7 @@ select,input{max-width:100%}
 <script src="questoes-agu-bank.js?v=20261124-q03"></script>
 <script>
 const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const D=[['ADM','Direito Administrativo',['Organização administrativa','Atos administrativos','Poderes administrativos','Processo administrativo','Licitações e contratos','Responsabilidade civil do Estado']],['CON','Direito Constitucional',['Constituição e poder constituinte','Direitos fundamentais','Organização do Estado','Separação de poderes','Controle de constitucionalidade','Funções essenciais à Justiça']],['FIN','Direito Financeiro',['PPA, LDO e LOA','Receitas e despesas públicas','Lei de Responsabilidade Fiscal','Créditos adicionais','Controle financeiro']],['PC','Direito Processual Civil',['Normas fundamentais','Competência e sujeitos processuais','Tutela provisória','Sentença e coisa julgada','Recursos e precedentes','Fazenda Pública em juízo']],['TRIB','Direito Tributário',['Competências tributárias','Obrigação e crédito tributário','Lançamento e extinção']],['CIV','Direito Civil',['LINDB','Obrigações e contratos']],['EMP','Direito Empresarial',['Sociedades','Recuperação e falência']],['TRAB','Direito do Trabalho',['Relação de emprego','Responsabilidade estatal']],['PREV','Direito Previdenciário',['Seguridade social','RGPS e RPPS']],['INT','Direito Internacional',['Tratados','Responsabilidade internacional']],['AMB','Direito Ambiental',['Princípios e competências','Licenciamento ambiental']],['ECO','Direito Econômico',['Regulação','Concorrência']],['DH','Direitos Humanos',['Sistemas de proteção','Tutela coletiva']],['OUT','Complementares — a auditar',['Demais tópicos condicionados ao edital']]];
+const D=[['ADM','Direito Administrativo',['Organização administrativa','Atos administrativos','Poderes administrativos','Processo administrativo','Licitações e contratos','Responsabilidade civil do Estado']],['CON','Direito Constitucional',['Constituição e poder constituinte','Direitos fundamentais','Organização do Estado','Separação de poderes','Controle de constitucionalidade','Funções essenciais à Justiça']],['FIN','Direito Financeiro',['PPA, LDO e LOA','Receitas e despesas públicas','Lei de Responsabilidade Fiscal','Créditos adicionais','Controle financeiro']],['PC','Direito Processual Civil',['Normas fundamentais','Competência e sujeitos processuais','Tutela provisória','Sentença e coisa julgada','Recursos e precedentes','Fazenda Pública em juízo']],['TRIB','Direito Tributário',['Competências tributárias','Obrigação e crédito tributário','Lançamento e extinção']],['CIV','Direito Civil',['LINDB','Obrigações e contratos']],['EMP','Direito Empresarial',['Sociedades','Recuperação e falência']],['TRAB','Direito do Trabalho',['Relação de emprego','Responsabilidade estatal','Empregador e grupo econômico','Fontes e princípios','Direito coletivo','Processo do trabalho','Direitos individuais']],['PREV','Direito Previdenciário',['Seguridade social','RGPS e RPPS']],['INT','Direito Internacional',['Tratados','Responsabilidade internacional']],['AMB','Direito Ambiental',['Princípios e competências','Licenciamento ambiental']],['ECO','Direito Econômico',['Regulação','Concorrência']],['DH','Direitos Humanos',['Sistemas de proteção','Tutela coletiva']],['OUT','Complementares — a auditar',['Demais tópicos condicionados ao edital']]];
 const topicId=(d,t)=>d+'/'+t, now=()=>new Date().toISOString(), day=s=>new Date(s).toLocaleDateString('pt-BR'), mins=m=>Math.floor(m/60)+'h '+String(m%60).padStart(2,'0')+'m';
 const sourceAdm={label:'Lei 9.784/1999, arts. 11 a 15',url:'https://www.planalto.gov.br/ccivil_03/leis/l9784.htm',verified:'2026-11-04',status:'referência pré-cadastrada; revalidação pendente'};
 const sourceLrf={label:'LC 101/2000, arts. 1º e 2º',url:'https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp101.htm',verified:'2026-11-04',status:'referência pré-cadastrada; revalidação pendente'};

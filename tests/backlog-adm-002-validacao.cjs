@@ -1,6 +1,6 @@
 'use strict';
 const fs=require('fs'),path=require('path'),vm=require('vm'),assert=require('assert/strict'),reverse=require('./backlog-adm-002-legado.cjs');
-const ROOT=path.resolve(__dirname,'..'),read=p=>fs.readFileSync(path.join(ROOT,p),'utf8'),html=read('index.html');
+const ROOT=path.resolve(__dirname,'..'),read=p=>fs.readFileSync(path.join(ROOT,p),'utf8'),html=require('./backlog-trab-003-legado.cjs')(read('index.html'),'index.html');
 function boot(s,more){const z={};z.window=z;vm.createContext(z);vm.runInContext(read('dados/questoes-autorais-backlog-adm001.js'),z);if(more)vm.runInContext(read('dados/questoes-autorais-backlog-adm002.js'),z);const a=s.indexOf('const $=s=>');vm.runInContext(s.slice(a,s.indexOf('const STORE=',a)),z);return{z,rows:JSON.parse(vm.runInContext('JSON.stringify(Q)',z))}}
 const before=boot(reverse(html,'index.html')),after=boot(html,true),added=after.rows.filter(q=>q.curricularIds?.[0]==='ADM-53');
 assert.equal(before.rows.length,44);assert.equal(after.rows.length,48);assert.deepEqual(after.rows.slice(0,44),before.rows,'44 questões anteriores integralmente preservadas');assert.equal(new Set(after.rows.map(q=>q.id)).size,48);assert.deepEqual(added.map(q=>q.id),['bkl-adm53-01','bkl-adm53-02','bkl-adm53-03','bkl-adm53-04']);assert.deepEqual(added.map(q=>q.right),[1,0,1,0]);

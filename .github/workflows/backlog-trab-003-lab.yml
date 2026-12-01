@@ -1,0 +1,41 @@
+name: BACKLOG-TRAB-003 · produto integrado (não publica)
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+permissions:
+  contents: read
+jobs:
+  laboratorio:
+    if: github.event.pull_request.number == 139 && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Checkout integral e candidatos — Node
+        env:
+          EXPECTED_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: node tests/backlog-trab-003-lab.cjs --node
+      - name: Dependências de navegador
+        run: npm install --no-save playwright axe-core
+      - name: Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Produto integrado e jornadas sintéticas — cinco larguras e axe estrito
+        env:
+          EXPECTED_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: node tests/backlog-trab-003-lab.cjs --browser
+      - name: Guardar relatório sintético, sem conteúdo privado
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: backlog-trab-003-lab
+          path: tests/artifacts-backlog-trab-003-lab/*.json
+          if-no-files-found: error
+          retention-days: 7
