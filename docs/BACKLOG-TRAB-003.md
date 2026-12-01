@@ -301,3 +301,20 @@ Partida 088097a2b5b2422303b89438ee845e786eea7600. Mais 10 cartões receberam ver
 | TRAB-17 | trab003-flc-b018 v3 | Demais proteções, salário-maternidade previdenciário, jurisprudência e interação com normas supervenientes. |
 
 Restam sem novo complemento: TRAB-04, TRAB-08, TRAB-13, TRAB-15, TRAB-20, TRAB-22, TRAB-23, TRAB-24. Todos os 18 recortes complementados ainda têm limites individualizados. NO-GO material e novo CI exato obrigatório.
+
+### GATE FINAL 06 — terceiro lote substantivo (01/12/2026)
+
+Partida bf61f0321990a63f98134fea4a844473380d0b43. Mais oito cartões com versão +1 e aplicação material, alcançando 26/26 IDs do Gate 05. Nenhum residual é declarado integralmente sanado. Todos os dados de identidade e asserções históricas permanecem.
+
+| ID | Cartão | Residual após complemento |
+|---|---|---|
+| TRAB-04 | trab003-flc-b004 v3 | Categorias restantes, regimes portuários e temporários, responsabilidade de cada sujeito e aplicação temporal dos precedentes. |
+| TRAB-08 | trab003-flc-b008 v3 | Precedentes judiciais individualizados sobre atos gerais, imputação, competência/chamamento e alcance das parcelas indenizáveis; exemplo é aplicação interpretativa, não precedente. |
+| TRAB-13 | trab003-flc-b013 v4 | Confronto integral da cautelar e eventual referendo/superveniência, atos ministeriais, categorias especiais, aplicação temporal e cálculo de cada jornada. |
+| TRAB-15 | trab003-flc-b016 v4 | Cálculo após a transição, regras especiais, ato ministerial e alcance atual da cautelar; não presume eficácia plena do regime novo. |
+| TRAB-20 | trab003-flc-001 v3 | Consolidação atual do TST e limites processuais específicos; princípios e precedentes restantes; captura visual indisponível. |
+| TRAB-22 | trab003-flc-003 v3 | Demais ritos, Domicílio Judicial Eletrônico e atos CNJ/CSJT atuais, precedentes de conciliação e efeitos de acordos. |
+| TRAB-23 | trab003-flc-004 v3 | Matriz completa de recursos e pressupostos, prazo em dobro e suas exceções, adesivo/regimental, transcendência e precedentes atualizados. |
+| TRAB-24 | trab003-flc-005 v3 | Execução fiscal autônoma, competência e legitimidade específicas, precatórios/RPV vigentes, impugnação e atualização dos créditos conforme precedentes. |
+
+O manifesto discrimina os 26 recortes e seus limites; remainingCodes vazio significa apenas que todos receberam complemento nesta rodada, não que os residuais estejam encerrados. NO-GO: certificação jurídica integral pendente e CI obrigatório no HEAD exato. Não promover draft nem publicar.

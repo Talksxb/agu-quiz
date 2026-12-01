@@ -7,7 +7,7 @@
     "validation": "dispositivo_publico_conferido_pontualmente_sem_certificacao_integral",
     "reviewedAt": "2026-11-30",
     "notOfficial": true,
-    "version": 2,
+    "version": 3,
     "id": "trab003-flc-001",
     "sourceKind": "norma_oficial",
     "front": "Quando o processo comum pode suprir lacuna trabalhista?",
@@ -15,7 +15,7 @@
     "source": "CLT, art. 769; CPC, art. 15",
     "link": "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
     "trap": "Não tratar o CPC como regra que automaticamente revoga a CLT.",
-    "caseNote": "Antes de invocar o CPC, identificar a regra especial e justificar a lacuna e a compatibilidade. | Complemento Gate 05 (30/11/2026): CLT, 791: capacidade postulatória das partes não resolve todos os procedimentos; distinguir recursos e ações de competência originária. CPC, arts. 1–10: contraditório, cooperação, boa-fé e decisão fundamentada. Fontes: https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm ; https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm"
+    "caseNote": "Antes de invocar o CPC, identificar a regra especial e justificar a lacuna e a compatibilidade. | Complemento Gate 05 (30/11/2026): CLT, 791: capacidade postulatória das partes não resolve todos os procedimentos; distinguir recursos e ações de competência originária. CPC, arts. 1–10: contraditório, cooperação, boa-fé e decisão fundamentada. Fontes: https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm ; https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm | Complemento Gate 06 (01/12/2026): Resolução TST 165/2010, art. 1, editou Súmula 425: jus postulandi restrito a Varas e TRTs, não abrange rescisória, cautelar, mandado de segurança e recursos de competência do TST. Exemplo: RO de decisão de Vara ao TRT não é o mesmo que revista ao TST; existência de capacidade postulatória na primeira hipótese não dispensa advogado na segunda. CLT 791 deve ser lida com esses limites. A resolução original foi recuperada em texto oficial; captura visual não disponível e consolidação atual não recuperada, razão pela qual não se certifica ausência de cancelamento/alteração superveniente. Fontes: https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm ; https://www.tst.jus.br/documents/10157/62303/165.pdf/420e2083-dab3-448c-9047-547012d8366e?download=true&t=1318358140379"
   },
   {
     "kind": "flashcard",
@@ -41,7 +41,7 @@
     "validation": "dispositivo_publico_conferido_pontualmente_sem_certificacao_integral",
     "reviewedAt": "2026-11-30",
     "notOfficial": true,
-    "version": 2,
+    "version": 3,
     "id": "trab003-flc-003",
     "sourceKind": "norma_oficial",
     "front": "Por que causa trabalhista de baixo valor contra a União não segue o sumaríssimo?",
@@ -49,7 +49,7 @@
     "source": "CLT, art. 852-A, caput e parágrafo único",
     "link": "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
     "trap": "O critério de valor não elimina a exceção subjetiva.",
-    "caseNote": "Conferir a pessoa jurídica demandada antes de definir rito e estratégia de defesa. | Complemento Gate 05 (30/11/2026): CLT, 794–795: nulidade exige prejuízo e arguição tempestiva, com ressalvas legais. Art. 831: conciliação judicial e decisão após tentativa frustrada. Distinguir efeitos do termo judicial de acordo CCP. Fontes: https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm"
+    "caseNote": "Conferir a pessoa jurídica demandada antes de definir rito e estratégia de defesa. | Complemento Gate 05 (30/11/2026): CLT, 794–795: nulidade exige prejuízo e arguição tempestiva, com ressalvas legais. Art. 831: conciliação judicial e decisão após tentativa frustrada. Distinguir efeitos do termo judicial de acordo CCP. Fontes: https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm | Complemento Gate 06 (01/12/2026): CLT 852-A–H: sumaríssimo até 40 salários mínimos na data da propositura, excluída Administração direta, autárquica e fundacional; pedido certo/determinado com valor, sem citação por edital, audiência única e até duas testemunhas por parte. Lei 11.419 arts. 5 e 9 disciplina comunicação eletrônica inclusive da Fazenda Pública; na intimação pelo portal próprio, consulta em dez dias corridos do envio ou realização automática ao final do prazo. CPC 269 §3 direciona intimação do ente ao órgão de advocacia pública competente. Exemplo: demanda de 20 salários mínimos contra União não entra no sumaríssimo apenas pelo valor; verificar também forma específica de comunicação e termo inicial, sem confundir prazo de ciência com prazo de resposta. Fontes: https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm ; https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2006/lei/l11419.htm ; https://planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105compilada.htm"
   },
   {
     "kind": "flashcard",
@@ -58,7 +58,7 @@
     "validation": "dispositivo_publico_conferido_pontualmente_sem_certificacao_integral",
     "reviewedAt": "2026-11-30",
     "notOfficial": true,
-    "version": 2,
+    "version": 3,
     "id": "trab003-flc-004",
     "sourceKind": "norma_oficial",
     "front": "Quais duas prerrogativas recursais da União constam do DL 779/1969, art. 1º, III e IV?",
@@ -66,7 +66,7 @@
     "source": "Decreto-Lei 779/1969, art. 1º, III e IV",
     "link": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del0779.htm",
     "trap": "Não estender prazo dobrado a todo ato nem equiparar depósito recursal a garantia de execução.",
-    "caseNote": "Na triagem do recurso, separar tempestividade, preparo e requisitos de mérito. | Complemento Gate 05 (30/11/2026): CLT, 893–899: distinguir RO, revista, embargos, agravos e ED; ED em cinco dias (897-A), regra devolutiva (899). A prerrogativa da União não substitui exame de cabimento, transcendência e preparo. Fontes: https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm"
+    "caseNote": "Na triagem do recurso, separar tempestividade, preparo e requisitos de mérito. | Complemento Gate 05 (30/11/2026): CLT, 893–899: distinguir RO, revista, embargos, agravos e ED; ED em cinco dias (897-A), regra devolutiva (899). A prerrogativa da União não substitui exame de cabimento, transcendência e preparo. Fontes: https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm | Complemento Gate 06 (01/12/2026): CLT 895: RO em oito dias das decisões definitivas ou terminativas das Varas/Juízos e das decisões originárias de TRT. Art. 896 §9 restringe revista no sumaríssimo a contrariedade a súmula do TST ou vinculante do STF e violação direta da Constituição. Art. 899 §§7–11: agravo de instrumento tem depósito em regra de 50% do recurso a destrancar, ressalvada hipótese §8; reduções, isenções e substituição por fiança ou seguro devem ser verificadas distintamente. Exemplo: recurso de revista em sumaríssimo fundado apenas em divergência entre TRTs não satisfaz §9. Distinguir prazo ordinário da prerrogativa da Fazenda e depósito recursal de custas. Fontes: https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm ; https://planalto.gov.br/ccivil_03/_ato2011-2014/2014/lei/l13015.htm"
   },
   {
     "kind": "flashcard",
@@ -75,7 +75,7 @@
     "validation": "dispositivo_publico_conferido_pontualmente_sem_certificacao_integral",
     "reviewedAt": "2026-11-30",
     "notOfficial": true,
-    "version": 2,
+    "version": 3,
     "id": "trab003-flc-005",
     "sourceKind": "norma_oficial",
     "front": "Qual é o limite da liquidação diante do título trabalhista?",
@@ -83,7 +83,7 @@
     "source": "CLT, art. 879, § 1º",
     "link": "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
     "trap": "Não confundir cálculo com novo julgamento do mérito.",
-    "caseNote": "Comparar a memória de cálculo com o dispositivo e os limites do título. | Complemento Gate 05 (30/11/2026): CLT, 879 e 899: preservar título; distinguir execução definitiva de provisória, limitada em regra à penhora. Fazenda Pública: CPC, 534–535, impugnação e regime de requisição, conforme CF 100. SV53 delimita contribuições. Fontes: https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm ; https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm ; https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
+    "caseNote": "Comparar a memória de cálculo com o dispositivo e os limites do título. | Complemento Gate 05 (30/11/2026): CLT, 879 e 899: preservar título; distinguir execução definitiva de provisória, limitada em regra à penhora. Fazenda Pública: CPC, 534–535, impugnação e regime de requisição, conforme CF 100. SV53 delimita contribuições. Fontes: https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm ; https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm ; https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm | Complemento Gate 06 (01/12/2026): CLT 876 parágrafo único, redação de 2017: execução de ofício das contribuições do art. 195 I a e II CF relativas ao objeto de condenações e acordos homologados, com acréscimos. Art. 879 §§1-A,1-B,2–4: liquidação inclui contribuição; partes apresentam cálculo e impugnam itens e valores em oito dias, União se manifesta em dez dias sob pena de preclusão, observadas dispensas específicas. Lei 10.035/2000 introduziu parte da disciplina, mas utilizar texto consolidado posterior. Art. 877 atribui execução de decisão ao juízo de origem; art. 877-A define título extrajudicial pelo juízo competente para cognição. Exemplo: reconhecer mero vínculo sem condenação pecuniária não autoriza, só por isso, execução trabalhista de contribuições de todo período (SV53); distinguir cobrança fiscal autônoma e execução do título trabalhista. Fontes: https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm ; https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm ; https://www.planalto.gov.br/ccivil_03/leis/l10035.htm"
   },
   {
     "kind": "flashcard",
@@ -177,7 +177,7 @@
     "validation": "dispositivo_publico_conferido_pontualmente_sem_certificacao_integral",
     "reviewedAt": "2026-11-30",
     "notOfficial": true,
-    "version": 2,
+    "version": 3,
     "id": "trab003-flc-b004",
     "sourceKind": "norma_oficial",
     "front": "Sócios comuns bastam para grupo econômico trabalhista?",
@@ -185,7 +185,7 @@
     "source": "CLT, art. 2º, § 3º",
     "link": "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
     "trap": "Não confundir identidade societária com grupo materialmente demonstrado.",
-    "caseNote": "Solicitar documentos que revelem a atuação das empresas. | Complemento Gate 05 (30/11/2026): CLT, 448-A: sucessor responde pelos débitos; sucedida solidária se comprovada fraude. Tema 1232: corresponsáveis devem integrar a cognição; redirecionamento excepcional por sucessão ou abuso, com IDPJ e ressalvas de situações definitivamente encerradas. Fontes: https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm ; https://portal.stf.jus.br/jurisprudenciarepercussao/verandamentoprocesso.asp?classeprocesso=re&incidente=6422105&numeroprocesso=1387795&numerotema=1232"
+    "caseNote": "Solicitar documentos que revelem a atuação das empresas. | Complemento Gate 05 (30/11/2026): CLT, 448-A: sucessor responde pelos débitos; sucedida solidária se comprovada fraude. Tema 1232: corresponsáveis devem integrar a cognição; redirecionamento excepcional por sucessão ou abuso, com IDPJ e ressalvas de situações definitivamente encerradas. Fontes: https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm ; https://portal.stf.jus.br/jurisprudenciarepercussao/verandamentoprocesso.asp?classeprocesso=re&incidente=6422105&numeroprocesso=1387795&numerotema=1232 | Complemento Gate 06 (01/12/2026): Regimes especiais: LC 150 art. 1 caracteriza empregado doméstico por prestação contínua, subordinada, onerosa e pessoal, sem finalidade lucrativa, no âmbito residencial, por mais de dois dias semanais. Lei 5.889 arts. 2–3 exige prestação rural não eventual, dependente e remunerada; verificar atividade do empregador. Avulso de movimentação de mercadorias (Lei 12.023 arts. 1 e 8) atua sem vínculo empregatício, com intermediação sindical obrigatória; tomadores respondem solidariamente pela remuneração e recolhem encargos no limite do uso. Não extrapolar essa solidariedade para todo contrato de prestação de serviço. Comparar vínculo, regime especial e responsabilidade antes de definir parte passiva. Fontes: https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp150.htm ; https://www.planalto.gov.br/ccivil_03/leis/l5889.htm ; https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2009/lei/l12023.htm"
   },
   {
     "kind": "flashcard",
@@ -245,7 +245,7 @@
     "validation": "dispositivo_publico_conferido_pontualmente_sem_certificacao_integral",
     "reviewedAt": "2026-11-30",
     "notOfficial": true,
-    "version": 2,
+    "version": 3,
     "id": "trab003-flc-b008",
     "sourceKind": "norma_oficial",
     "front": "Qual foi a exceção da Lei 14.020/2020 ao factum principis na Covid-19?",
@@ -253,7 +253,7 @@
     "source": "Lei 14.020/2020, art. 29",
     "link": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2020/lei/l14020.htm",
     "trap": "Não transportar automaticamente a regra emergencial a outros períodos.",
-    "caseNote": "Fixar data e fundamento do ato administrativo impugnado. | Complemento Gate 05 (30/11/2026): CLT, 486: examinar nexo entre ato estatal impeditivo da atividade e paralisação; identificar ente responsável e procedimento de chamamento. A exceção COVID do caso é histórica, não regra geral. Fontes: https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm"
+    "caseNote": "Fixar data e fundamento do ato administrativo impugnado. | Complemento Gate 05 (30/11/2026): CLT, 486: examinar nexo entre ato estatal impeditivo da atividade e paralisação; identificar ente responsável e procedimento de chamamento. A exceção COVID do caso é histórica, não regra geral. Fontes: https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm | Complemento Gate 06 (01/12/2026): CLT 2 atribui risco da atividade econômica ao empregador; art. 486 exige ato estatal que impossibilite continuidade e efetivamente motive paralisação. Na defesa da União, distinguir ato externo independente de conduta empresarial de interdição motivada por irregularidade imputável ao próprio empregador. Exemplo hipotético: estabelecimento interditado por descumprir norma de segurança não pode transferir automaticamente passivo rescisório ao poder público; verificar ato, causa, duração, possibilidade de continuidade e parcelas reclamadas. O texto do art. 486 trata de indenização, não de transferência expressa de todos os salários e encargos. Não confundir alegação de fato do príncipe com prova de responsabilidade estatal. Fontes: https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm"
   },
   {
     "kind": "flashcard",
@@ -330,7 +330,7 @@
     "validation": "dispositivo_publico_conferido_pontualmente_sem_certificacao_integral",
     "reviewedAt": "2026-11-30",
     "notOfficial": true,
-    "version": 3,
+    "version": 4,
     "id": "trab003-flc-b013",
     "sourceKind": "norma_oficial",
     "front": "Quais são os dois marcos da redução geral de jornada pela EC 141/2026?",
@@ -338,7 +338,7 @@
     "source": "EC 141/2026, arts. 6º e 10",
     "link": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc141.htm",
     "trap": "Não ler a nova redação do art. 7º XIII sem o art. 6º da emenda.",
-    "caseNote": "Distinguir vigência formal de implementação progressiva. Cautelar de 12/11/2026 preservou os marcos gerais; revalidar o estado processual antes de publicar. Portaria MTE 2.041/2026, art. 16: https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/legislacao/portarias-1/portarias-vigentes-3/copy2_of_Portaria_MTE_2041_2026_retificada.pdf/@@download/file | Complemento Gate 05 (30/11/2026): CLT, 58-A, 59, 59-A, 71 e 73: distinguir tempo parcial, extras, compensação, intervalo e adicional noturno; para 12x36 e divisores, confrontar EC 141 e sua regulamentação/cautelar, sem presumir manutenção de toda regra anterior. Fontes: https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm ; https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc141.htm ; https://portal.stf.jus.br/processos/downloadPeca.asp?ext=.pdf&id=15392248509"
+    "caseNote": "Distinguir vigência formal de implementação progressiva. Cautelar de 12/11/2026 preservou os marcos gerais; revalidar o estado processual antes de publicar. Portaria MTE 2.041/2026, art. 16: https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/legislacao/portarias-1/portarias-vigentes-3/copy2_of_Portaria_MTE_2041_2026_retificada.pdf/@@download/file | Complemento Gate 05 (30/11/2026): CLT, 58-A, 59, 59-A, 71 e 73: distinguir tempo parcial, extras, compensação, intervalo e adicional noturno; para 12x36 e divisores, confrontar EC 141 e sua regulamentação/cautelar, sem presumir manutenção de toda regra anterior. Fontes: https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm ; https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc141.htm ; https://portal.stf.jus.br/processos/downloadPeca.asp?ext=.pdf&id=15392248509 | Complemento Gate 06 (01/12/2026): Decreto 13.173/2026 arts. 2–3 e 5: prevê turno ininterrupto de revezamento de seis horas, salvo negociação coletiva respeitada média mensal do limite constitucional e repouso; no 12x36 prevê compensação ou extras quando excedida a média semanal constitucional no mês, conforme instrumento coletivo. Divisores previstos para etapas de 42 e 40 horas são 210 e 200, respectivamente, preservado divisor inferior mais favorável. Exemplo de cálculo na etapa aplicável: salário R$ 4.200 e divisor 210 resultam em R$ 20/h, antes dos adicionais. Não aplicar esses divisores indistintamente a 01/12/2026: decreto art. 7 remete produção de efeitos à EC 141; cotejar datas, regime e ADI 8041 antes de usar. Exposição do texto do decreto, não afirmação de eficácia irrestrita. Fontes: https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d13173.htm ; https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc141.htm ; https://portal.stf.jus.br/processos/detalhe.asp?incidente=7740896"
   },
   {
     "kind": "flashcard",
@@ -381,7 +381,7 @@
     "validation": "dispositivo_publico_conferido_pontualmente_sem_certificacao_integral",
     "reviewedAt": "2026-11-30",
     "notOfficial": true,
-    "version": 3,
+    "version": 4,
     "id": "trab003-flc-b016",
     "sourceKind": "norma_oficial",
     "front": "Quando passa a vigorar a alteração do repouso semanal pela EC 141/2026?",
@@ -389,7 +389,7 @@
     "source": "EC 141/2026, arts. 1º e 10, I",
     "link": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc141.htm",
     "trap": "Não confundir a vigência diferida do inciso XV com a dos demais dispositivos.",
-    "caseNote": "Fixar a data de referência antes de avaliar escalas. Cautelar de 12/11/2026 preservou os marcos gerais; revalidar o estado processual antes de publicar. Portaria MTE 2.041/2026, art. 16: https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/legislacao/portarias-1/portarias-vigentes-3/copy2_of_Portaria_MTE_2041_2026_retificada.pdf/@@download/file | Complemento Gate 05 (30/11/2026): Lei 605/1949: disciplina anterior do repouso e feriados deve ser lida à luz da transição da EC 141, inclusive exceção de compensação coletiva do novo §2º do art. 7º. Fixar data antes de responder. Fontes: https://www2.camara.leg.br/legin/fed/lei/1940-1949/lei-605-5-janeiro-1949-367115-normaatualizada-pl.html ; https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc141.htm ; https://portal.stf.jus.br/processos/downloadPeca.asp?ext=.pdf&id=15392248509"
+    "caseNote": "Fixar a data de referência antes de avaliar escalas. Cautelar de 12/11/2026 preservou os marcos gerais; revalidar o estado processual antes de publicar. Portaria MTE 2.041/2026, art. 16: https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/legislacao/portarias-1/portarias-vigentes-3/copy2_of_Portaria_MTE_2041_2026_retificada.pdf/@@download/file | Complemento Gate 05 (30/11/2026): Lei 605/1949: disciplina anterior do repouso e feriados deve ser lida à luz da transição da EC 141, inclusive exceção de compensação coletiva do novo §2º do art. 7º. Fixar data antes de responder. Fontes: https://www2.camara.leg.br/legin/fed/lei/1940-1949/lei-605-5-janeiro-1949-367115-normaatualizada-pl.html ; https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc141.htm ; https://portal.stf.jus.br/processos/downloadPeca.asp?ext=.pdf&id=15392248509 | Complemento Gate 06 (01/12/2026): Lei 605 arts. 6–7: faltas injustificadas podem afetar remuneração do repouso; para diarista e horista o cálculo considera horas extraordinárias habituais; tarefa/peça usa produção salarial semanal dividida pelos dias efetivamente trabalhados. Art. 9 prevê dobra do feriado trabalhado quando não houver outra folga nas atividades em que não se possa suspender o serviço. Não confundir falta de remuneração com supressão do descanso físico. EC 141 altera repouso para dois dias, com possibilidade excepcional de compensação coletiva mensal e garantia semanal mínima, observados os prazos do art. 10; Decreto 13.173 arts. 4 e 7 remete detalhes ao MTE e efeitos à EC. Fixar data do fato e confrontar cautelar antes de aplicar novo regime. Fontes: https://www.planalto.gov.br/ccivil_03/leis/l0605.htm ; https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc141.htm ; https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d13173.htm ; https://portal.stf.jus.br/processos/detalhe.asp?incidente=7740896"
   },
   {
     "kind": "flashcard",

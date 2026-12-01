@@ -284,7 +284,7 @@
       "code": "TRAB-20",
       "source": "CLT, art. 769; CPC, art. 15",
       "url": "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
-      "version": 2,
+      "version": 3,
       "status": "aprovado_recorte_autoral"
     },
     {
@@ -300,7 +300,7 @@
       "code": "TRAB-22",
       "source": "CLT, art. 852-A, caput e parágrafo único",
       "url": "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
-      "version": 2,
+      "version": 3,
       "status": "aprovado_recorte_autoral"
     },
     {
@@ -308,7 +308,7 @@
       "code": "TRAB-23",
       "source": "Decreto-Lei 779/1969, art. 1º, III e IV",
       "url": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del0779.htm",
-      "version": 2,
+      "version": 3,
       "status": "aprovado_recorte_autoral"
     },
     {
@@ -316,7 +316,7 @@
       "code": "TRAB-24",
       "source": "CLT, art. 879, § 1º",
       "url": "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
-      "version": 2,
+      "version": 3,
       "status": "aprovado_recorte_autoral"
     },
     {
@@ -364,7 +364,7 @@
       "code": "TRAB-04",
       "source": "CLT, art. 2º, § 3º",
       "url": "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
-      "version": 2,
+      "version": 3,
       "status": "aprovado_recorte_autoral"
     },
     {
@@ -396,7 +396,7 @@
       "code": "TRAB-08",
       "source": "Lei 14.020/2020, art. 29",
       "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2020/lei/l14020.htm",
-      "version": 2,
+      "version": 3,
       "status": "aprovado_recorte_autoral"
     },
     {
@@ -436,7 +436,7 @@
       "code": "TRAB-13",
       "source": "EC 141/2026, arts. 6º e 10",
       "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc141.htm",
-      "version": 3,
+      "version": 4,
       "status": "aprovado_recorte_autoral"
     },
     {
@@ -460,7 +460,7 @@
       "code": "TRAB-15",
       "source": "EC 141/2026, arts. 1º e 10, I",
       "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc141.htm",
-      "version": 3,
+      "version": 4,
       "status": "aprovado_recorte_autoral"
     },
     {
@@ -522,7 +522,7 @@
       "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm"
     ]
   },
-  "remaining": "GATE FINAL 06: 18 de 26 IDs com novo complemento substantivo e residual aberto; 8 IDs ainda sem complemento adicional. Não há certificação integral, merge ou publicação.",
+  "remaining": "GATE FINAL 06: 26 de 26 IDs com novo complemento substantivo e residual individual ainda aberto. Não há certificação integral, merge ou publicação.",
   "gate05": {
     "checkedAt": "2026-11-30",
     "edital": "https://cdn.cebraspe.org.br/concursos/agu_22_advogado/arquivos/ED_1_2022_AGU_ADVOGADO_ABERTURA.PDF",
@@ -869,7 +869,7 @@
   "gate06": {
     "checkedAt": "2026-12-01",
     "parentHead": "1009efaed48948927224d49092290a880958b6c5",
-    "scope": "Complementação substantiva parcial de 18 residuais Gate 05 em dois lotes; sem certificação integral, sem promoção de históricos; gate05 preservado como registro imutável.",
+    "scope": "Complementação substantiva parcial de 26 residuais Gate 05 em três lotes; sem certificação integral, sem promoção de históricos; gate05 preservado como registro imutável.",
     "rows": [
       {
         "code": "TRAB-01",
@@ -912,6 +912,20 @@
         "status": "complemento_substantivo_integrado_residual_aberto"
       },
       {
+        "code": "TRAB-04",
+        "cardId": "trab003-flc-b004",
+        "previousVersion": 2,
+        "version": 3,
+        "complemento": "Regimes especiais: LC 150 art. 1 caracteriza empregado doméstico por prestação contínua, subordinada, onerosa e pessoal, sem finalidade lucrativa, no âmbito residencial, por mais de dois dias semanais. Lei 5.889 arts. 2–3 exige prestação rural não eventual, dependente e remunerada; verificar atividade do empregador. Avulso de movimentação de mercadorias (Lei 12.023 arts. 1 e 8) atua sem vínculo empregatício, com intermediação sindical obrigatória; tomadores respondem solidariamente pela remuneração e recolhem encargos no limite do uso. Não extrapolar essa solidariedade para todo contrato de prestação de serviço. Comparar vínculo, regime especial e responsabilidade antes de definir parte passiva.",
+        "fontes": [
+          "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp150.htm",
+          "https://www.planalto.gov.br/ccivil_03/leis/l5889.htm",
+          "https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2009/lei/l12023.htm"
+        ],
+        "residual": "Categorias restantes, regimes portuários e temporários, responsabilidade de cada sujeito e aplicação temporal dos precedentes.",
+        "status": "complemento_substantivo_integrado_residual_aberto"
+      },
+      {
         "code": "TRAB-05",
         "cardId": "trab003-flc-b005",
         "previousVersion": 2,
@@ -947,6 +961,18 @@
           "https://www.planalto.gov.br/ccivil_03/leis/l8036compilada.htm"
         ],
         "residual": "Demais hipóteses de suspensão/interrupção, contagem de férias e tempo, efeitos previdenciários e precedentes.",
+        "status": "complemento_substantivo_integrado_residual_aberto"
+      },
+      {
+        "code": "TRAB-08",
+        "cardId": "trab003-flc-b008",
+        "previousVersion": 2,
+        "version": 3,
+        "complemento": "CLT 2 atribui risco da atividade econômica ao empregador; art. 486 exige ato estatal que impossibilite continuidade e efetivamente motive paralisação. Na defesa da União, distinguir ato externo independente de conduta empresarial de interdição motivada por irregularidade imputável ao próprio empregador. Exemplo hipotético: estabelecimento interditado por descumprir norma de segurança não pode transferir automaticamente passivo rescisório ao poder público; verificar ato, causa, duração, possibilidade de continuidade e parcelas reclamadas. O texto do art. 486 trata de indenização, não de transferência expressa de todos os salários e encargos. Não confundir alegação de fato do príncipe com prova de responsabilidade estatal.",
+        "fontes": [
+          "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm"
+        ],
+        "residual": "Precedentes judiciais individualizados sobre atos gerais, imputação, competência/chamamento e alcance das parcelas indenizáveis; exemplo é aplicação interpretativa, não precedente.",
         "status": "complemento_substantivo_integrado_residual_aberto"
       },
       {
@@ -1005,6 +1031,20 @@
         "status": "complemento_substantivo_integrado_residual_aberto"
       },
       {
+        "code": "TRAB-13",
+        "cardId": "trab003-flc-b013",
+        "previousVersion": 3,
+        "version": 4,
+        "complemento": "Decreto 13.173/2026 arts. 2–3 e 5: prevê turno ininterrupto de revezamento de seis horas, salvo negociação coletiva respeitada média mensal do limite constitucional e repouso; no 12x36 prevê compensação ou extras quando excedida a média semanal constitucional no mês, conforme instrumento coletivo. Divisores previstos para etapas de 42 e 40 horas são 210 e 200, respectivamente, preservado divisor inferior mais favorável. Exemplo de cálculo na etapa aplicável: salário R$ 4.200 e divisor 210 resultam em R$ 20/h, antes dos adicionais. Não aplicar esses divisores indistintamente a 01/12/2026: decreto art. 7 remete produção de efeitos à EC 141; cotejar datas, regime e ADI 8041 antes de usar. Exposição do texto do decreto, não afirmação de eficácia irrestrita.",
+        "fontes": [
+          "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d13173.htm",
+          "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc141.htm",
+          "https://portal.stf.jus.br/processos/detalhe.asp?incidente=7740896"
+        ],
+        "residual": "Confronto integral da cautelar e eventual referendo/superveniência, atos ministeriais, categorias especiais, aplicação temporal e cálculo de cada jornada.",
+        "status": "complemento_substantivo_integrado_residual_aberto"
+      },
+      {
         "code": "TRAB-14",
         "cardId": "trab003-flc-b015",
         "previousVersion": 3,
@@ -1015,6 +1055,21 @@
           "https://www4.planalto.gov.br/legislacao/legis-federal/constituicao"
         ],
         "residual": "Cotejo atualizado da disciplina completa das férias coletivas, proporcionalidade em pedido de demissão/justa causa e precedentes específicos.",
+        "status": "complemento_substantivo_integrado_residual_aberto"
+      },
+      {
+        "code": "TRAB-15",
+        "cardId": "trab003-flc-b016",
+        "previousVersion": 3,
+        "version": 4,
+        "complemento": "Lei 605 arts. 6–7: faltas injustificadas podem afetar remuneração do repouso; para diarista e horista o cálculo considera horas extraordinárias habituais; tarefa/peça usa produção salarial semanal dividida pelos dias efetivamente trabalhados. Art. 9 prevê dobra do feriado trabalhado quando não houver outra folga nas atividades em que não se possa suspender o serviço. Não confundir falta de remuneração com supressão do descanso físico. EC 141 altera repouso para dois dias, com possibilidade excepcional de compensação coletiva mensal e garantia semanal mínima, observados os prazos do art. 10; Decreto 13.173 arts. 4 e 7 remete detalhes ao MTE e efeitos à EC. Fixar data do fato e confrontar cautelar antes de aplicar novo regime.",
+        "fontes": [
+          "https://www.planalto.gov.br/ccivil_03/leis/l0605.htm",
+          "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc141.htm",
+          "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d13173.htm",
+          "https://portal.stf.jus.br/processos/detalhe.asp?incidente=7740896"
+        ],
+        "residual": "Cálculo após a transição, regras especiais, ato ministerial e alcance atual da cautelar; não presume eficácia plena do regime novo.",
         "status": "complemento_substantivo_integrado_residual_aberto"
       },
       {
@@ -1072,6 +1127,19 @@
         "status": "complemento_substantivo_integrado_residual_aberto"
       },
       {
+        "code": "TRAB-20",
+        "cardId": "trab003-flc-001",
+        "previousVersion": 2,
+        "version": 3,
+        "complemento": "Resolução TST 165/2010, art. 1, editou Súmula 425: jus postulandi restrito a Varas e TRTs, não abrange rescisória, cautelar, mandado de segurança e recursos de competência do TST. Exemplo: RO de decisão de Vara ao TRT não é o mesmo que revista ao TST; existência de capacidade postulatória na primeira hipótese não dispensa advogado na segunda. CLT 791 deve ser lida com esses limites. A resolução original foi recuperada em texto oficial; captura visual não disponível e consolidação atual não recuperada, razão pela qual não se certifica ausência de cancelamento/alteração superveniente.",
+        "fontes": [
+          "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
+          "https://www.tst.jus.br/documents/10157/62303/165.pdf/420e2083-dab3-448c-9047-547012d8366e?download=true&t=1318358140379"
+        ],
+        "residual": "Consolidação atual do TST e limites processuais específicos; princípios e precedentes restantes; captura visual indisponível.",
+        "status": "complemento_substantivo_integrado_residual_aberto"
+      },
+      {
         "code": "TRAB-21",
         "cardId": "trab003-flc-002",
         "previousVersion": 3,
@@ -1081,6 +1149,47 @@
           "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm"
         ],
         "residual": "Competência funcional de TRT/TST e demais fronteiras controvertidas do art. 114, com jurisprudência específica.",
+        "status": "complemento_substantivo_integrado_residual_aberto"
+      },
+      {
+        "code": "TRAB-22",
+        "cardId": "trab003-flc-003",
+        "previousVersion": 2,
+        "version": 3,
+        "complemento": "CLT 852-A–H: sumaríssimo até 40 salários mínimos na data da propositura, excluída Administração direta, autárquica e fundacional; pedido certo/determinado com valor, sem citação por edital, audiência única e até duas testemunhas por parte. Lei 11.419 arts. 5 e 9 disciplina comunicação eletrônica inclusive da Fazenda Pública; na intimação pelo portal próprio, consulta em dez dias corridos do envio ou realização automática ao final do prazo. CPC 269 §3 direciona intimação do ente ao órgão de advocacia pública competente. Exemplo: demanda de 20 salários mínimos contra União não entra no sumaríssimo apenas pelo valor; verificar também forma específica de comunicação e termo inicial, sem confundir prazo de ciência com prazo de resposta.",
+        "fontes": [
+          "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
+          "https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2006/lei/l11419.htm",
+          "https://planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105compilada.htm"
+        ],
+        "residual": "Demais ritos, Domicílio Judicial Eletrônico e atos CNJ/CSJT atuais, precedentes de conciliação e efeitos de acordos.",
+        "status": "complemento_substantivo_integrado_residual_aberto"
+      },
+      {
+        "code": "TRAB-23",
+        "cardId": "trab003-flc-004",
+        "previousVersion": 2,
+        "version": 3,
+        "complemento": "CLT 895: RO em oito dias das decisões definitivas ou terminativas das Varas/Juízos e das decisões originárias de TRT. Art. 896 §9 restringe revista no sumaríssimo a contrariedade a súmula do TST ou vinculante do STF e violação direta da Constituição. Art. 899 §§7–11: agravo de instrumento tem depósito em regra de 50% do recurso a destrancar, ressalvada hipótese §8; reduções, isenções e substituição por fiança ou seguro devem ser verificadas distintamente. Exemplo: recurso de revista em sumaríssimo fundado apenas em divergência entre TRTs não satisfaz §9. Distinguir prazo ordinário da prerrogativa da Fazenda e depósito recursal de custas.",
+        "fontes": [
+          "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
+          "https://planalto.gov.br/ccivil_03/_ato2011-2014/2014/lei/l13015.htm"
+        ],
+        "residual": "Matriz completa de recursos e pressupostos, prazo em dobro e suas exceções, adesivo/regimental, transcendência e precedentes atualizados.",
+        "status": "complemento_substantivo_integrado_residual_aberto"
+      },
+      {
+        "code": "TRAB-24",
+        "cardId": "trab003-flc-005",
+        "previousVersion": 2,
+        "version": 3,
+        "complemento": "CLT 876 parágrafo único, redação de 2017: execução de ofício das contribuições do art. 195 I a e II CF relativas ao objeto de condenações e acordos homologados, com acréscimos. Art. 879 §§1-A,1-B,2–4: liquidação inclui contribuição; partes apresentam cálculo e impugnam itens e valores em oito dias, União se manifesta em dez dias sob pena de preclusão, observadas dispensas específicas. Lei 10.035/2000 introduziu parte da disciplina, mas utilizar texto consolidado posterior. Art. 877 atribui execução de decisão ao juízo de origem; art. 877-A define título extrajudicial pelo juízo competente para cognição. Exemplo: reconhecer mero vínculo sem condenação pecuniária não autoriza, só por isso, execução trabalhista de contribuições de todo período (SV53); distinguir cobrança fiscal autônoma e execução do título trabalhista.",
+        "fontes": [
+          "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
+          "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
+          "https://www.planalto.gov.br/ccivil_03/leis/l10035.htm"
+        ],
+        "residual": "Execução fiscal autônoma, competência e legitimidade específicas, precatórios/RPV vigentes, impugnação e atualização dos créditos conforme precedentes.",
         "status": "complemento_substantivo_integrado_residual_aberto"
       },
       {
@@ -1110,17 +1219,9 @@
         "status": "complemento_substantivo_integrado_residual_aberto"
       }
     ],
-    "remainingCodes": [
-      "TRAB-04",
-      "TRAB-08",
-      "TRAB-13",
-      "TRAB-15",
-      "TRAB-20",
-      "TRAB-22",
-      "TRAB-23",
-      "TRAB-24"
-    ],
-    "sourceLimits": "Tema 1389 sem tese exibida; Portaria 47 publicada e listada no portal oficial, Intralegis 404, screenshot DOU 502; não se afirma exaustividade de vigência. reviewedAt original mantido pelo filtro histórico do motor; data da revisão adicional em caseNote e gate06. Tema 1022: tese confirmada, aplicação temporal específica ainda aberta. Tema 1444 confirmado no andamento STF.",
-    "secondBatchParentHead": "088097a2b5b2422303b89438ee845e786eea7600"
+    "remainingCodes": [],
+    "sourceLimits": "Tema 1389 sem tese exibida; Portaria 47 publicada e listada no portal oficial, Intralegis 404, screenshot DOU 502; não se afirma exaustividade de vigência. reviewedAt original mantido pelo filtro histórico do motor; data da revisão adicional em caseNote e gate06. Tema 1022: tese confirmada, aplicação temporal específica ainda aberta. Tema 1444 confirmado no andamento STF. Resolução 165/2010: texto original recuperado; captura visual indisponível e consolidação atual não recuperada. Decreto 13.173: texto e etapas, eficácia condicionada a confronto judicial e atos complementares. TRAB-08 exemplo interpretativo, não precedente.",
+    "secondBatchParentHead": "088097a2b5b2422303b89438ee845e786eea7600",
+    "thirdBatchParentHead": "bf61f0321990a63f98134fea4a844473380d0b43"
   }
 }
