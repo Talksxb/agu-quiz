@@ -52,6 +52,19 @@ for(const v of versions){
  // Bootstrap is before ALL legacy runtime scripts. If guard fails, prevent remaining HTML execution.
  // Main entry checks same guard before document.write; malformed bootstrap cannot silently fall back.
  boot=sub(boot,'/* Dedicated loopback candidate: all native categories share a private prefix. */','/* Distribution: logical profile segregation, not a same-origin security boundary. */');
+ // Install the adapter before replacing the document. A failed bootstrap never loads legacy scripts.
+ const embedded=entry.match(/document\.write\(("(?:[^"\\]|\\.)*")\);document\.close\(\);/);
+ if(!embedded)throw Error('missing entry HTML');
+ const app=sub(JSON.parse(embedded[1]),'<script src="srs006/bootstrap.js"></script>','');
+ const writeApp='document.open();document.write('+JSON.stringify(app).replaceAll('<','\\u003c')+');document.close();';
+ const oldWrite='document.open();'+embedded[0];
+ entry=sub(entry,oldWrite,[
+ "open.disabled=true;",
+ "const script=document.createElement('script');script.src='srs006/bootstrap.js';",
+ "script.onerror=()=>{status.textContent='Perfil bloqueado: adaptador indisponível.';};",
+ "script.onload=()=>{if(!allowed()||!window.__srsStorage||window.localStorage!==window.__srsStorage){status.textContent='Perfil bloqueado: adaptador não instalado.';return;}",
+ writeApp+"};document.head.append(script);"
+ ].join('\n'));
  put('srs006/bootstrap.js',boot);put('srs006/entry.js',entry);
  cpSync(bundle,path.join(dst,'srs006/pilot.mjs'));
  let mount=read('srs006/mount.mjs');
