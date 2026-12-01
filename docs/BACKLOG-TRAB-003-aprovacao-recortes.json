@@ -292,7 +292,7 @@
       "code": "TRAB-21",
       "source": "CF, art. 114, VII",
       "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
-      "version": 3,
+      "version": 4,
       "status": "aprovado_recorte_autoral"
     },
     {
@@ -324,7 +324,7 @@
       "code": "TRAB-25",
       "source": "CLT, art. 879, §§ 3º e 5º",
       "url": "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
-      "version": 3,
+      "version": 4,
       "status": "aprovado_recorte_autoral"
     },
     {
@@ -332,7 +332,7 @@
       "code": "TRAB-26",
       "source": "CLT, art. 836, parágrafo único",
       "url": "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
-      "version": 2,
+      "version": 3,
       "status": "aprovado_recorte_autoral"
     },
     {
@@ -356,7 +356,7 @@
       "code": "TRAB-03",
       "source": "CLT, art. 3º",
       "url": "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
-      "version": 2,
+      "version": 3,
       "status": "aprovado_recorte_autoral"
     },
     {
@@ -380,7 +380,7 @@
       "code": "TRAB-06",
       "source": "CLT, art. 457, § 2º",
       "url": "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
-      "version": 2,
+      "version": 3,
       "status": "aprovado_recorte_autoral"
     },
     {
@@ -452,7 +452,7 @@
       "code": "TRAB-14",
       "source": "CLT, arts. 134 e 137, caput",
       "url": "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
-      "version": 3,
+      "version": 4,
       "status": "aprovado_recorte_autoral"
     },
     {
@@ -484,7 +484,7 @@
       "code": "TRAB-18",
       "source": "CF, art. 7º, XXXIII",
       "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
-      "version": 3,
+      "version": 4,
       "status": "aprovado_recorte_autoral"
     },
     {
@@ -492,7 +492,7 @@
       "code": "TRAB-19",
       "source": "STF, ARE 1121633, Tema 1046",
       "url": "https://portal.stf.jus.br/jurisprudenciaRepercussao/verAndamentoProcesso.asp?classeProcesso=RE&incidente=5415427&numeroProcesso=1121633&numeroTema=1046",
-      "version": 3,
+      "version": 4,
       "status": "aprovado_recorte_autoral"
     }
   ],
@@ -522,7 +522,7 @@
       "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm"
     ]
   },
-  "remaining": "GATE FINAL 05: 26 complementos pontuais em cartões com versões incrementadas; lacunas residuais por ID em gate05.rows. Não há certificação integral nem homologação de 22 históricos.",
+  "remaining": "GATE FINAL 06: 8 complementos substantivos adicionais, 18 IDs sem novo complemento; todos os residuais ainda abertos nos limites de gate05/gate06. Sem certificação integral nem homologação de 22 históricos.",
   "gate05": {
     "checkedAt": "2026-11-30",
     "edital": "https://cdn.cebraspe.org.br/concursos/agu_22_advogado/arquivos/ED_1_2022_AGU_ADVOGADO_ABERTURA.PDF",
@@ -865,5 +865,135 @@
         "status": "complemento_pontual_integrado_residual_aberto"
       }
     ]
+  },
+  "gate06": {
+    "checkedAt": "2026-12-01",
+    "parentHead": "1009efaed48948927224d49092290a880958b6c5",
+    "scope": "Complementação substantiva parcial de 8 residuais Gate 05; sem certificação integral, sem promoção de históricos; gate05 preservado como registro imutável.",
+    "rows": [
+      {
+        "code": "TRAB-03",
+        "cardId": "trab003-flc-b003",
+        "previousVersion": 2,
+        "version": 3,
+        "complemento": "Tema 1118 (RE 1298647, trânsito em 29/04/2025): a mera inversão probatória não fundamenta responsabilidade subsidiária estatal; cabe à parte autora demonstrar negligência efetiva ou nexo entre dano e conduta estatal. Exemplo de negligência: inércia após aviso formal idôneo de inadimplemento. O ente responde pela segurança e salubridade nos locais definidos no contrato ou nas próprias dependências; deve exigir capital social compatível e providências do art. 121, §3º, da Lei 14.133. Na defesa, juntar recebimento e tratamento das notificações, registros de fiscalização e medidas corretivas, sem sustentar imunidade automática. Tema 1389 (ARE 1532603): discute competência, fraude e ônus probatório nos contratos civis de prestação de serviços; o portal consultado exibe suspensão nacional, com exclusão das relações de plataformas digitais esclarecida em 28/08/2025, e andamento mais recente exibido em 18/10/2026. Não há tese de mérito exibida; não presumir que toda contratação autônoma seja fraudulenta ou válida.",
+        "fontes": [
+          "https://portal.stf.jus.br/jurisprudenciaRepercussao/verAndamentoProcesso.asp?classeProcesso=RE&incidente=6048634&numeroProcesso=1298647&numeroTema=1118",
+          "https://portal.stf.jus.br/jurisprudenciarepercussao/verAndamentoProcesso.asp?classeProcesso=ARE&incidente=7138684&numeroProcesso=1532603&numeroTema=1389"
+        ],
+        "residual": "Vínculos especiais, demais critérios de fraude e aplicação individual das distinções do Tema 1389; conferir superveniência antes de cada uso.",
+        "status": "complemento_substantivo_integrado_residual_aberto"
+      },
+      {
+        "code": "TRAB-06",
+        "cardId": "trab003-flc-b006",
+        "previousVersion": 2,
+        "version": 3,
+        "complemento": "CLT 457–458: pagamento fixo, comissões e gratificações legais compõem salário; gorjeta integra remuneração, mas não é salário pago diretamente pelo empregador. Ajuda de custo genuína, auxílio-alimentação não pago em dinheiro, diárias, prêmio por desempenho acima do ordinário e abono têm exclusão nos termos do §2º; rótulo não basta. Salário-utilidade pressupõe fornecimento como contraprestação: equipamento de trabalho, educação, transporte para o serviço, assistência à saúde, seguro, previdência privada e vale-cultura estão excluídos pelo art. 458, §2º. Habitação/alimentação como salário-utilidade têm tetos de 25%/20% do salário contratual. Caso: comparar holerites e fatos, identificar base de incidência por verba antes de calcular férias, FGTS e contribuições; não transpor automaticamente conceito de remuneração a toda base tributária.",
+        "fontes": [
+          "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm"
+        ],
+        "residual": "Reflexos específicos de gorjetas, adicionais, salário mínimo, salário complessivo e critérios previdenciários/tributários de cada parcela; jurisprudência.",
+        "status": "complemento_substantivo_integrado_residual_aberto"
+      },
+      {
+        "code": "TRAB-14",
+        "cardId": "trab003-flc-b015",
+        "previousVersion": 3,
+        "version": 4,
+        "complemento": "CLT 142–147: calcular férias pela remuneração da concessão, incluindo adicionais; jornada variável e tarefa usam média do período aquisitivo, comissão/percentual/viagem usa os 12 meses anteriores à concessão. Acrescer o terço constitucional; se R$ 3.000 é a base de 30 dias, o total bruto de férias é R$ 4.000 antes de descontos. A conversão de um terço dos dias em abono depende de pedido até 15 dias antes do fim do período aquisitivo; em férias coletivas, acordo com sindicato substitui pedido individual. Na extinção, férias adquiridas são devidas qualquer que seja a causa; art. 147 assegura proporcionais antes dos 12 meses na dispensa imotivada ou extinção do termo. Não confundir férias vencidas com proporcionais nem a dobra por concessão extemporânea com atraso no pagamento.",
+        "fontes": [
+          "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
+          "https://www4.planalto.gov.br/legislacao/legis-federal/constituicao"
+        ],
+        "residual": "Cotejo atualizado da disciplina completa das férias coletivas, proporcionalidade em pedido de demissão/justa causa e precedentes específicos.",
+        "status": "complemento_substantivo_integrado_residual_aberto"
+      },
+      {
+        "code": "TRAB-18",
+        "cardId": "trab003-flc-b019",
+        "previousVersion": 3,
+        "version": 4,
+        "complemento": "CLT 429: apurar a cota por estabelecimento, sobre funções que requerem formação profissional, com mínimo de 5% e máximo de 15%; fração de unidade conduz à admissão de aprendiz. A exceção do §1º-A alcança entidades sem finalidade lucrativa voltadas à educação profissional. Exemplo: 21 funções elegíveis exigem ao menos 2 aprendizes, não apenas 1. A Inspeção do Trabalho fiscaliza a cota; o MTE destaca sua observância na contratação e manutenção dos contratos públicos da Lei 14.133. Decreto 6.481/2008, arts. 1º–2º: Lista TIP identifica atividades proibidas a menores de 18 anos, ressalvadas hipóteses do próprio decreto, que não afastam a proteção constitucional. Conferir ocupação e ambiente efetivos, não apenas o nome do programa.",
+        "fontes": [
+          "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
+          "https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2008/decreto/d6481.htm",
+          "https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/inspecao-do-trabalho/areas-de-atuacao/insercao-de-aprendiz-1/insercao-de-aprendiz"
+        ],
+        "residual": "Regulamentação completa da aprendizagem, exceções e base ocupacional, jornada, sanções e hipóteses excepcionais da lista TIP; fiscalização individual.",
+        "status": "complemento_substantivo_integrado_residual_aberto"
+      },
+      {
+        "code": "TRAB-19",
+        "cardId": "trab003-flc-b020",
+        "previousVersion": 3,
+        "version": 4,
+        "complemento": "Lei 7.783, art. 10, lista consolidada I–XV: água/energia/gás/combustível; assistência médica e hospitalar; medicamentos e alimentos; funerários; transporte coletivo; esgoto e lixo; telecomunicações; controle de substâncias radioativas e materiais nucleares; processamento de dados de serviços essenciais; tráfego e navegação aérea; compensação bancária; perícias do RGPS e assistência social; perícias de deficiência para reconhecimento legal de direitos; outras perícias indispensáveis da carreira de Perito Médico Federal; atividades portuárias. A classificação não proíbe toda greve: arts. 11–13 exigem continuidade das necessidades inadiáveis e aviso prévio especial. No caso de greve em porto, aplicar inciso XV, não lista original de 1989.",
+        "fontes": [
+          "https://www.planalto.gov.br/ccivil_03/leis/l7783.htm"
+        ],
+        "residual": "Organização sindical, mediação, arbitragem, condutas antissindicais e regimes públicos especiais.",
+        "status": "complemento_substantivo_integrado_residual_aberto"
+      },
+      {
+        "code": "TRAB-21",
+        "cardId": "trab003-flc-002",
+        "previousVersion": 3,
+        "version": 4,
+        "complemento": "CLT 651: regra territorial é o lugar da prestação, ainda que a contratação tenha ocorrido em outro local. Viajante/agente comercial: foro da agência ou filial à qual subordinado, e na falta, domicílio ou localidade mais próxima. Filial no exterior: empregado brasileiro, inexistindo convenção internacional contrária. Empregador que realiza atividades fora do lugar do contrato: empregado pode optar por foro da contratação ou da prestação. CLT 652 inclui na competência das Varas dissídios de empreitada quando o empreiteiro é operário/artífice, inquérito de falta grave e homologação de acordo extrajudicial trabalhista. Na contestação da União, separar competência material, territorial e funcional; a mera presença de ente federal não altera a regra material constitucional.",
+        "fontes": [
+          "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm"
+        ],
+        "residual": "Competência funcional de TRT/TST e demais fronteiras controvertidas do art. 114, com jurisprudência específica.",
+        "status": "complemento_substantivo_integrado_residual_aberto"
+      },
+      {
+        "code": "TRAB-25",
+        "cardId": "trab003-flc-006",
+        "previousVersion": 3,
+        "version": 4,
+        "complemento": "Portaria Normativa PGF/AGU 47, de 07/07/2023, arts. 1º–3º, publicada no DOU de 08/08/2023, seção 1, p. 2, vigência desde 01/09/2023: nos processos trabalhistas de cobrança previdenciária e IRRF, dispensa atos da União representada pela PGF quando as contribuições previdenciárias devidas não excedam R$ 40 mil. Revogou a Portaria PGF 839/2013. Não extingue o crédito nem impede execução previdenciária de ofício. Caso: contribuição de R$ 35 mil está dentro do parâmetro; R$ 41 mil não está, sem outra hipótese de dispensa. A alçada refere-se à contribuição, não ao valor da causa. A página oficial AGU ainda lista o ato na conferência; não foi recuperado o texto do Intralegis nem confirmada exaustivamente a ausência de ato superveniente. Distinguir atribuição PGF da atuação ordinária da PGU.",
+        "fontes": [
+          "https://pesquisa.in.gov.br/imprensa/servlet/INPDFViewer?captchafield=firstAccess&data=08%2F08%2F2023&jornal=515&pagina=2",
+          "https://www.gov.br/agu/pt-br/assuntos-1/labori/repositorio/desjudicializacao"
+        ],
+        "residual": "Confirmação exaustiva de vigência/alterações supervenientes (Intralegis retornou 404; captura visual do DOU indisponível, texto oficial recuperado); representação fiscal, intimação e recursos em todas as hipóteses.",
+        "status": "complemento_substantivo_integrado_residual_aberto"
+      },
+      {
+        "code": "TRAB-26",
+        "cardId": "trab003-flc-007",
+        "previousVersion": 2,
+        "version": 3,
+        "complemento": "CPC 968, §1º, exclui do depósito rescisório União, Estados, DF, Municípios, autarquias e fundações públicas respectivas, MP, Defensoria e beneficiários da justiça gratuita; distinguir a disciplina civil de 5% da trabalhista especial de 20% do art. 836 da CLT e verificar a aplicação das dispensas na Justiça do Trabalho. CPC 975, §§1º–3º: prazo prorroga ao dia útil seguinte se expirar sem expediente; prova nova desloca termo inicial à descoberta, respeitado teto de cinco anos do trânsito da última decisão; simulação/colusão desloca termo para ciência do terceiro lesado ou MP não interveniente. Exemplo: não iniciar automaticamente prazo de prova nova na data do trânsito, nem admitir descoberta após o teto legal. A rescisória não suspende por si só a execução (art. 969).",
+        "fontes": [
+          "https://planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105compilada.htm",
+          "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm"
+        ],
+        "residual": "Conferir jurisprudência trabalhista atual, dispensas específicas no TST e compatibilidade do regime do CPC com CLT em cada hipótese.",
+        "status": "complemento_substantivo_integrado_residual_aberto"
+      }
+    ],
+    "remainingCodes": [
+      "TRAB-01",
+      "TRAB-02",
+      "TRAB-04",
+      "TRAB-05",
+      "TRAB-07",
+      "TRAB-08",
+      "TRAB-09",
+      "TRAB-10",
+      "TRAB-11",
+      "TRAB-12",
+      "TRAB-13",
+      "TRAB-15",
+      "TRAB-16",
+      "TRAB-17",
+      "TRAB-20",
+      "TRAB-22",
+      "TRAB-23",
+      "TRAB-24"
+    ],
+    "sourceLimits": "Tema 1389 sem tese exibida; Portaria 47 publicada e listada no portal oficial, Intralegis 404, screenshot DOU 502; não se afirma exaustividade de vigência. reviewedAt original mantido pelo filtro histórico do motor; data da revisão adicional em caseNote e gate06."
   }
 }

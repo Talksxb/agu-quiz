@@ -263,3 +263,22 @@ Confronto visual do edital Cebraspe 2022 p.46 e matriz v3 blob 0952205a07818cda0
 | TRAB-26 | Ação rescisória | trab003-flc-007 v2 | Dispensas aplicáveis a entes públicos, termo inicial excepcional e jurisprudência específica. |
 
 NO-GO: ainda não concluído o saneamento integral dos subitens, nem verificado CI integral no novo HEAD. Não mesclar ou publicar enquanto os gates estiverem pendentes.
+
+## GATE FINAL 06 — 01/12/2026 — saneamento parcial e diagnóstico CI
+
+HEAD de partida 1009efaed48948927224d49092290a880958b6c5; main b74ba990436c08ba10b298b8c0eaf696d6c996c0. Comentário 7297496915 e gate05.rows reconferidos. CI geral 46552975995 concluído com falha; job Chromium 142320833256, logs: CARTOES-AUD-01, linha 24, esperava 66 cartões/17 baralhos, observados 93/41, lote 8 preservado. Correção das três expectativas de cardinalidade de CARTOES-AUD-01, sem remover asserções. Os quatro workflows restantes estavam verdes no HEAD de partida. A validação integrada anterior prova as cardinalidades de base e produto; nova execução obrigatória no novo HEAD.
+
+Oito cartões existentes receberam notas substantivas com fontes oficiais e versão +1, preservando gate05, enunciados, respostas, IDs, candidatos, questões e motores. Não se modifica reviewedAt original, que integra filtro de reversão; a data da nova conferência consta das notas e do manifesto gate06. O teste integrado mantém todas as asserções anteriores e verifica adicionalmente a versão incremental, identidade, conteúdo e fontes Gate 06.
+
+| ID | Cartão | Residual após complemento |
+|---|---|---|
+| TRAB-03 | trab003-flc-b003 v3 | Vínculos especiais, demais critérios de fraude e aplicação individual das distinções do Tema 1389; conferir superveniência antes de cada uso. |
+| TRAB-06 | trab003-flc-b006 v3 | Reflexos específicos de gorjetas, adicionais, salário mínimo, salário complessivo e critérios previdenciários/tributários de cada parcela; jurisprudência. |
+| TRAB-14 | trab003-flc-b015 v4 | Cotejo atualizado da disciplina completa das férias coletivas, proporcionalidade em pedido de demissão/justa causa e precedentes específicos. |
+| TRAB-18 | trab003-flc-b019 v4 | Regulamentação completa da aprendizagem, exceções e base ocupacional, jornada, sanções e hipóteses excepcionais da lista TIP; fiscalização individual. |
+| TRAB-19 | trab003-flc-b020 v4 | Organização sindical, mediação, arbitragem, condutas antissindicais e regimes públicos especiais. |
+| TRAB-21 | trab003-flc-002 v4 | Competência funcional de TRT/TST e demais fronteiras controvertidas do art. 114, com jurisprudência específica. |
+| TRAB-25 | trab003-flc-006 v4 | Confirmação exaustiva de vigência/alterações supervenientes (Intralegis retornou 404; captura visual do DOU indisponível, texto oficial recuperado); representação fiscal, intimação e recursos em todas as hipóteses. |
+| TRAB-26 | trab003-flc-007 v3 | Conferir jurisprudência trabalhista atual, dispensas específicas no TST e compatibilidade do regime do CPC com CLT em cada hipótese. |
+
+18 outros IDs permanecem nos residuais Gate 05, sem novo complemento nesta execução. Tema 1118 trânsito em 29/04/2025; Tema 1389 sem tese de mérito exibida. Portaria PGF/AGU 47/2023 localizada no texto oficial DOU 08/08/2023 p. 2 e catálogo AGU; Intralegis indisponível (404) e screenshot DOU falhou (502), não certificada vigência exaustiva. NO-GO: saneamento material e CI integral pendentes; sem merge, Pages ou nova disciplina.
