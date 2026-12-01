@@ -416,3 +416,17 @@ Partida real 707c2cd9f6345af3e5cd85db04bdc54ee9c47df2, descendente direto de f1d
 | TRAB-24 | trab003-flc-005 v5 | Competência e legitimidade na execução fiscal por natureza do crédito, atualização pré-expedição, precedentes e controle superveniente da EC136. |
 
 Sem novo complemento Gate08: TRAB-08, TRAB-20, TRAB-22, TRAB-25, TRAB-26. NO-GO material e CI exato.
+
+### GATE FINAL 08 — últimos cinco recortes (01/12/2026)
+
+Partida 23e857078c78ad1db3c8f750cab2a7a6e4790bc1, main 035f13392521cb2fd29db1cd3aa2e02a541b4cbf. Últimos cinco recortes substantivos, total 26/26. Preservadas 21 linhas anteriores, Gate05–07, identidade, fontes e notas anteriores. Ementário TRT3 texto oficial (screenshot cache miss), notícia indexada/open403; Res.CSJT415 direta403; ADI3995 texto oficial (screenshot500). Lei11.457 e PN90 confirmam distinção da representação delegada. Não certificada integralidade.
+
+| ID | Cartão | Residual |
+|---|---|---|
+| TRAB-08 | trab003-flc-b008 v5 | Inteiro teor dos julgados, prova visual, competência e delimitação das parcelas em jurisprudência atual. |
+| TRAB-20 | trab003-flc-001 v5 | Consolidação integral TST, princípios processuais restantes e precedentes específicos pós-Reforma. |
+| TRAB-22 | trab003-flc-003 v5 | Íntegra vigente Res.CSJT415, jurisprudência de alçada, demais ritos e precedentes concretos de conciliação/comunicações. |
+| TRAB-25 | trab003-flc-006 v6 | Vigência exaustiva PN47, atos concretos de delegação e demais exceções específicas. |
+| TRAB-26 | trab003-flc-007 v5 | Íntegra vigente IN31, dispensas específicas e precedentes atuais sobre devolução/reversão, admissibilidade e competência. |
+
+remainingCodes vazio apenas quanto ao novo complemento; todos os limites individualizados permanecem. NO-GO material e CI exato.

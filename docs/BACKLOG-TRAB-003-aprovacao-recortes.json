@@ -284,7 +284,7 @@
       "code": "TRAB-20",
       "source": "CLT, art. 769; CPC, art. 15",
       "url": "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
-      "version": 4,
+      "version": 5,
       "status": "aprovado_recorte_autoral"
     },
     {
@@ -300,7 +300,7 @@
       "code": "TRAB-22",
       "source": "CLT, art. 852-A, caput e parágrafo único",
       "url": "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
-      "version": 4,
+      "version": 5,
       "status": "aprovado_recorte_autoral"
     },
     {
@@ -324,7 +324,7 @@
       "code": "TRAB-25",
       "source": "CLT, art. 879, §§ 3º e 5º",
       "url": "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
-      "version": 5,
+      "version": 6,
       "status": "aprovado_recorte_autoral"
     },
     {
@@ -332,7 +332,7 @@
       "code": "TRAB-26",
       "source": "CLT, art. 836, parágrafo único",
       "url": "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
-      "version": 4,
+      "version": 5,
       "status": "aprovado_recorte_autoral"
     },
     {
@@ -396,7 +396,7 @@
       "code": "TRAB-08",
       "source": "Lei 14.020/2020, art. 29",
       "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2020/lei/l14020.htm",
-      "version": 4,
+      "version": 5,
       "status": "aprovado_recorte_autoral"
     },
     {
@@ -522,7 +522,7 @@
       "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm"
     ]
   },
-  "remaining": "Gate08: 21 complementos novos; 5 IDs sem novo complemento nesta rodada; remanesce saneamento material.",
+  "remaining": "Gate08: 26/26 IDs com complemento novo; remainingCodes vazio significa complementação, não saneamento jurídico integral; todos os limites individualizados persistem.",
   "gate05": {
     "checkedAt": "2026-11-30",
     "edital": "https://cdn.cebraspe.org.br/concursos/agu_22_advogado/arquivos/ED_1_2022_AGU_ADVOGADO_ABERTURA.PDF",
@@ -1586,7 +1586,7 @@
   "gate08": {
     "checkedAt": "2026-12-01",
     "parentHead": "ad2b6d2e72c950a4c88c731ea86e37e6bd865031",
-    "scope": "21 complementos dirigidos aos residuais Gate07; sem certificar integralidade.",
+    "scope": "26 complementos dirigidos aos residuais Gate07; sem certificar integralidade.",
     "rows": [
       {
         "code": "TRAB-10",
@@ -1860,16 +1860,77 @@
         ],
         "residual": "Competência e legitimidade na execução fiscal por natureza do crédito, atualização pré-expedição, precedentes e controle superveniente da EC136.",
         "status": "complemento_substantivo_integrado_residual_aberto"
+      },
+      {
+        "code": "TRAB-08",
+        "cardId": "trab003-flc-b008",
+        "previousVersion": 4,
+        "version": 5,
+        "complemento": "TRT3, Turma Recursal Juiz de Fora, RO 0001770-57.2013.5.03.0036, DEJT 14/08/2014 p.256: a ementa registra divergência entre relator e maioria quanto à contribuição patronal para a desapropriação rural; prevaleceu o reconhecimento do fato do príncipe porque a maioria considerou a paralisação decorrente de ato estatal sem concorrência patronal. A tese defensiva exige prova concreta da causa da desapropriação e participação do empregador, não presunção de responsabilidade por toda desapropriação. Notícia oficial TRT3 de 09/12/2014 relata outro caso em que desapropriação pelo Incra ensejou condenação em verbas rescisórias; notícia acessível apenas em trecho indexado. Distinguir os casos, não presumir jurisprudência uniforme ou extensão automática das parcelas. Ementário oficial de agosto/2014 recuperado em texto, screenshot falhou e inteiro teor não recuperado.",
+        "fontes": [
+          "https://as1.trt3.jus.br/bd-trt3/bitstream/handle/11103/21210/EMENT%C3%81RIO%20DE%20JURISPRUD%C3%8ANCIA%20n.%2014%20-%201%C2%AA%20quinago2014.pdf?isAllowed=y&sequence=1",
+          "https://portal.trt3.jus.br/internet/conheca-o-trt/comunicacao/noticias-juridicas/importadas-faltantes/turma-determina-que-verbas-rescisorias-de-empregado-de-fazenda-desapropriada-sejam-pagas-pelo-incra-09-12-2014-06-05-acs"
+        ],
+        "residual": "Inteiro teor dos julgados, prova visual, competência e delimitação das parcelas em jurisprudência atual.",
+        "status": "complemento_substantivo_integrado_residual_aberto"
+      },
+      {
+        "code": "TRAB-20",
+        "cardId": "trab003-flc-001",
+        "previousVersion": 4,
+        "version": 5,
+        "complemento": "RR 1917-78.2012.5.09.0965, acórdão oficial TST recuperado em texto em 2026: ao apreciar demanda ajuizada em 2012, distingue jus postulandi (Súmula425) dos requisitos históricos dos honorários assistenciais (Lei5584/1970). Rejeitou indenização autônoma por contratação de advogado particular no regime pré-Reforma. Também rejeitou aplicação subsidiária da multa do art.475-J CPC/1973 por disciplina própria da execução trabalhista no art.880 CLT. Aplicação pedagógica: identificar data da demanda e regra especial antes de importar CPC; não aplicar honorários históricos às ações sujeitas ao art.791-A CLT. O acórdão constitui evidência positiva de aplicação da Súmula425, não certifica sozinho toda consolidação atual.",
+        "fontes": [
+          "https://jurisprudencia-backend.tst.jus.br/rest/documentos/ca4fe539705c7a3afcdf5c52064674fd"
+        ],
+        "residual": "Consolidação integral TST, princípios processuais restantes e precedentes específicos pós-Reforma.",
+        "status": "complemento_substantivo_integrado_residual_aberto"
+      },
+      {
+        "code": "TRAB-22",
+        "cardId": "trab003-flc-003",
+        "previousVersion": 4,
+        "version": 5,
+        "complemento": "Repositório oficial JusLaboris registra Res.CSJT415 de 23/05/2025 e remissões nas fichas das Res.174/2016 e 288/2021. Não transportar sem cotejo uma regra antiga de CEJUSC à disciplina posterior; acesso direto à Res.415 retornou 403. Lei5584 art.2 §§3–4 distingue rito de alçada de até dois salários mínimos do sumaríssimo de até 40: dispensa de resumo de depoimentos e restrição recursal à matéria constitucional, ressalvada a conferência da recepção e jurisprudência vigente. CLT 831 parágrafo único: termo de conciliação judicial tem força de decisão irrecorrível, excetuada a atuação previdenciária quanto às contribuições devidas; não confundir com sentença após tentativa frustrada. Caso: acordo homologado com rubrica fiscal controvertida exige examinar recurso próprio da União, não reabrir mérito trabalhista indistintamente.",
+        "fontes": [
+          "https://juslaboris.tst.jus.br/handle/20.500.12178/250395",
+          "https://juslaboris.tst.jus.br/handle/20.500.12178/95527",
+          "https://www.planalto.gov.br/ccivil_03/leis/l5584.htm",
+          "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm"
+        ],
+        "residual": "Íntegra vigente Res.CSJT415, jurisprudência de alçada, demais ritos e precedentes concretos de conciliação/comunicações.",
+        "status": "complemento_substantivo_integrado_residual_aberto"
+      },
+      {
+        "code": "TRAB-25",
+        "cardId": "trab003-flc-006",
+        "previousVersion": 5,
+        "version": 6,
+        "complemento": "Lei11.457 art.16 §3 II e §§4–5: a representação da União pela PGF nas causas trabalhistas de contribuições previdenciárias, IRRF e multas de fiscalização laboral decorre de delegação da PGFN, comunicada ao Judiciário, sem alcançar competência do art.12 II LC73; citações/intimações/notificações dos processos abrangidos vão à PGF após comunicação. Portaria Normativa AGU90/2023 art.1 parágrafo único exclui expressamente essa representação delegada de seu regime geral de recuperação de créditos. Assim, o parâmetro geral de R$20 mil do art.4 não substitui a alçada específica trabalhista da PN47/2023; identificar natureza do crédito e representação antes de decidir. Catálogo institucional ainda lista PN47, sem certificação exaustiva de ausência de revogação.",
+        "fontes": [
+          "https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2007/lei/l11457.htm",
+          "https://anttlegis.antt.gov.br/action/ActionDatalegis.php?acao=detalharAto&cod_menu=7145&cod_modulo=420&nomeTitulo=codigos&numeroAto=00000090&orgao=AGU%2FPR&seqAto=000&tipo=PNT&valorAno=2023",
+          "https://www.gov.br/agu/pt-br/assuntos-1/labori/repositorio/desjudicializacao"
+        ],
+        "residual": "Vigência exaustiva PN47, atos concretos de delegação e demais exceções específicas.",
+        "status": "complemento_substantivo_integrado_residual_aberto"
+      },
+      {
+        "code": "TRAB-26",
+        "cardId": "trab003-flc-007",
+        "previousVersion": 4,
+        "version": 5,
+        "complemento": "ADI3995, Pleno STF, 13/12/2018: improcedência e constitucionalidade do depósito prévio de 20% do art.836 CLT, como condição de procedibilidade da rescisória. O acórdão distingue acesso inicial ao Judiciário (SV21 e SV28) de desconstituição excepcional da coisa julgada e preserva a ressalva de miserabilidade jurídica. O voto menciona art.5 da IN31 TST e reversão ao réu na improcedência; conferir requisitos atuais de reversão e devolução, sem inferir que toda extinção sem mérito provoca perda. Exemplo: tese genérica de inconstitucionalidade do depósito trabalhista por superar os 5% civis contraria o controle concentrado. Acórdão oficial recuperado em texto, screenshot p.1 indisponível por erro 500 de redirecionamento; íntegra vigente IN31 ainda pendente.",
+        "fontes": [
+          "https://portal.stf.jus.br/jurisprudencia/obterInteiroTeor.asp?idDocumento=749267870",
+          "https://portal.stf.jus.br/noticias/verNoticiaDetalhe.asp?idConteudo=398618&ori=1"
+        ],
+        "residual": "Íntegra vigente IN31, dispensas específicas e precedentes atuais sobre devolução/reversão, admissibilidade e competência.",
+        "status": "complemento_substantivo_integrado_residual_aberto"
       }
     ],
-    "remainingCodes": [
-      "TRAB-08",
-      "TRAB-20",
-      "TRAB-22",
-      "TRAB-25",
-      "TRAB-26"
-    ],
-    "sourceLimits": "Fichas IRR 125 e 96 visualmente conferidas, sem publicação/trânsito preenchidos na primeira, sem tese na segunda; Portal IN/Portaria 991 403. Não presumir inexistência de superveniência. | Lote posterior: ficha IRR234 p.1 visual; RR1000360 p.15 screenshot 403; ficha IRR33 texto sem imagem; Portaria2041 íntegra retificada indisponível, catálogo e notícia oficial conferidos; Res.CNJ586 acesso direto 403. ADI8041 destaque, sem referendo final confirmado. MPs1331/1355 situação final confirmada no Congresso.",
+    "remainingCodes": [],
+    "sourceLimits": "Fichas IRR 125 e 96 visualmente conferidas, sem publicação/trânsito preenchidos na primeira, sem tese na segunda; Portal IN/Portaria 991 403. Não presumir inexistência de superveniência. | Lote posterior: ficha IRR234 p.1 visual; RR1000360 p.15 screenshot 403; ficha IRR33 texto sem imagem; Portaria2041 íntegra retificada indisponível, catálogo e notícia oficial conferidos; Res.CNJ586 acesso direto 403. ADI8041 destaque, sem referendo final confirmado. MPs1331/1355 situação final confirmada no Congresso. | Últimos cinco: ementário TRT3 texto/screenshot cache miss; notícia TRT3 indexada/open 403; Res.CSJT415 direta 403; ADI3995 texto oficial, screenshot 500. Mantidos limites individuais.",
     "continuation": {
       "parentHead": "f1d56747eb4da7b12ba768ed7ace96f6ee1cf20a",
       "addedCodes": [
