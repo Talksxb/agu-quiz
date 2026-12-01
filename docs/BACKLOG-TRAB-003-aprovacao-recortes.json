@@ -308,7 +308,7 @@
       "code": "TRAB-23",
       "source": "Decreto-Lei 779/1969, art. 1º, III e IV",
       "url": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del0779.htm",
-      "version": 4,
+      "version": 5,
       "status": "aprovado_recorte_autoral"
     },
     {
@@ -412,7 +412,7 @@
       "code": "TRAB-10",
       "source": "CLT, art. 484-A, § 2º",
       "url": "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
-      "version": 4,
+      "version": 5,
       "status": "aprovado_recorte_autoral"
     },
     {
@@ -428,7 +428,7 @@
       "code": "TRAB-12",
       "source": "CF, art. 8º, VIII",
       "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
-      "version": 4,
+      "version": 5,
       "status": "aprovado_recorte_autoral"
     },
     {
@@ -452,7 +452,7 @@
       "code": "TRAB-14",
       "source": "CLT, arts. 134 e 137, caput",
       "url": "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
-      "version": 5,
+      "version": 6,
       "status": "aprovado_recorte_autoral"
     },
     {
@@ -476,7 +476,7 @@
       "code": "TRAB-17",
       "source": "CLT, art. 373-A, IV",
       "url": "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
-      "version": 4,
+      "version": 5,
       "status": "aprovado_recorte_autoral"
     },
     {
@@ -484,7 +484,7 @@
       "code": "TRAB-18",
       "source": "CF, art. 7º, XXXIII",
       "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
-      "version": 5,
+      "version": 6,
       "status": "aprovado_recorte_autoral"
     },
     {
@@ -522,7 +522,7 @@
       "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm"
     ]
   },
-  "remaining": "GATE FINAL 07: 26 IDs com novo complemento; limites individuais continuam em gate07.rows. Sem certificação integral, merge ou publicação.",
+  "remaining": "Gate08: 6 complementos novos; 20 IDs sem novo complemento nesta rodada; remanesce saneamento material.",
   "gate05": {
     "checkedAt": "2026-11-30",
     "edital": "https://cdn.cebraspe.org.br/concursos/agu_22_advogado/arquivos/ED_1_2022_AGU_ADVOGADO_ABERTURA.PDF",
@@ -1582,5 +1582,111 @@
     "remainingCodes": [],
     "sourceLimits": "IAC 2 ficha visual pp. 1 e 3 sem desfecho de superação; IRR 236 p.1 visual sem trânsito preenchido. Demais fontes oficiais textuais consultadas. Não presumir atualidade integral ou encerramento de qualquer residual. Segundo lote: cautelar ADIs 8041/8042 dispositivo pp.28–32 conferido visualmente; referendo não comprovado. Tema1389 suspensão parcial atualizada. TRT3 boletim e IN31 captura/inteiro teor indisponíveis; consolidação TST 403. Nenhum residual declarado integralmente encerrado.",
     "secondBatchParentHead": "1897ee3cdb354d26c3d944efffa4b1b53a4b9abe"
+  },
+  "gate08": {
+    "checkedAt": "2026-12-01",
+    "parentHead": "ad2b6d2e72c950a4c88c731ea86e37e6bd865031",
+    "scope": "Seis complementos dirigidos aos residuais Gate07; sem certificar integralidade.",
+    "rows": [
+      {
+        "code": "TRAB-10",
+        "cardId": "trab003-flc-b010",
+        "previousVersion": 4,
+        "version": 5,
+        "complemento": "Lei 12.506/2011: os acréscimos de três dias por ano de serviço são limitados a 60 dias, total de até 90. No Ag-RR-91600-28.2013.5.17.0009, o TST manteve entendimento de que o acréscimo beneficia o empregado, não o empregador; exigência de trabalho para além dos 30 dias não torna por si só nulo o aviso, mas enseja indenização pelo excedente. Assim, se o aviso devido é de 33 dias, não exigir 33 dias de trabalho; preservar também a redução do art. 488 da CLT no aviso trabalhado por iniciativa patronal. Distinguir a obrigação bilateral básica da proporcionalidade protetiva.",
+        "fontes": [
+          "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12506.htm",
+          "https://jurisprudencia-backend.tst.jus.br/rest/documentos/35c8387d07572b10cba3a7b1bd2bd76b"
+        ],
+        "residual": "Quadro integral de verbas por modalidade e regimes de dispensa anteriores ao marco do Tema 1022.",
+        "status": "complemento_substantivo_integrado_residual_aberto"
+      },
+      {
+        "code": "TRAB-12",
+        "cardId": "trab003-flc-b012",
+        "previousVersion": 4,
+        "version": 5,
+        "complemento": "Tema 125 TST, RR-0020465-17.2022.5.04.0521, Pleno, mérito julgado em 25/04/2025: a garantia do art.118 da Lei 8.213 não exige afastamento superior a 15 dias nem recebimento de benefício acidentário quando, após cessar o contrato, se reconhece nexo causal ou concausal da doença ocupacional com as atividades do vínculo. Exemplo: diagnóstico posterior à dispensa e ausência de B91 não bastam para negar estabilidade; apurar o nexo. Ficha oficial p.1 conferida visualmente, sem datas preenchidas de publicação e trânsito; não confundir com a controvérsia da gestante temporária do IAC 2.",
+        "fontes": [
+          "https://www.tst.jus.br/documents/10157/0/IRR125.pdf"
+        ],
+        "residual": "Desfecho do incidente de superação IAC 2, estabilidade CIPA suplente/extinção e consequências específicas; publicação/trânsito Tema125 não preenchidos na ficha consultada.",
+        "status": "complemento_substantivo_integrado_residual_aberto"
+      },
+      {
+        "code": "TRAB-14",
+        "cardId": "trab003-flc-b015",
+        "previousVersion": 5,
+        "version": 6,
+        "complemento": "LC 123 art.51 V dispensa ME/EPP de comunicar férias coletivas ao MTE; não estende essa dispensa ao sindicato ou aos avisos aos empregados. No Tema 96 TST (IncJulgRREmbRep 0020072-95.2023.5.04.0541), a ficha oficial p.1 conferida visualmente registra afetação em 24/03/2025 e nenhuma tese preenchida. A controvérsia é férias e 13º proporcionais na justa causa, à luz do art.147 CLT, Súmula 171 e art.3 Lei 4.090. Não confundir a regra tradicional de exclusão das parcelas proporcionais na justa causa com perda das férias adquiridas, nem tratar afetação como revogação da Súmula 171 ou como julgamento do mérito.",
+        "fontes": [
+          "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm",
+          "https://www.tst.jus.br/documents/10157/0/IRR096%2B%281%29.pdf/6f90f390-496e-6f59-8ca7-8abdf4836f59?t=1746815730380"
+        ],
+        "residual": "Acompanhar mérito do Tema 96, confirmar consolidação superveniente e demais regimes especiais de férias coletivas.",
+        "status": "complemento_substantivo_integrado_residual_aberto"
+      },
+      {
+        "code": "TRAB-17",
+        "cardId": "trab003-flc-b018",
+        "previousVersion": 4,
+        "version": 5,
+        "complemento": "ADI 2110 (julgamento conjunto com ADI 2111 em 21/03/2024) afastou a exigência de carência do art.25 III Lei 8.213 para salário-maternidade; IN PRES/INSS 188/2025 implementa a dispensa. Portal oficial INSS explicita que a dispensa vale para todas as categorias e não elimina a exigência de qualidade de segurado. Adoção/guarda para adoção e natimorto: 120 dias; aborto não criminoso: 14 dias, observado critério médico. Em empregos ou atividades concomitantes, examinar direito relativo a cada vínculo/atividade; não confundir com nascimento múltiplo, que não multiplica o benefício. Não indeferir pedido de autônoma apenas por falta de dez contribuições, mas verificar filiação e qualidade no fato gerador. O texto direto do Portal IN/Portaria 991 retornou 403 nesta consulta; critérios de reabertura de indeferimentos antigos não certificados.",
+        "fontes": [
+          "https://legis.senado.gov.br/norma/38306387/publicacao/38306398",
+          "https://www.gov.br/inss/pt-br/direitos-e-deveres/salario-maternidade/salario-maternidade"
+        ],
+        "residual": "Cálculo por categoria, revisão de indeferimentos anteriores, demais proteções e alterações supervenientes.",
+        "status": "complemento_substantivo_integrado_residual_aberto"
+      },
+      {
+        "code": "TRAB-18",
+        "cardId": "trab003-flc-b019",
+        "previousVersion": 5,
+        "version": 6,
+        "complemento": "LC 123 art.51 III contém dispensa para ME/EPP quanto a empregar e matricular aprendizes nos cursos dos Serviços Nacionais de Aprendizagem. Não interpretar o art.429 CLT isoladamente quando o estabelecimento é enquadrado como ME/EPP. Art.55 §§1,3,6 da LC 123 disciplina dupla visita e nulidade do auto se omitida quando exigível, com exceções (falta de registro ou anotação CTPS, reincidência, fraude, resistência, embaraço e situações de alto risco). Exemplo: não equiparar dispensa de cota à autorização para empregar menor em atividade proibida; qualificar a empresa e a infração antes de invocar fiscalização orientadora.",
+        "fontes": [
+          "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm"
+        ],
+        "residual": "Demais alterações regulamentares, sanções específicas, inclusão e exceções TIP.",
+        "status": "complemento_substantivo_integrado_residual_aberto"
+      },
+      {
+        "code": "TRAB-23",
+        "cardId": "trab003-flc-004",
+        "previousVersion": 4,
+        "version": 5,
+        "complemento": "DL 779/1969 art.1 II–IV: União, demais entes e autarquias/fundações públicas não exploradoras de atividade econômica têm prazo quadruplicado da notificação do art.841 CLT, dobro para recurso e dispensa de depósito recursal; não estender automaticamente às estatais. Para RO cujo prazo ordinário é oito dias, prazo recursal em dobro é 16, observadas regras de contagem e norma específica. Pleno TST, ArgInc 1000845-52.2016.5.02.0461, 06/11/2020, declarou inconstitucional art.896-A §5; acórdão oficial consultado aplica a decisão para conhecer de agravo. Assim, cabe impugnar internamente decisão monocrática de relator em AIRR por falta de transcendência, distinta da irrecorribilidade intratribunal do acórdão colegiado na hipótese do §4.",
+        "fontes": [
+          "https://www.planalto.gov.br/ccivil_03/decreto-lei/del0779.htm",
+          "https://jurisprudencia-backend.tst.jus.br/rest/documentos/32ea5e0adb8761a9b5e96e97215fb606"
+        ],
+        "residual": "Recurso adesivo, agravos regimentais, exceções específicas ao prazo em dobro e quadro completo dos recursos.",
+        "status": "complemento_substantivo_integrado_residual_aberto"
+      }
+    ],
+    "remainingCodes": [
+      "TRAB-01",
+      "TRAB-02",
+      "TRAB-03",
+      "TRAB-04",
+      "TRAB-05",
+      "TRAB-06",
+      "TRAB-07",
+      "TRAB-08",
+      "TRAB-09",
+      "TRAB-11",
+      "TRAB-13",
+      "TRAB-15",
+      "TRAB-16",
+      "TRAB-19",
+      "TRAB-20",
+      "TRAB-21",
+      "TRAB-22",
+      "TRAB-24",
+      "TRAB-25",
+      "TRAB-26"
+    ],
+    "sourceLimits": "Fichas IRR 125 e 96 visualmente conferidas, sem publicação/trânsito preenchidos na primeira, sem tese na segunda; Portal IN/Portaria 991 403. Não presumir inexistência de superveniência."
   }
 }

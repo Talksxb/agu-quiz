@@ -368,3 +368,18 @@ HEAD de partida 1897ee3cdb354d26c3d944efffa4b1b53a4b9abe; main b74ba990436c08ba1
 ## GATE FINAL 08 — reconciliação concorrente (01/12/2026)
 
 HEAD de partida 34f9a13a5bbe007bdff268ed69a385eaa5e9d485; base histórica b74ba990436c08ba10b298b8c0eaf696d6c996c0; main real 035f13392521cb2fd29db1cd3aa2e02a541b4cbf. Recuperado comentário 7314953503. Três commits MOBILE-003 (552ad4a, 15de7d0, 035f133), 15 arquivos alterados, seis sobrepostos. Composição do index por deltas independentes em ambas as ordens, com restituição literal aos dois pais e à base comum: blob combinado 028c9f8d1ca8569fef7b8268d551eabf59cbedcf. Fixtures originais não alteradas. Ponte estrita exige blob combinado, âncoras únicas, restituição dos dois blobs e igualdade da base. Lab preserva MOBILE-003 no controle de reversão TRAB003 e compara bytes com main real. Merge commit de dois pais na mesma branch, sem force. Todos os arquivos de produto MOBILE/TRAB não sobrepostos preservados por blob. CI e saneamento jurídico ainda obrigatórios; NO-GO.
+
+### GATE FINAL 08 — lote jurídico (01/12/2026)
+
+Partida reconciliada ad2b6d2e72c950a4c88c731ea86e37e6bd865031; main 035f13392521cb2fd29db1cd3aa2e02a541b4cbf, comparação ahead 24/behind 0. Seis cartões existentes com versão +1 e notas substantivas inéditas nos limites Gate07. Fontes individualizadas e lacunas remanescentes em gate08.rows; sem alterar gates 05–07. Fichas IRR125 e IRR96 p.1 conferidas visualmente; Portal IN/Portaria 991 retornou 403. Nenhuma certificação integral.
+
+| ID | Cartão | Residual |
+|---|---|---|
+| TRAB-10 | trab003-flc-b010 v5 | Quadro integral de verbas por modalidade e regimes de dispensa anteriores ao marco do Tema 1022. |
+| TRAB-12 | trab003-flc-b012 v5 | Desfecho do incidente de superação IAC 2, estabilidade CIPA suplente/extinção e consequências específicas; publicação/trânsito Tema125 não preenchidos na ficha consultada. |
+| TRAB-14 | trab003-flc-b015 v6 | Acompanhar mérito do Tema 96, confirmar consolidação superveniente e demais regimes especiais de férias coletivas. |
+| TRAB-17 | trab003-flc-b018 v5 | Cálculo por categoria, revisão de indeferimentos anteriores, demais proteções e alterações supervenientes. |
+| TRAB-18 | trab003-flc-b019 v6 | Demais alterações regulamentares, sanções específicas, inclusão e exceções TIP. |
+| TRAB-23 | trab003-flc-004 v5 | Recurso adesivo, agravos regimentais, exceções específicas ao prazo em dobro e quadro completo dos recursos. |
+
+Sem complemento Gate08: TRAB-01, TRAB-02, TRAB-03, TRAB-04, TRAB-05, TRAB-06, TRAB-07, TRAB-08, TRAB-09, TRAB-11, TRAB-13, TRAB-15, TRAB-16, TRAB-19, TRAB-20, TRAB-21, TRAB-22, TRAB-24, TRAB-25, TRAB-26. NO-GO material e CI no HEAD exato; sem merge/publicação.
