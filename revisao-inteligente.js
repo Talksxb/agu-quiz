@@ -180,6 +180,7 @@ function writeReview(next){if(!fsrs?.ready)throw Error('FSRS indisponível');exp
 function persist(){writeReview(state)}
 let projectionCache=new Map(),projectionAttempts=null,projectionLength=-1;
 function projected(id){
+ if(!fsrs?.ready)return {status:'excluded',dueAt:null};
  if(projectionAttempts!==state.attempts||projectionLength!==state.attempts.length){projectionAttempts=state.attempts;projectionLength=state.attempts.length;projectionCache=new Map()}
  if(!projectionCache.has(id))projectionCache.set(id,fsrs?.projection('review',id,fsrs.nativeEvents(state.attempts,id))||{status:'excluded',dueAt:null});
  return projectionCache.get(id);

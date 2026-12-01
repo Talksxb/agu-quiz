@@ -38,3 +38,22 @@ jobs:
           echo FSRS_UNICO_REAL_SOURCES_OK
           node --test runtime.test.mjs
           echo FSRS_UNICO_ROOT_RUNTIME_OK
+      - name: Provar AUD-UX-011 no baseline original, sem alterar hashes históricos
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/fsrs-baseline" 7ba902ffec2dcd7733936eab8c4725b53753c39f
+          (cd "$RUNNER_TEMP/fsrs-baseline" && node tests/aud-ux-011-validacao.cjs)
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {readFileSync} from 'node:fs';
+          import {execFileSync} from 'node:child_process';
+          const before=execFileSync('git',['show','7ba902ffec2dcd7733936eab8c4725b53753c39f:revisao-inteligente.js'],{encoding:'utf8'}),after=readFileSync('revisao-inteligente.js','utf8');
+          const region=s=>s.slice(s.indexOf('// AUD-UX-011 FC-08:'),s.indexOf('function flashDetails(x){'));
+          assert.ok(region(before).length>1000);assert.equal(region(before),region(after));
+          assert.equal(after.split('   chapterCardHTML(x),').length,2);
+          console.log('FSRS_UNICO_FC08_REGION_OK')
+          JS
+      - name: Chromium da candidata raiz
+        run: |
+          npm install --no-save --ignore-scripts playwright
+          npx playwright install --with-deps chromium
+          node lab/fsrs-unico-001/runtime.browser.mjs

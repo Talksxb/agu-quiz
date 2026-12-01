@@ -27,11 +27,12 @@ async function start(){
 const row=(source,id)=>sources.get(source)?.get(id);
 const dateCivil=at=>{const d=new Date(at),p=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(d).map(x=>[x.type,x.value]));return p.year+'-'+p.month+'-'+p.day};
 const clock=()=>new Date().toISOString();
-function nativeEvents(attempts,id){return attempts.filter(a=>a.itemId===id).map(a=>({id:a.id,at:a.at,grade:a.rating,meta:a.fsrsV1}));}
+function nativeEvents(attempts,id){return attempts.filter(a=>a.itemId===id).map(a=>({id:a.id,at:a.at,grade:a.kind==='official'&&a.correct===false?'errei':a.rating,meta:a.fsrsV1}));}
 function objectiveEvents(attempts,id,accept=()=>true){return attempts.filter(a=>a.question===id&&typeof a.correct==='boolean').map(a=>({id:a.id,at:a.date,grade:a.correct?'lembrei':'errei',meta:accept(a)?a.fsrsV1:null}));}
 function projection(source,id,events){
  const item=row(source,id);if(!ready||!item?.eligible)return {status:'excluded',dueAt:null};
  if(!events.length)return {status:'new',dueAt:null};
+ if(new Set(events.map(e=>e.id)).size!==events.length)return {status:'needs_reassessment',dueAt:null};
  const last=events.at(-1),m=last?.meta;
  if(!obj(m)||m.version!==item.version||typeof m.epoch!=='string')return {status:'needs_reassessment',dueAt:null};
  const first=events.findIndex(e=>e.id===m.epoch);

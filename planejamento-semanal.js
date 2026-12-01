@@ -25,6 +25,8 @@ function asTopics(data){
 }
 function makeWeights(ctx){
  const {d,topics}=ctx,review=global.AGUReview?.disciplineMetrics?.()||{};
+ const currentDue={};
+ for(const rv of d.reviews||[])if(rv.source==='current'&&rv.status==='scheduled'&&rv.due&&Date.parse(rv.due)<=Date.now()){const disc=String(rv.topic).split('-')[0];currentDue[disc]=(currentDue[disc]||0)+1}
  const stat={};
  for(const t of topics){stat[t.id]={...t,priority:0,errors:0,due:0,active:false,minutes:0}}
  for(const s of d.sessions||[]){const x=stat[s.topic];if(x){x.minutes+=Math.max(0,Number(s.minutes)||0);x.active=true}}
@@ -35,7 +37,7 @@ function makeWeights(ctx){
  for(const rv of d.reviews||[]){const x=stat[rv.topic];if(x&&rv.status==='scheduled'&&rv.due&&Date.parse(rv.due)<=Date.now())x.due++}
  for(const x of Object.values(stat)){
   const rs=review[x.disc]||{};
-  x.priority=x.due*12+x.errors*8+(rs.errors||0)*2+(rs.due||0)*3+(x.active?4:0);
+  x.priority=x.due*12+x.errors*8+(rs.errors||0)*2+(rs.due||0)*3+(currentDue[x.disc]||0)*3+(x.active?4:0);
  }
  return Object.values(stat).sort((a,b)=>b.priority-a.priority||Number(b.active)-Number(a.active)||a.id.localeCompare(b.id));
 }
