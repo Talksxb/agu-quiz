@@ -1,0 +1,137 @@
+{
+  "schema": "agu-method-catalog-v1",
+  "disciplines": [
+    {
+      "id": "DIG",
+      "name": "Direito Digital",
+      "chapters": [
+        {
+          "id": "lgpd-adm64b",
+          "title": "LGPD aplicada à Administração Pública",
+          "edition": "2.0",
+          "curricularIds": [
+            "ADM-64b"
+          ],
+          "reader": "livros/lgpd-adm64b.json",
+          "method": "livros/metodo/lgpd-adm64b.json",
+          "status": "publicado"
+        }
+      ]
+    },
+    {
+      "id": "ADM",
+      "name": "Direito Administrativo",
+      "chapters": [
+        {
+          "id": "adm-53",
+          "title": "Responsabilidade patrimonial do Estado no Direito brasileiro",
+          "edition": "1.0",
+          "curricularIds": [
+            "ADM-53"
+          ],
+          "reader": "livros/adm-53.json",
+          "method": "livros/metodo/adm-53.json",
+          "status": "publicado"
+        },
+        {
+          "id": "adm-54",
+          "title": "Agentes públicos e a natureza dos vínculos com o Estado",
+          "edition": "1.0",
+          "curricularIds": [
+            "ADM-54"
+          ],
+          "reader": "livros/adm-54.json",
+          "method": "livros/metodo/adm-54.json",
+          "status": "publicado"
+        }
+      ]
+    },
+    {
+      "id": "AMB",
+      "name": "Direito Ambiental",
+      "chapters": [
+        {
+          "id": "amb-03",
+          "title": "Competências e Cooperação Ambiental",
+          "edition": "1.0",
+          "curricularIds": [
+            "AMB-03"
+          ],
+          "reader": "livros/amb-03.json",
+          "method": "livros/metodo/amb-03.json",
+          "status": "publicado"
+        },
+        {
+          "id": "amb-11",
+          "title": "Crimes contra o meio ambiente",
+          "edition": "1.1",
+          "curricularIds": [
+            "AMB-11"
+          ],
+          "reader": "livros/amb-11.json",
+          "method": "livros/metodo/amb-11.json",
+          "status": "publicado"
+        },
+        {
+          "id": "amb-06",
+          "title": "SISNAMA, PNMA, Política Energética e Saneamento",
+          "edition": "1.1",
+          "curricularIds": [
+            "AMB-06"
+          ],
+          "reader": "livros/amb-06.json",
+          "method": "livros/metodo/amb-06.json",
+          "status": "publicado"
+        },
+        {
+          "id": "amb-08",
+          "title": "Biodiversidade, Acesso e Conhecimento Tradicional",
+          "edition": "1.1",
+          "curricularIds": [
+            "AMB-08"
+          ],
+          "reader": "livros/amb-08.json",
+          "method": "livros/metodo/amb-08.json",
+          "status": "publicado"
+        }
+      ]
+    },
+    {
+      "id": "CON",
+      "name": "Direito Constitucional",
+      "chapters": [
+        {
+          "id": "con-v1",
+          "title": "Teoria da Constituição e Direitos Fundamentais",
+          "edition": "0.9.7",
+          "curricularIds": [
+            "CON-01",
+            "CON-02",
+            "CON-03",
+            "CON-04",
+            "CON-05",
+            "CON-06",
+            "CON-07",
+            "CON-08",
+            "CON-09",
+            "CON-18",
+            "CON-19",
+            "CON-20",
+            "CON-21",
+            "CON-22",
+            "CON-23",
+            "CON-24",
+            "CON-25"
+          ],
+          "reader": "livros/con-v1.json",
+          "method": "livros/metodo/con-v1.json",
+          "status": "publicado"
+        }
+      ]
+    }
+  ],
+  "collections": [
+    "livros/colecoes/ambiental.json",
+    "livros/colecoes/constitucional.json"
+  ]
+}
