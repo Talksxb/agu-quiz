@@ -1,0 +1,37 @@
+name: FSRS-UNICO-001 · pré-validação somente leitura
+on:
+  pull_request:
+    branches: [main]
+    paths: ['lab/fsrs-unico-001/**', '.github/workflows/fsrs-unico-001.yml', 'docs/CHECKPOINT_FSRS-UNICO-001.md']
+permissions:
+  contents: read
+jobs:
+  preflight:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Preservar main, fonte e dependências
+        run: |
+          set -eu
+          git diff --name-status 7ba902ffec2dcd7733936eab8c4725b53753c39f HEAD | while IFS="$(printf '\t')" read -r s p; do
+            test "$s" = A
+            case "$p" in lab/fsrs-unico-001/*|docs/CHECKPOINT_FSRS-UNICO-001.md|.github/workflows/fsrs-unico-001.yml) ;; *) exit 1;; esac
+          done
+          test "$(git hash-object lab/fsrs-unico-001/adapter.mjs)" = f32835e5338b758e02f571962095aa9024347202
+          test "$(git hash-object lab/fsrs-unico-001/contracts.mjs)" = caa8f730a410cfb0f6eb6c17763ebd0136503f42
+          echo "3d6d4e4a37ae8749c5c15ed2520a948afad968a79eaed098cdc8d98af4cfdb64  lab/fsrs-unico-001/package-lock.json" | sha256sum -c -
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Reutilizar contratos e testar projeção universal
+        working-directory: lab/fsrs-unico-001
+        run: |
+          npm ci --ignore-scripts --engine-strict --no-audit --no-fund
+          npm test
+          node --test preflight.test.mjs
+          echo FSRS_UNICO_PREFLIGHT_OK
