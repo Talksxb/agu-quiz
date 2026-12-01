@@ -80,7 +80,8 @@ try{
  assert.equal(await p.evaluate(b=>__srsMigrate(b).added,base),9);await boot(p,'v1');assert.deepEqual(await items(p),base.items);assert.deepEqual(legacyOnly(await raw(old)),before);
  await toggle(p,true);const first=await next(p);assert.equal(await rate(p,first),true);const active=await items(p);assert.equal(attempts(active),2);
  // Legacy and candidate write the same logical category in different physical keys.
- const legacyNext=await old.evaluate(excluded=>{const st=JSON.parse(localStorage.getItem('agu_quiz_revisao_inteligente_v1')),c=AGUReview.deckList().flatMap(d=>d.cards).find(x=>x.id!==excluded&&!st.cards[x.id]);AGUReview.select(c.id);AGUReview.reveal();AGUReview.rate('facil');return c.id;},first);
+ const projectedSecond=await next(p);assert.ok(projectedSecond);
+ const legacyNext=await old.evaluate(excluded=>{const st=JSON.parse(localStorage.getItem('agu_quiz_revisao_inteligente_v1')),c=AGUReview.deckList().flatMap(d=>d.cards).find(x=>!excluded.includes(x.id)&&!st.cards[x.id]);AGUReview.select(c.id);AGUReview.reveal();AGUReview.rate('facil');return c.id;},[first,projectedSecond]);
  assert.equal(attempts(await items(old)),2);assert.deepEqual(await items(p),active);
  const legacyAfter=await raw(old);
  // Real quota pressure from the legacy tab must reject a candidate attempt and leave both histories intact.
@@ -101,6 +102,7 @@ try{
  const legacyBundle=await old.evaluate(()=>AGUBackup20.capture());assert.equal(Object.keys(legacyBundle.items).length,9);
  assert.equal(await old.evaluate(b=>AGUBackup20.restore(b).added,base),0);assert.deepEqual(await items(upgraded),pilot);
  const plan=await upgraded.evaluate(({base,pilot,origin})=>__srsPlanReturn(base,pilot,origin),{base,pilot:exported,origin:legacyBundle});assert.equal(plan.status,'ready',JSON.stringify(plan.conflicts));assert.equal(attempts(plan.bundle.items),4);
+ const conflict=await upgraded.evaluate(({base,pilot,origin,id})=>{const c=structuredClone(origin),r=JSON.parse(c.items['agu_quiz_revisao_inteligente_v1']);r.attempts[r.attempts.length-1].itemId=id;c.items['agu_quiz_revisao_inteligente_v1']=JSON.stringify(r);return __srsPlanReturn(base,pilot,c);},{base,pilot:exported,origin:legacyBundle,id:first});assert.equal(conflict.status,'blocked');assert.deepEqual(await items(upgraded),pilot);
  // Direct secondary pages must be inert, even when visited with a query.
  for(const f of m.releases.v2.handoffs){
   const q=await ctx.newPage();await q.goto(url+'fsrs/v2/'+f+'?test=synthetic');
@@ -112,7 +114,7 @@ try{
  const rolled=await ctx.newPage();await boot(rolled,'v1');assert.deepEqual(await items(rolled),pilot);assert.deepEqual(await raw(old),rawStable);
  const fresh=await browser.newContext({timezoneId:'America/Sao_Paulo'}),ret=await fresh.newPage();await boot(ret,'v2');await ret.evaluate(b=>__srsMigrate(b),plan.bundle);await boot(ret,'v2');assert.deepEqual(await items(ret),plan.bundle.items);assert.deepEqual(await raw(old),rawStable);await fresh.close();
  assert.deepEqual(legacyOnly(await raw(old)),legacyOnly(legacyAfter));
- report.tests={sameOrigin:true,entryNoWrites:true,defaultOff:true,nineCategories:Object.keys(base.items),nonS20LegacyKeysPreserved:true,unknownWriteRemoveDenied:true,sharedQuotaMigrationRejected:true,sharedQuotaRatingRejected:true,capacityBefore,capacityActive,quotaRetryAfterReload:true,independentLegacyAttempt:true,concurrentReleaseDenied:true,compatibleUpdate:true,activeExportRejected:true,actualS20Download:true,legacyS20ExcludesCandidate:true,legacyRestoreNoOverwrite:true,standaloneRoutesInert:m.releases.v2.handoffs,incompatibleReleaseRejected:true,compatibleRollback:true,divergentReturnNewProfile:true,attemptsLegacy:2,attemptsCandidate:3,attemptsReturned:4};
+ report.tests={sameOrigin:true,entryNoWrites:true,defaultOff:true,nineCategories:Object.keys(base.items),nonS20LegacyKeysPreserved:true,unknownWriteRemoveDenied:true,sharedQuotaMigrationRejected:true,sharedQuotaRatingRejected:true,capacityBefore,capacityActive,quotaRetryAfterReload:true,independentLegacyAttempt:true,concurrentReleaseDenied:true,compatibleUpdate:true,activeExportRejected:true,actualS20Download:true,legacyS20ExcludesCandidate:true,legacyRestoreNoOverwrite:true,standaloneRoutesInert:m.releases.v2.handoffs,incompatibleReleaseRejected:true,compatibleRollback:true,divergentReturnNewProfile:true,sameCardConflictBlocked:true,attemptsLegacy:2,attemptsCandidate:3,attemptsReturned:4};
  await ctx.close();
  // Explicit counterexample: native clear by another same-origin page is NOT protected. Disposable synthetic context only.
  const disposable=await browser.newContext(),x=await disposable.newPage();await x.goto(url);await x.evaluate(({p,k})=>{localStorage.setItem(p+'sentinel','test');localStorage.setItem(k,'test');localStorage.clear();},{p:m.prefix,k:m.marker});assert.deepEqual(await raw(x),{});report.tests.nativeClearCounterexample=true;await disposable.close();
