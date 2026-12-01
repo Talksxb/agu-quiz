@@ -16,7 +16,7 @@
 +++ b/revisao-inteligente.js
 @@ -110,0 +111,2 @@
 +// ACERVO-002: adaptador fechado aos oito IDs aprovados; não inclui os quatro recursos ADPF.
-+const ACERVO002_CARDS=Array.isArray(global.AGU_ACERVO002_CARDS)?global.AGU_ACERVO002_CARDS.filter(x=>x&&x.kind==='flashcard'&&/^acv001-pen03-f00[1-8]$/.test(x.id)&&x.code==='PEN-03'&&typeof x.front==='string'&&typeof x.back==='string'&&typeof x.source==='string'&&/^https:\/\//.test(x.link)&&x.notOfficial===true&&x.sourceKind==='norma_oficial'&&x.validation==='revisao_independente_pontual_gov002_sem_certificacao_integral'&&x.reviewedAt==='2026-12-01'):[];
++const ACERVO002_CARDS=Array.isArray(global.AGU_ACERVO002_CARDS)?global.AGU_ACERVO002_CARDS.filter(x=>x&&x.kind==='flashcard'&&/^acv001-pen03-f00[1-8]$/.test(x.id)&&x.code==='PEN-03'&&typeof x.front==='string'&&typeof x.back==='string'&&typeof x.source==='string'&&/^https:\/\//.test(x.link)&&x.notOfficial===true&&x.sourceKind==='norma_oficial'&&x.validation==='Revisão independente no recorte; sem certificação integral'&&x.reviewedAt==='2026-12-01'):[];
 @@ -118 +120 @@
 -const ALL=[...EDITORIAL_CARDS,...CARDS,...AUD03_CARDS,...AUD02_2015_CARDS,...AUD02_2015_CARDS_02,...AUD02_2015_CARDS_03,...SEG001_CARDS,...TRAB001_CARDS,...TRAB002_CARDS,...OFFICIAL,...S18_ITEMS];
 +const ALL=[...EDITORIAL_CARDS,...CARDS,...AUD03_CARDS,...AUD02_2015_CARDS,...AUD02_2015_CARDS_02,...AUD02_2015_CARDS_03,...SEG001_CARDS,...TRAB001_CARDS,...TRAB002_CARDS,...ACERVO002_CARDS,...OFFICIAL,...S18_ITEMS];

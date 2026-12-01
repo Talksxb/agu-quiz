@@ -17,7 +17,7 @@ window.AGU_ACERVO002_CARDS=[
     "link": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm",
     "sourceKind": "norma_oficial",
     "reviewedAt": "2026-12-01",
-    "validation": "revisao_independente_pontual_gov002_sem_certificacao_integral",
+    "validation": "Revisão independente no recorte; sem certificação integral",
     "trap": "Três incisos contêm quatro hipóteses; não afirmar taxatividade das justificantes.",
     "caseNote": "Separar dever imposto de exercício regular de uma faculdade.",
     "evidence_ids": [
@@ -51,7 +51,7 @@ window.AGU_ACERVO002_CARDS=[
     "link": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm",
     "sourceKind": "norma_oficial",
     "reviewedAt": "2026-12-01",
-    "validation": "revisao_independente_pontual_gov002_sem_certificacao_integral",
+    "validation": "Revisão independente no recorte; sem certificação integral",
     "trap": "Justificativa inicial não imuniza excesso; não presumir culpa.",
     "caseNote": "Ao examinar conduta funcional, delimitar o ponto em que excedeu o âmbito justificante.",
     "evidence_ids": [
@@ -84,7 +84,7 @@ window.AGU_ACERVO002_CARDS=[
     "link": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm",
     "sourceKind": "norma_oficial",
     "reviewedAt": "2026-12-01",
-    "validation": "revisao_independente_pontual_gov002_sem_certificacao_integral",
+    "validation": "Revisão independente no recorte; sem certificação integral",
     "trap": "Não omitir a alternativa de salvamento nem a razoabilidade do sacrifício.",
     "caseNote": "Verificar fatos que sustentam cada condição, sem inferir hierarquia abstrata de bens.",
     "evidence_ids": [
@@ -118,7 +118,7 @@ window.AGU_ACERVO002_CARDS=[
     "link": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm",
     "sourceKind": "norma_oficial",
     "reviewedAt": "2026-12-01",
-    "validation": "revisao_independente_pontual_gov002_sem_certificacao_integral",
+    "validation": "Revisão independente no recorte; sem certificação integral",
     "trap": "Não equiparar automaticamente cargo a dever ilimitado.",
     "caseNote": "Antes de aplicar, delimitar o dever efetivo à situação.",
     "evidence_ids": [
@@ -150,7 +150,7 @@ window.AGU_ACERVO002_CARDS=[
     "link": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm",
     "sourceKind": "norma_oficial",
     "reviewedAt": "2026-12-01",
-    "validation": "revisao_independente_pontual_gov002_sem_certificacao_integral",
+    "validation": "Revisão independente no recorte; sem certificação integral",
     "trap": "Não trocar a fração nem transformar faculdade legal em absolvição.",
     "caseNote": "Distinguir consequência de justificação e consequência de dosimetria.",
     "evidence_ids": [
@@ -182,7 +182,7 @@ window.AGU_ACERVO002_CARDS=[
     "link": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm",
     "sourceKind": "norma_oficial",
     "reviewedAt": "2026-12-01",
-    "validation": "revisao_independente_pontual_gov002_sem_certificacao_integral",
+    "validation": "Revisão independente no recorte; sem certificação integral",
     "trap": "Iminência não é mera possibilidade futura; moderação e necessidade são exigências.",
     "caseNote": "Distinguir defesa efetiva de reação retaliatória.",
     "evidence_ids": [
@@ -219,7 +219,7 @@ window.AGU_ACERVO002_CARDS=[
     "link": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm",
     "sourceKind": "norma_oficial",
     "reviewedAt": "2026-12-01",
-    "validation": "revisao_independente_pontual_gov002_sem_certificacao_integral",
+    "validation": "Revisão independente no recorte; sem certificação integral",
     "trap": "Comparação de texto, não resolução de controvérsias doutrinárias.",
     "caseNote": "Qualificar a situação de fato antes de selecionar a norma.",
     "evidence_ids": [
@@ -259,7 +259,7 @@ window.AGU_ACERVO002_CARDS=[
     "link": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm",
     "sourceKind": "norma_oficial",
     "reviewedAt": "2026-12-01",
-    "validation": "revisao_independente_pontual_gov002_sem_certificacao_integral",
+    "validation": "Revisão independente no recorte; sem certificação integral",
     "trap": "Não é licença autônoma e irrestrita.",
     "caseNote": "Confrontar a descrição dos fatos com os requisitos legais, não só com a função exercida.",
     "evidence_ids": [

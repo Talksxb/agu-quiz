@@ -29,11 +29,11 @@
   },
   "revisao-inteligente.js": {
     "before": "c1de22f268129977b4b121ff37c9f0afc31eb97d8adad97221cb2fbbffddd549",
-    "after": "5a43be08fe525d296bcb8043327b9084d7baefb2a9fab374f45be936d6d43562",
+    "after": "722b0211d5b670a19c0f10df6865fd1887db39a1850574ec7bbf6b330e0167a3",
     "changes": [
       {
         "before": "// Conserva ID e state de revisão: apenas corrige classificação curricular de cartões legados.",
-        "after": "// ACERVO-002: adaptador fechado aos oito IDs aprovados; não inclui os quatro recursos ADPF.\nconst ACERVO002_CARDS=Array.isArray(global.AGU_ACERVO002_CARDS)?global.AGU_ACERVO002_CARDS.filter(x=>x&&x.kind==='flashcard'&&/^acv001-pen03-f00[1-8]$/.test(x.id)&&x.code==='PEN-03'&&typeof x.front==='string'&&typeof x.back==='string'&&typeof x.source==='string'&&/^https:\\/\\//.test(x.link)&&x.notOfficial===true&&x.sourceKind==='norma_oficial'&&x.validation==='revisao_independente_pontual_gov002_sem_certificacao_integral'&&x.reviewedAt==='2026-12-01'):[];\n// Conserva ID e state de revisão: apenas corrige classificação curricular de cartões legados."
+        "after": "// ACERVO-002: adaptador fechado aos oito IDs aprovados; não inclui os quatro recursos ADPF.\nconst ACERVO002_CARDS=Array.isArray(global.AGU_ACERVO002_CARDS)?global.AGU_ACERVO002_CARDS.filter(x=>x&&x.kind==='flashcard'&&/^acv001-pen03-f00[1-8]$/.test(x.id)&&x.code==='PEN-03'&&typeof x.front==='string'&&typeof x.back==='string'&&typeof x.source==='string'&&/^https:\\/\\//.test(x.link)&&x.notOfficial===true&&x.sourceKind==='norma_oficial'&&x.validation==='Revisão independente no recorte; sem certificação integral'&&x.reviewedAt==='2026-12-01'):[];\n// Conserva ID e state de revisão: apenas corrige classificação curricular de cartões legados."
       },
       {
         "before": "...TRAB002_CARDS,...OFFICIAL",
