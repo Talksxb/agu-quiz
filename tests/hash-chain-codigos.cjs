@@ -13,5 +13,10 @@ module.exports=function expectedAfterCodigos(file,previous){
   assert.equal(require('./interface-agu-002-legado.cjs')(),historical,'INTERFACE-AGU-002 deve reverter ao hash histórico');
   return require('node:crypto').createHash('sha256').update(fs.readFileSync(path.join(__dirname,'..',file))).digest('hex');
  }
+ if(file==='estudo-integrado.js'||file==='caderno-contextual.js'){
+  const crypto=require('node:crypto'),hash=s=>crypto.createHash('sha256').update(s).digest('hex'),current=fs.readFileSync(path.join(__dirname,'..',file),'utf8');
+  assert.equal(hash(require('./ux-agu-mobile-003-legado.cjs')(current,file)),historical,'MOBILE-003 restitui hash histórico '+file);
+  return hash(current);
+ }
  return historical;
 };

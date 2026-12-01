@@ -1,0 +1,44 @@
+{
+  "index.html": {
+    "before": "16d7fc159ce7a21cf6672a5884a951a6f6e21e4d",
+    "after": "60dcfcb87d1b351bfb598b3eb7bb3597be6c532f",
+    "changes": [
+      {
+        "before": "</style><link rel=\"stylesheet\" href=\"baralhos-ux.css?v=20261115-ux02\"><link rel=\"stylesheet\" href=\"interface-agu.css?v=20261123-ui01\"><link rel=\"stylesheet\" href=\"questoes-agu-bank.css?v=20261124-q01\"></head><body><a class=\"skip-link\" href=\"#main\">Ir para o conteúdo</a><div class=\"app\"><div class=\"mobile-brand\" aria-hidden=\"true\"><b>AGU</b><span>Seu espaço de estudo</span></div><aside class=\"side\" aria-label=\"Navegação principal\"><div class=\"brand\">AGU <small>PLATAFORMA DE ESTUDO</small></div>\n",
+        "after": "</style><link rel=\"stylesheet\" href=\"baralhos-ux.css?v=20261115-ux02\"><link rel=\"stylesheet\" href=\"interface-agu.css?v=20261123-ui01\"><link rel=\"stylesheet\" href=\"questoes-agu-bank.css?v=20261124-q01\"><link rel=\"stylesheet\" href=\"interface-agu-mobile-003.css?v=20261201\"></head><body><a class=\"skip-link\" href=\"#main\">Ir para o conteúdo</a><div class=\"app\"><div class=\"mobile-brand\" aria-hidden=\"true\"><b>AGU</b><span>Seu espaço de estudo</span></div><aside class=\"side\" aria-label=\"Navegação principal\"><div class=\"brand\">AGU <small>PLATAFORMA DE ESTUDO</small></div>\n"
+      }
+    ]
+  },
+  "estudo-integrado.js": {
+    "before": "1dc5473c9be16149b2948c382850e10036df334d",
+    "after": "ee48dec0dc7ae586e7ba0361a5cd511a5cf860c9",
+    "changes": [
+      {
+        "before": "",
+        "after": "// MOB-05: somente apresentação; os valores persistidos e os predicados não mudam.\nconst sessionLabel=value=>({em_andamento:'Em andamento',concluida:'Concluída'})[value]||value;\nconst cardValidationLabel=value=>({\n B_pendente_revisao_independente:'B — revisão independente pendente',\n gabarito_oficial_verificado_fundamentacao_atual_pendente:'Gabarito oficial verificado; fundamentação atual pendente',\n gabarito_historico_e_fundamento_pontualmente_confirmados:'Gabarito histórico e fundamento confirmados pontualmente',\n dispositivo_publico_conferido_pontualmente_sem_certificacao_integral:'Dispositivo público conferido pontualmente, sem certificação integral',\n revisao_pendente:'Revisão pendente'\n})[value]||value;\n"
+      },
+      {
+        "before": "  out+=prior.map(x=>'<div class=\"agu-notice\">'+esc(x.status)+' · '+esc(x.createdAt.slice(0,10))+' · '+x.notes.length+' notas · '+x.attemptIds.length+' avaliações'+(x.status==='em_andamento'?'<button class=\"agu-light\" onclick=\"AGUStudy.open(\\''+esc(x.id)+'\\',event.detail===0)\">Retomar sessão</button>':'')+'</div>').join('');\n",
+        "after": "  out+=prior.map(x=>'<div class=\"agu-notice\">'+esc(sessionLabel(x.status))+' · '+esc(x.createdAt.slice(0,10))+' · '+x.notes.length+' notas · '+x.attemptIds.length+' avaliações'+(x.status==='em_andamento'?'<button class=\"agu-light\" onclick=\"AGUStudy.open(\\''+esc(x.id)+'\\',event.detail===0)\">Retomar sessão</button>':'')+'</div>').join('');\n"
+      },
+      {
+        "before": "  else out+=cards.length?cards.map(x=>'<div class=\"agu-notice\"><b>'+esc(x.front)+'</b><p class=\"agu-muted\">'+esc(x.validation)+' · revisão '+esc(x.due||'inédito')+'</p><button class=\"agu-light\" onclick=\"AGUStudy.pick(\\''+esc(x.id)+'\\',event.detail===0)\">Estudar cartão</button></div>').join(''):'<div class=\"agu-notice\">Nenhum cartão encontrado para este tópico.</div>';\n",
+        "after": "  else out+=cards.length?cards.map(x=>'<div class=\"agu-notice\"><b>'+esc(x.front)+'</b><p class=\"agu-muted\">'+esc(cardValidationLabel(x.validation))+' · revisão '+esc(x.due||'inédito')+'</p><button class=\"agu-light\" onclick=\"AGUStudy.pick(\\''+esc(x.id)+'\\',event.detail===0)\">Estudar cartão</button></div>').join(''):'<div class=\"agu-notice\">Nenhum cartão encontrado para este tópico.</div>';\n"
+      }
+    ]
+  },
+  "caderno-contextual.js": {
+    "before": "fedee578b3ec54d217b5e6338c016adf287db774",
+    "after": "3c0219e2c6c8541fa1c095497a09d2f1594a4f33",
+    "changes": [
+      {
+        "before": "",
+        "after": "// MOB-05: rótulos de exibição; origem, status e exportação mantêm os códigos.\nconst originLabel=value=>({manual:'Registro manual',legacy_caderno_vinculado:'Cópia vinculada do Caderno anterior',importado:'Registro importado'})[value]||value;\nconst sourceLabel=value=>({confirmado:'Confirmado pontualmente',confirmado_pontualmente:'Confirmado pontualmente',parcial:'Parcial — revalidar',pendente:'Pendente — não validado'})[value]||value;\n"
+      },
+      {
+        "before": " s+=records.length?records.map(x=>'<article class=\"agu-notice\"><b>'+safe(x.title)+'</b><p class=\"agu-muted\">'+safe(TYPE_LABELS[x.type])+' · '+safe(STAGE_LABELS[x.stage])+' · '+safe(x.origin)+' · '+safe(x.updatedAt.slice(0,10))+'</p><p class=\"agu-ctx-body\">'+safe(x.content)+'</p>'+(x.sources?.length?'<p class=\"agu-muted\">'+x.sources.map(u=>'<a href=\"'+safe(u)+'\" target=\"_blank\" rel=\"noopener noreferrer\">Fonte oficial anexada</a>').join(', ')+'</p>':'')+'<div><button class=\"agu-light\" data-ctx-record-id=\"'+safe(x.id)+'\" onclick=\"AGUCaderno.startEdit(\\''+safe(x.id)+'\\',event.detail===0)\">Editar</button><button class=\"agu-light\" onclick=\"AGUCaderno.askDelete(\\''+safe(x.id)+'\\',event.detail===0)\">Excluir</button></div></article>').join(\"\"):'<p class=\"agu-muted\">Nenhum registro corresponde aos filtros.</p>';s+='</div>';\n s+='<div class=\"agu-ctx-box\"><h4>Referências verificáveis</h4>'+(sources.length?sources.map(x=>'<p class=\"agu-muted\"><a href=\"'+safe(x.url)+'\" target=\"_blank\" rel=\"noopener noreferrer\">'+safe(x.title)+'</a> · '+safe(x.status)+' · '+safe(x.source)+'</p>').join(\"\"):'<p class=\"agu-muted\">Sem relação documental individual para esta subdivisão.</p>')+'</div>';\n",
+        "after": " s+=records.length?records.map(x=>'<article class=\"agu-notice\"><b>'+safe(x.title)+'</b><p class=\"agu-muted\">'+safe(TYPE_LABELS[x.type])+' · '+safe(STAGE_LABELS[x.stage])+' · '+safe(originLabel(x.origin))+' · '+safe(x.updatedAt.slice(0,10))+'</p><p class=\"agu-ctx-body\">'+safe(x.content)+'</p>'+(x.sources?.length?'<p class=\"agu-muted\">'+x.sources.map(u=>'<a href=\"'+safe(u)+'\" target=\"_blank\" rel=\"noopener noreferrer\">Fonte oficial anexada</a>').join(', ')+'</p>':'')+'<div><button class=\"agu-light\" data-ctx-record-id=\"'+safe(x.id)+'\" onclick=\"AGUCaderno.startEdit(\\''+safe(x.id)+'\\',event.detail===0)\">Editar</button><button class=\"agu-light\" onclick=\"AGUCaderno.askDelete(\\''+safe(x.id)+'\\',event.detail===0)\">Excluir</button></div></article>').join(\"\"):'<p class=\"agu-muted\">Nenhum registro corresponde aos filtros.</p>';s+='</div>';\n s+='<div class=\"agu-ctx-box\"><h4>Referências verificáveis</h4>'+(sources.length?sources.map(x=>'<p class=\"agu-muted\"><a href=\"'+safe(x.url)+'\" target=\"_blank\" rel=\"noopener noreferrer\">'+safe(x.title)+'</a> · '+safe(sourceLabel(x.status))+' · '+safe(x.source)+'</p>').join(\"\"):'<p class=\"agu-muted\">Sem relação documental individual para esta subdivisão.</p>')+'</div>';\n"
+      }
+    ]
+  }
+}

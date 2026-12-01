@@ -364,3 +364,7 @@ HEAD de partida 1897ee3cdb354d26c3d944efffa4b1b53a4b9abe; main b74ba990436c08ba1
 | TRAB-26 | trab003-flc-007 v4 | Texto integral vigente IN31, dispensas e jurisprudência trabalhista específica não comprovados. |
 
 26/26 complementados no Gate 07; nenhum fechamento integral presumido. Novo CI exato obrigatório; NO-GO material. Sem merge/Pages.
+
+## GATE FINAL 08 — reconciliação concorrente (01/12/2026)
+
+HEAD de partida 34f9a13a5bbe007bdff268ed69a385eaa5e9d485; base histórica b74ba990436c08ba10b298b8c0eaf696d6c996c0; main real 035f13392521cb2fd29db1cd3aa2e02a541b4cbf. Recuperado comentário 7314953503. Três commits MOBILE-003 (552ad4a, 15de7d0, 035f133), 15 arquivos alterados, seis sobrepostos. Composição do index por deltas independentes em ambas as ordens, com restituição literal aos dois pais e à base comum: blob combinado 028c9f8d1ca8569fef7b8268d551eabf59cbedcf. Fixtures originais não alteradas. Ponte estrita exige blob combinado, âncoras únicas, restituição dos dois blobs e igualdade da base. Lab preserva MOBILE-003 no controle de reversão TRAB003 e compara bytes com main real. Merge commit de dois pais na mesma branch, sem force. Todos os arquivos de produto MOBILE/TRAB não sobrepostos preservados por blob. CI e saneamento jurídico ainda obrigatórios; NO-GO.

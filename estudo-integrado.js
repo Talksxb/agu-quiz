@@ -81,6 +81,15 @@ function orphans(session){
  return {notes:session.notes.filter(id=>!notes.has(id)),cards:session.cardsSeen.filter(id=>!cards.has(id))};
 }
 
+// MOB-05: somente apresentação; os valores persistidos e os predicados não mudam.
+const sessionLabel=value=>({em_andamento:'Em andamento',concluida:'Concluída'})[value]||value;
+const cardValidationLabel=value=>({
+ B_pendente_revisao_independente:'B — revisão independente pendente',
+ gabarito_oficial_verificado_fundamentacao_atual_pendente:'Gabarito oficial verificado; fundamentação atual pendente',
+ gabarito_historico_e_fundamento_pontualmente_confirmados:'Gabarito histórico e fundamento confirmados pontualmente',
+ dispositivo_publico_conferido_pontualmente_sem_certificacao_integral:'Dispositivo público conferido pontualmente, sem certificação integral',
+ revisao_pendente:'Revisão pendente'
+})[value]||value;
 function html(deviceId){
  const item=clauses().get(deviceId),s=active();
  if(!item)return '<div class="agu-notice">Dispositivo não encontrado.</div>';
@@ -89,7 +98,7 @@ function html(deviceId){
  let out='<div class="agu-notice"><b>Estudo integrado · '+esc(item.article.label)+' / '+esc(item.label)+'</b><p class="agu-muted">Somente atividades efetivamente registradas contam como realizadas; abrir uma etapa não registra horas ou domínio.</p></div>';
  if(!s||s.deviceId!==deviceId||s.status!=='em_andamento'){
   out+='<button class="agu-primary" onclick="AGUStudy.begin(\''+esc(deviceId)+'\',event.detail===0)">Iniciar / retomar estudo deste dispositivo</button>';
-  out+=prior.map(x=>'<div class="agu-notice">'+esc(x.status)+' · '+esc(x.createdAt.slice(0,10))+' · '+x.notes.length+' notas · '+x.attemptIds.length+' avaliações'+(x.status==='em_andamento'?'<button class="agu-light" onclick="AGUStudy.open(\''+esc(x.id)+'\',event.detail===0)">Retomar sessão</button>':'')+'</div>').join('');
+  out+=prior.map(x=>'<div class="agu-notice">'+esc(sessionLabel(x.status))+' · '+esc(x.createdAt.slice(0,10))+' · '+x.notes.length+' notas · '+x.attemptIds.length+' avaliações'+(x.status==='em_andamento'?'<button class="agu-light" onclick="AGUStudy.open(\''+esc(x.id)+'\',event.detail===0)">Retomar sessão</button>':'')+'</div>').join('');
   return out;
  }
  const missing=orphans(s);
@@ -114,7 +123,7 @@ function html(deviceId){
   out+='<p class="agu-muted">Cartões do tópico '+esc(s.topic)+' — associação temática, não necessariamente ao inciso.</p>';
   const focused=root.AGUReview?.focusedHTML?.()||'';
   if(focused)out+=focused;
-  else out+=cards.length?cards.map(x=>'<div class="agu-notice"><b>'+esc(x.front)+'</b><p class="agu-muted">'+esc(x.validation)+' · revisão '+esc(x.due||'inédito')+'</p><button class="agu-light" onclick="AGUStudy.pick(\''+esc(x.id)+'\',event.detail===0)">Estudar cartão</button></div>').join(''):'<div class="agu-notice">Nenhum cartão encontrado para este tópico.</div>';
+  else out+=cards.length?cards.map(x=>'<div class="agu-notice"><b>'+esc(x.front)+'</b><p class="agu-muted">'+esc(cardValidationLabel(x.validation))+' · revisão '+esc(x.due||'inédito')+'</p><button class="agu-light" onclick="AGUStudy.pick(\''+esc(x.id)+'\',event.detail===0)">Estudar cartão</button></div>').join(''):'<div class="agu-notice">Nenhum cartão encontrado para este tópico.</div>';
   out+='<button class="agu-light" onclick="AGUStudy.goto(\'revisao\',event.detail===0)">Consultar revisões</button>';
  }
  if(s.stage==='revisao'){
