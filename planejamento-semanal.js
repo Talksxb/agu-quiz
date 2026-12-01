@@ -32,7 +32,7 @@ function makeWeights(ctx){
  for(const nb of d.notebook||[]){const x=stat[nb.topic];if(x)x.active=true}
  for(const [id,val] of Object.entries(d.topic||{})){const x=stat[id];if(x&&val&&val.state&&val.state!=="Não iniciado")x.active=true}
  const today=isoLocal(new Date());
- for(const rv of d.reviews||[]){const x=stat[rv.topic];if(x&&rv.due&&String(rv.due).slice(0,10)<=today)x.due++}
+ for(const rv of d.reviews||[]){const x=stat[rv.topic];if(x&&rv.status==='scheduled'&&rv.due&&Date.parse(rv.due)<=Date.now())x.due++}
  for(const x of Object.values(stat)){
   const rs=review[x.disc]||{};
   x.priority=x.due*12+x.errors*8+(rs.errors||0)*2+(rs.due||0)*3+(x.active?4:0);

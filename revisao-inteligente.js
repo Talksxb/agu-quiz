@@ -3,7 +3,7 @@
 'use strict';
 const KEY='agu_quiz_revisao_inteligente_v1';
 const READER_KEY='agu_leitor_juridico_s13_v1';
-const DAYS=[1,7,21,45];
+// FSRS único: etapas históricas mantidas somente como formato de compatibilidade.
 const links={
  admin:'https://www2.camara.leg.br/legin/fed/lei/1999/lei-9784-29-janeiro-1999-322239-normaatualizada-pl.html',
  cpc:'https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105compilada.htm',
@@ -119,6 +119,8 @@ const ALL=[...EDITORIAL_CARDS,...CARDS,...AUD03_CARDS,...AUD02_2015_CARDS,...AUD
 const IDS=ALL.map(x=>x.id);
 if(new Set(IDS).size!==IDS.length)throw Error('IDs duplicados no acervo AGU');
 const INDEX=new Map(ALL.map(x=>[x.id,x]));
+const fsrs=global.AGUFSRS;
+fsrs?.register('review',ALL,x=>x.kind==='flashcard'?editorialEligible(x)&&fsrs.approved(x):x.status!=='anulada'&&INLINE_ADAPTED[x.id]?.auditVerified===true&&!!INLINE_ADAPTED[x.id]?.currentReason,x=>({item:x,adapted:x.kind==='official'?INLINE_ADAPTED[x.id]:null}));
 // LEG11: identidade histórica fechada dos flashcards já existentes. Não cria cartões.
 // Código granular só entra como topic quando também documentado no corpus público.
 // A referência arquivada sobrevive à indisponibilidade posterior de um cartão na interface.
@@ -144,7 +146,7 @@ function notebookEligibleCard(id){
  return ref&&x?.kind==='flashcard'&&editorialEligible(x)&&x.code===ref.code&&x.notebookUnavailable!==true?x:null;
 }
 const blank=()=>({schema:'agu-review-v1',attempts:[],cards:{},created:new Date().toISOString()});
-let state;try{const parsed=JSON.parse(localStorage.getItem(KEY)||'null');state=parsed&&parsed.schema==='agu-review-v1'&&Array.isArray(parsed.attempts)&&parsed.cards&&typeof parsed.cards==='object'?parsed:blank()}catch(_){state=blank()}
+let expectedReview=localStorage.getItem(KEY),state;try{const parsed=JSON.parse(expectedReview||'null');state=parsed&&parsed.schema==='agu-review-v1'&&Array.isArray(parsed.attempts)&&parsed.cards&&typeof parsed.cards==='object'?parsed:blank()}catch(_){state=blank()}
 let active=null,revealed=false,pick='',currentMode='auto';
 let notebookReturn=null;
 // UX-BARALHOS-01: a sessão é um campo opcional do estado legado, sem chave extra,
@@ -174,9 +176,16 @@ const esc=x=>String(x==null?'':x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;'
 function focusAfter(selector,keyboard){if(keyboard)document.querySelector?.(selector)?.focus?.({preventScroll:false})}
 const localISO=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const today=()=>localISO(new Date());
-const when=(days)=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+days);return localISO(d)};
-function persist(){localStorage.setItem(KEY,JSON.stringify(state))}
-function stat(id){return state.cards[id]||{stage:0,due:null,errors:0,seen:0,ease:0}}
+function writeReview(next){if(!fsrs?.ready)throw Error('FSRS indisponível');expectedReview=fsrs.replaceRaw(localStorage,KEY,expectedReview,next);state=next;}
+function persist(){writeReview(state)}
+let projectionCache=new Map(),projectionAttempts=null,projectionLength=-1;
+function projected(id){
+ if(projectionAttempts!==state.attempts||projectionLength!==state.attempts.length){projectionAttempts=state.attempts;projectionLength=state.attempts.length;projectionCache=new Map()}
+ if(!projectionCache.has(id))projectionCache.set(id,fsrs?.projection('review',id,fsrs.nativeEvents(state.attempts,id))||{status:'excluded',dueAt:null});
+ return projectionCache.get(id);
+}
+function stat(id){const old=state.cards[id]||{stage:0,due:null,errors:0,seen:0,ease:0},p=projected(id);return {...old,due:p.dueAt?fsrs.dateCivil(p.dueAt):null,dueAt:p.dueAt,fsrsStatus:p.status}}
+function isDue(id){return fsrs?.due(projected(id))===true}
 function flashcards(){return ALL.filter(x=>editorialEligible(x)&&x.kind==='flashcard')}
 // UX03: a importação parcial antiga incorpora tentativas, mas deliberadamente não
 // altera cards[id].seen/due. Não apresentar tais cartões como nunca avaliados.
@@ -200,7 +209,7 @@ function reviewState(x){
  if(!(s.seen>0))return historicalCount(x.id)>0?'sem_data':'ineditos';
  const due=typeof s.due==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s.due)?s.due:null;
  if(!due)return 'sem_data';
- return due<today()?'vencidos':due===today()?'hoje':'futuros';
+ return due<today()?'vencidos':isDue(x.id)?'hoje':'futuros';
 }
 // AUD-UX-006: consulta o histórico existente; não modifica estágio ou agenda.
 function personalDifficulty(x){
@@ -261,7 +270,7 @@ function validSession(s){
 function savedSession(){return validSession(state.librarySession)?state.librarySession:null}
 function saveDeckSession(s){
  const next={...state,librarySession:s};
- try{localStorage.setItem(KEY,JSON.stringify(next))}catch(_){alert('Não foi possível salvar a sessão. Os registros anteriores foram preservados.');return false}
+ try{writeReview(next)}catch(_){alert('Não foi possível salvar a sessão. Os registros anteriores foram preservados.');return false}
  state=next;return true;
 }
 function beginDeck(code,order,keyboard=false){
@@ -399,26 +408,26 @@ function notebookOpenCard(id,keyboard=false){
 function urgent(x){
  const st=stat(x.id);
  if(x.status==='anulada')return -1000;
- const due=!st.due||st.due<=today();
+ const due=isDue(x.id)||st.fsrsStatus==='new'||st.fsrsStatus==='needs_reassessment';
  return (due?100:0)+(st.errors||0)*6+(!st.seen?8:0)+(st.due&&st.due<today()?10:0)+(x.kind==='flashcard'&&(x.checked||x.reviewedAt)?14:0);
 }
 function candidates(kind,limit){
- return ALL.filter(x=>editorialEligible(x)&&x.kind===kind&&x.status!=='anulada'&&(kind!=='official'||INLINE_ADAPTED[x.id]?.auditVerified===true)&&(!stat(x.id).due||stat(x.id).due<=today()))
+ return ALL.filter(x=>editorialEligible(x)&&x.kind===kind&&x.status!=='anulada'&&(kind!=='official'||INLINE_ADAPTED[x.id]?.auditVerified===true)&&fsrs?.eligible('review',x.id)&&(isDue(x.id)||['new','needs_reassessment'].includes(projected(x.id).status)))
  .sort((a,b)=>urgent(b)-urgent(a)||a.id.localeCompare(b.id)).slice(0,limit);
 }
 function summary(){
- const due=ALL.filter(x=>editorialEligible(x)&&x.status!=='anulada'&&stat(x.id).due&&stat(x.id).due<=today());
+ const due=ALL.filter(x=>editorialEligible(x)&&x.status!=='anulada'&&isDue(x.id));
  const newCards=ALL.filter(x=>editorialEligible(x)&&x.kind==='flashcard'&&!historicalCount(x.id)).length;
  const repeated=ALL.filter(x=>editorialEligible(x)&&stat(x.id).errors>=2);
  const attempts=state.attempts.filter(x=>x.kind==='official'&&typeof x.correct==='boolean');
- const next=Object.values(state.cards).filter(x=>x.due&&x.due>today()).map(x=>x.due).sort()[0]||'Nenhuma agendada';
+ const next=ALL.map(x=>projected(x.id)).filter(x=>x.dueAt&&!fsrs?.due(x)).map(x=>x.dueAt).sort()[0]||'Nenhuma agendada';
  return {due:due.length,flashDue:due.filter(x=>x.kind==='flashcard').length,officialDue:due.filter(x=>x.kind==='official').length,newCards,repeated:repeated.length,attempts:attempts.length,correct:attempts.filter(x=>x.correct).length,next};
 }
 /* LEG08: somente revisão já agendada pelo motor de cartões; nenhuma agenda nova. */
 function scheduledTopic(){
  if(!active||!active.code)return null;
  const s=stat(active.id);
- return typeof s.due==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s.due)&&s.due<=today()?active.code:null;
+ return isDue(active.id)?active.code:null;
 }
 function readerState(){
  const s=global.AGULegal?.peek?.();
@@ -486,7 +495,16 @@ function choose(mode='auto'){
  return active;
 }
 function select(id,keyboard=false){const q=INDEX.get(id);if(!q||!editorialEligible(q)||(q.kind==='official'&&!INLINE_ADAPTED[id]?.auditVerified))return;currentMode=q.kind==='official'?'official':'flashcard';active=q;revealed=false;pick='';window.render();focusAfter('button[onclick^="AGUReview.reveal("]',keyboard)}
+let ratingBusy=false;
 function rating(grade,keyboard=false){
+ if(ratingBusy||!active)return false;
+ const captured={id:active.id,mode:currentMode,pick,revealed,raw:expectedReview};ratingBusy=true;
+ return fsrs.withLock(()=>{
+  if(active?.id!==captured.id||currentMode!==captured.mode||pick!==captured.pick||revealed!==captured.revealed||expectedReview!==captured.raw||localStorage.getItem(KEY)!==captured.raw)throw Error('Avaliação obsoleta; recarregue.');
+  return rateNow(grade,keyboard);
+ }).catch(e=>{alert(e.message);return false}).finally(()=>{ratingBusy=false});
+}
+function rateNow(grade,keyboard=false){
  if(!active||!editorialEligible(active)||!revealed||!['errei','dificil','lembrei','facil'].includes(grade)||active.status==='anulada')return;
  const session=currentMode==='deck'?savedSession():null;
  if(currentMode==='deck'&&(!session||session.status!=='em_andamento'||session.order[session.index]!==active.id||session.ratings[active.id]))return false;
@@ -495,14 +513,12 @@ function rating(grade,keyboard=false){
  const correct=isOfficial?pick===active.key:null;
  // A correctness miss overrides self-declared ease.
  const applied=isOfficial&&!correct?'errei':grade;
- let stage=prior.stage||0;
- if(applied==='errei')stage=0;
- else if(applied==='dificil')stage=Math.max(0,stage-1);
- else if(applied==='lembrei')stage=Math.min(3,stage+1);
- else stage=Math.min(3,stage+2);
- const days=DAYS[stage];
- const st={stage,due:when(days),seen:(prior.seen||0)+1,errors:(prior.errors||0)+(applied==='errei'?1:0),ease:applied,last:new Date().toISOString(),lastCorrect:correct};
- const attempt={...(active.editorialVersion?{editorialCardVersion:active.editorialVersion}:{}),id:'rv-'+Date.now()+'-'+Math.random().toString(36).slice(2,8),itemId:active.id,kind:active.kind,code:active.code,at:st.last,rating:applied,selected:isOfficial?pick:null,correct,sourceStatus:active.validation,due:st.due,stage,origin:active.kind==='official'?'prova_oficial':'flashcard_autoral'};
+ const at=new Date().toISOString(),attemptId='rv-'+crypto.randomUUID();
+ const fsrsV1=fsrs.stamp('review',active.id,fsrs.nativeEvents(state.attempts,active.id),{id:attemptId,at,grade:applied});
+ // stage retained for S20/v1 compatibility, no longer used to schedule.
+ const stage=0,due=fsrsV1?fsrs.dateCivil(fsrsV1.dueAt):null;
+ const st={stage,due,seen:(prior.seen||0)+1,errors:(prior.errors||0)+(applied==='errei'?1:0),ease:applied,last:at,lastCorrect:correct};
+ const attempt={...(active.editorialVersion?{editorialCardVersion:active.editorialVersion}:{}),id:attemptId,itemId:active.id,kind:active.kind,code:active.code,at,rating:applied,selected:isOfficial?pick:null,correct,sourceStatus:active.validation,due,stage,origin:active.kind==='official'?'prova_oficial':'flashcard_autoral',...(fsrsV1?{fsrsV1}:{})};
  if(session){
   const ratings={...session.ratings,[active.id]:attempt.id};
   const nextIndex=session.order.findIndex((id,i)=>i>session.index&&!ratings[id]);
@@ -511,14 +527,12 @@ function rating(grade,keyboard=false){
   const complete=wrapIndex<0;
   const next={...state,cards:{...state.cards,[active.id]:st},attempts:state.attempts.concat(attempt),
    librarySession:{...session,ratings,index,revealed:false,status:complete?'concluida':'em_andamento',updatedAt:st.last}};
-  try{localStorage.setItem(KEY,JSON.stringify(next))}catch(_){alert('A avaliação não foi salva. Tente novamente; nenhuma tentativa foi adicionada.');return false}
+  try{writeReview(next)}catch(_){alert('A avaliação não foi salva. Tente novamente; nenhuma tentativa foi adicionada.');return false}
   state=next;active=complete?null:INDEX.get(session.order[index]);revealed=false;
   global.render?.();global.document?.querySelector?.('.agu-deck-session')?.scrollIntoView?.({block:'start'});
   focusAfter(complete?'#agu-deck-done':'#agu-deck-face',keyboard);return true;
  }
- state.cards[active.id]=st;
- state.attempts.push(attempt);
- persist();
+ writeReview({...state,cards:{...state.cards,[active.id]:st},attempts:state.attempts.concat(attempt)});
  if(currentMode==='integrated'||currentMode==='integrated_official'){
   const completed=state.attempts[state.attempts.length-1];
   if(global.AGUStudy?.onRated)global.AGUStudy.onRated({itemId:completed.itemId,attemptId:completed.id,due:completed.due,rating:completed.rating,at:completed.at});
@@ -588,7 +602,7 @@ function mergeBackupObject(raw){
  // Não importar 'cards': estágios e agendas atuais não são sobrescritos.
  if(extras.length){
   const next={...state,attempts:state.attempts.concat(extras.map(a=>({...a})))};
-  localStorage.setItem(KEY,JSON.stringify(next));state=next;
+  writeReview(next);
  }
  return {added:extras.length,skipped:imported.length-extras.length,reviewSchedulePreserved:true};
 }
@@ -913,8 +927,8 @@ function disciplineMetrics(){
   if(st.seen){
    out[code].seen++;
    out[code].errors+=st.errors||0;
-   if(st.due&&st.due<=today()&&item.status!=='anulada')out[code].due++;
-   if(st.due&&st.due>today()&&item.status!=='anulada')out[code].scheduled++;
+   if(isDue(item.id)&&item.status!=='anulada')out[code].due++;
+   if(st.dueAt&&!isDue(item.id)&&item.status!=='anulada')out[code].scheduled++;
   }
  }
  state.attempts.forEach(a=>{
@@ -944,5 +958,5 @@ function focusedHTML(){
 function attemptsInfo(){return state.attempts.map(a=>({id:a.id,itemId:a.itemId,kind:a.kind,code:a.code,at:a.at,due:a.due,rating:a.rating,correct:a.correct}))}
 function reviewInfo(id){const x=INDEX.get(id);if(!x)return null;const t=stat(id);return {itemId:id,code:x.code,kind:x.kind,seen:t.seen||0,due:t.due||null,rating:t.ease||null}}
 
-global.AGUReview={page,go,reviewNow,select,reveal,answer:chooseAnswer,rate:rating,exportData,importBackup,summary,disciplineMetrics,availableForTopic,focusCard,focusOfficial,focusedHTML,reviewInfo,attemptsInfo,searchCards,notebookDue,notebookStatus,notebookOrigin,notebookReturnPanel,returnFromNotebook,notebookHistoricCard,notebookEligibleCard,notebookSaveCard,notebookOpenCard,validateBackupObject,mergeBackupObject,deckStart,deckShortStart,deckDecide,deckRepeat,deckClearFilters,deckResume,deckPause,deckHide,contextStudy,deckMove,deckFilter,deckMore,deckSuggested,deckDifficulties,deckNotebook,deckList,exactDeck,deckSession:()=>savedSession(),deck:()=>({flashcards:EDITORIAL_CARDS.filter(editorialEligible).length+CARDS.length+AUD03_CARDS.length+AUD02_2015_CARDS.length+AUD02_2015_CARDS_02.length+AUD02_2015_CARDS_03.length+SEG001_CARDS.length+TRAB001_CARDS.length+TRAB002_CARDS.length,lotAud03:AUD03_CARDS.length,lotAud02_2015:AUD02_2015_CARDS.length,lotAud02_2015_02:AUD02_2015_CARDS_02.length,lotAud02_2015_03:AUD02_2015_CARDS_03.length,official:OFFICIAL.length+S18_ITEMS.length,annulled:ALL.filter(x=>x.kind==='official'&&x.status==='anulada').length})};
+global.AGUReview={fsrsProjection:id=>projected(id),page,go,reviewNow,select,reveal,answer:chooseAnswer,rate:rating,exportData,importBackup,summary,disciplineMetrics,availableForTopic,focusCard,focusOfficial,focusedHTML,reviewInfo,attemptsInfo,searchCards,notebookDue,notebookStatus,notebookOrigin,notebookReturnPanel,returnFromNotebook,notebookHistoricCard,notebookEligibleCard,notebookSaveCard,notebookOpenCard,validateBackupObject,mergeBackupObject,deckStart,deckShortStart,deckDecide,deckRepeat,deckClearFilters,deckResume,deckPause,deckHide,contextStudy,deckMove,deckFilter,deckMore,deckSuggested,deckDifficulties,deckNotebook,deckList,exactDeck,deckSession:()=>savedSession(),deck:()=>({flashcards:EDITORIAL_CARDS.filter(editorialEligible).length+CARDS.length+AUD03_CARDS.length+AUD02_2015_CARDS.length+AUD02_2015_CARDS_02.length+AUD02_2015_CARDS_03.length+SEG001_CARDS.length+TRAB001_CARDS.length+TRAB002_CARDS.length,lotAud03:AUD03_CARDS.length,lotAud02_2015:AUD02_2015_CARDS.length,lotAud02_2015_02:AUD02_2015_CARDS_02.length,lotAud02_2015_03:AUD02_2015_CARDS_03.length,official:OFFICIAL.length+S18_ITEMS.length,annulled:ALL.filter(x=>x.kind==='official'&&x.status==='anulada').length})};
 })(window);

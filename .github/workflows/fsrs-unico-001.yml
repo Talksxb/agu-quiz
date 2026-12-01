@@ -19,8 +19,7 @@ jobs:
         run: |
           set -eu
           git diff --name-status 7ba902ffec2dcd7733936eab8c4725b53753c39f HEAD | while IFS="$(printf '\t')" read -r s p; do
-            test "$s" = A
-            case "$p" in lab/fsrs-unico-001/*|docs/CHECKPOINT_FSRS-UNICO-001.md|docs/CHECKPOINT_FSRS-UNICO-002.md|.github/workflows/fsrs-unico-001.yml) ;; *) exit 1;; esac
+            case "$p" in lab/fsrs-unico-001/*|docs/CHECKPOINT_FSRS-UNICO-001.md|docs/CHECKPOINT_FSRS-UNICO-002.md|docs/CHECKPOINT_FSRS-UNICO-002-RUNTIME.md|.github/workflows/fsrs-unico-001.yml|fsrs-unico-runtime.js|fsrs-unico-engine.mjs) test "$s" = A;; index.html|revisao-inteligente.js|planejamento-semanal.js|questoes-vigentes.html|questoes-vigentes.js) test "$s" = M;; *) exit 1;; esac
           done
           test "$(git hash-object lab/fsrs-unico-001/adapter.mjs)" = f32835e5338b758e02f571962095aa9024347202
           test "$(git hash-object lab/fsrs-unico-001/contracts.mjs)" = caa8f730a410cfb0f6eb6c17763ebd0136503f42
@@ -37,3 +36,5 @@ jobs:
           echo FSRS_UNICO_PREFLIGHT_OK
           node --test sources.test.mjs
           echo FSRS_UNICO_REAL_SOURCES_OK
+          node --test runtime.test.mjs
+          echo FSRS_UNICO_ROOT_RUNTIME_OK
