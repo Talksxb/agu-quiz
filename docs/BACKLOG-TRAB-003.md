@@ -383,3 +383,15 @@ Partida reconciliada ad2b6d2e72c950a4c88c731ea86e37e6bd865031; main 035f13392521
 | TRAB-23 | trab003-flc-004 v5 | Recurso adesivo, agravos regimentais, exceções específicas ao prazo em dobro e quadro completo dos recursos. |
 
 Sem complemento Gate08: TRAB-01, TRAB-02, TRAB-03, TRAB-04, TRAB-05, TRAB-06, TRAB-07, TRAB-08, TRAB-09, TRAB-11, TRAB-13, TRAB-15, TRAB-16, TRAB-19, TRAB-20, TRAB-21, TRAB-22, TRAB-24, TRAB-25, TRAB-26. NO-GO material e CI no HEAD exato; sem merge/publicação.
+
+### GATE FINAL 08 — continuação concorrente, 01/12/2026
+
+HEAD f1d56747eb4da7b12ba768ed7ace96f6ee1cf20a confirmou seis recortes novos em execução concorrente; não repetidos TRAB-17/23. Três novos recortes confirmados em fontes oficiais, versões +1, gate05/06/07 e seis linhas Gate08 preservadas. Total nove.
+
+| ID | Cartão | Limite restante |
+|---|---|---|
+| TRAB-04 | trab003-flc-b004 v5 | Outras categorias, aplicação temporal dos precedentes e regras especiais não cotejadas. |
+| TRAB-19 | trab003-flc-b020 v6 | Organização sindical, condutas antissindicais e demais regimes públicos específicos. |
+| TRAB-21 | trab003-flc-002 v6 | Competência funcional TRT/TST e demais fronteiras do art.114, com precedentes específicos. |
+
+17 IDs sem novo complemento nesta rodada: TRAB-01, TRAB-02, TRAB-03, TRAB-05, TRAB-06, TRAB-07, TRAB-08, TRAB-09, TRAB-11, TRAB-13, TRAB-15, TRAB-16, TRAB-20, TRAB-22, TRAB-24, TRAB-25, TRAB-26. NO-GO material e CI integral no novo HEAD.
