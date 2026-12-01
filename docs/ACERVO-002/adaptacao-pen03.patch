@@ -1,0 +1,33 @@
+--- a/index.html
++++ b/index.html
+@@ -58,0 +59 @@
++<script src="dados/flashcards-acervo002-pen03.js"></script>
+@@ -82,0 +84 @@
++<script src="dados/questoes-autorais-acervo002-pen03.js"></script>
+@@ -93,0 +96,2 @@
++// ACERVO-002: grupo PEN condicionado ao lote de dados, sem remapear o legado.
++if(window.AGU_ACERVO002_CARDS?.length)D.splice(D.length-1,0,['PEN','Direito Penal',['Ilicitude e excludentes']]);
+--- a/catalogo-disciplinas.js
++++ b/catalogo-disciplinas.js
+@@ -23,0 +24,2 @@
++// ACERVO-002: identidade pública do único grupo penal preparado.
++if(root.AGU_ACERVO002_CARDS?.length)rows.splice(rows.length-1,0,['PEN','Direito Penal','#753c59','#f7edf2','#e9bdd3','#412c37']);
+--- a/revisao-inteligente.js
++++ b/revisao-inteligente.js
+@@ -110,0 +111,2 @@
++// ACERVO-002: adaptador fechado aos oito IDs aprovados; não inclui os quatro recursos ADPF.
++const ACERVO002_CARDS=Array.isArray(global.AGU_ACERVO002_CARDS)?global.AGU_ACERVO002_CARDS.filter(x=>x&&x.kind==='flashcard'&&/^acv001-pen03-f00[1-8]$/.test(x.id)&&x.code==='PEN-03'&&typeof x.front==='string'&&typeof x.back==='string'&&typeof x.source==='string'&&/^https:\/\//.test(x.link)&&x.notOfficial===true&&x.sourceKind==='norma_oficial'&&x.validation==='revisao_independente_pontual_gov002_sem_certificacao_integral'&&x.reviewedAt==='2026-12-01'):[];
+@@ -118 +120 @@
+-const ALL=[...EDITORIAL_CARDS,...CARDS,...AUD03_CARDS,...AUD02_2015_CARDS,...AUD02_2015_CARDS_02,...AUD02_2015_CARDS_03,...SEG001_CARDS,...TRAB001_CARDS,...TRAB002_CARDS,...OFFICIAL,...S18_ITEMS];
++const ALL=[...EDITORIAL_CARDS,...CARDS,...AUD03_CARDS,...AUD02_2015_CARDS,...AUD02_2015_CARDS_02,...AUD02_2015_CARDS_03,...SEG001_CARDS,...TRAB001_CARDS,...TRAB002_CARDS,...ACERVO002_CARDS,...OFFICIAL,...S18_ITEMS];
+@@ -139 +141,2 @@
+- ['TRAB-04','trab002-flc-001 trab002-flc-002',null]
++ ['TRAB-04','trab002-flc-001 trab002-flc-002',null],
++ ['PEN-03','acv001-pen03-f001 acv001-pen03-f002 acv001-pen03-f003 acv001-pen03-f004 acv001-pen03-f005 acv001-pen03-f006 acv001-pen03-f007 acv001-pen03-f008',null]
+@@ -170 +173,2 @@
+- 'TRAB-04':'Responsabilidade trabalhista estatal'
++ 'TRAB-04':'Responsabilidade trabalhista estatal',
++ 'PEN-03':'Ilicitude e excludentes'
+@@ -947 +951 @@
+-global.AGUReview={page,go,reviewNow,select,reveal,answer:chooseAnswer,rate:rating,exportData,importBackup,summary,disciplineMetrics,availableForTopic,focusCard,focusOfficial,focusedHTML,reviewInfo,attemptsInfo,searchCards,notebookDue,notebookStatus,notebookOrigin,notebookReturnPanel,returnFromNotebook,notebookHistoricCard,notebookEligibleCard,notebookSaveCard,notebookOpenCard,validateBackupObject,mergeBackupObject,deckStart,deckShortStart,deckDecide,deckRepeat,deckClearFilters,deckResume,deckPause,deckHide,contextStudy,deckMove,deckFilter,deckMore,deckSuggested,deckDifficulties,deckNotebook,deckList,exactDeck,deckSession:()=>savedSession(),deck:()=>({flashcards:EDITORIAL_CARDS.filter(editorialEligible).length+CARDS.length+AUD03_CARDS.length+AUD02_2015_CARDS.length+AUD02_2015_CARDS_02.length+AUD02_2015_CARDS_03.length+SEG001_CARDS.length+TRAB001_CARDS.length+TRAB002_CARDS.length,lotAud03:AUD03_CARDS.length,lotAud02_2015:AUD02_2015_CARDS.length,lotAud02_2015_02:AUD02_2015_CARDS_02.length,lotAud02_2015_03:AUD02_2015_CARDS_03.length,official:OFFICIAL.length+S18_ITEMS.length,annulled:ALL.filter(x=>x.kind==='official'&&x.status==='anulada').length})};
++global.AGUReview={page,go,reviewNow,select,reveal,answer:chooseAnswer,rate:rating,exportData,importBackup,summary,disciplineMetrics,availableForTopic,focusCard,focusOfficial,focusedHTML,reviewInfo,attemptsInfo,searchCards,notebookDue,notebookStatus,notebookOrigin,notebookReturnPanel,returnFromNotebook,notebookHistoricCard,notebookEligibleCard,notebookSaveCard,notebookOpenCard,validateBackupObject,mergeBackupObject,deckStart,deckShortStart,deckDecide,deckRepeat,deckClearFilters,deckResume,deckPause,deckHide,contextStudy,deckMove,deckFilter,deckMore,deckSuggested,deckDifficulties,deckNotebook,deckList,exactDeck,deckSession:()=>savedSession(),deck:()=>({flashcards:EDITORIAL_CARDS.filter(editorialEligible).length+CARDS.length+AUD03_CARDS.length+AUD02_2015_CARDS.length+AUD02_2015_CARDS_02.length+AUD02_2015_CARDS_03.length+SEG001_CARDS.length+TRAB001_CARDS.length+TRAB002_CARDS.length+ACERVO002_CARDS.length,lotAud03:AUD03_CARDS.length,lotAud02_2015:AUD02_2015_CARDS.length,lotAud02_2015_02:AUD02_2015_CARDS_02.length,lotAud02_2015_03:AUD02_2015_CARDS_03.length,official:OFFICIAL.length+S18_ITEMS.length,annulled:ALL.filter(x=>x.kind==='official'&&x.status==='anulada').length})};

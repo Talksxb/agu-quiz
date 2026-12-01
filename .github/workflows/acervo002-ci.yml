@@ -1,0 +1,26 @@
+name: ACERVO-002 · Preparação PEN-03 sem ativação
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preparacao:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Objetos elegíveis, segregação, legado e aplicação isolada
+        run: node tests/acervo002-validacao.cjs
+      - name: Dependências de navegador usadas pelo projeto
+        run: npm install --no-save playwright axe-core && npx playwright install --with-deps chromium
+      - name: Navegação, recuperação, persistência e acessibilidade no preview
+        run: node tests/acervo002-browser.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: acervo002-preview
+          path: tests/artifacts-acervo002
