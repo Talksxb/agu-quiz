@@ -6,3 +6,6 @@ Base b74ba990436c08ba10b298b8c0eaf696d6c996c0. Issue #119, comentário 722255469
 - CSS separado; interface-agu.css e testes anteriores intactos. Sem alterar motores, dados, gabaritos, IDs, agenda ou backup.
 - Novo teste 7 larguras, baseline CSS 390, seis scans por perfil e rechecagem estrita, 200%, medidas, foco, estado persistido, capturas. Baseline compara CSS, não pretende reconstruir a apresentação anterior dos rótulos.
 Gate pendente: CI integral do HEAD exato, confirmação da métrica em 390 e capturas pareadas, zero inconclusivos, inspeção real, escopo/base e regressões cumulativas. Não considerar a implementação certificada nem publicar antes dos gates. Sem teste Android/TalkBack físico nesta execução.
+
+## Gate 01 — falha histórica diagnosticada
+CI 46657782373 / Node 142678812477 falhou em BACKLOG-TRAB-002: hash de entrada de index.html (a4abba6172... versus ed1f20bc63...). Reversão literal adicionada com blob antes/depois verificados para os três arquivos; guardas históricos continuam exigindo seus valores originais. Nenhuma fixture histórica alterada. Nova CI obrigatória, não publicar por inferência. Baseline de Home refinado para preservar grade intrínseca e economizar espaço sem reduzir fonte de rótulo.

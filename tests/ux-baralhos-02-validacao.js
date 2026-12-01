@@ -141,7 +141,7 @@ check('cronograma e leitura não recebem vínculo curricular presumido',()=>{
  assert.equal(sha('planejamento-semanal.js'),f.plannerSha256);
  assert.equal(f.readerAfterSha256,w.readerBeforeSha256);
  assert.equal(sha('leitor-juridico.js'),afterCodigos('leitor-juridico.js',w.readerAfterSha256));
- assert.equal(sha('estudo-integrado.js'),f.studySha256);
+ assert.equal(sha('estudo-integrado.js'),afterCodigos('estudo-integrado.js',f.studySha256));
  assert.equal(sha('dados/legislacao-s13.js'),f.corpusSha256);
  const {root}=boot();root.AGUPlannerContext=()=>({disciplines:[['ADM','Direito Administrativo',['Atos administrativos']]],sessions:[],answers:[],reviews:[],notebook:[],topic:{}});
  const topic=root.AGUPlanner?.generate?.().days.flatMap(x=>x.tasks).find(x=>x.topic);

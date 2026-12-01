@@ -1,8 +1,8 @@
 /* UX-AGU-MOBILE-003 — MOB-04/06. Camada isolada, sem alterar CSS histórico.
    Compactar espaços decorativos, não textos, controles, ressalvas ou ordem DOM. */
 @media(max-width:530px){
- #main .today-summary{grid-template-columns:1fr;gap:4px;margin-bottom:12px}
- #main .today-summary p{display:grid;grid-template-columns:minmax(2.4rem,max-content) minmax(0,1fr);align-items:center;column-gap:10px;padding:6px 10px;margin:0;line-height:1.45;overflow-wrap:anywhere}
+ #main .today-summary{grid-template-columns:repeat(auto-fit,minmax(min(100%,5rem),1fr));gap:6px;margin-bottom:12px}
+ #main .today-summary p{padding:6px 6px;margin:0;line-height:1.45;overflow-wrap:anywhere}
  #main .today-summary b{margin:0;font-size:1.5rem;line-height:1.2;font-variant-numeric:tabular-nums}
  #main #agu-reader .agu-related:is(:has(.agu-study-notebook),:has(#ctx-title),:has(.agu-paper-notebook)){
   min-width:0;overflow-wrap:anywhere
