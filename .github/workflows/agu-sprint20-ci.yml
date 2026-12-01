@@ -25,6 +25,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: AUD-UX-011 — snapshots, hashes e restituição FC-08
+        run: node tests/aud-ux-011-validacao.cjs
       - name: BACKLOG-TRAB-002 — TRAB-04, fontes, casos e acervo preservado
         run: node tests/backlog-trab-002-validacao.cjs
       - name: BACKLOG-TRAB-001 — TRAB-05, quatro casos, dois cartões e preservação
@@ -162,6 +164,8 @@ jobs:
         run: npm install --no-save playwright axe-core
       - name: Instalar Chromium e dependências
         run: npx playwright install --with-deps chromium
+      - name: AUD-UX-011 — vínculos editoriais, retomada e acessibilidade
+        run: node tests/aud-ux-011-browser.cjs
       - name: BACKLOG-TRAB-002 — responsabilidade estatal, sessão, foco e backup
         run: node tests/backlog-trab-002-browser.cjs
       - name: BACKLOG-TRAB-001 — Trabalho, teclado, sessão, erro e backup nas cinco larguras
@@ -442,6 +446,10 @@ jobs:
           node -e "fetch('https://talksxb.github.io/agu-quiz/laboratorio-leitura.html').then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.text()}).then(t=>{if(!t.includes('Laboratório de Leitura Jurídica'))throw Error('Conteúdo divergente'); console.log('LAB_PUBLICADO_OK')}).catch(e=>{console.error(e);process.exit(1)})"
       - name: Instalar navegador para validar a URL publicada
         run: npm install --no-save playwright axe-core && npx playwright install --with-deps chromium
+      - name: AUD-UX-011 — bytes HTTP e vínculo na URL publicada
+        env:
+          AGU_TEST_URL: https://talksxb.github.io/agu-quiz/
+        run: node tests/aud-ux-011-browser.cjs
       - name: BACKLOG-TRAB-002 — TRAB-04 na URL publicada
         env:
           AGU_TEST_URL: https://talksxb.github.io/agu-quiz/
