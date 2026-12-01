@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "base": "7ba902ffec2dcd7733936eab8c4725b53753c39f",
-  "sourceHead": "fc450884f3a561bbc047a75ff575e65232059714",
+  "sourceParent": "73b4b677b2cdffa4cef087694297a8645d7d3f69",
   "source": "revisao-inteligente.js",
   "hunks": [
     {
@@ -44,7 +44,10 @@
         "function projected(id){",
         " if(!fsrs?.ready)return {status:'excluded',dueAt:null};",
         " if(projectionAttempts!==state.attempts||projectionLength!==state.attempts.length){projectionAttempts=state.attempts;projectionLength=state.attempts.length;projectionCache=new Map()}",
-        " if(!projectionCache.has(id))projectionCache.set(id,fsrs?.projection('review',id,fsrs.nativeEvents(state.attempts,id))||{status:'excluded',dueAt:null});",
+        " if(!projectionCache.has(id)){",
+        "  const p=fsrs.projection('review',id,fsrs.nativeEvents(state.attempts,id));",
+        "  projectionCache.set(id,p.status==='new'&&(state.cards[id]?.seen||0)>0?{status:'needs_reassessment',dueAt:null}:p);",
+        " }",
         " return projectionCache.get(id);",
         "}",
         "function stat(id){const old=state.cards[id]||{stage:0,due:null,errors:0,seen:0,ease:0},p=projected(id);return {...old,due:p.dueAt?fsrs.dateCivil(p.dueAt):null,dueAt:p.dueAt,fsrsStatus:p.status}}",
@@ -52,7 +55,7 @@
       ]
     },
     {
-      "at": 212,
+      "at": 215,
       "before": [
         " return due<today()?'vencidos':due===today()?'hoje':'futuros';"
       ],
@@ -61,7 +64,7 @@
       ]
     },
     {
-      "at": 273,
+      "at": 276,
       "before": [
         " try{localStorage.setItem(KEY,JSON.stringify(next))}catch(_){alert('Não foi possível salvar a sessão. Os registros anteriores foram preservados.');return false}"
       ],
@@ -70,7 +73,7 @@
       ]
     },
     {
-      "at": 411,
+      "at": 414,
       "before": [
         " const due=!st.due||st.due<=today();"
       ],
@@ -79,7 +82,7 @@
       ]
     },
     {
-      "at": 415,
+      "at": 418,
       "before": [
         " return ALL.filter(x=>editorialEligible(x)&&x.kind===kind&&x.status!=='anulada'&&(kind!=='official'||INLINE_ADAPTED[x.id]?.auditVerified===true)&&(!stat(x.id).due||stat(x.id).due<=today()))"
       ],
@@ -88,7 +91,7 @@
       ]
     },
     {
-      "at": 419,
+      "at": 422,
       "before": [
         " const due=ALL.filter(x=>editorialEligible(x)&&x.status!=='anulada'&&stat(x.id).due&&stat(x.id).due<=today());"
       ],
@@ -97,7 +100,7 @@
       ]
     },
     {
-      "at": 423,
+      "at": 426,
       "before": [
         " const next=Object.values(state.cards).filter(x=>x.due&&x.due>today()).map(x=>x.due).sort()[0]||'Nenhuma agendada';"
       ],
@@ -106,7 +109,7 @@
       ]
     },
     {
-      "at": 430,
+      "at": 433,
       "before": [
         " return typeof s.due==='string'&&/^\\d{4}-\\d{2}-\\d{2}$/.test(s.due)&&s.due<=today()?active.code:null;"
       ],
@@ -115,17 +118,21 @@
       ]
     },
     {
-      "at": 498,
+      "at": 501,
       "before": [],
       "after": [
         "let ratingBusy=false;"
       ]
     },
     {
-      "at": 500,
+      "at": 503,
       "before": [],
       "after": [
-        " if(ratingBusy||!active)return false;",
+        " if(ratingBusy||!active||!editorialEligible(active)||!revealed||!['errei','dificil','lembrei','facil'].includes(grade)||active.status==='anulada')return false;",
+        " const session=currentMode==='deck'?savedSession():null;",
+        " if(currentMode==='deck'&&(!session||session.status!=='em_andamento'||session.order[session.index]!==active.id||session.ratings[active.id]))return false;",
+        " if(active.kind==='official'&&(!pick||!INLINE_ADAPTED[active.id]?.auditVerified))return false;",
+        " if(!fsrs?.ready){alert('FSRS indisponível. Nenhuma avaliação gravada.');return false;}",
         " const captured={id:active.id,mode:currentMode,pick,revealed,raw:expectedReview};ratingBusy=true;",
         " return fsrs.withLock(()=>{",
         "  if(active?.id!==captured.id||currentMode!==captured.mode||pick!==captured.pick||revealed!==captured.revealed||expectedReview!==captured.raw||localStorage.getItem(KEY)!==captured.raw)throw Error('Avaliação obsoleta; recarregue.');",
@@ -136,7 +143,7 @@
       ]
     },
     {
-      "at": 516,
+      "at": 523,
       "before": [
         " let stage=prior.stage||0;",
         " if(applied==='errei')stage=0;",
@@ -153,11 +160,11 @@
         " // stage retained for S20/v1 compatibility, no longer used to schedule.",
         " const stage=0,due=fsrsV1?fsrs.dateCivil(fsrsV1.dueAt):null;",
         " const st={stage,due,seen:(prior.seen||0)+1,errors:(prior.errors||0)+(applied==='errei'?1:0),ease:applied,last:at,lastCorrect:correct};",
-        " const attempt={...(active.editorialVersion?{editorialCardVersion:active.editorialVersion}:{}),id:attemptId,itemId:active.id,kind:active.kind,code:active.code,at,rating:applied,selected:isOfficial?pick:null,correct,sourceStatus:active.validation,due,stage,origin:active.kind==='official'?'prova_oficial':'flashcard_autoral',...(fsrsV1?{fsrsV1}:{})};"
+        " const attempt={...(active.editorialVersion?{editorialCardVersion:active.editorialVersion}:{}),id:attemptId,itemId:active.id,kind:active.kind,code:active.code,at,rating:applied,selected:isOfficial?pick:null,correct,sourceStatus:active.validation,due,stage,origin:active.kind==='official'?'prova_oficial':'flashcard_autoral',...(fsrsV1?{fsrsV1}:{fsrsExcludedV1:true})};"
       ]
     },
     {
-      "at": 530,
+      "at": 537,
       "before": [
         "  try{localStorage.setItem(KEY,JSON.stringify(next))}catch(_){alert('A avaliação não foi salva. Tente novamente; nenhuma tentativa foi adicionada.');return false}"
       ],
@@ -166,7 +173,7 @@
       ]
     },
     {
-      "at": 535,
+      "at": 542,
       "before": [
         " state.cards[active.id]=st;",
         " state.attempts.push(attempt);",
@@ -177,7 +184,28 @@
       ]
     },
     {
-      "at": 605,
+      "at": 587,
+      "before": [
+        " if(!['errei','dificil','lembrei','facil'].includes(x.rating)||!dueIso(x.due)||!Number.isInteger(x.stage)||x.stage<0||x.stage>3)return false;"
+      ],
+      "after": [
+        " if(!['errei','dificil','lembrei','facil'].includes(x.rating)||(!dueIso(x.due)&&!(x.due===null&&x.fsrsExcludedV1===true&&x.stage===0))||!Number.isInteger(x.stage)||x.stage<0||x.stage>3)return false;",
+        " if(x.fsrsV1!==undefined&&(!x.fsrsV1||x.fsrsV1.model!=='FSRS-6'||!/^[a-f0-9]{64}$/.test(x.fsrsV1.version||'')||typeof x.fsrsV1.epoch!=='string'||!dateIso(x.fsrsV1.dueAt)||Date.parse(x.fsrsV1.dueAt)<=Date.parse(x.at)||x.fsrsExcludedV1===true))return false;",
+        " if(x.fsrsExcludedV1!==undefined&&(x.fsrsExcludedV1!==true||x.due!==null||x.stage!==0))return false;"
+      ]
+    },
+    {
+      "at": 609,
+      "before": [
+        " const known=new Set(state.attempts.map(a=>a.id));"
+      ],
+      "after": [
+        " const known=new Map(state.attempts.map(a=>[a.id,a]));",
+        " for(const a of imported)if(known.has(a.id)&&JSON.stringify(known.get(a.id))!==JSON.stringify(a))throw Error('Conflito de ID: tentativa existente preservada.');"
+      ]
+    },
+    {
+      "at": 615,
       "before": [
         "  localStorage.setItem(KEY,JSON.stringify(next));state=next;"
       ],
@@ -186,7 +214,7 @@
       ]
     },
     {
-      "at": 930,
+      "at": 940,
       "before": [
         "   if(st.due&&st.due<=today()&&item.status!=='anulada')out[code].due++;",
         "   if(st.due&&st.due>today()&&item.status!=='anulada')out[code].scheduled++;"
@@ -197,7 +225,7 @@
       ]
     },
     {
-      "at": 961,
+      "at": 971,
       "before": [
         "global.AGUReview={page,go,reviewNow,select,reveal,answer:chooseAnswer,rate:rating,exportData,importBackup,summary,disciplineMetrics,availableForTopic,focusCard,focusOfficial,focusedHTML,reviewInfo,attemptsInfo,searchCards,notebookDue,notebookStatus,notebookOrigin,notebookReturnPanel,returnFromNotebook,notebookHistoricCard,notebookEligibleCard,notebookSaveCard,notebookOpenCard,validateBackupObject,mergeBackupObject,deckStart,deckShortStart,deckDecide,deckRepeat,deckClearFilters,deckResume,deckPause,deckHide,contextStudy,deckMove,deckFilter,deckMore,deckSuggested,deckDifficulties,deckNotebook,deckList,exactDeck,deckSession:()=>savedSession(),deck:()=>({flashcards:EDITORIAL_CARDS.filter(editorialEligible).length+CARDS.length+AUD03_CARDS.length+AUD02_2015_CARDS.length+AUD02_2015_CARDS_02.length+AUD02_2015_CARDS_03.length+SEG001_CARDS.length+TRAB001_CARDS.length+TRAB002_CARDS.length,lotAud03:AUD03_CARDS.length,lotAud02_2015:AUD02_2015_CARDS.length,lotAud02_2015_02:AUD02_2015_CARDS_02.length,lotAud02_2015_03:AUD02_2015_CARDS_03.length,official:OFFICIAL.length+S18_ITEMS.length,annulled:ALL.filter(x=>x.kind==='official'&&x.status==='anulada').length})};"
       ],

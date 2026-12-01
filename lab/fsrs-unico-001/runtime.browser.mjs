@@ -38,6 +38,26 @@ try{
  await p.reload();await p.waitForFunction(()=>AGUFSRS.ready);
  const projection=await p.evaluate(id=>AGUPlannerContext().reviews.find(x=>x.id===id),v.question);assert.equal(projection.due,v.fsrsV1.dueAt);
  assert.equal(await raw(p,KEY),first);
- console.log('FSRS_UNICO_ROOT_CHROMIUM_OK',JSON.stringify({nativeReview:true,staleTab:true,s20NativeRestore:true,legacyReassessment:true,currentQuestion:true,plannerProjection:true}));
+ // Explicitly practice an already-published but editorially pending item.
+ // It retains assessment and session history without pretending to have an FSRS schedule.
+ await p.evaluate(async()=>{AGUReview.select('trab002-flc-001');AGUReview.reveal();await AGUReview.rate('errei')});
+ const pendingRaw=await raw(p,KEY),pendingState=JSON.parse(pendingRaw),pending=pendingState.attempts.at(-1);
+ assert.equal(pending.itemId,'trab002-flc-001');assert.equal(pending.fsrsExcludedV1,true);assert.equal(pending.due,null);assert.equal(pending.fsrsV1,undefined);
+ assert.equal(await p.evaluate(()=>AGUReview.fsrsProjection('trab002-flc-001').status),'excluded');
+ assert.deepEqual(pendingState.attempts.slice(0,state.attempts.length),state.attempts);
+ const partial={schema:'agu-review-backup-v1',exported:new Date().toISOString(),data:pendingState};
+ assert.equal(await p.evaluate(b=>AGUReview.validateBackupObject(b).length,partial),pendingState.attempts.length);
+ const bad=structuredClone(partial);bad.data.attempts[0].rating='facil';
+ assert.equal(await p.evaluate(b=>{try{AGUReview.mergeBackupObject(b);return false}catch{return true}},bad),true);
+ assert.equal(await raw(p,KEY),pendingRaw);
+ // Native S20 validator over an explicit three-way plan. No overwrite of the active source.
+ const planResult=await p.evaluate(async({ancestor,root,at})=>{
+  const {plan,recoveryExport}=await import('./lab/fsrs-unico-001/reconcile.mjs');
+  const empty=AGUSimulado.empty(),r=plan({s20:AGUBackup20,simAPI:AGUSimulado,ancestor,root,pilot:ancestor,simAncestor:empty,simRoot:empty,simIncoming:empty,at});
+  return {status:r.status,bundle:r.bundle,recovered:r.status==='ready'?recoveryExport(r,'root').bundle:null};
+ },{ancestor:bundle,root:await p.evaluate(()=>AGUBackup20.capture()),at:new Date().toISOString()});
+ assert.equal(planResult.status,'ready');assert.equal(planResult.bundle.items[KEY],pendingRaw);assert.equal(planResult.recovered.items[KEY],pendingRaw);
+ assert.equal(await raw(p,KEY),pendingRaw);
+ console.log('FSRS_UNICO_ROOT_CHROMIUM_OK',JSON.stringify({nativeReview:true,staleTab:true,s20NativeRestore:true,legacyReassessment:true,currentQuestion:true,plannerProjection:true,pendingNoFakeSchedule:true,partialBackupConflictBlocked:true,nativeS20ReconcilePreview:true}));
  await c.close();await restored.close();await old.close();
 }finally{await browser.close();await new Promise(r=>server.close(r))}
