@@ -22,7 +22,8 @@ async function zoomScan(p){
    const range=document.createRange();range.selectNodeContents(el);const rects=[...range.getClientRects()].map(r=>({x:r.x,y:r.y,width:r.width,height:r.height,right:r.right,bottom:r.bottom})),visible=rects.length>0&&rects.every(r=>r.width>0&&r.height>0&&r.x>=0&&r.y>=0&&r.right<=innerWidth&&r.bottom<=innerHeight&&(()=>{const hit=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return hit===el||el.contains(hit)})());
    return {text:el.textContent,leaf:el.children.length===0,fg,bg,plain,ratio,visible,rects,ancestry};
   });
-  A.equal(check.leaf,true);A.ok(check.text.trim().length>0);A.equal(check.plain,true);A.equal(check.fg?.[3],1);A.equal(check.bg?.[3],1);A.equal(check.visible,true);A.ok(check.ratio>=4.5,'contraste medido insuficiente '+JSON.stringify(check));report.rechecks.push({id:rule.id,target,method:'WCAG 1.4.3, luminância sRGB calculada com estilos computados; sem arredondar o limiar',...check});
+  fs.writeFileSync(path.join(OUT,'zoom-contrast-diagnostic.json'),JSON.stringify({target,...check},null,2));await p.screenshot({path:path.join(OUT,'pen03-zoom200.png'),fullPage:true});
+  A.equal(check.leaf,true);A.ok(check.text.trim().length>0);A.equal(check.plain,true);A.equal(check.fg?.[3],1);A.equal(check.bg?.[3],1);A.equal(check.visible,true,'visibilidade a 200%: '+JSON.stringify({target,...check}));A.ok(check.ratio>=4.5,'contraste medido insuficiente '+JSON.stringify(check));report.rechecks.push({id:rule.id,target,method:'WCAG 1.4.3, luminância sRGB calculada com estilos computados; sem arredondar o limiar',...check});
  }
  A.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'overflow a 200%');return report;
 }
