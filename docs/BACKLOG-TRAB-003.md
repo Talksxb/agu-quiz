@@ -430,3 +430,7 @@ Partida 23e857078c78ad1db3c8f750cab2a7a6e4790bc1, main 035f13392521cb2fd29db1cd3
 | TRAB-26 | trab003-flc-007 v5 | Íntegra vigente IN31, dispensas específicas e precedentes atuais sobre devolução/reversão, admissibilidade e competência. |
 
 remainingCodes vazio apenas quanto ao novo complemento; todos os limites individualizados permanecem. NO-GO material e CI exato.
+
+### GATE FINAL 08 — saneamento dirigido (01/12/2026)
+
+HEAD solicitado f1d56747… já avançara por três commits até 2c51a4116b8c0fb269405960645e5dc3d3854142; 26/26 complementados e remainingCodes vazio. Recuperado comentário 7317085950. CI de f1d56747 e ad2b6d2e 5/5 success; no HEAD 2c51a4116b8c0fb269405960645e5dc3d3854142, produto e três QUESTOES success, geral 46687363725 em execução na consulta. Sem repetir notas. Dois subitens novos: TRAB-21 cancelamento Tema106 em 15/10/2026, ata 22/10; TRAB-24 distinção execução fiscal FGTS, multas administrativas e contribuições de título trabalhista, com revogação da delegação antiga e atribuição PGFN/CEF. Fontes oficiais textuais recuperadas; versões +1; gate08 preservado, novo gate08Followup individualiza ponto saneado e residual. Sem certificação integral, merge ou publicação.
