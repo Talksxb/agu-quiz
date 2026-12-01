@@ -1,8 +1,9 @@
 'use strict';
 const A=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),vm=require('node:vm');
 const read=p=>fs.readFileSync(path.resolve(__dirname,'..',p),'utf8'),json=p=>JSON.parse(read(p)),hash=x=>crypto.createHash('sha256').update(JSON.stringify(x)).digest('hex');
-const source=read('revisao-inteligente.js'),prior=require('./aud-ux-011-legado.cjs')(source);
-A.throws(()=>require('./aud-ux-011-legado.cjs')(source+'\n'),/somente o delta/);A.ok(!prior.includes('chapterCardHTML'));
+const source=read('revisao-inteligente.js'),{baseline,old:prior}=require('./fsrs-unico-aud-ux-011-delta.cjs')(source);
+A.throws(()=>require('./fsrs-unico-aud-ux-011-delta.cjs')(source+'\n'),/somente o delta|delta não reconhecido/);
+A.throws(()=>require('./aud-ux-011-legado.cjs')(baseline+'\n'),/somente o delta/);A.ok(!prior.includes('chapterCardHTML'));
 const rows=JSON.parse(source.match(/const BOOK_CARD_LINKS=Object\.freeze\((\[[\s\S]*?\])\);/)[1]);
 const z={};z.window=z;vm.createContext(z);for(const p of ['dados/flashcards-editoriais.js','dados/metodo-agu-referencias.js'])vm.runInContext(read(p),z);
 const records=json('livros/editorial/cartoes-aprovados.json').records;

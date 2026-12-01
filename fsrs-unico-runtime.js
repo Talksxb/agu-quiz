@@ -12,13 +12,13 @@ const stampOK=s=>typeof s==='string'&&/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/
 const hash=async v=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(v)))),b=>b.toString(16).padStart(2,'0')).join('');
 const approved=x=>x?.editorialStatus==='aprovado'&&typeof x.approval?.reviewer==='string'&&!!x.approval.reviewer.trim()&&/^[a-f0-9]{64}$/.test(x.approval?.evidenceSha256||'')&&/^[a-f0-9]{64}$/.test(x.contentSha256||'')&&typeof x.editorialVersion==='string'&&!!x.editorialVersion;
 function register(source,items,eligibility,material=x=>x){
- if(ready||sources.has(source)||!Array.isArray(items))throw Error('invalid catalog registration');
+ if(sources.has(source)||!Array.isArray(items))throw Error('invalid catalog registration');
  const rows=new Map();sources.set(source,rows);
- pending.push(Promise.all(items.map(async x=>{
+ const registration=Promise.all(items.map(async x=>{
   if(typeof x.id!=='string'||!x.id||rows.has(x.id))throw Error('duplicate catalog ID');
   const row={id:x.id,source,eligible:eligibility(x)===true,topic:x.topic||x.code||x.curricularId,version:null,item:x};
   rows.set(x.id,row);row.version=await hash([source,material(x)]);
- })));
+ }));pending.push(registration);return registration;
 }
 async function start(){
  if(!startPromise)startPromise=(async()=>{engine=await sourceEngine();await Promise.all(pending);ready=true;return true})();
@@ -30,7 +30,7 @@ const clock=()=>new Date().toISOString();
 function nativeEvents(attempts,id){return attempts.filter(a=>a.itemId===id).map(a=>({id:a.id,at:a.at,grade:a.kind==='official'&&a.correct===false?'errei':a.rating,meta:a.fsrsV1}));}
 function objectiveEvents(attempts,id,accept=()=>true){return attempts.filter(a=>a.question===id&&typeof a.correct==='boolean').map(a=>({id:a.id,at:a.date,grade:a.correct?'lembrei':'errei',meta:accept(a)?a.fsrsV1:null}));}
 function projection(source,id,events){
- const item=row(source,id);if(!ready||!item?.eligible)return {status:'excluded',dueAt:null};
+ const item=row(source,id);if(!ready||!item?.eligible||!item.version)return {status:'excluded',dueAt:null};
  if(!events.length)return {status:'new',dueAt:null};
  if(new Set(events.map(e=>e.id)).size!==events.length)return {status:'needs_reassessment',dueAt:null};
  const last=events.at(-1),m=last?.meta;
@@ -52,7 +52,7 @@ function projection(source,id,events){
 function stamp(source,id,events,event){
  const item=row(source,id);
  if(!ready)throw Error('FSRS indisponível; nenhuma agenda fixa substituta');
- if(!item?.eligible)return null;
+ if(!item?.eligible||!item.version)return null;
  if(!stampOK(event.at)||!grades.includes(event.grade)||typeof event.id!=='string'||events.some(e=>e.id===event.id))throw Error('invalid new assessment');
  if(events.some(e=>stampOK(e.at)&&Date.parse(e.at)>=Date.parse(event.at)))throw Error('relógio ou ordem do histórico inválida');
  const previous=projection(source,id,events),card=engine.review(previous.card||engine.newCard(source+':'+id,event.at),event.grade,event.at).card;
@@ -66,5 +66,41 @@ function objectiveRows(source,attempts,accept=()=>true){
  const out=[];for(const x of sources.get(source)?.values()||[]){if(!x.eligible)continue;const ev=objectiveEvents(attempts,x.id,a=>accept(a,x.item));const p=projection(source,x.id,ev);if(p.status==='scheduled'||p.status==='needs_reassessment')out.push({id:x.id,topic:x.topic,due:p.dueAt,status:p.status,source});}
  return out;
 }
-root.AGUFSRS={register,start,get ready(){return ready},model:MODEL,retention:RETENTION,approved,eligible,nativeEvents,objectiveEvents,projection,stamp,due,dateCivil,clock,withLock,replaceRaw,objectiveRows};
+// The published simulation bank's existing point-check is not an independent
+// GOV-002 approval. Only a documented eligible edition may produce an FSRS epoch.
+const simEligible=q=>root.AGUSimulado?.questionOK(q)===true&&approved(q);
+let simCatalogPromise;
+function loadSimCatalog(){
+ if(!simCatalogPromise)simCatalogPromise=(async()=>{
+  const res=await fetch('dados/simulados-agu.json',{cache:'no-cache'});if(!res.ok)throw Error('Banco de simulados indisponível');
+  const data=await res.json();if(!root.AGUSimulado?.bankOK(data))throw Error('Banco de simulados inválido');
+  const chapters=new Map(await Promise.all([...new Set(data.questions.map(q=>q.chapterId))].map(async id=>{const r=await fetch('livros/metodo/'+id+'.json',{cache:'no-cache'});if(!r.ok)throw Error('Capítulo indisponível');return [id,await r.json()]})));
+  const questions=data.questions.filter(q=>{const c=chapters.get(q.chapterId);return c.edition===q.chapterEdition&&c.sections.some(s=>s.id===q.sectionId&&s.sha256===q.sectionSha256)});
+  await register('sim',questions,simEligible);return {...data,questions};
+ })().catch(e=>{simCatalogPromise=null;throw e});
+ return simCatalogPromise;
+}
+function simEvents(db,id){
+ const events=[];
+ for(const s of [...db.history,...(db.active?[db.active]:[])]){
+  for(const [i,a] of s.answers.entries()){
+   const q=s.questions[i];if(q.id!==id||a.choice===null||(!s.finishedAt&&!a.revealed))continue;
+   const same=JSON.stringify(row('sim',id)?.item)===JSON.stringify(q);
+   events.push({id:s.id+':'+i,at:a.answeredAt??null,grade:a.choice===q.correct?'lembrei':'errei',meta:same?a.fsrsV1:null});
+  }
+ }
+ return events;
+}
+function assessSimulation(db,session,index){
+ const a=session.answers[index],q=session.questions[index],id=session.id+':'+index;
+ if(a.choice===null||!stampOK(a.answeredAt)||!eligible('sim',q.id)||JSON.stringify(row('sim',q.id)?.item)!==JSON.stringify(q))return null;
+ const events=simEvents(db,q.id).filter(e=>e.id!==id);
+ return stamp('sim',q.id,events,{id,at:a.answeredAt,grade:a.choice===q.correct?'lembrei':'errei'});
+}
+function simulationRows(db){
+ if(!root.AGUSimulado?.validateDB(db))throw Error('Histórico de simulados inválido');
+ const out=[];for(const q of sources.get('sim')?.values()||[]){if(!q.eligible)continue;const p=projection('sim',q.id,simEvents(db,q.id));if(['scheduled','needs_reassessment'].includes(p.status))out.push({id:q.id,topic:q.item.curricularId,due:p.dueAt,status:p.status,source:'sim'});}
+ return out;
+}
+root.AGUFSRS={register,start,loadSimCatalog,simEvents,assessSimulation,simulationRows,get ready(){return ready},model:MODEL,retention:RETENTION,approved,eligible,nativeEvents,objectiveEvents,projection,stamp,due,dateCivil,clock,withLock,replaceRaw,objectiveRows};
 })(globalThis);

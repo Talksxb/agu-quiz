@@ -2,7 +2,7 @@
 // AUD-UX-011: teste autônomo, dados sintéticos; publicação e checkout usam a mesma jornada.
 const {chromium}=require('playwright'),axe=require('axe-core'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),http=require('node:http');
 const ROOT=path.resolve(__dirname,'..'),OUT=path.join(__dirname,'artifacts-aud-ux-011'),KEY='agu_quiz_revisao_inteligente_v1';
-const source=fs.readFileSync(path.join(ROOT,'revisao-inteligente.js'),'utf8'),old=require('./aud-ux-011-legado.cjs')(source);
+const source=fs.readFileSync(path.join(ROOT,'revisao-inteligente.js'),'utf8'),{old}=require('./fsrs-unico-aud-ux-011-delta.cjs')(source);
 const rows=JSON.parse(source.match(/const BOOK_CARD_LINKS=Object\.freeze\((\[[\s\S]*?\])\);/)[1]);
 const server=http.createServer((req,res)=>{const file=path.resolve(ROOT,'.'+new URL(req.url,'http://localhost').pathname.replace(/\/$/,'/index.html'));if(!file.startsWith(ROOT+path.sep)){res.writeHead(403);return res.end()}fs.readFile(file,(e,b)=>{res.writeHead(e?404:200,{'content-type':({'.html':'text/html;charset=utf-8','.js':'application/javascript','.mjs':'application/javascript','.json':'application/json','.css':'text/css'})[path.extname(file)]||'application/octet-stream','cache-control':'no-store'});res.end(e?'missing':b)})});
 async function accessibility(p,label,width){
@@ -61,7 +61,7 @@ async function main(){
   await reader.locator('#book[data-chapter-id="con-v1"]').waitFor({state:'visible'});assert.equal(new URL(reader.url()).searchParams.get('secao'),row[3]);assert.equal(await reader.locator('#page').inputValue(),String(Number(row[3].slice(-2))));assert.equal(await reader.evaluate(()=>window.opener===null),true);
   assert.equal(await raw(p),state);await reader.close();await p.bringToFront();assert.deepEqual(await p.evaluate(()=>AGUReview.deckSession()),session);assert.equal(await p.evaluate(()=>AGUReview.attemptsInfo().length),attempts);
   assert.equal(await p.evaluate(()=>AGUReview.deckHide()),true);assert.equal(await link(p).count(),0);await p.locator('#agu-deck-face').press('Enter');assert.equal(await link(p).count(),1);assert.equal(await raw(p),state);
-  await p.getByRole('button',{name:'Errei',exact:true}).press('Enter');assert.equal(await p.evaluate(()=>AGUReview.attemptsInfo().length),attempts+1);
+  await p.getByRole('button',{name:'Errei',exact:true}).press('Enter');await p.waitForFunction(n=>AGUReview.attemptsInfo().length===n,attempts+1);assert.equal(await p.evaluate(()=>AGUReview.attemptsInfo().length),attempts+1);
   const saved=await p.evaluate(()=>AGUReview.deckSession()),savedRaw=await raw(p),bundle=await p.evaluate(()=>AGUBackup20.capture());assert.equal(bundle.items[KEY],savedRaw);
   const restored=await browser.newContext(config),rp=await restored.newPage();await open(rp,base);await rp.evaluate(b=>AGUBackup20.importMissing(b),bundle);await rp.reload();await rp.evaluate(()=>setView('review'));await rp.locator('#agu-deck-resume').press('Enter');assert.deepEqual(await rp.evaluate(()=>AGUReview.deckSession()),saved);assert.equal(await raw(rp),savedRaw);
   await rp.getByRole('button',{name:'← Anterior',exact:true}).press('Enter');assert.equal(await link(rp).count(),1);assert.equal(await rp.evaluate(()=>AGUReview.rate('facil',true)),false);assert.equal(await rp.evaluate(()=>AGUReview.attemptsInfo().length),attempts+1);await accessibility(rp,'retomada',width);

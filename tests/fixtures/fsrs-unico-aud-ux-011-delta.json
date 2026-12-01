@@ -1,0 +1,209 @@
+{
+  "schema": 1,
+  "base": "7ba902ffec2dcd7733936eab8c4725b53753c39f",
+  "sourceHead": "fc450884f3a561bbc047a75ff575e65232059714",
+  "source": "revisao-inteligente.js",
+  "hunks": [
+    {
+      "at": 5,
+      "before": [
+        "const DAYS=[1,7,21,45];"
+      ],
+      "after": [
+        "// FSRS único: etapas históricas mantidas somente como formato de compatibilidade."
+      ]
+    },
+    {
+      "at": 121,
+      "before": [],
+      "after": [
+        "const fsrs=global.AGUFSRS;",
+        "fsrs?.register('review',ALL,x=>x.kind==='flashcard'?editorialEligible(x)&&fsrs.approved(x):x.status!=='anulada'&&INLINE_ADAPTED[x.id]?.auditVerified===true&&!!INLINE_ADAPTED[x.id]?.currentReason,x=>({item:x,adapted:x.kind==='official'?INLINE_ADAPTED[x.id]:null}));"
+      ]
+    },
+    {
+      "at": 148,
+      "before": [
+        "let state;try{const parsed=JSON.parse(localStorage.getItem(KEY)||'null');state=parsed&&parsed.schema==='agu-review-v1'&&Array.isArray(parsed.attempts)&&parsed.cards&&typeof parsed.cards==='object'?parsed:blank()}catch(_){state=blank()}"
+      ],
+      "after": [
+        "let expectedReview=localStorage.getItem(KEY),state;try{const parsed=JSON.parse(expectedReview||'null');state=parsed&&parsed.schema==='agu-review-v1'&&Array.isArray(parsed.attempts)&&parsed.cards&&typeof parsed.cards==='object'?parsed:blank()}catch(_){state=blank()}"
+      ]
+    },
+    {
+      "at": 178,
+      "before": [
+        "const when=(days)=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+days);return localISO(d)};",
+        "function persist(){localStorage.setItem(KEY,JSON.stringify(state))}",
+        "function stat(id){return state.cards[id]||{stage:0,due:null,errors:0,seen:0,ease:0}}"
+      ],
+      "after": [
+        "function writeReview(next){if(!fsrs?.ready)throw Error('FSRS indisponível');expectedReview=fsrs.replaceRaw(localStorage,KEY,expectedReview,next);state=next;}",
+        "function persist(){writeReview(state)}",
+        "let projectionCache=new Map(),projectionAttempts=null,projectionLength=-1;",
+        "function projected(id){",
+        " if(!fsrs?.ready)return {status:'excluded',dueAt:null};",
+        " if(projectionAttempts!==state.attempts||projectionLength!==state.attempts.length){projectionAttempts=state.attempts;projectionLength=state.attempts.length;projectionCache=new Map()}",
+        " if(!projectionCache.has(id))projectionCache.set(id,fsrs?.projection('review',id,fsrs.nativeEvents(state.attempts,id))||{status:'excluded',dueAt:null});",
+        " return projectionCache.get(id);",
+        "}",
+        "function stat(id){const old=state.cards[id]||{stage:0,due:null,errors:0,seen:0,ease:0},p=projected(id);return {...old,due:p.dueAt?fsrs.dateCivil(p.dueAt):null,dueAt:p.dueAt,fsrsStatus:p.status}}",
+        "function isDue(id){return fsrs?.due(projected(id))===true}"
+      ]
+    },
+    {
+      "at": 212,
+      "before": [
+        " return due<today()?'vencidos':due===today()?'hoje':'futuros';"
+      ],
+      "after": [
+        " return due<today()?'vencidos':isDue(x.id)?'hoje':'futuros';"
+      ]
+    },
+    {
+      "at": 273,
+      "before": [
+        " try{localStorage.setItem(KEY,JSON.stringify(next))}catch(_){alert('Não foi possível salvar a sessão. Os registros anteriores foram preservados.');return false}"
+      ],
+      "after": [
+        " try{writeReview(next)}catch(_){alert('Não foi possível salvar a sessão. Os registros anteriores foram preservados.');return false}"
+      ]
+    },
+    {
+      "at": 411,
+      "before": [
+        " const due=!st.due||st.due<=today();"
+      ],
+      "after": [
+        " const due=isDue(x.id)||st.fsrsStatus==='new'||st.fsrsStatus==='needs_reassessment';"
+      ]
+    },
+    {
+      "at": 415,
+      "before": [
+        " return ALL.filter(x=>editorialEligible(x)&&x.kind===kind&&x.status!=='anulada'&&(kind!=='official'||INLINE_ADAPTED[x.id]?.auditVerified===true)&&(!stat(x.id).due||stat(x.id).due<=today()))"
+      ],
+      "after": [
+        " return ALL.filter(x=>editorialEligible(x)&&x.kind===kind&&x.status!=='anulada'&&(kind!=='official'||INLINE_ADAPTED[x.id]?.auditVerified===true)&&fsrs?.eligible('review',x.id)&&(isDue(x.id)||['new','needs_reassessment'].includes(projected(x.id).status)))"
+      ]
+    },
+    {
+      "at": 419,
+      "before": [
+        " const due=ALL.filter(x=>editorialEligible(x)&&x.status!=='anulada'&&stat(x.id).due&&stat(x.id).due<=today());"
+      ],
+      "after": [
+        " const due=ALL.filter(x=>editorialEligible(x)&&x.status!=='anulada'&&isDue(x.id));"
+      ]
+    },
+    {
+      "at": 423,
+      "before": [
+        " const next=Object.values(state.cards).filter(x=>x.due&&x.due>today()).map(x=>x.due).sort()[0]||'Nenhuma agendada';"
+      ],
+      "after": [
+        " const next=ALL.map(x=>projected(x.id)).filter(x=>x.dueAt&&!fsrs?.due(x)).map(x=>x.dueAt).sort()[0]||'Nenhuma agendada';"
+      ]
+    },
+    {
+      "at": 430,
+      "before": [
+        " return typeof s.due==='string'&&/^\\d{4}-\\d{2}-\\d{2}$/.test(s.due)&&s.due<=today()?active.code:null;"
+      ],
+      "after": [
+        " return isDue(active.id)?active.code:null;"
+      ]
+    },
+    {
+      "at": 498,
+      "before": [],
+      "after": [
+        "let ratingBusy=false;"
+      ]
+    },
+    {
+      "at": 500,
+      "before": [],
+      "after": [
+        " if(ratingBusy||!active)return false;",
+        " const captured={id:active.id,mode:currentMode,pick,revealed,raw:expectedReview};ratingBusy=true;",
+        " return fsrs.withLock(()=>{",
+        "  if(active?.id!==captured.id||currentMode!==captured.mode||pick!==captured.pick||revealed!==captured.revealed||expectedReview!==captured.raw||localStorage.getItem(KEY)!==captured.raw)throw Error('Avaliação obsoleta; recarregue.');",
+        "  return rateNow(grade,keyboard);",
+        " }).catch(e=>{alert(e.message);return false}).finally(()=>{ratingBusy=false});",
+        "}",
+        "function rateNow(grade,keyboard=false){"
+      ]
+    },
+    {
+      "at": 516,
+      "before": [
+        " let stage=prior.stage||0;",
+        " if(applied==='errei')stage=0;",
+        " else if(applied==='dificil')stage=Math.max(0,stage-1);",
+        " else if(applied==='lembrei')stage=Math.min(3,stage+1);",
+        " else stage=Math.min(3,stage+2);",
+        " const days=DAYS[stage];",
+        " const st={stage,due:when(days),seen:(prior.seen||0)+1,errors:(prior.errors||0)+(applied==='errei'?1:0),ease:applied,last:new Date().toISOString(),lastCorrect:correct};",
+        " const attempt={...(active.editorialVersion?{editorialCardVersion:active.editorialVersion}:{}),id:'rv-'+Date.now()+'-'+Math.random().toString(36).slice(2,8),itemId:active.id,kind:active.kind,code:active.code,at:st.last,rating:applied,selected:isOfficial?pick:null,correct,sourceStatus:active.validation,due:st.due,stage,origin:active.kind==='official'?'prova_oficial':'flashcard_autoral'};"
+      ],
+      "after": [
+        " const at=new Date().toISOString(),attemptId='rv-'+crypto.randomUUID();",
+        " const fsrsV1=fsrs.stamp('review',active.id,fsrs.nativeEvents(state.attempts,active.id),{id:attemptId,at,grade:applied});",
+        " // stage retained for S20/v1 compatibility, no longer used to schedule.",
+        " const stage=0,due=fsrsV1?fsrs.dateCivil(fsrsV1.dueAt):null;",
+        " const st={stage,due,seen:(prior.seen||0)+1,errors:(prior.errors||0)+(applied==='errei'?1:0),ease:applied,last:at,lastCorrect:correct};",
+        " const attempt={...(active.editorialVersion?{editorialCardVersion:active.editorialVersion}:{}),id:attemptId,itemId:active.id,kind:active.kind,code:active.code,at,rating:applied,selected:isOfficial?pick:null,correct,sourceStatus:active.validation,due,stage,origin:active.kind==='official'?'prova_oficial':'flashcard_autoral',...(fsrsV1?{fsrsV1}:{})};"
+      ]
+    },
+    {
+      "at": 530,
+      "before": [
+        "  try{localStorage.setItem(KEY,JSON.stringify(next))}catch(_){alert('A avaliação não foi salva. Tente novamente; nenhuma tentativa foi adicionada.');return false}"
+      ],
+      "after": [
+        "  try{writeReview(next)}catch(_){alert('A avaliação não foi salva. Tente novamente; nenhuma tentativa foi adicionada.');return false}"
+      ]
+    },
+    {
+      "at": 535,
+      "before": [
+        " state.cards[active.id]=st;",
+        " state.attempts.push(attempt);",
+        " persist();"
+      ],
+      "after": [
+        " writeReview({...state,cards:{...state.cards,[active.id]:st},attempts:state.attempts.concat(attempt)});"
+      ]
+    },
+    {
+      "at": 605,
+      "before": [
+        "  localStorage.setItem(KEY,JSON.stringify(next));state=next;"
+      ],
+      "after": [
+        "  writeReview(next);"
+      ]
+    },
+    {
+      "at": 930,
+      "before": [
+        "   if(st.due&&st.due<=today()&&item.status!=='anulada')out[code].due++;",
+        "   if(st.due&&st.due>today()&&item.status!=='anulada')out[code].scheduled++;"
+      ],
+      "after": [
+        "   if(isDue(item.id)&&item.status!=='anulada')out[code].due++;",
+        "   if(st.dueAt&&!isDue(item.id)&&item.status!=='anulada')out[code].scheduled++;"
+      ]
+    },
+    {
+      "at": 961,
+      "before": [
+        "global.AGUReview={page,go,reviewNow,select,reveal,answer:chooseAnswer,rate:rating,exportData,importBackup,summary,disciplineMetrics,availableForTopic,focusCard,focusOfficial,focusedHTML,reviewInfo,attemptsInfo,searchCards,notebookDue,notebookStatus,notebookOrigin,notebookReturnPanel,returnFromNotebook,notebookHistoricCard,notebookEligibleCard,notebookSaveCard,notebookOpenCard,validateBackupObject,mergeBackupObject,deckStart,deckShortStart,deckDecide,deckRepeat,deckClearFilters,deckResume,deckPause,deckHide,contextStudy,deckMove,deckFilter,deckMore,deckSuggested,deckDifficulties,deckNotebook,deckList,exactDeck,deckSession:()=>savedSession(),deck:()=>({flashcards:EDITORIAL_CARDS.filter(editorialEligible).length+CARDS.length+AUD03_CARDS.length+AUD02_2015_CARDS.length+AUD02_2015_CARDS_02.length+AUD02_2015_CARDS_03.length+SEG001_CARDS.length+TRAB001_CARDS.length+TRAB002_CARDS.length,lotAud03:AUD03_CARDS.length,lotAud02_2015:AUD02_2015_CARDS.length,lotAud02_2015_02:AUD02_2015_CARDS_02.length,lotAud02_2015_03:AUD02_2015_CARDS_03.length,official:OFFICIAL.length+S18_ITEMS.length,annulled:ALL.filter(x=>x.kind==='official'&&x.status==='anulada').length})};"
+      ],
+      "after": [
+        "global.AGUReview={fsrsProjection:id=>projected(id),page,go,reviewNow,select,reveal,answer:chooseAnswer,rate:rating,exportData,importBackup,summary,disciplineMetrics,availableForTopic,focusCard,focusOfficial,focusedHTML,reviewInfo,attemptsInfo,searchCards,notebookDue,notebookStatus,notebookOrigin,notebookReturnPanel,returnFromNotebook,notebookHistoricCard,notebookEligibleCard,notebookSaveCard,notebookOpenCard,validateBackupObject,mergeBackupObject,deckStart,deckShortStart,deckDecide,deckRepeat,deckClearFilters,deckResume,deckPause,deckHide,contextStudy,deckMove,deckFilter,deckMore,deckSuggested,deckDifficulties,deckNotebook,deckList,exactDeck,deckSession:()=>savedSession(),deck:()=>({flashcards:EDITORIAL_CARDS.filter(editorialEligible).length+CARDS.length+AUD03_CARDS.length+AUD02_2015_CARDS.length+AUD02_2015_CARDS_02.length+AUD02_2015_CARDS_03.length+SEG001_CARDS.length+TRAB001_CARDS.length+TRAB002_CARDS.length,lotAud03:AUD03_CARDS.length,lotAud02_2015:AUD02_2015_CARDS.length,lotAud02_2015_02:AUD02_2015_CARDS_02.length,lotAud02_2015_03:AUD02_2015_CARDS_03.length,official:OFFICIAL.length+S18_ITEMS.length,annulled:ALL.filter(x=>x.kind==='official'&&x.status==='anulada').length})};"
+      ]
+    }
+  ]
+}

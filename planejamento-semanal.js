@@ -26,7 +26,7 @@ function asTopics(data){
 function makeWeights(ctx){
  const {d,topics}=ctx,review=global.AGUReview?.disciplineMetrics?.()||{};
  const currentDue={};
- for(const rv of d.reviews||[])if(rv.source==='current'&&rv.status==='scheduled'&&rv.due&&Date.parse(rv.due)<=Date.now()){const disc=String(rv.topic).split('-')[0];currentDue[disc]=(currentDue[disc]||0)+1}
+ for(const rv of d.reviews||[])if(['current','sim'].includes(rv.source)&&rv.status==='scheduled'&&rv.due&&Date.parse(rv.due)<=Date.now()){const disc=String(rv.topic).split('-')[0];currentDue[disc]=(currentDue[disc]||0)+1}
  const stat={};
  for(const t of topics){stat[t.id]={...t,priority:0,errors:0,due:0,active:false,minutes:0}}
  for(const s of d.sessions||[]){const x=stat[s.topic];if(x){x.minutes+=Math.max(0,Number(s.minutes)||0);x.active=true}}
