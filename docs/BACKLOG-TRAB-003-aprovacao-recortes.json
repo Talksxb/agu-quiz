@@ -284,7 +284,7 @@
       "code": "TRAB-20",
       "source": "CLT, art. 769; CPC, art. 15",
       "url": "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
-      "version": 3,
+      "version": 4,
       "status": "aprovado_recorte_autoral"
     },
     {
@@ -308,7 +308,7 @@
       "code": "TRAB-23",
       "source": "Decreto-Lei 779/1969, art. 1º, III e IV",
       "url": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del0779.htm",
-      "version": 3,
+      "version": 4,
       "status": "aprovado_recorte_autoral"
     },
     {
@@ -316,7 +316,7 @@
       "code": "TRAB-24",
       "source": "CLT, art. 879, § 1º",
       "url": "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
-      "version": 3,
+      "version": 4,
       "status": "aprovado_recorte_autoral"
     },
     {
@@ -324,7 +324,7 @@
       "code": "TRAB-25",
       "source": "CLT, art. 879, §§ 3º e 5º",
       "url": "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
-      "version": 4,
+      "version": 5,
       "status": "aprovado_recorte_autoral"
     },
     {
@@ -332,7 +332,7 @@
       "code": "TRAB-26",
       "source": "CLT, art. 836, parágrafo único",
       "url": "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
-      "version": 3,
+      "version": 4,
       "status": "aprovado_recorte_autoral"
     },
     {
@@ -340,7 +340,7 @@
       "code": "TRAB-01",
       "source": "CLT, art. 620 (Lei 13.467/2017)",
       "url": "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
-      "version": 3,
+      "version": 4,
       "status": "aprovado_recorte_autoral"
     },
     {
@@ -356,7 +356,7 @@
       "code": "TRAB-03",
       "source": "CLT, art. 3º",
       "url": "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
-      "version": 3,
+      "version": 4,
       "status": "aprovado_recorte_autoral"
     },
     {
@@ -388,7 +388,7 @@
       "code": "TRAB-07",
       "source": "CLT, art. 468, caput",
       "url": "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
-      "version": 3,
+      "version": 4,
       "status": "aprovado_recorte_autoral"
     },
     {
@@ -396,7 +396,7 @@
       "code": "TRAB-08",
       "source": "Lei 14.020/2020, art. 29",
       "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2020/lei/l14020.htm",
-      "version": 3,
+      "version": 4,
       "status": "aprovado_recorte_autoral"
     },
     {
@@ -420,7 +420,7 @@
       "code": "TRAB-11",
       "source": "Lei 8.036/1990, art. 15, caput (texto atualizado Câmara)",
       "url": "https://www2.camara.leg.br/legin/fed/lei/1990/lei-8036-11-maio-1990-365155-normaatualizada-pl.html",
-      "version": 4,
+      "version": 5,
       "status": "aprovado_recorte_autoral"
     },
     {
@@ -436,7 +436,7 @@
       "code": "TRAB-13",
       "source": "EC 141/2026, arts. 6º e 10",
       "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc141.htm",
-      "version": 4,
+      "version": 5,
       "status": "aprovado_recorte_autoral"
     },
     {
@@ -460,7 +460,7 @@
       "code": "TRAB-15",
       "source": "EC 141/2026, arts. 1º e 10, I",
       "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc141.htm",
-      "version": 4,
+      "version": 5,
       "status": "aprovado_recorte_autoral"
     },
     {
@@ -468,7 +468,7 @@
       "code": "TRAB-16",
       "source": "CLT, art. 193, § 1º",
       "url": "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
-      "version": 3,
+      "version": 4,
       "status": "aprovado_recorte_autoral"
     },
     {
@@ -484,7 +484,7 @@
       "code": "TRAB-18",
       "source": "CF, art. 7º, XXXIII",
       "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
-      "version": 4,
+      "version": 5,
       "status": "aprovado_recorte_autoral"
     },
     {
@@ -492,7 +492,7 @@
       "code": "TRAB-19",
       "source": "STF, ARE 1121633, Tema 1046",
       "url": "https://portal.stf.jus.br/jurisprudenciaRepercussao/verAndamentoProcesso.asp?classeProcesso=RE&incidente=5415427&numeroProcesso=1121633&numeroTema=1046",
-      "version": 4,
+      "version": 5,
       "status": "aprovado_recorte_autoral"
     }
   ],
@@ -522,7 +522,7 @@
       "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm"
     ]
   },
-  "remaining": "GATE FINAL 07: 11 novos complementos substantivos; 15 IDs sem novo complemento nesta rodada. Todos os 26 residuais ainda têm limites; não há certificação integral nem homologação de históricos.",
+  "remaining": "GATE FINAL 07: 26 IDs com novo complemento; limites individuais continuam em gate07.rows. Sem certificação integral, merge ou publicação.",
   "gate05": {
     "checkedAt": "2026-11-30",
     "edital": "https://cdn.cebraspe.org.br/concursos/agu_22_advogado/arquivos/ED_1_2022_AGU_ADVOGADO_ABERTURA.PDF",
@@ -1227,8 +1227,22 @@
   "gate07": {
     "checkedAt": "2026-12-01",
     "parentHead": "6c50c1ac0723b4d0c16c756fb6132aa52cb2e50c",
-    "scope": "Saneamento parcial de 11 residuais individualizados Gate 06; preservados Gate 05 e Gate 06; sem certificar integralidade.",
+    "scope": "26 residuais Gate 06 receberam complemento em dois lotes; não certificada integralidade.",
     "rows": [
+      {
+        "code": "TRAB-01",
+        "cardId": "trab003-flc-b001",
+        "previousVersion": 3,
+        "version": 4,
+        "complemento": "CLT 8 §§2–3: diferenciar precedente interpretativo, que não pode criar obrigação extralegal ou restringir direito legal, de norma coletiva submetida ao controle de validade do negócio jurídico e à intervenção mínima. Costumes podem integrar lacuna, não afastar direito imperativo. Na colisão temporal com EC 141, o dispositivo II da cautelar de 12/11/2026 nas ADIs 8041/8042 distingue a perda de eficácia das cláusulas de jornada incompatíveis a partir de 16/12/2026 da manutenção das demais cláusulas e contrapartidas; abre 90 dias para renegociação, sem autorizar eliminação unilateral de contrapartidas. Caso: benefício compensatório previsto em CCT não desaparece automaticamente com a redução da jornada.",
+        "fontes": [
+          "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
+          "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc141.htm",
+          "https://portal.stf.jus.br/processos/downloadPeca.asp?ext=.pdf&id=15392248509"
+        ],
+        "residual": "Demais conflitos jurisprudenciais e exame de superveniência da cautelar; sistematização integral de princípios.",
+        "status": "complemento_substantivo_integrado_residual_aberto"
+      },
       {
         "code": "TRAB-02",
         "cardId": "trab003-flc-b002",
@@ -1241,6 +1255,20 @@
           "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm"
         ],
         "residual": "Jurisprudência atual TST de homologação parcial/quitação extrajudicial fora dos precedentes acima e indisponibilidade caso a caso.",
+        "status": "complemento_substantivo_integrado_residual_aberto"
+      },
+      {
+        "code": "TRAB-03",
+        "cardId": "trab003-flc-b003",
+        "previousVersion": 3,
+        "version": 4,
+        "complemento": "ATUALIZAÇÃO que prevalece sobre a descrição anterior da suspensão no Gate 06: decisão do relator do Tema 1389 de 18/06/2026 permitiu instrução e julgamento em primeiro grau e nos TRTs. Após acórdão regional, a suspensão volta a incidir antes da abertura do prazo de revista, conforme esclarecimento de 22/06/2026; não confundir levantamento parcial com julgamento de mérito. A página de acompanhamento consultada ainda não exibe tese definitiva. Estágio: Lei 11.788 arts. 3 e 15 exige matrícula/frequência, termo de compromisso e compatibilidade das atividades, com supervisão efetiva; descumprimento configura vínculo com concedente nos limites legais, ressalvado concurso para vínculo público. Separar análise de mérito, competência e etapa processual.",
+        "fontes": [
+          "https://noticias.stf.jus.br/postsnoticias/stf-retira-suspensao-de-processos-sobre-pejotizacao-na-primeira-instancia-e-nos-trts/",
+          "https://portal.stf.jus.br/processos/detalhe.asp?incidente=7138684",
+          "https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2008/lei/l11788.htm"
+        ],
+        "residual": "Outros vínculos especiais e distinções do Tema 1389; acompanhar julgamento de mérito.",
         "status": "complemento_substantivo_integrado_residual_aberto"
       },
       {
@@ -1283,6 +1311,31 @@
         "status": "complemento_substantivo_integrado_residual_aberto"
       },
       {
+        "code": "TRAB-07",
+        "cardId": "trab003-flc-b007",
+        "previousVersion": 3,
+        "version": 4,
+        "complemento": "CLT 131–133: maternidade e afastamento acidentário ou por doença certificado não são faltas para férias, ressalvada percepção de benefício por mais de seis meses no período aquisitivo, ainda que descontínuos. Licença remunerada por mais de 30 dias ou paralisação remunerada superior a 30 dias também pode eliminar o direito daquele período, iniciando-se novo aquisitivo no retorno. Serviço militar: tempo anterior aproveitado se retorno ao estabelecimento até 90 dias da baixa. Caso: dois afastamentos previdenciários de quatro e três meses no mesmo aquisitivo ultrapassam o limite; não tratar licença-maternidade como hipótese idêntica.",
+        "fontes": [
+          "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm"
+        ],
+        "residual": "Demais efeitos previdenciários e jurisprudência sobre afastamentos específicos.",
+        "status": "complemento_substantivo_integrado_residual_aberto"
+      },
+      {
+        "code": "TRAB-08",
+        "cardId": "trab003-flc-b008",
+        "previousVersion": 3,
+        "version": 4,
+        "complemento": "TRT3, 6ª Turma, ROT 0010576-83.2020.5.03.0053, DEJT 18/05/2021 p. 1133: dificuldades de fabricante de malhas e decreto municipal geral de enfrentamento da pandemia não bastaram para deslocar as obrigações contratuais; o tribunal distinguiu pretensão direta do empregado contra município de defesa do empregador fundada no art. 486. Fonte: ementa oficial do boletim TRT3 de maio/2021, texto recuperado; captura visual falhou e inteiro teor não consultado. O art. 486 §§1–3 disciplina notificação do ente indicado e remessa ao juízo competente nos termos legais; não inferir de um julgado regional tese vinculante universal.",
+        "fontes": [
+          "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
+          "https://sistemas.trt3.jus.br/bd-trt3/bitstream/handle/11103/69372/BOL.LEGIS.JURIS.%20n.%205%2C%20de%20maio%202021.pdf?isAllowed=y&sequence=1"
+        ],
+        "residual": "Inteiro teor, confirmação visual do boletim e jurisprudência não pandêmica sobre competência e parcelas.",
+        "status": "complemento_substantivo_integrado_residual_aberto"
+      },
+      {
         "code": "TRAB-09",
         "cardId": "trab003-flc-b009",
         "previousVersion": 3,
@@ -1309,6 +1362,20 @@
         "status": "complemento_substantivo_integrado_residual_aberto"
       },
       {
+        "code": "TRAB-11",
+        "cardId": "trab003-flc-b011",
+        "previousVersion": 4,
+        "version": 5,
+        "complemento": "Lei 8.036 arts. 20-A e 20-C: o optante pelo saque-aniversário não movimenta saldo por todas as causas do saque-rescisão; retorno ao saque-rescisão produz efeito no primeiro dia do 25º mês subsequente ao pedido, observadas garantias de antecipação. Exceção histórica: portal oficial FGTS informa que MP 1331/2025 e alteração MP 1355/2026 alcançaram desligamentos/suspensões elegíveis até 23/12/2025, com liberação excepcional e revisão de bloqueio para dívida efetivamente garantida; CAIXA informa liberação remanescente até 01/06/2026. Não tratar como reabertura permanente para novas demissões. Para caso atual, separar data do desligamento, modalidade e saldo comprometido.",
+        "fontes": [
+          "https://www.planalto.gov.br/ccivil_03/leis/l8036compilada.htm",
+          "https://www.fgts.gov.br/Paginas/subpaginas/saque-mp-1331-2025.aspx",
+          "https://www.caixa.gov.br/beneficios-trabalhador/fgts/saque-mp-1331-25/Paginas/default.aspx"
+        ],
+        "residual": "Situação legislativa final das MPs, regras operacionais de antecipação e demais hipóteses de saque.",
+        "status": "complemento_substantivo_integrado_residual_aberto"
+      },
+      {
         "code": "TRAB-12",
         "cardId": "trab003-flc-b012",
         "previousVersion": 3,
@@ -1318,6 +1385,20 @@
           "https://www.tst.jus.br/documents/10157/0/IAC002%2B%2815%29.pdf/9e34967f-6090-7d7e-40f5-fda760497d1c?t=1751321942017"
         ],
         "residual": "Andamento atualizado do incidente de superação IAC 2 além da ficha consultada; acidente pós-dispensa, suplente CIPA/extinção e demais efeitos.",
+        "status": "complemento_substantivo_integrado_residual_aberto"
+      },
+      {
+        "code": "TRAB-13",
+        "cardId": "trab003-flc-b013",
+        "previousVersion": 4,
+        "version": 5,
+        "complemento": "Cautelar ADIs 8041/8042, dispositivo I (12/11/2026, p.28 visual): se não houver instrumento coletivo até 15/12/2026, admite na fase de 42 horas (16/12/2026 a 15/12/2027) cinco jornadas de 8h24 sem extra sobre os 24 minutos. Não antecipa fase de 40 horas. Dispositivos V–VI apelam ao legislador por disciplina de regimes diferenciados e pequenas empresas em 180 dias da publicação da decisão; não são dispensa automática. VII fixa adaptação de contratos administrativos vigentes em 180 dias da publicação da EC e de contratos decorrentes de licitações então em andamento em 180 dias da assinatura; VIII estende regime excepcional do art.8 a empregados qualificados e remunerados nos termos legais em estatais concorrenciais. A decisão declara eficácia imediata geral, submetida a referendo. Exemplo AGU: apurar data da licitação, assinatura e aditamento, não aplicar indiscriminadamente o prazo de um ano do texto original.",
+        "fontes": [
+          "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc141.htm",
+          "https://portal.stf.jus.br/processos/downloadPeca.asp?ext=.pdf&id=15392248509",
+          "https://portal.stf.jus.br/processos/detalhe.asp?incidente=7740896"
+        ],
+        "residual": "Referendo e decisões posteriores, portarias efetivamente editadas e cálculos dos regimes especiais.",
         "status": "complemento_substantivo_integrado_residual_aberto"
       },
       {
@@ -1334,6 +1415,34 @@
         "status": "complemento_substantivo_integrado_residual_aberto"
       },
       {
+        "code": "TRAB-15",
+        "cardId": "trab003-flc-b016",
+        "previousVersion": 4,
+        "version": 5,
+        "complemento": "Cautelar de 12/11/2026, dispositivo IV, p.30 visual: afasta limites temporais semanal/mensal da compensação para definição coletiva, preservado o direito integral aos dois repousos. Nos primeiros 90 dias desde 16/12/2026, se frustrada comprovadamente a negociação, admite eventual portaria conjunta subsidiária dos três ministérios, com vigência máxima de 90 dias; depois apenas negociação coletiva. Não confundir autorização de editar portaria com ato já editado. Caso: escala com repousos compensados fora da semana exige instrumento coletivo ou regime subsidiário efetivamente existente, além de preservação quantitativa dos descansos; não autoriza supressão.",
+        "fontes": [
+          "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc141.htm",
+          "https://portal.stf.jus.br/processos/downloadPeca.asp?ext=.pdf&id=15392248509",
+          "https://portal.stf.jus.br/processos/detalhe.asp?incidente=7740896"
+        ],
+        "residual": "Ato conjunto publicado, referendo/superveniência e cálculo nos regimes específicos; não presumir portaria.",
+        "status": "complemento_substantivo_integrado_residual_aberto"
+      },
+      {
+        "code": "TRAB-16",
+        "cardId": "trab003-flc-b017",
+        "previousVersion": 3,
+        "version": 4,
+        "complemento": "SV4 STF e RCL noticiada no portal oficial: proibição de indexar vantagem pelo mínimo não autoriza o juiz a escolher substituto sem fundamento normativo; na insalubridade celetista mantém-se provisoriamente a base do art.192 até disciplina válida em lei ou convenção coletiva. Resolução TST 225/2025 cancelou expressamente a Súmula 228; não ensinar sua redação como vigente. Separar percentual de 10/20/40% conforme grau e base aplicável; não estender o regime a servidor com lei própria. Exemplo: sentença não pode trocar automaticamente mínimo por salário contratual com fundamento exclusivo na SV4.",
+        "fontes": [
+          "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
+          "https://portal.stf.jus.br/noticias/vernoticiadetalhe.asp?idconteudo=375438",
+          "https://juslaboris.tst.jus.br/handle/20.500.12178/251919"
+        ],
+        "residual": "Anexos atualizados das NRs, exceções e precedentes específicos de perícia/exposição.",
+        "status": "complemento_substantivo_integrado_residual_aberto"
+      },
+      {
         "code": "TRAB-17",
         "cardId": "trab003-flc-b018",
         "previousVersion": 3,
@@ -1344,6 +1453,49 @@
           "https://portal.stf.jus.br/jurisprudenciarepercussao/verandamentoprocesso.asp?classeprocesso=re&incidente=2591930&numeroprocesso=576967&numerotema=72"
         ],
         "residual": "Demais proteções, carência após ADIs 2110/2111, regras de cálculo por categoria e jurisprudência superveniente.",
+        "status": "complemento_substantivo_integrado_residual_aberto"
+      },
+      {
+        "code": "TRAB-18",
+        "cardId": "trab003-flc-b019",
+        "previousVersion": 4,
+        "version": 5,
+        "complemento": "Decreto 9.579/2018, capítulo de aprendizagem: funções que exigem habilitação técnica ou superior e cargos de direção, gerência ou confiança são excluídos da base da cota na forma do art.52. LC 123 art.51 III dispensa ME/EPP de contratar e matricular aprendizes. A jornada do aprendiz segue CLT 432: em regra seis horas, sem prorrogação ou compensação; até oito horas se concluído ensino fundamental e incluída aprendizagem teórica. Exemplo: aprendiz não pode compensar sete horas em um dia com cinco no seguinte quando sujeito ao limite de seis. Verificar ocupação efetiva e classificação antes de autuar.",
+        "fontes": [
+          "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/decreto/d9579.htm",
+          "https://planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm",
+          "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm"
+        ],
+        "residual": "Alterações regulamentares supervenientes, sanções, situações de inclusão e exceções TIP.",
+        "status": "complemento_substantivo_integrado_residual_aberto"
+      },
+      {
+        "code": "TRAB-19",
+        "cardId": "trab003-flc-b020",
+        "previousVersion": 4,
+        "version": 5,
+        "complemento": "Lei 7.783 art.3 condiciona cessação coletiva à negociação frustrada ou inviabilidade da via arbitral. Arbitragem coletiva não se confunde com cláusula compromissória individual do art.507-A CLT, que exige remuneração superior a duas vezes teto RGPS e iniciativa ou consentimento expresso do empregado. Lei 9.307 limita arbitragem a direitos patrimoniais disponíveis; Administração pode arbitrar litígios dessa natureza, por direito e com publicidade. Caso: impasse coletivo de PLR admite mediação ou arbitragem de ofertas finais (Lei 10.101 art.4); não extrair daí autorização irrestrita para renúncia individual de direito indisponível.",
+        "fontes": [
+          "https://www.planalto.gov.br/ccivil_03/leis/l7783.htm",
+          "https://www.planalto.gov.br/ccivil_03/leis/l9307.htm",
+          "https://planalto.gov.br/ccivil_03/leis/l10101compilado.htm",
+          "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm"
+        ],
+        "residual": "Organização sindical, condutas antissindicais e regimes públicos específicos.",
+        "status": "complemento_substantivo_integrado_residual_aberto"
+      },
+      {
+        "code": "TRAB-20",
+        "cardId": "trab003-flc-001",
+        "previousVersion": 3,
+        "version": 4,
+        "complemento": "Resolução TST 225/2025, publicação DEJT 02/07/2025, lista expressamente cancelamentos de súmulas e OJs; Súmula 425 não consta dessa lista. A busca no livro oficial de súmulas recuperou trecho indexado da Súmula 425, mas acesso integral retornou 403; não equivale a confirmação exaustiva de vigência. Na aplicação processual, distinguir jus postulandi de capacidade de representar ente público e de regras de representação técnica: a prerrogativa da parte não atribui ao servidor comum poder de postular em nome da União. Não utilizar automaticamente verbetes cancelados em 2025, como Súmula 219 sobre honorários.",
+        "fontes": [
+          "https://juslaboris.tst.jus.br/handle/20.500.12178/251919",
+          "https://www.tst.jus.br/documents/d/guest/livrointernet-12-pdf",
+          "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm"
+        ],
+        "residual": "Consolidação integral do TST ainda inacessível; demais princípios e precedentes específicos.",
         "status": "complemento_substantivo_integrado_residual_aberto"
       },
       {
@@ -1372,25 +1524,63 @@
         ],
         "residual": "Atos CSJT, ritos restantes, precedentes de conciliação e aplicação concreta de prazos e duplicidade.",
         "status": "complemento_substantivo_integrado_residual_aberto"
+      },
+      {
+        "code": "TRAB-23",
+        "cardId": "trab003-flc-004",
+        "previousVersion": 3,
+        "version": 4,
+        "complemento": "CLT 896-A §§1–4 e 6: transcendência econômica (valor relevante), política (desrespeito a jurisprudência sumulada), social (reclamante recorrente reivindica direito social constitucional) e jurídica (questão nova); indicadores não exaustivos. Presidência do TRT examina admissibilidade, não transcendência. Negativa monocrática de revista por ausência de transcendência admite agravo ao colegiado, cuja manutenção gera acórdão irrecorrível no âmbito do TST nos termos do §4. Não generalizar ao agravo de instrumento a literalidade do §5 sem cotejar controle de constitucionalidade. Art.896-C: recursos repetitivos e suspensão de casos idênticos; distinguir afetação de tese julgada.",
+        "fontes": [
+          "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
+          "https://planalto.gov.br/ccivil_03/_ato2015-2018/2017/lei/l13467.htm"
+        ],
+        "residual": "Adesivo/regimental, precedentes sobre §5, prazo em dobro e quadro completo de recursos.",
+        "status": "complemento_substantivo_integrado_residual_aberto"
+      },
+      {
+        "code": "TRAB-24",
+        "cardId": "trab003-flc-005",
+        "previousVersion": 3,
+        "version": 4,
+        "complemento": "Lei 6.830 arts.1–3: execução fiscal autônoma pressupõe dívida ativa regularmente inscrita e CDA, com presunção relativa; não é simples extensão da liquidação trabalhista. Lei 10.259 art.17 §1 c/c art.3 define RPV federal em até 60 salários mínimos e veda fracionar para fugir do precatório (§3), admitida renúncia ao excedente nos termos legais. Distinguir regime do devedor Fazenda Pública de cobrança em que União é credora. Exemplo: dívida trabalhista da União acima do teto não pode ser artificialmente dividida em duas RPVs; crédito tributário da União contra particular não é pago via precatório.",
+        "fontes": [
+          "https://www.planalto.gov.br/ccivil_03/leis/l6830.htm",
+          "https://planalto.gov.br/ccivil_03/leis/leis_2001/l10259.htm"
+        ],
+        "residual": "Competência da execução fiscal conforme natureza do crédito, legitimidade, regime constitucional superveniente e atualização monetária.",
+        "status": "complemento_substantivo_integrado_residual_aberto"
+      },
+      {
+        "code": "TRAB-25",
+        "cardId": "trab003-flc-006",
+        "previousVersion": 4,
+        "version": 5,
+        "complemento": "CLT 832 §§3–6: decisão cognitiva ou homologatória discrimina natureza das rubricas e responsabilidade por contribuições; União é intimada de acordo homologado com parcela indenizatória e pode recorrer quanto aos tributos devidos, observada dispensa legal aplicável. Acordo posterior ao trânsito ou à liquidação não pode lesar crédito da União. Art.889-A §1: parcelamento concedido pela Receita, comprovado no processo, suspende execução da contribuição até quitação. Caso: acordo posterior que reclassifica salário como indenização exige preservar crédito fiscal e examinar recurso próprio. Não confundir essa função com defesa ordinária do empregador público.",
+        "fontes": [
+          "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
+          "https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2007/lei/l11457.htm"
+        ],
+        "residual": "Vigência exaustiva Portaria 47/2023 ainda não certificada; atribuições e exceções em todas as hipóteses.",
+        "status": "complemento_substantivo_integrado_residual_aberto"
+      },
+      {
+        "code": "TRAB-26",
+        "cardId": "trab003-flc-007",
+        "previousVersion": 3,
+        "version": 4,
+        "complemento": "JusLaboris TST identifica IN 31, Res.141/2007, alterada pela Res.154/2009 e RA2048/2018, como disciplina específica do depósito rescisório; texto consolidado indicado em 19/12/2018 retornou 403, não certificar dispensas específicas sem lê-lo. CLT 836 exige depósito de 20% salvo miserabilidade jurídica; CPC 966 §2 admite rescisória também de decisão sem mérito que impede nova demanda ou admissibilidade de recurso correspondente. Caso: não confundir decisão que apenas encerra incidente com decisão impeditiva de nova propositura; antes de admitir rescisória verificar enquadramento taxativo e competência funcional.",
+        "fontes": [
+          "https://juslaboris.tst.jus.br/handle/20.500.12178/2107",
+          "https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
+          "https://planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105compilada.htm"
+        ],
+        "residual": "Texto integral vigente IN31, dispensas e jurisprudência trabalhista específica não comprovados.",
+        "status": "complemento_substantivo_integrado_residual_aberto"
       }
     ],
-    "remainingCodes": [
-      "TRAB-01",
-      "TRAB-03",
-      "TRAB-07",
-      "TRAB-08",
-      "TRAB-11",
-      "TRAB-13",
-      "TRAB-15",
-      "TRAB-16",
-      "TRAB-18",
-      "TRAB-19",
-      "TRAB-20",
-      "TRAB-23",
-      "TRAB-24",
-      "TRAB-25",
-      "TRAB-26"
-    ],
-    "sourceLimits": "IAC 2 ficha visual pp. 1 e 3 sem desfecho de superação; IRR 236 p.1 visual sem trânsito preenchido. Demais fontes oficiais textuais consultadas. Não presumir atualidade integral ou encerramento de qualquer residual."
+    "remainingCodes": [],
+    "sourceLimits": "IAC 2 ficha visual pp. 1 e 3 sem desfecho de superação; IRR 236 p.1 visual sem trânsito preenchido. Demais fontes oficiais textuais consultadas. Não presumir atualidade integral ou encerramento de qualquer residual. Segundo lote: cautelar ADIs 8041/8042 dispositivo pp.28–32 conferido visualmente; referendo não comprovado. Tema1389 suspensão parcial atualizada. TRT3 boletim e IN31 captura/inteiro teor indisponíveis; consolidação TST 403. Nenhum residual declarado integralmente encerrado.",
+    "secondBatchParentHead": "1897ee3cdb354d26c3d944efffa4b1b53a4b9abe"
   }
 }

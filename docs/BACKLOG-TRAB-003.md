@@ -340,3 +340,27 @@ HEAD 6c50c1ac0723b4d0c16c756fb6132aa52cb2e50c; main b74ba990436c08ba10b298b8c0ea
 | TRAB-22 | trab003-flc-003 v4 | Atos CSJT, ritos restantes, precedentes de conciliação e aplicação concreta de prazos e duplicidade. |
 
 Restam sem complemento novo nesta rodada: TRAB-01, TRAB-03, TRAB-07, TRAB-08, TRAB-11, TRAB-13, TRAB-15, TRAB-16, TRAB-18, TRAB-19, TRAB-20, TRAB-23, TRAB-24, TRAB-25, TRAB-26. NO-GO: residual material e CI integral; sem merge ou Pages.
+
+### GATE FINAL 07 — segundo lote, 01/12/2026
+
+HEAD de partida 1897ee3cdb354d26c3d944efffa4b1b53a4b9abe; main b74ba990436c08ba10b298b8c0eaf696d6c996c0. Os cinco workflows 46658006924, 46658005762, 46658006020, 46658006115 e 46658005691 concluíram success. PR draft; mergeable false na consulta, não presumir conflito sem inspeção. Mais 15 cartões com conteúdo substantivo e versão +1, preservados os 11 registros anteriores, Gate 05/06, identidades, motores e hashes. A decisão de 18/06/2026 do Tema 1389 atualiza a suspensão; cautelar ADIs 8041/8042 pp.28–32 conferida visualmente. Não se certifica referendo ou superveniência; consolidação TST e IN31 403, screenshot boletim TRT3 falhou.
+
+| ID | Cartão | Residual |
+|---|---|---|
+| TRAB-01 | trab003-flc-b001 v4 | Demais conflitos jurisprudenciais e exame de superveniência da cautelar; sistematização integral de princípios. |
+| TRAB-03 | trab003-flc-b003 v4 | Outros vínculos especiais e distinções do Tema 1389; acompanhar julgamento de mérito. |
+| TRAB-07 | trab003-flc-b007 v4 | Demais efeitos previdenciários e jurisprudência sobre afastamentos específicos. |
+| TRAB-08 | trab003-flc-b008 v4 | Inteiro teor, confirmação visual do boletim e jurisprudência não pandêmica sobre competência e parcelas. |
+| TRAB-11 | trab003-flc-b011 v5 | Situação legislativa final das MPs, regras operacionais de antecipação e demais hipóteses de saque. |
+| TRAB-13 | trab003-flc-b013 v5 | Referendo e decisões posteriores, portarias efetivamente editadas e cálculos dos regimes especiais. |
+| TRAB-15 | trab003-flc-b016 v5 | Ato conjunto publicado, referendo/superveniência e cálculo nos regimes específicos; não presumir portaria. |
+| TRAB-16 | trab003-flc-b017 v4 | Anexos atualizados das NRs, exceções e precedentes específicos de perícia/exposição. |
+| TRAB-18 | trab003-flc-b019 v5 | Alterações regulamentares supervenientes, sanções, situações de inclusão e exceções TIP. |
+| TRAB-19 | trab003-flc-b020 v5 | Organização sindical, condutas antissindicais e regimes públicos específicos. |
+| TRAB-20 | trab003-flc-001 v4 | Consolidação integral do TST ainda inacessível; demais princípios e precedentes específicos. |
+| TRAB-23 | trab003-flc-004 v4 | Adesivo/regimental, precedentes sobre §5, prazo em dobro e quadro completo de recursos. |
+| TRAB-24 | trab003-flc-005 v4 | Competência da execução fiscal conforme natureza do crédito, legitimidade, regime constitucional superveniente e atualização monetária. |
+| TRAB-25 | trab003-flc-006 v5 | Vigência exaustiva Portaria 47/2023 ainda não certificada; atribuições e exceções em todas as hipóteses. |
+| TRAB-26 | trab003-flc-007 v4 | Texto integral vigente IN31, dispensas e jurisprudência trabalhista específica não comprovados. |
+
+26/26 complementados no Gate 07; nenhum fechamento integral presumido. Novo CI exato obrigatório; NO-GO material. Sem merge/Pages.
