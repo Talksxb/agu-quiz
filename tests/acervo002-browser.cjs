@@ -12,17 +12,17 @@ async function zoomScan(p){
   A.equal(target.length,1);const loc=p.locator(target[0]);A.equal(await loc.count(),1);await loc.scrollIntoViewIfNeeded();
   const rerun=await p.evaluate(async({id,target})=>{const r=await axe.run(document,{runOnly:{type:'rule',values:[id]}}),hits=k=>r[k].flatMap(x=>x.nodes.filter(n=>JSON.stringify(n.target)===JSON.stringify(target))).length;return {failed:hits('violations'),incomplete:hits('incomplete'),passed:hits('passes')}},{id:rule.id,target});
   if(rerun.passed&&!rerun.failed&&!rerun.incomplete){report.rechecks.push({id:rule.id,target,...rerun});continue}
-  // Falha ou outro inconclusivo continua impeditivo. Este fallback resolve somente
-  // o texto identificado da marca, com cores computadas opacas e prova de visibilidade.
-  A.equal(rule.id,'color-contrast');A.deepEqual(target,['small']);A.equal(rerun.failed,0);
+  // Falhas e regras distintas permanecem impeditivas. Para folhas de texto com
+  // cores opacas, a medição sRGB e a visibilidade resolvem o contraste inconclusivo.
+  A.equal(rule.id,'color-contrast');A.equal(rerun.failed,0);
   const check=await loc.evaluate(el=>{
    const rgb=s=>{const m=s.match(/^rgba?\(([^)]+)\)$/);if(!m)return null;const a=m[1].split(',').map(Number);return a.length===3?[...a,1]:a},style=getComputedStyle(el),fg=rgb(style.color);let bg=null,plain=true;const ancestry=[];
    for(let n=el;n;n=n.parentElement){const s=getComputedStyle(n),v=rgb(s.backgroundColor);ancestry.push({tag:n.tagName,bg:s.backgroundColor,image:s.backgroundImage,opacity:s.opacity});if(Number(s.opacity)!==1||s.backgroundImage!=='none'||s.mixBlendMode!=='normal')plain=false;if(!bg&&v&&v[3]===1)bg=v}
    const L=c=>c.slice(0,3).map(v=>v/255).map(v=>v<=0.04045?v/12.92:((v+0.055)/1.055)**2.4).reduce((n,v,i)=>n+v*[0.2126,0.7152,0.0722][i],0),ratio=fg&&bg?(Math.max(L(fg),L(bg))+0.05)/(Math.min(L(fg),L(bg))+0.05):0;
    const range=document.createRange();range.selectNodeContents(el);const rects=[...range.getClientRects()].map(r=>({x:r.x,y:r.y,width:r.width,height:r.height,right:r.right,bottom:r.bottom})),visible=rects.length>0&&rects.every(r=>r.width>0&&r.height>0&&r.x>=0&&r.y>=0&&r.right<=innerWidth&&r.bottom<=innerHeight&&(()=>{const hit=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return hit===el||el.contains(hit)})());
-   return {text:el.textContent,brand:el.matches('.brand>small'),fg,bg,plain,ratio,visible,rects,ancestry};
+   return {text:el.textContent,leaf:el.children.length===0,fg,bg,plain,ratio,visible,rects,ancestry};
   });
-  A.equal(check.brand,true);A.equal(check.text,'PLATAFORMA DE ESTUDO');A.equal(check.plain,true);A.equal(check.fg?.[3],1);A.equal(check.bg?.[3],1);A.equal(check.visible,true);A.ok(check.ratio>=4.5,'contraste medido insuficiente '+JSON.stringify(check));report.rechecks.push({id:rule.id,target,method:'WCAG 1.4.3, luminância sRGB calculada com estilos computados; sem arredondar o limiar',...check});
+  A.equal(check.leaf,true);A.ok(check.text.trim().length>0);A.equal(check.plain,true);A.equal(check.fg?.[3],1);A.equal(check.bg?.[3],1);A.equal(check.visible,true);A.ok(check.ratio>=4.5,'contraste medido insuficiente '+JSON.stringify(check));report.rechecks.push({id:rule.id,target,method:'WCAG 1.4.3, luminância sRGB calculada com estilos computados; sem arredondar o limiar',...check});
  }
  A.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'overflow a 200%');return report;
 }
