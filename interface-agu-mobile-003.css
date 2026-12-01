@@ -1,0 +1,22 @@
+/* UX-AGU-MOBILE-003 — MOB-04/06. Camada isolada, sem alterar CSS histórico.
+   Compactar espaços decorativos, não textos, controles, ressalvas ou ordem DOM. */
+@media(max-width:530px){
+ #main .today-summary{grid-template-columns:1fr;gap:4px;margin-bottom:12px}
+ #main .today-summary p{display:grid;grid-template-columns:minmax(2.4rem,max-content) minmax(0,1fr);align-items:center;column-gap:10px;padding:6px 10px;margin:0;line-height:1.45;overflow-wrap:anywhere}
+ #main .today-summary b{margin:0;font-size:1.5rem;line-height:1.2;font-variant-numeric:tabular-nums}
+ #main #agu-reader .agu-related:is(:has(.agu-study-notebook),:has(#ctx-title),:has(.agu-paper-notebook)){
+  min-width:0;overflow-wrap:anywhere
+ }
+ #main #agu-reader .agu-related:is(:has(.agu-study-notebook),:has(#ctx-title),:has(.agu-paper-notebook)) .agu-ctx-box{
+  margin-top:8px;padding:8px;min-width:0
+ }
+ #main #agu-reader .agu-related:is(:has(.agu-study-notebook),:has(#ctx-title),:has(.agu-paper-notebook)) .agu-notice{
+  margin-block:6px;padding:8px;min-width:0
+ }
+ #main #agu-reader .agu-related:is(:has(.agu-study-notebook),:has(#ctx-title),:has(.agu-paper-notebook)) .agu-ctx-box h4{margin-block:0 6px}
+ #main #agu-reader .agu-related:is(:has(.agu-study-notebook),:has(#ctx-title),:has(.agu-paper-notebook)) .agu-ctx-box label{margin-block:4px}
+ #main #agu-reader .agu-related:is(:has(.agu-study-notebook),:has(#ctx-title),:has(.agu-paper-notebook)) .agu-ctx-box :is(input:not([type=file]),select,textarea){margin-block:4px 6px;min-width:0;max-width:100%;font-size:1rem}
+ #main #agu-reader .agu-related:is(:has(.agu-study-notebook),:has(#ctx-title),:has(.agu-paper-notebook)) :is(button.agu-light,button.agu-primary,select){min-height:44px;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+ #main #agu-reader .agu-related:is(:has(.agu-study-notebook),:has(#ctx-title),:has(.agu-paper-notebook)) .agu-paper-actions{display:flex;flex-wrap:wrap;gap:6px}
+}
+/* Não criar novo estado nem esconder ações em 200%. */
