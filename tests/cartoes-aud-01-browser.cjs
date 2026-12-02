@@ -21,10 +21,10 @@ async function main(){
   const page=await context.newPage(),errors=[];
   page.on('pageerror',error=>errors.push(error.message));
   await page.goto(origin,{waitUntil:'load'});
-  assert.deepEqual(await page.evaluate(()=>({cards:AGUReview.deck().flashcards,lot:AGUReview.deck().lotAud02_2015,decks:AGUReview.deckList().length})),{cards:74,lot:8,decks:18});
+  assert.deepEqual(await page.evaluate(()=>({cards:AGUReview.deck().flashcards,lot:AGUReview.deck().lotAud02_2015,decks:AGUReview.deckList().length})),{cards:82,lot:8,decks:19});
   await page.getByRole('button',{name:'Biblioteca Inteligente',exact:true}).click();
   await page.getByRole('button',{name:'Flashcards e revisões',exact:true}).click();
-  assert.match(await page.locator('#agu-deck-library').innerText(),/74 cartões · 18 baralhos/);
+  assert.match(await page.locator('#agu-deck-library').innerText(),/82 cartões · 19 baralhos/);
   await page.locator('#agu-deck-filter-topic').fill('ADM-58');
   await page.locator('#agu-deck-filter-topic').press('Tab');
   assert.equal(await page.locator('.agu-deck-grid article').count(),1);
@@ -66,7 +66,7 @@ async function main(){
   assert.ok(backup.items.agu_quiz_revisao_inteligente_v1);
   await page.reload({waitUntil:'load'});
   assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('agu_quiz_revisao_inteligente_v1'))),before);
-  assert.equal(await page.evaluate(()=>AGUReview.deck().flashcards),74);
+  assert.equal(await page.evaluate(()=>AGUReview.deck().flashcards),82);
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'sem overflow '+width);
   assert.deepEqual(errors,[]);results.push(test);await context.close();
  }

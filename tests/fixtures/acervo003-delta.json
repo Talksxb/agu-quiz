@@ -1,0 +1,46 @@
+{
+  "index.html": {
+    "before": "53bf5fb5d239ebbd60b100538b6238226af812ab4e14d02614952f36f1465152",
+    "after": "b6675fb181584a9f29b9af3af24c30e60922909b9f21c13187736fee62f3f2db",
+    "changes": [
+      {
+        "before": "<script src=\"dados/flashcards-acervo002-pen03.js\"></script>",
+        "after": "<script src=\"dados/flashcards-acervo002-pen03.js\"></script>\n<script src=\"dados/flashcards-acervo003-pen04.js\"></script>"
+      },
+      {
+        "before": "<script src=\"dados/questoes-autorais-acervo002-pen03.js\"></script>",
+        "after": "<script src=\"dados/questoes-autorais-acervo002-pen03.js\"></script>\n<script src=\"dados/questoes-autorais-acervo003-pen04.js\"></script>"
+      },
+      {
+        "before": "if(window.AGU_ACERVO002_CARDS?.length)D.splice(D.length-1,0,['PEN','Direito Penal',['Ilicitude e excludentes']]);",
+        "after": "if(window.AGU_ACERVO002_CARDS?.length)D.splice(D.length-1,0,['PEN','Direito Penal',['Ilicitude e excludentes']]);\nif(window.AGU_ACERVO003_CARDS?.length)D.find(d=>d[0]==='PEN')?.[2].push('Culpabilidade');"
+      }
+    ]
+  },
+  "revisao-inteligente.js": {
+    "before": "722b0211d5b670a19c0f10df6865fd1887db39a1850574ec7bbf6b330e0167a3",
+    "after": "0ffd96b70b100aeb21746840667621ba2e32203067c8a5b937de3124feed1133",
+    "changes": [
+      {
+        "before": "const ACERVO002_CARDS=Array.isArray(global.AGU_ACERVO002_CARDS)?global.AGU_ACERVO002_CARDS.filter(x=>x&&x.kind==='flashcard'&&/^acv001-pen03-f00[1-8]$/.test(x.id)&&x.code==='PEN-03'&&typeof x.front==='string'&&typeof x.back==='string'&&typeof x.source==='string'&&/^https:\\/\\//.test(x.link)&&x.notOfficial===true&&x.sourceKind==='norma_oficial'&&x.validation==='Revisão independente no recorte; sem certificação integral'&&x.reviewedAt==='2026-12-01'):[];",
+        "after": "const ACERVO002_CARDS=Array.isArray(global.AGU_ACERVO002_CARDS)?global.AGU_ACERVO002_CARDS.filter(x=>x&&x.kind==='flashcard'&&/^acv001-pen03-f00[1-8]$/.test(x.id)&&x.code==='PEN-03'&&typeof x.front==='string'&&typeof x.back==='string'&&typeof x.source==='string'&&/^https:\\/\\//.test(x.link)&&x.notOfficial===true&&x.sourceKind==='norma_oficial'&&x.validation==='Revisão independente no recorte; sem certificação integral'&&x.reviewedAt==='2026-12-01'):[];\n// ACERVO-003: somente oito cartões PEN-04 elegíveis; mesmos requisitos de admissão.\nconst ACERVO003_CARDS=Array.isArray(global.AGU_ACERVO003_CARDS)?global.AGU_ACERVO003_CARDS.filter(x=>x&&x.kind==='flashcard'&&/^acv003-pen04-f00[1-8]$/.test(x.id)&&x.code==='PEN-04'&&typeof x.front==='string'&&typeof x.back==='string'&&typeof x.source==='string'&&/^https:\\/\\//.test(x.link)&&x.notOfficial===true&&x.sourceKind==='norma_oficial'&&x.validation==='Revisão independente no recorte; sem certificação integral'&&x.reviewedAt==='2026-12-02'):[];"
+      },
+      {
+        "before": "...ACERVO002_CARDS,...OFFICIAL",
+        "after": "...ACERVO002_CARDS,...ACERVO003_CARDS,...OFFICIAL"
+      },
+      {
+        "before": " ['PEN-03','acv001-pen03-f001 acv001-pen03-f002 acv001-pen03-f003 acv001-pen03-f004 acv001-pen03-f005 acv001-pen03-f006 acv001-pen03-f007 acv001-pen03-f008',null]",
+        "after": " ['PEN-03','acv001-pen03-f001 acv001-pen03-f002 acv001-pen03-f003 acv001-pen03-f004 acv001-pen03-f005 acv001-pen03-f006 acv001-pen03-f007 acv001-pen03-f008',null],\n ['PEN-04','acv003-pen04-f001 acv003-pen04-f002 acv003-pen04-f003 acv003-pen04-f004 acv003-pen04-f005 acv003-pen04-f006 acv003-pen04-f007 acv003-pen04-f008',null]"
+      },
+      {
+        "before": " 'PEN-03':'Ilicitude e excludentes'",
+        "after": " 'PEN-03':'Ilicitude e excludentes',\n 'PEN-04':'Culpabilidade'"
+      },
+      {
+        "before": "+ACERVO002_CARDS.length,lotAud03:",
+        "after": "+ACERVO002_CARDS.length+ACERVO003_CARDS.length,lotAud03:"
+      }
+    ]
+  }
+}
