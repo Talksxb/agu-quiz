@@ -263,3 +263,438 @@
     }
   ]
 };if(typeof module==='object')module.exports=data;else root.AGUCurrentQuestions=data;})(typeof window==='undefined'?globalThis:window);
+
+/* AUD02-135: publicação didática do subconjunto AU2015 verificado. */
+(function(root){const additional=[
+  {
+    "id": "AGU-2015-187AGU-001-07-Q054",
+    "n": 54,
+    "discipline": "Financeiro e Econômico",
+    "code": "FIN-ECO-03",
+    "format": "ce",
+    "reproductionStatus": "admissivel_verificada",
+    "curricularStatus": "vinculo_pontual_edital_abertura",
+    "pages": [
+      34
+    ],
+    "command": "Tendo em vista que a LRF busca, entre outros objetivos, a transparência da gestão pública mediante a adoção de instrumentos por ela criados, julgue os itens seguintes, relativos aos referidos instrumentos.",
+    "stem": "O RREO torna público como a atividade financeira do Estado está se desenvolvendo, ou seja, o que realmente foi arrecadado e gasto em relação ao que fora previsto.",
+    "historicalKey": "C",
+    "currentKey": "C",
+    "status": "vigente_conferida",
+    "reviewedAt": "2026-12-02",
+    "historical": "Na data da prova, a CF, art. 165, § 3º, e a LRF, arts. 52–53, já disciplinavam a divulgação da execução orçamentária.",
+    "current": "CF 165, § 3º e LRF 52–53: o RREO dá publicidade à execução orçamentária e ao cotejo de previsão e realização. A redação geral do item é compatível com essa função.",
+    "application": "Separe arrecadação e gasto efetivamente realizados dos valores previstos.",
+    "sources": [
+      {
+        "label": "Constituição Federal",
+        "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
+      },
+      {
+        "label": "LRF, texto oficial consultado",
+        "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp101.htm"
+      },
+      {
+        "label": "LRF, publicação histórica no Senado",
+        "url": "https://legis.senado.gov.br/norma/572856/publicacao/15757899"
+      }
+    ],
+    "source": {
+      "organizer": "CESPE/Cebraspe",
+      "contest": "Advogado da União de 2ª categoria",
+      "date": "2015-10-11",
+      "variant": "187AGU_001_07",
+      "examUrl": "https://cdn.cebraspe.org.br/concursos/AGU_15_ADV/arquivos/187AGU_001_07.pdf",
+      "keyUrl": "https://cdn.cebraspe.org.br/concursos/AGU_15_ADV/arquivos/Gab_Definitivo_187AGU_001_07_SUPER-A4.pdf",
+      "license": "Reprodução exclusivamente didática, com indicação da fonte; autorização na capa do caderno PDF, p. 1."
+    },
+    "scope": "Vínculo FIN-ECO-03 pontual; sem certificação da unidade.",
+    "provenance": "AUD02-135, AUD02-134 (AUD02-Q-263); revisão independente congelada em 02/12/2026; original e capa da variante 07 conferidos."
+  },
+  {
+    "id": "AGU-2015-187AGU-001-07-Q055",
+    "n": 55,
+    "discipline": "Financeiro e Econômico",
+    "code": "FIN-ECO-03",
+    "format": "ce",
+    "reproductionStatus": "admissivel_verificada",
+    "curricularStatus": "vinculo_pontual_edital_abertura",
+    "pages": [
+      34
+    ],
+    "command": "Tendo em vista que a LRF busca, entre outros objetivos, a transparência da gestão pública mediante a adoção de instrumentos por ela criados, julgue os itens seguintes, relativos aos referidos instrumentos.",
+    "stem": "O balanço orçamentário, que tem a função de especificar, por categoria econômica, as receitas e as despesas, constitui parte do RREO.",
+    "historicalKey": "C",
+    "currentKey": "C",
+    "status": "vigente_conferida",
+    "reviewedAt": "2026-12-02",
+    "historical": "O balanço orçamentário já integrava o RREO por previsão expressa da LRF, art. 52, I.",
+    "current": "LRF 52, I, a–b inclui expressamente o balanço orçamentário, com receitas e despesas por categoria econômica e os detalhamentos previstos.",
+    "application": "Diferencie o balanço que integra o RREO dos demonstrativos que o acompanham.",
+    "sources": [
+      {
+        "label": "LRF, texto oficial consultado",
+        "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp101.htm"
+      },
+      {
+        "label": "LRF, publicação histórica no Senado",
+        "url": "https://legis.senado.gov.br/norma/572856/publicacao/15757899"
+      }
+    ],
+    "source": {
+      "organizer": "CESPE/Cebraspe",
+      "contest": "Advogado da União de 2ª categoria",
+      "date": "2015-10-11",
+      "variant": "187AGU_001_07",
+      "examUrl": "https://cdn.cebraspe.org.br/concursos/AGU_15_ADV/arquivos/187AGU_001_07.pdf",
+      "keyUrl": "https://cdn.cebraspe.org.br/concursos/AGU_15_ADV/arquivos/Gab_Definitivo_187AGU_001_07_SUPER-A4.pdf",
+      "license": "Reprodução exclusivamente didática, com indicação da fonte; autorização na capa do caderno PDF, p. 1."
+    },
+    "scope": "Sem alteração material decisiva localizada nesses dispositivos.",
+    "provenance": "AUD02-135, AUD02-134 (AUD02-Q-264); revisão independente congelada em 02/12/2026; original e capa da variante 07 conferidos."
+  },
+  {
+    "id": "AGU-2015-187AGU-001-07-Q056",
+    "n": 56,
+    "discipline": "Financeiro e Econômico",
+    "code": "FIN-ECO-03",
+    "format": "ce",
+    "reproductionStatus": "admissivel_verificada",
+    "curricularStatus": "vinculo_pontual_edital_abertura",
+    "pages": [
+      34
+    ],
+    "command": "Tendo em vista que a LRF busca, entre outros objetivos, a transparência da gestão pública mediante a adoção de instrumentos por ela criados, julgue os itens seguintes, relativos aos referidos instrumentos.",
+    "stem": "O REP tem previsão na CF e contém, entre outras informações, aquela referente à despesa total com pessoal.",
+    "abbreviations": "REP: relatório de execução patrimonial; RREO: relatório resumido de execução orçamentária; RGF: relatório de gestão fiscal.",
+    "historicalKey": "E",
+    "currentKey": "E",
+    "status": "vigente_conferida",
+    "reviewedAt": "2026-12-02",
+    "historical": "A CF previa o RREO e a LRF tratava a despesa de pessoal no RGF. A sigla REP no original foi mantida.",
+    "current": "A sigla REP consta do original e é definida no quadro de siglas. CF 165, § 3º prevê RREO. A despesa total com pessoal é comparada no RGF, LRF 55, I, a. A redação do item não pode ser saneada silenciosamente.",
+    "application": "Não troque a sigla impressa. Compare RREO e RGF antes de classificar a rubrica.",
+    "sources": [
+      {
+        "label": "Constituição Federal",
+        "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
+      },
+      {
+        "label": "LRF, texto oficial consultado",
+        "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp101.htm"
+      },
+      {
+        "label": "LRF, publicação histórica no Senado",
+        "url": "https://legis.senado.gov.br/norma/572856/publicacao/15757899"
+      }
+    ],
+    "source": {
+      "organizer": "CESPE/Cebraspe",
+      "contest": "Advogado da União de 2ª categoria",
+      "date": "2015-10-11",
+      "variant": "187AGU_001_07",
+      "examUrl": "https://cdn.cebraspe.org.br/concursos/AGU_15_ADV/arquivos/187AGU_001_07.pdf",
+      "keyUrl": "https://cdn.cebraspe.org.br/concursos/AGU_15_ADV/arquivos/Gab_Definitivo_187AGU_001_07_SUPER-A4.pdf",
+      "license": "Reprodução exclusivamente didática, com indicação da fonte; autorização na capa do caderno PDF, p. 1."
+    },
+    "scope": "Preservar identidade literal e quadro de siglas no eventual uso.",
+    "provenance": "AUD02-135, AUD02-134 (AUD02-Q-265); revisão independente congelada em 02/12/2026; original e capa da variante 07 conferidos."
+  },
+  {
+    "id": "AGU-2015-187AGU-001-07-Q057",
+    "n": 57,
+    "discipline": "Financeiro e Econômico",
+    "code": "FIN-ECO-03",
+    "format": "ce",
+    "reproductionStatus": "admissivel_verificada",
+    "curricularStatus": "vinculo_pontual_edital_abertura",
+    "pages": [
+      34
+    ],
+    "command": "Tendo em vista que a LRF busca, entre outros objetivos, a transparência da gestão pública mediante a adoção de instrumentos por ela criados, julgue os itens seguintes, relativos aos referidos instrumentos.",
+    "stem": "O RGF é publicado bimestralmente e serve para divulgar, por demonstrativo, o resultado primário conseguido pela administração financeira.",
+    "historicalKey": "E",
+    "currentKey": "E",
+    "status": "vigente_conferida",
+    "reviewedAt": "2026-12-02",
+    "historical": "Na data da prova, o RGF era regido pelo prazo quadrimestral, e o resultado primário era demonstrativo do RREO. O gabarito definitivo é E.",
+    "current": "LRF 54 prevê RGF quadrimestral;55, § 2º disciplina a publicação em 30 dias. Resultado primário acompanha o RREO por 53, III. Ambos os trechos decisivos refutam a assertiva.",
+    "application": "Não confunda a apuração quadrimestral do RGF com a publicação bimestral do RREO.",
+    "sources": [
+      {
+        "label": "LRF, texto oficial consultado",
+        "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp101.htm"
+      },
+      {
+        "label": "LRF, publicação histórica no Senado",
+        "url": "https://legis.senado.gov.br/norma/572856/publicacao/15757899"
+      }
+    ],
+    "source": {
+      "organizer": "CESPE/Cebraspe",
+      "contest": "Advogado da União de 2ª categoria",
+      "date": "2015-10-11",
+      "variant": "187AGU_001_07",
+      "examUrl": "https://cdn.cebraspe.org.br/concursos/AGU_15_ADV/arquivos/187AGU_001_07.pdf",
+      "keyUrl": "https://cdn.cebraspe.org.br/concursos/AGU_15_ADV/arquivos/Gab_Definitivo_187AGU_001_07_SUPER-A4.pdf",
+      "license": "Reprodução exclusivamente didática, com indicação da fonte; autorização na capa do caderno PDF, p. 1."
+    },
+    "scope": "A retificação histórica C→E está correta; não é uma mudança da resposta de banca por direito superveniente.",
+    "provenance": "AUD02-135, AUD02-134 (AUD02-Q-266); revisão independente congelada em 02/12/2026; original e capa da variante 07 conferidos."
+  },
+  {
+    "id": "AGU-2015-187AGU-001-07-Q058",
+    "n": 58,
+    "discipline": "Financeiro e Econômico",
+    "code": "FIN-ECO-03",
+    "format": "ce",
+    "reproductionStatus": "admissivel_verificada",
+    "curricularStatus": "vinculo_pontual_edital_abertura",
+    "pages": [
+      35
+    ],
+    "command": "No que diz respeito às sanções previstas na LRF e à prestação de informações quanto a medidas a serem adotadas nos casos em que fique demonstrado o não cumprimento dos limites fixados nessa lei, julgue os itens subsecutivos.",
+    "stem": "Caso o RREO não seja entregue até a data prevista na LRF, o TCU emitirá uma advertência.",
+    "historicalKey": "E",
+    "currentKey": "E",
+    "status": "atualizada_sem_mudanca_de_resposta",
+    "reviewedAt": "2026-12-02",
+    "historical": "A LRF remetia às sanções do art. 51, § 2º, e não previa a advertência automática descrita.",
+    "current": "LRF 52, § 2º remete às sanções de 51, § 2º. Não estabelece a advertência automática pelo TCU formulada na questão. A LC 178 modificou o destinatário e a exceção creditícia de 51, § 2º, com vigência em 2022, sem tornar correta a assertiva.",
+    "application": "Consulte a remissão expressa do art. 52, § 2º. Não transforme a sanção em advertência.",
+    "sources": [
+      {
+        "label": "LRF, texto oficial consultado",
+        "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp101.htm"
+      },
+      {
+        "label": "LRF, publicação histórica no Senado",
+        "url": "https://legis.senado.gov.br/norma/572856/publicacao/15757899"
+      },
+      {
+        "label": "LC178/2021",
+        "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp178.htm"
+      }
+    ],
+    "source": {
+      "organizer": "CESPE/Cebraspe",
+      "contest": "Advogado da União de 2ª categoria",
+      "date": "2015-10-11",
+      "variant": "187AGU_001_07",
+      "examUrl": "https://cdn.cebraspe.org.br/concursos/AGU_15_ADV/arquivos/187AGU_001_07.pdf",
+      "keyUrl": "https://cdn.cebraspe.org.br/concursos/AGU_15_ADV/arquivos/Gab_Definitivo_187AGU_001_07_SUPER-A4.pdf",
+      "license": "Reprodução exclusivamente didática, com indicação da fonte; autorização na capa do caderno PDF, p. 1."
+    },
+    "scope": "A identidade da página 35 foi agora visualizada; a falta de screenshot em execução anterior não subsiste como impedimento deste recorte.",
+    "provenance": "AUD02-135, AUD02-134 (AUD02-Q-267); revisão independente congelada em 02/12/2026; original e capa da variante 07 conferidos."
+  },
+  {
+    "id": "AGU-2015-187AGU-001-07-Q060",
+    "n": 60,
+    "discipline": "Financeiro e Econômico",
+    "code": "FIN-ECO-03",
+    "format": "ce",
+    "reproductionStatus": "admissivel_verificada",
+    "curricularStatus": "vinculo_pontual_edital_abertura",
+    "pages": [
+      35
+    ],
+    "command": "No que diz respeito às sanções previstas na LRF e à prestação de informações quanto a medidas a serem adotadas nos casos em que fique demonstrado o não cumprimento dos limites fixados nessa lei, julgue os itens subsecutivos.",
+    "stem": "O instrumento que pode indicar as medidas corretivas a serem adotadas no caso de se ultrapassarem os limites fixados na LRF é o RGF.",
+    "historicalKey": "C",
+    "currentKey": "C",
+    "status": "vigente_conferida",
+    "reviewedAt": "2026-12-02",
+    "historical": "A LRF, art. 55, II, já incluía no RGF as medidas corretivas para limites ultrapassados.",
+    "current": "LRF 55, II inclui no RGF medidas corretivas adotadas ou a adotar quando ultrapassados os limites. O suporte é direto e coincide com a resolução própria.",
+    "application": "Quando um limite é excedido, procure as medidas corretivas no RGF.",
+    "sources": [
+      {
+        "label": "LRF, texto oficial consultado",
+        "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp101.htm"
+      },
+      {
+        "label": "LRF, publicação histórica no Senado",
+        "url": "https://legis.senado.gov.br/norma/572856/publicacao/15757899"
+      }
+    ],
+    "source": {
+      "organizer": "CESPE/Cebraspe",
+      "contest": "Advogado da União de 2ª categoria",
+      "date": "2015-10-11",
+      "variant": "187AGU_001_07",
+      "examUrl": "https://cdn.cebraspe.org.br/concursos/AGU_15_ADV/arquivos/187AGU_001_07.pdf",
+      "keyUrl": "https://cdn.cebraspe.org.br/concursos/AGU_15_ADV/arquivos/Gab_Definitivo_187AGU_001_07_SUPER-A4.pdf",
+      "license": "Reprodução exclusivamente didática, com indicação da fonte; autorização na capa do caderno PDF, p. 1."
+    },
+    "scope": "A página 35 foi conferida visualmente nesta sessão; superar apenas a lacuna de identidade anteriormente registrada, sem reescrever o relato histórico.",
+    "provenance": "AUD02-135, AUD02-134 (AUD02-Q-269); revisão independente congelada em 02/12/2026; original e capa da variante 07 conferidos."
+  },
+  {
+    "id": "AGU-2015-187AGU-001-07-Q069",
+    "n": 69,
+    "discipline": "Financeiro e Econômico",
+    "code": "FIN-ECO-17",
+    "format": "ce",
+    "reproductionStatus": "admissivel_verificada",
+    "curricularStatus": "vinculo_pontual_edital_abertura",
+    "pages": [
+      37,
+      38
+    ],
+    "command": "Em relação à Lei Antitruste e às infrações contra a ordem econômica nela previstas, julgue os itens subsequentes.",
+    "stem": "O fato de empresas coligadas do mesmo grupo econômico acordarem ou combinarem os preços dos seus produtos caracteriza a prática de infração contra a ordem econômica.",
+    "historicalKey": "E",
+    "currentKey": "E",
+    "status": "vigente_conferida",
+    "reviewedAt": "2026-12-02",
+    "historical": "A Lei 12.529/2011 já distinguia solidariedade dos integrantes do grupo dos pressupostos de uma infração concorrencial.",
+    "current": "Lei 12.529, arts. 33 e 36, caput e§ 3º, I, a. Solidariedade entre integrantes do grupo não é o fato típico da infração. O acordo interno, isoladamente descrito, não demonstra automaticamente ajuste entre concorrentes com objeto ou efeito anticoncorrencial.",
+    "application": "Pertencer ao grupo não resolve sozinho a análise do ato, de seus efeitos e da autoria.",
+    "sources": [
+      {
+        "label": "Lei12.529/2011",
+        "url": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12529.htm"
+      }
+    ],
+    "source": {
+      "organizer": "CESPE/Cebraspe",
+      "contest": "Advogado da União de 2ª categoria",
+      "date": "2015-10-11",
+      "variant": "187AGU_001_07",
+      "examUrl": "https://cdn.cebraspe.org.br/concursos/AGU_15_ADV/arquivos/187AGU_001_07.pdf",
+      "keyUrl": "https://cdn.cebraspe.org.br/concursos/AGU_15_ADV/arquivos/Gab_Definitivo_187AGU_001_07_SUPER-A4.pdf",
+      "license": "Reprodução exclusivamente didática, com indicação da fonte; autorização na capa do caderno PDF, p. 1."
+    },
+    "scope": "Conclusão própria por insuficiência da assertiva categórica; não atribuir ao CADE um precedente específico não aberto nesta sessão.",
+    "provenance": "AUD02-135, AUD02-134 (AUD02-Q-278); revisão independente congelada em 02/12/2026; original e capa da variante 07 conferidos."
+  },
+  {
+    "id": "AGU-2015-187AGU-001-07-Q101",
+    "n": 101,
+    "discipline": "Civil",
+    "code": "CIV-25",
+    "format": "ce",
+    "reproductionStatus": "admissivel_verificada",
+    "curricularStatus": "vinculo_pontual_edital_abertura",
+    "pages": [
+      53,
+      54
+    ],
+    "command": "A respeito dos contratos, julgue os próximos itens à luz do Código Civil.",
+    "stem": "Caso os materiais para construção de obra decorrente de contrato em que o empreiteiro se responsabilize apenas pela mão de obra pereçam, o prejuízo recairá sobre o dono do empreendimento.",
+    "historicalKey": "E",
+    "currentKey": "E",
+    "status": "vigente_conferida",
+    "reviewedAt": "2026-12-02",
+    "historical": "O art. 612 do Código Civil já limitava os riscos atribuíveis ao dono aos casos sem culpa do empreiteiro. O gabarito definitivo é E.",
+    "current": "CC 612 põe a cargo do dono apenas os riscos em que o empreiteiro de mão de obra não tiver culpa. A assertiva sem essa ressalva é excessiva. O regime continua sustentando E.",
+    "application": "Antes de atribuir o risco do material, apure se houve culpa do empreiteiro.",
+    "sources": [
+      {
+        "label": "Código Civil",
+        "url": "https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm"
+      }
+    ],
+    "source": {
+      "organizer": "CESPE/Cebraspe",
+      "contest": "Advogado da União de 2ª categoria",
+      "date": "2015-10-11",
+      "variant": "187AGU_001_07",
+      "examUrl": "https://cdn.cebraspe.org.br/concursos/AGU_15_ADV/arquivos/187AGU_001_07.pdf",
+      "keyUrl": "https://cdn.cebraspe.org.br/concursos/AGU_15_ADV/arquivos/Gab_Definitivo_187AGU_001_07_SUPER-A4.pdf",
+      "license": "Reprodução exclusivamente didática, com indicação da fonte; autorização na capa do caderno PDF, p. 1."
+    },
+    "scope": "Preservar C preliminar e E definitivo; não converter a ausência do requisito em fato presumido.",
+    "provenance": "AUD02-135, AUD02-134 (AUD02-Q-310); revisão independente congelada em 02/12/2026; original e capa da variante 07 conferidos."
+  },
+  {
+    "id": "AGU-2015-187AGU-001-07-Q102",
+    "n": 102,
+    "discipline": "Administrativo",
+    "code": "ADM-53",
+    "format": "ce",
+    "reproductionStatus": "admissivel_verificada",
+    "curricularStatus": "vinculo_pontual_edital_abertura",
+    "pages": [
+      54
+    ],
+    "command": "No tocante à responsabilidade civil, julgue os itens que se seguem.",
+    "stem": "Conforme jurisprudência pacificada no STJ, em caso de conduta omissiva, a responsabilidade do Estado enseja a presença da culpa, consistente no descumprimento do dever de impedir o evento danoso.",
+    "historicalKey": "E",
+    "currentKey": "E",
+    "status": "atualizada_sem_mudanca_de_resposta",
+    "reviewedAt": "2026-12-02",
+    "historical": "Antes da prova, o STJ já tratava a custódia como situação de responsabilidade objetiva no AgRg no AREsp 614.930/PE (03/03/2015).",
+    "current": "A generalização de responsabilidade subjetiva para toda omissão exclui indevidamente os deveres específicos de custódia. STJ, AgRgAREsp 614930/PE, 03/03/2015, já reconhecia responsabilidade objetiva. STF, Tema 592, 30/03/2016, confirma o dever específico de proteção.",
+    "application": "Diferencie omissões genéricas e descumprimento do dever específico de proteção. O precedente de 2016 não é usado como fundamento já existente em 2015.",
+    "sources": [
+      {
+        "label": "Constituição Federal",
+        "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
+      },
+      {
+        "label": "STF, RE841526, Tema592",
+        "url": "https://portal.stf.jus.br/jurisprudenciaRepercussao/verAndamentoProcesso.asp?classeProcesso=RE&incidente=4645403&numeroProcesso=841526&numeroTema=592"
+      },
+      {
+        "label": "STJ, AgRg no AREsp61 4930/PE",
+        "url": "https://scon.stj.jus.br/SCON/GetInteiroTeorDoAcordao?dt_publicacao=11%2F03%2F2015&num_registro=201402969500"
+      }
+    ],
+    "source": {
+      "organizer": "CESPE/Cebraspe",
+      "contest": "Advogado da União de 2ª categoria",
+      "date": "2015-10-11",
+      "variant": "187AGU_001_07",
+      "examUrl": "https://cdn.cebraspe.org.br/concursos/AGU_15_ADV/arquivos/187AGU_001_07.pdf",
+      "keyUrl": "https://cdn.cebraspe.org.br/concursos/AGU_15_ADV/arquivos/Gab_Definitivo_187AGU_001_07_SUPER-A4.pdf",
+      "license": "Reprodução exclusivamente didática, com indicação da fonte; autorização na capa do caderno PDF, p. 1."
+    },
+    "scope": "Não chamar o precedente STF de 2016 de fundamento já existente no dia da prova; a fonte STJ anterior sustenta a reconstrução histórica.",
+    "provenance": "AUD02-135, AUD02-134 (AUD02-Q-311); revisão independente congelada em 02/12/2026; original e capa da variante 07 conferidos."
+  },
+  {
+    "id": "AGU-2015-187AGU-001-07-Q135",
+    "n": 135,
+    "discipline": "Internacional",
+    "code": "INT-12",
+    "format": "ce",
+    "reproductionStatus": "admissivel_verificada",
+    "curricularStatus": "vinculo_pontual_edital_abertura",
+    "pages": [
+      69
+    ],
+    "command": "No que se refere aos sujeitos do direito internacional e às suas imunidades, julgue os itens subsequentes.",
+    "stem": "Todos os Estados-membros de uma organização internacional, cuja instituição dá-se sempre por meio de tratado, têm direito a voz e voto na assembleia geral da organização.",
+    "historicalKey": "E",
+    "currentKey": "E",
+    "status": "vigente_conferida",
+    "reviewedAt": "2026-12-02",
+    "historical": "A Carta das Nações Unidas já trazia, no art. 19, a exceção ao direito de voto por atraso nas contribuições.",
+    "current": "CartaONU 18–19: o direito de voto na Assembleia Geral admite a exceção por inadimplência equivalente aos 2 anos anteriores, com possibilidade de autorização em condições alheias à vontade. Esse contraexemplo basta para afastar a universalidade da assertiva.",
+    "application": "A exceção do art. 19 basta para refutar a afirmação universal; não generalize a todos os organismos.",
+    "sources": [
+      {
+        "label": "Carta da ONU promulgada pelo Decreto19.841/1945",
+        "url": "https://www.planalto.gov.br/ccivil_03/decreto/1930-1949/d19841.htm"
+      }
+    ],
+    "source": {
+      "organizer": "CESPE/Cebraspe",
+      "contest": "Advogado da União de 2ª categoria",
+      "date": "2015-10-11",
+      "variant": "187AGU_001_07",
+      "examUrl": "https://cdn.cebraspe.org.br/concursos/AGU_15_ADV/arquivos/187AGU_001_07.pdf",
+      "keyUrl": "https://cdn.cebraspe.org.br/concursos/AGU_15_ADV/arquivos/Gab_Definitivo_187AGU_001_07_SUPER-A4.pdf",
+      "license": "Reprodução exclusivamente didática, com indicação da fonte; autorização na capa do caderno PDF, p. 1."
+    },
+    "scope": "A verificação não certifica a constituição ou todos os regimes de todas as organizações internacionais.",
+    "provenance": "AUD02-135, AUD02-134 (AUD02-Q-344); revisão independente congelada em 02/12/2026; original e capa da variante 07 conferidos."
+  }
+];
+if(typeof module==="object"){Object.defineProperty(module.exports,"aud02_135",{value:additional});return;}
+const old=root.AGUCurrentQuestions;
+if(old&&Array.isArray(old.items))root.AGUCurrentQuestions={...old,items:[...old.items,...additional]};
+})(typeof window==="undefined"?globalThis:window);
