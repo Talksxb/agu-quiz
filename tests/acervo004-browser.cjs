@@ -19,11 +19,11 @@ const rec=(p,k)=>p.evaluate(k=>JSON.parse(localStorage.getItem(k)),k);
  try{
   // O predecessor sintético desativa apenas os dois módulos novos; nenhuma resposta HTTP da jornada real é projetada.
   const old=await browser.newPage();await old.route('**/dados/*acervo004-pen05.js',r=>r.fulfill({status:200,contentType:'application/javascript',body:''}));await old.goto(s.base);
-  const legacy=await old.evaluate(all);A.deepEqual(legacy.map(x=>x.length),[90,117,35]);await old.close();
+  const legacy=await old.evaluate(all);A.deepEqual(legacy.map(x=>x.length),[98,127,36]);await old.close();
   for(const width of [320,390,1280]){
    const ctx=await browser.newContext({viewport:{width,height:900},hasTouch:width<500,acceptDownloads:true,reducedMotion:'reduce'}),p=await ctx.newPage(),errors=[];p.on('pageerror',e=>errors.push(e.message));
    A.equal((await p.goto(s.base)).status(),200);
-   const active=await p.evaluate(all);A.deepEqual(active.map(x=>x.length),[100,124,36]);
+   const active=await p.evaluate(all);A.deepEqual(active.map(x=>x.length),[108,134,37]);
    A.deepEqual(active.map((rows,i)=>rows.filter(x=>i===2?x.code!==PEN:!x.id.startsWith(PREFIX))),legacy);
    A.deepEqual(await p.evaluate(()=>[AGUReview.exactDeck('PEN-03').count,AGUReview.exactDeck('PEN-04').count,AGUReview.exactDeck('PEN-05').count,AGUReview.exactDeck('PEN-050')]),[8,8,7,null]);
    A.equal(await p.evaluate(()=>AGUAuthoredQuestions.forCode('PEN-05').length),10);

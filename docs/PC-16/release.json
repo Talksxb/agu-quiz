@@ -1,0 +1,85 @@
+{
+  "lote": "PC-16",
+  "conferido": "2026-12-02",
+  "alcance": "Somente 10 cartões e 8 questões autorais; revisão pontual e sem certificação curricular; não altera simulados ou fontes históricas.",
+  "origens": {
+    "flashcards": "54dad45f13742b3142a517dba7d9f72c7c62af75592d794d71301afb8f0ac5a1",
+    "revisaoFlashcards": "144e1a6c24593b5df945f754297af3bd3bf49cf5312179c3e352b43b1254d15e",
+    "questoes": "d8fbba750c542b990d50aff0fdf54fa40a78b6594f269d524186d197579be099",
+    "revisaoQuestoes": "4c03d1174536782a8a8d26f009fdbe0ae17613d1e0a64c486712f9057ae1f040"
+  },
+  "itens": [
+    {
+      "id": "pc16-piloto-f001",
+      "sha256": "925ef790ade814e40af83ef07a7f056a774ea026fb7406061da46ec764d8ee0e"
+    },
+    {
+      "id": "pc16-piloto-f002",
+      "sha256": "326910a514680ac6a9b5aa20177985ec9ca45a63baa04edffb8bbf51672acfde"
+    },
+    {
+      "id": "pc16-piloto-f003",
+      "sha256": "4e662fdb0c25169da3c52526d934d0460848eda1f7fdcb47747eff13b793c777"
+    },
+    {
+      "id": "pc16-piloto-f004",
+      "sha256": "e40de91a09d0389bd441533c21d19d2d04bb4a7865b9fd41de39017ea435d526"
+    },
+    {
+      "id": "pc16-piloto-f005",
+      "sha256": "287a97289b7d33e3ea2a8488800edc2a6d73d2ab550c687cb9015ab212734219"
+    },
+    {
+      "id": "pc16-piloto-f006",
+      "sha256": "67d14fd9dde72fce73009b84da211df6d48fe22c29a6812b2320337a56898829"
+    },
+    {
+      "id": "pc16-piloto-f007",
+      "sha256": "927581b32f39a3923d38b6cdbb060fc9c471c7d28651f17a598ed3d7b79b83d5"
+    },
+    {
+      "id": "pc16-piloto-f008",
+      "sha256": "7f7ea61aa304f55e466bf2206b49e95c4281c65a8a0181f2519bcf824339941a"
+    },
+    {
+      "id": "pc16-piloto-f009",
+      "sha256": "2819885185418ad503b23ee5eb43a74accfb13660380996337d285ebead89339"
+    },
+    {
+      "id": "pc16-piloto-f010",
+      "sha256": "a7ce5007b63aca771c913d6b29b67c36a72a3757a340588b92d92f69dee942f5"
+    },
+    {
+      "id": "PC16-Q01",
+      "sha256": "6f0e56c80948ab11480d521b8e3bd5b01a96172160ed0e917315a338d40b1e1f"
+    },
+    {
+      "id": "PC16-Q02",
+      "sha256": "885a99727346b05c28b897c73d94b94135b8b1d238913150ea2afd077e410acd"
+    },
+    {
+      "id": "PC16-Q03",
+      "sha256": "54a8ed6c34b5306556698199ca95f2bbff9bb00df973ff0ac68f8c6c6ddfe20b"
+    },
+    {
+      "id": "PC16-Q04",
+      "sha256": "f08434f9d412df7aaf0341af744213bb7cf53493d24d501bfdeafca86589e625"
+    },
+    {
+      "id": "PC16-Q05",
+      "sha256": "51270f4a5ecf7f29cd0367c66ad15468a5677bdf7e4bbe0a89f276f53dd2ba67"
+    },
+    {
+      "id": "PC16-Q06",
+      "sha256": "81c60f2951d8f6ec50bd7991231541c1820eb460f116c438fbc742e8438baaa1"
+    },
+    {
+      "id": "PC16-Q07",
+      "sha256": "cc587b66f4cb349b10558a0d8b504052c5a50900b7a39f5b5719cf3ade11d87e"
+    },
+    {
+      "id": "PC16-Q08",
+      "sha256": "a8f8105264fb571a34986d8a766f5adf8efb1ce8427f07f48d1b9a41e5f151b7"
+    }
+  ]
+}
