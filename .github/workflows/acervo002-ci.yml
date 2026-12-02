@@ -1,4 +1,4 @@
-name: ACERVO PEN · Ativação e regressão
+name: ACERVO-002 · Ativação PEN-03 em branch
 on:
   pull_request:
     branches: [main]
