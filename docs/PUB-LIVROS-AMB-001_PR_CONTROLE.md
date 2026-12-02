@@ -39,3 +39,9 @@ Para preservar os contratos históricos de outras disciplinas e versões, `livro
 - Fontes oficiais confirmadas pontualmente: STF ADI 4757 (arts. 14, §4º, e 17, §3º, LC 140/2011), STF ADI 3378 ED (modulação 19/07/2000–15/04/2008), STF ADIs 7913/7916/7919 + ADC 102 (registro de pauta virtual então consultado; ver correção acima), STJ Tema 1377, Leis 15.190/2025, 15.300/2025 e 15.512/2026. **Revisão pontual**, não auditoria de todo o texto nem certificação integral.
 - **Aprovação editorial individual assinada e vinculada ao SHA-256 de entrada:** ainda não identificada; não converter autorização geral de execução em atestado fictício de revisor.
 - **Gate de merge:** BLOQUEADO até assinatura editorial rastreável por edição, exame das alterações consideradas juridicamente decisivas e CI do HEAD final. O capítulo pode ser preparado e revisado sem certificação curricular global, mas não pode receber aprovação fictícia.
+
+## Correção jurídica diferencial de 02/12/2026
+
+- `amb-001` §40: Lei 15.512/2026 publicada e vigente em 23/09/2026 (arts. 32 e 35, [Planalto](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15512.htm)), portanto já incidente no corte de 04/11. Separada a vigência, a conferência editorial posterior e a atualização processual superveniente.
+- `amb-05` §12 e [F27]: o [AgInt no AREsp 3.020.701/RS](https://scon.stj.jus.br/SCON/GetInteiroTeorDoAcordao?dt_publicacao=27%2F04%2F2026&num_registro=202503075914) não decidiu a dedução de CFEM no mérito. O abatimento é descrito na sentença de origem; o STJ desproveu o agravo interno por ausência de impugnação específica do óbice da Súmula 7/STJ. O capítulo recomenda memória segregada e não presume dedução.
+- Congelamento do texto candidato e do método: `docs/PUB-LIVROS-AMB-001_SHA256SUMS`. Integridade técnica não constitui aceite editorial individual; este permanece pendente para os cinco conjuntos de bytes.

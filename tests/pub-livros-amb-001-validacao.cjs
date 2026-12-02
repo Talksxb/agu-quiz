@@ -34,5 +34,15 @@ const candidateDigests=Object.fromEntries(added.map(id=>[id,{
   reader:crypto.createHash('sha256').update(rd('livros/'+id+'.json')).digest('hex'),
   metadata:crypto.createHash('sha256').update(rd('livros/metodo/'+id+'.json')).digest('hex')
 }]));
+const freeze=rd('docs/PUB-LIVROS-AMB-001_SHA256SUMS').trim().split('\n');
+assert.strictEqual(freeze.length,15,'cinco edições em três representações congeladas');
+const paths=new Set();
+for(const line of freeze){
+ const fields=line.match(/^([0-9a-f]{64})  (livros\/(?:fontes\/|metodo\/)?amb-(?:001|04|05|07|09-10)\.(?:md|json))$/);
+ assert.ok(fields,'linha de manifesto inválida '+line);const [,sha,file]=fields;
+ assert.ok(!paths.has(file),'caminho de congelamento repetido '+file);paths.add(file);
+ assert.strictEqual(crypto.createHash('sha256').update(fs.readFileSync(path.join(R,file))).digest('hex'),sha,'congelamento '+file);
+}
+for(const id of added)for(const file of ['livros/fontes/'+id+'.md','livros/'+id+'.json','livros/metodo/'+id+'.json'])assert.ok(paths.has(file),'faltou congelar '+file);
 console.log('PUB-LIVROS-AMB-001-DIGESTS',JSON.stringify(candidateDigests));
 console.log('PUB-LIVROS-AMB-001-VALIDACAO_OK: 5 novos + 3 publicações 1.1 intocadas + legado AMB-03; 11 IDs.');
