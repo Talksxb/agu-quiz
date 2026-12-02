@@ -8,6 +8,12 @@ function project(file,s){
  for(const c of [...d.changes].reverse()){A.equal(s.split(c.after).length,2,'AMB trecho único '+file);s=s.replace(c.after,()=>c.before);}
  A.equal(hash(s),d.before,'AMB restituição literal '+file);return s;
 }
+// Para jornada que compara bytes HTTP, projeta apenas a entrada da
+// restituição histórica. A fonte ativa e a URL continuam intactas.
+project.history=(file,s)=>{
+ const d=delta[file];A.ok(d,'projeção não autorizada para '+file);
+ return hash(s)===d.before?s:project(file,s);
+};
 module.exports=project;
 if(require.main===module){
  const test=process.argv[2];A.match(test,/^tests\/[a-z0-9-]+\.(?:[cm]?js)$/);

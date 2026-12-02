@@ -2,7 +2,7 @@
 // AUD-UX-011: teste autônomo, dados sintéticos; publicação e checkout usam a mesma jornada.
 const {chromium}=require('playwright'),axe=require('axe-core'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),http=require('node:http');
 const ROOT=path.resolve(__dirname,'..'),OUT=path.join(__dirname,'artifacts-aud-ux-011'),KEY='agu_quiz_revisao_inteligente_v1';
-const source=fs.readFileSync(path.join(ROOT,'revisao-inteligente.js'),'utf8'),old=require('./aud-ux-011-legado.cjs')(source);
+const source=fs.readFileSync(path.join(ROOT,'revisao-inteligente.js'),'utf8'),old=require('./aud-ux-011-legado.cjs')(require('./amb-piloto-001-legado.cjs').history('revisao-inteligente.js',source));
 const rows=JSON.parse(source.match(/const BOOK_CARD_LINKS=Object\.freeze\((\[[\s\S]*?\])\);/)[1]);
 const server=http.createServer((req,res)=>{const file=path.resolve(ROOT,'.'+new URL(req.url,'http://localhost').pathname.replace(/\/$/,'/index.html'));if(!file.startsWith(ROOT+path.sep)){res.writeHead(403);return res.end()}fs.readFile(file,(e,b)=>{res.writeHead(e?404:200,{'content-type':({'.html':'text/html;charset=utf-8','.js':'application/javascript','.mjs':'application/javascript','.json':'application/json','.css':'text/css'})[path.extname(file)]||'application/octet-stream','cache-control':'no-store'});res.end(e?'missing':b)})});
 async function accessibility(p,label,width){
