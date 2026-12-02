@@ -1,0 +1,219 @@
+{
+  "schema": "agu-chapter-v1",
+  "id": "pc-volume-3",
+  "editorialId": "LIVRO-PC-VOLUME-III",
+  "title": "Volume III · Liquidação, cumprimento, execução e créditos públicos",
+  "discipline": {
+    "id": "PC",
+    "name": "Direito Processual Civil"
+  },
+  "edition": "0.4",
+  "metadataVersion": "1.0",
+  "canonical": "livros/fontes/pc-volume-3.md",
+  "readerPath": "livros/pc-volume-3.json",
+  "reader": {
+    "id": "pc-volume-3",
+    "category": "Direito Processual Civil",
+    "curricular_id": "PC-21",
+    "title": "Volume III · Liquidação, cumprimento, execução e créditos públicos",
+    "edition": "Volume III · v0.4",
+    "source": "Edição candidata de leitura · v0.4",
+    "source_format": "markdown",
+    "verification": "Conferência pontual; não certifica cobertura integral ou domínio",
+    "transcription_note": "Caderno de respostas separado, para consulta voluntária."
+  },
+  "curricularIds": [
+    "PC-21",
+    "PC-22",
+    "PC-23",
+    "PC-28"
+  ],
+  "dates": {
+    "edition": "2026-12-02",
+    "legalConsultation": "Cotejo declarado no manuscrito e notas editoriais",
+    "auditCutoff": "2026-11-04"
+  },
+  "sections": [
+    {
+      "id": "pc-volume-3-abertura",
+      "marker": "01",
+      "title": "Abertura e mapa do edital"
+    },
+    {
+      "id": "pc-volume-3-pc-21",
+      "marker": "02",
+      "title": "Liquidação"
+    },
+    {
+      "id": "pc-volume-3-pc-22",
+      "marker": "03",
+      "title": "Cumprimento: Fazenda"
+    },
+    {
+      "id": "pc-volume-3-pc-22-b",
+      "marker": "04",
+      "title": "Cumprimento: regras gerais"
+    },
+    {
+      "id": "pc-volume-3-pc-23",
+      "marker": "05",
+      "title": "Processo de execução"
+    },
+    {
+      "id": "pc-volume-3-pc-28",
+      "marker": "06",
+      "title": "Títulos do TCU"
+    },
+    {
+      "id": "pc-volume-3-transferencia",
+      "marker": "07",
+      "title": "Transferência integradora"
+    },
+    {
+      "id": "pc-volume-3-respostas",
+      "marker": "08",
+      "title": "Caderno de respostas"
+    }
+  ],
+  "coverage": [
+    {
+      "curricularId": "PC-21",
+      "subitem": "Liquidação de sentença; conceito e natureza",
+      "sections": [
+        "pc-volume-3-pc-21"
+      ],
+      "status": "delimitado"
+    },
+    {
+      "curricularId": "PC-21",
+      "subitem": "Modalidades e procedimento",
+      "sections": [
+        "pc-volume-3-pc-21"
+      ],
+      "status": "delimitado"
+    },
+    {
+      "curricularId": "PC-22",
+      "subitem": "Cumprimento da sentença; disposições gerais; conceito e procedimento; títulos executivos judiciais",
+      "sections": [
+        "pc-volume-3-pc-22",
+        "pc-volume-3-pc-22-b"
+      ],
+      "status": "delimitado"
+    },
+    {
+      "curricularId": "PC-22",
+      "subitem": "Cumprimento definitivo ou provisório",
+      "sections": [
+        "pc-volume-3-pc-22",
+        "pc-volume-3-pc-22-b"
+      ],
+      "status": "delimitado"
+    },
+    {
+      "curricularId": "PC-22",
+      "subitem": "Cumprimento de obrigação de pagar quantia certa pela Fazenda Pública; precatório e requisição de pequeno valor",
+      "sections": [
+        "pc-volume-3-pc-22",
+        "pc-volume-3-pc-22-b"
+      ],
+      "status": "delimitado"
+    },
+    {
+      "curricularId": "PC-22",
+      "subitem": "Meios de defesa da Fazenda Pública",
+      "sections": [
+        "pc-volume-3-pc-22",
+        "pc-volume-3-pc-22-b"
+      ],
+      "status": "delimitado"
+    },
+    {
+      "curricularId": "PC-22",
+      "subitem": "Cumprimento da sentença que reconheça a exigibilidade de obrigação de fazer, de não fazer ou de entregar coisa",
+      "sections": [
+        "pc-volume-3-pc-22",
+        "pc-volume-3-pc-22-b"
+      ],
+      "status": "delimitado"
+    },
+    {
+      "curricularId": "PC-23",
+      "subitem": "Do processo de execução; da execução em geral; títulos executivos extrajudiciais; das diversas espécies de execução",
+      "sections": [
+        "pc-volume-3-pc-23"
+      ],
+      "status": "parcial"
+    },
+    {
+      "curricularId": "PC-23",
+      "subitem": "Da execução contra a Fazenda Pública; dos embargos à execução",
+      "sections": [
+        "pc-volume-3-pc-23"
+      ],
+      "status": "delimitado"
+    },
+    {
+      "curricularId": "PC-23",
+      "subitem": "Da suspensão e extinção da execução; medidas executivas atípicas",
+      "sections": [
+        "pc-volume-3-pc-23"
+      ],
+      "status": "delimitado"
+    },
+    {
+      "curricularId": "PC-23",
+      "subitem": "Exceção de pré-executividade; defesa heterotópica",
+      "sections": [
+        "pc-volume-3-pc-23"
+      ],
+      "status": "delimitado"
+    },
+    {
+      "curricularId": "PC-28",
+      "subitem": "Execução de Títulos do TCU",
+      "sections": [
+        "pc-volume-3-pc-28"
+      ],
+      "status": "delimitado"
+    }
+  ],
+  "sources": [
+    {
+      "id": "edital-43",
+      "url": "https://cdn.cebraspe.org.br/concursos/agu_22_advogado/arquivos/ED_1_2022_AGU_ADVOGADO_ABERTURA.PDF#page=43",
+      "locator": "Edital de abertura, item 17.2.1, p. 43",
+      "consultedAt": "2026-12-02",
+      "status": "confirmado_pontualmente",
+      "scope": "Identidade literal dos tópicos do programa histórico."
+    },
+    {
+      "id": "edital-44",
+      "url": "https://cdn.cebraspe.org.br/concursos/agu_22_advogado/arquivos/ED_1_2022_AGU_ADVOGADO_ABERTURA.PDF#page=44",
+      "locator": "Edital de abertura, item 17.2.1, p. 44",
+      "consultedAt": "2026-12-02",
+      "status": "confirmado_pontualmente",
+      "scope": "Identidade literal dos tópicos do programa histórico."
+    }
+  ],
+  "activities": [],
+  "resources": [],
+  "propositions": [],
+  "approval": {
+    "status": "aprovado",
+    "inputSha256": "fb9f68985b4ac772f1fb89ed52ef21531e0a3a78aab72002e395187e3112ca3a",
+    "record": "Edição 0.4: revisão editorial e jurídica independentes dos artefatos abaixo, com autorização de publicação condicionada aos gates técnicos; não representa publicação.",
+    "readerSha256": "d1224ff0d50f8a59d50d5d0f1a24df8446538c0367575fd791bcd29a7e7418ed",
+    "answersSha256": "2d451dfa498f5efb17eec9d355da7f8f0004a8bd548cc12a8291c782eb89d5e1",
+    "editorialManifestSha256": "47ccfe88944de71b4422bddb9647b8e7c9409e79f30d310c7dcb8a584f010bda"
+  },
+  "verification": {
+    "status": "revisado_pontualmente",
+    "gaps": [
+      "O capítulo não certifica a cobertura jurídica integral nem o domínio do leitor."
+    ]
+  },
+  "visualDifferences": [
+    "O caderno de respostas é carregado apenas em navegação explícita, fora do leitor e do Método."
+  ]
+}

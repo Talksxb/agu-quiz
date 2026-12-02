@@ -1,0 +1,25 @@
+{
+  "schema": "agu-method-catalog-v1",
+  "disciplines": [
+    {
+      "id": "PC",
+      "name": "Direito Processual Civil",
+      "chapters": [
+        {
+          "id": "pc-volume-3",
+          "title": "Volume III · Liquidação, cumprimento, execução e créditos públicos",
+          "edition": "0.4",
+          "curricularIds": [
+            "PC-21",
+            "PC-22",
+            "PC-23",
+            "PC-28"
+          ],
+          "reader": "livros/pc-volume-3.json",
+          "method": "livros/metodo/pc-volume-3.json",
+          "status": "aprovado_para_integracao"
+        }
+      ]
+    }
+  ]
+}
