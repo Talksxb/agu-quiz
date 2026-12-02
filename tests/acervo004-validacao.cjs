@@ -1,0 +1,34 @@
+'use strict';
+const A=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),crypto=require('node:crypto'),project=require('./acervo004-legado.cjs');
+const J=p=>JSON.parse(fs.readFileSync(p,'utf8'));
+const sorted=o=>Array.isArray(o)?o.map(sorted):o!==null&&typeof o==='object'?Object.fromEntries(Object.keys(o).sort().map(k=>[k,sorted(o[k])])):o;
+const hash=o=>crypto.createHash('sha256').update(JSON.stringify(sorted(o))).digest('hex');
+const r=J('docs/ACERVO-004/revisao-publica.json'),m=new Map(r.itens.map(x=>[x.id,x]));
+const w={AGU_AUTHORED_BACKLOG:[]};w.window=w;vm.createContext(w);
+for(const f of ['flashcards','questoes-autorais'])vm.runInContext(fs.readFileSync('dados/'+f+'-acervo004-pen05.js','utf8'),w);
+const [C,Q]=JSON.parse(JSON.stringify([w.AGU_ACERVO004_CARDS,w.AGU_AUTHORED_BACKLOG]));
+A.equal(m.size,17);A.equal(C.length,7);A.equal(Q.length,10);A.equal(new Set([...C,...Q].map(x=>x.id)).size,17);
+A.deepEqual(Q.map(q=>q.right),[0,1,1,0,1,0,0,1,0,1]);
+A.deepEqual([...m.values()].filter(x=>x.versao_fonte===2).map(x=>x.id).sort(),['acv004-pen05-f006','acv004-pen05-q005']);
+A.equal(r.provas_sha256['PEN-05-PARECER-INDEPENDENTE.md'],'9d1fac4279b75bf6b59258f235e5fea21d6b5bd3ae00366f9337af800c7cc652');
+for(const o of [...C,...Q]){
+ const a=m.get(o.id);A.equal(a.decisao,'elegivel');A.equal(o.sourceObjectSha256,a.sha256_objeto);A.equal(o.version,a.versao_fonte);A.equal(o.notOfficial,true);A.equal(o.publicavel,true);A.equal(o.status,'elegivel_para_preparacao');
+ const raw=JSON.parse(JSON.stringify(o));delete raw.sourceObjectSha256;delete raw.reviewRecord;
+ raw.status='candidato_revisao_independente_pendente';raw.publicavel=false;
+ if(o.kind==='flashcard'){delete raw.reviewedAt;delete raw.validation;A.equal(o.code,'PEN-05');for(const id of o.questoes_relacionadas)A.ok(Q.find(q=>q.id===id&&q.cartoes_relacionados.includes(o.id)));}
+ else{raw.source.status='checagem do autor; revisão independente pendente';A.deepEqual(o.curricularIds,['PEN-05']);A.equal(o.topic,'PEN/Concurso de pessoas');A.ok(o.stem.includes(o.trecho_determinante));A.ok(o.why.startsWith(o.gabarito+'.'));A.equal(!!o.redacao_corrigida,o.right===1);}
+ A.equal(hash(raw),a.sha256_objeto,'conteúdo revisado '+o.id);
+}
+A.match(Q[4].stem,/não chegou sequer à tentativa nem foi consumado/);A.match(C[5].front,/não chegou sequer à tentativa nem se consumou/);
+A.equal(new Set([...Q,...C].flatMap(o=>o.ucj_ids)).size,5);
+for(const f of ['index.html','revisao-inteligente.js']){
+ const actual=fs.readFileSync(f,'utf8'),prev=project(f,actual);
+ A.notEqual(actual,prev);A.equal(project.history(f,prev),prev);
+ const amb=require('./amb-piloto-001-legado.cjs');
+ A.equal(amb.history(f,actual),amb.history(f,prev),'os consumidores legados diretos autenticam PEN-05 antes de AMB');
+ A.throws(()=>amb.history(f,actual+'\n'),/produto exato/);
+
+ A.throws(()=>project.history(f,actual+'\n'),/produto exato/);
+ A.throws(()=>project.history(f,prev+'\n'),/produto exato/);
+}
+console.log('ACERVO004_NODE_OK: 17 SHA revisados, coorte 15 v1/2 v2, 5 UCJs, projeção literal, nenhum histórico alterado.');

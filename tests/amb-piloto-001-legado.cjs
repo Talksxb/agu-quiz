@@ -12,7 +12,12 @@ function project(file,s){
 // restituição histórica. A fonte ativa e a URL continuam intactas.
 project.history=(file,s)=>{
  const d=delta[file];A.ok(d,'projeção não autorizada para '+file);
- return hash(s)===d.before?s:project(file,s);
+ const fingerprint=hash(s);
+ if(fingerprint===d.before)return s;
+ if(fingerprint===d.after)return project(file,s);
+ // Callers that validate the active branch (and Pages) may start from
+ // PEN-05 + AMB. Authenticate and remove only PEN-05 before restoring AMB.
+ return project(file,require('./acervo004-legado.cjs').history(file,s));
 };
 module.exports=project;
 if(require.main===module){
@@ -24,12 +29,12 @@ if(require.main===module){
   for(const item of fs.readdirSync(source)){
    const from=path.join(source,item),to=path.join(work,item);
    if(['.git','.pw','.chromium-cache','.npm-cache'].includes(item))continue;
-   if(delta[item]){fs.writeFileSync(to,project(item,fs.readFileSync(from,'utf8')));continue;}
+   if(delta[item]){const prior=fs.readFileSync(from,'utf8');const pen=require('./acervo004-legado.cjs');fs.writeFileSync(to,project(item,pen.history(item,prior)));continue;}
    // Segue copiando a árvore real da candidata; somente index e review são projetados.
    if(item==='node_modules'){fs.symlinkSync(from,to,'dir');continue;}
    fs.cpSync(from,to,{recursive:true,filter:n=>!n.split(path.sep).some(x=>x.startsWith('artifacts-'))});
   }
-  const env={...process.env,AGU_AMB_HISTORICAL_PROJECTION:'1'};
+  const env={...process.env,AGU_PEN05_HISTORICAL_PROJECTION:'1',AGU_AMB_HISTORICAL_PROJECTION:'1'};
   // LEG10 usa git show HEAD para conferir o mesmo dataset GOV001; consulta
   // o Git original somente para esse teste, sem modificar índice ou HEAD.
   if(test==='tests/leg10-validacao.js')env.GIT_DIR=cp.execFileSync('git',['rev-parse','--absolute-git-dir'],{cwd:source,encoding:'utf8'}).trim();

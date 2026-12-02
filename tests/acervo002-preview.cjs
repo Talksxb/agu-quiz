@@ -9,7 +9,13 @@ module.exports=function activatedProduct(){
  const amb=require('./amb-piloto-001-legado.cjs'),ambDelta=require('./fixtures/amb-piloto-001-delta.json');
  const frozenRead=file=>{
   const s=fs.readFileSync(path.join(source,file),'utf8');
-  return constitutional(Object.hasOwn(ambDelta,file)?amb.history(file,s):s,file);
+  if(!Object.hasOwn(ambDelta,file))return constitutional(s,file);
+  if(process.env.AGU_AMB_HISTORICAL_PROJECTION==='1'){
+   A.equal(hash(s),ambDelta[file].before,'AMB projeção composta já autenticada '+file);
+   return constitutional(s,file);
+  }
+  const prior=require('./acervo004-legado.cjs').history(file,s);
+  return constitutional(amb.history(file,prior),file);
  };
  const delta=JSON.parse(fs.readFileSync(path.join(source,'tests/fixtures/acervo002-delta.json'),'utf8'));
  const origin=JSON.parse(fs.readFileSync(path.join(source,'tests/fixtures/acervo002-origem.json'),'utf8')),sourceFiles={};
