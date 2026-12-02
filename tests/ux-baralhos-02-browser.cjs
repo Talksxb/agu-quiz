@@ -1,5 +1,6 @@
 /* UX-BARALHOS-02 — Chromium, contextos virgens e avaliações sintéticas. */
 'use strict';
+const {expected,deckLabel}=require('./amb-piloto-001-counts.cjs');
 async function advanced(p){if(!await p.locator('#agu-deck-filter-status').isVisible())await p.locator('#agu-deck-options > summary').click()}
 const {chromium}=require('playwright'),axe=require('axe-core'),assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http');
@@ -32,7 +33,7 @@ async function main(){
   await page.goto(origin,{waitUntil:'load'});
   await page.getByRole('button',{name:'Biblioteca Inteligente',exact:true}).click();
   await page.getByRole('button',{name:'Flashcards e revisões',exact:true}).click();
-  assert.match(await page.locator('#agu-deck-library').innerText(),/109 cartões · 31 baralhos/);
+  assert.match(await page.locator('#agu-deck-library').innerText(),deckLabel);
   const con=page.locator('.agu-deck-grid article').filter({has:page.locator('.agu-deck-code:text-is("CON-02")')});
   assert.match(await con.innerText(),/1 vencidos/);assert.match(await con.innerText(),/1 vencem hoje/);
   await page.locator('#agu-deck-filter-discipline').selectOption('CON');
@@ -43,7 +44,7 @@ async function main(){
   assert.equal(await page.locator('.agu-deck-grid article').count(),0);
   assert.ok(await page.getByText('Nenhum cartão corresponde à combinação de filtros').isVisible());
   await page.getByRole('button',{name:'Limpar filtros'}).click();
-  assert.equal(await page.locator('.agu-deck-grid article').count(),31);
+  assert.equal(await page.locator('.agu-deck-grid article').count(),expected.decks);
   await page.locator('#agu-deck-filter-discipline').selectOption('CON');
   await page.locator('#agu-deck-filter-topic').fill('CON-02');await page.locator('#agu-deck-filter-topic').press('Tab');
   await advanced(page);await page.locator('#agu-deck-filter-status').selectOption('pendentes');

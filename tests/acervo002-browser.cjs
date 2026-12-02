@@ -1,4 +1,5 @@
 'use strict';
+const {expected,deckLabel}=require('./amb-piloto-001-counts.cjs');
 const {chromium}=require('playwright'),A=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),crypto=require('node:crypto'),u=require('./aud-ux-browser-utils.cjs'),preview=require('./acervo002-preview.cjs');
 const ROOT=path.resolve(__dirname,'..'),IS003=process.env.AGU_ACERVO==='003',LOT=IS003?'003':'002',CODE=IS003?'PEN-04':'PEN-03',TOPIC=IS003?'pen04':'pen03',PREFIX=IS003?'acv003-pen04':'acv001-pen03',OUT=path.join(__dirname,'artifacts-acervo'+LOT),CORE='agu_quiz_mvp1_2026',SRS='agu_quiz_revisao_inteligente_v1',READER='agu_leitor_juridico_s13_v1',z={AGU_AUTHORED_BACKLOG:[]};z.window=z;vm.runInNewContext(fs.readFileSync(path.join(ROOT,'dados/questoes-autorais-acervo'+LOT+'-'+TOPIC+'.js'),'utf8'),z);const questions=z.AGU_AUTHORED_BACKLOG;
 const published=process.env.AGU_TEST_URL?process.env.AGU_TEST_URL.replace(/\/?$/,'/'):null;
@@ -20,7 +21,7 @@ async function answer(p,choice,touch=false){const b=p.getByRole('button',{name:c
  fs.mkdirSync(OUT,{recursive:true});projected=preview();A.equal(projected.mode,'activated-source');A.equal(projected.root,ROOT);server=published?{base:published,close(){}}:await u.server(ROOT);if(published)await verifyPublished();browser=await chromium.launch({headless:true,args:['--no-sandbox'],executablePath:process.env.AGU_CHROMIUM_BIN||undefined});
  for(const width of [320,360,390,430,1280]){
   const ctx=await browser.newContext({viewport:{width,height:900},hasTouch:width<500,reducedMotion:'reduce',acceptDownloads:true,timezoneId:'America/Sao_Paulo'}),p=await ctx.newPage(),errors=[],scans={};p.on('pageerror',e=>errors.push(e.message));p.on('dialog',d=>d.accept());await p.clock.setFixedTime(new Date('2026-12-01T15:00:00-03:00'));const navigation=await p.goto(server.base),initialUrl=p.url();A.equal(navigation.status(),200);if(published)A.equal(initialUrl,published);
-  A.deepEqual(await p.evaluate(()=>[AGUAuthoredQuestions.count(),AGUReview.deck().flashcards,AGUReview.deckList().length]),[84,109,31]);
+  A.deepEqual(await p.evaluate(()=>[AGUAuthoredQuestions.count(),AGUReview.deck().flashcards,AGUReview.deckList().length]),[expected.questions,expected.cards,expected.decks]);
   // Histórico sintético criado com ações reais do produto; não usa dados pessoais.
   A.equal(await p.evaluate(()=>AGUAuthoredQuestions.open('bkl-adm26-01')),true);await answer(p,1,width<500);const priorCore=await record(p);
   await p.evaluate(()=>{setView('review');AGUReview.deckStart('CON-02');AGUReview.reveal();AGUReview.rate('facil')});const priorReview=await record(p,SRS);

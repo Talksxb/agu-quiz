@@ -1,0 +1,91 @@
+[
+  {
+    "id": "E01",
+    "curricularId": "AMB-03",
+    "chapter": "amb-03",
+    "chapterSection": "3.1",
+    "source": "LC 140/2011, art. 5º, caput e parágrafo único",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp140.htm",
+    "scope": "Não. A LC 140 admite técnicos próprios ou em consórcio, desde que habilitados e em número compatível com a demanda. A delegação da execução exige convênio e que o ente destinatário também tenha conselho de meio ambiente.",
+    "limit": "Consórcio técnico não supre a falta de conselho.",
+    "sourceCheckedAt": "2026-12-02"
+  },
+  {
+    "id": "E02",
+    "curricularId": "AMB-03",
+    "chapter": "amb-03",
+    "chapterSection": "3.1",
+    "source": "LC 140/2011, art. 4º, II e § 1º",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp140.htm",
+    "scope": "Não. O art. 4º, § 1º, admite prazo indeterminado para os instrumentos abrangidos pelo inciso II do caput, sem dispensar os demais requisitos aplicáveis.",
+    "limit": "Possibilidade de prazo indeterminado não é regra indistinta para todo instrumento de cooperação.",
+    "sourceCheckedAt": "2026-12-02"
+  },
+  {
+    "id": "E03",
+    "curricularId": "AMB-06",
+    "chapter": "amb-06",
+    "chapterSection": "3.4",
+    "source": "Lei 6.938/1981, art. 9º, X e XI",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/l6938.htm",
+    "scope": "O relatório anual divulgado pelo Ibama é um instrumento específico. A garantia de informações ambientais é outro instrumento e não se limita a entregar registros já produzidos: a lei prevê a produção quando inexistentes.",
+    "limit": "O inciso XI não equivale a promessa de produzir qualquer estudo encomendado, de imediato e sem análise do objeto e do regime aplicável.",
+    "sourceCheckedAt": "2026-12-02"
+  },
+  {
+    "id": "E04",
+    "curricularId": "AMB-06",
+    "chapter": "amb-06",
+    "chapterSection": "3.3",
+    "source": "Lei 6.938/1981, art. 9º, XIII, e art. 9º-B, caput e § 1º",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/l6938.htm",
+    "scope": "Pode ser onerosa ou gratuita, e também pode ser perpétua. Se temporária, seu prazo mínimo é de 15 anos.",
+    "limit": "Pagamento não flexibiliza o prazo mínimo legal.",
+    "sourceCheckedAt": "2026-12-02"
+  },
+  {
+    "id": "E05",
+    "curricularId": "AMB-08",
+    "chapter": "amb-08",
+    "chapterSection": "10.1",
+    "source": "Lei 13.123/2015, art. 17, §§ 1º a 4º",
+    "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13123.htm",
+    "scope": "Os acessos distintos não são considerados cumulativamente para calcular a repartição daquele único produto. Isso não elimina outros deveres ligados aos acessos nem a própria obrigação de repartir, quando incidente.",
+    "limit": "A regra do cálculo não é uma dispensa geral de cadastro ou consentimento.",
+    "sourceCheckedAt": "2026-12-02"
+  },
+  {
+    "id": "E06",
+    "curricularId": "AMB-08",
+    "chapter": "amb-08",
+    "chapterSection": "10.2",
+    "source": "Lei 13.123/2015, art. 16, §§ 1º e 2º",
+    "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13123.htm",
+    "scope": "Não. Essa é a regra do art. 16, § 2º, para o acordo exigível, mas o dispositivo ressalva os casos de conhecimento tradicional associado de origem identificável. A modalidade é indicada na notificação.",
+    "limit": "Distinguir a notificação do produto, a indicação de modalidade e a apresentação do acordo.",
+    "sourceCheckedAt": "2026-12-02"
+  },
+  {
+    "id": "E07",
+    "curricularId": "AMB-11",
+    "chapter": "amb-11",
+    "chapterSection": "10",
+    "source": "Lei 9.605/1998, art. 19, caput e parágrafo único",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/l9605.htm",
+    "scope": "Pode ser aproveitada, desde que instaurado o contraditório no processo penal. Quando possível, a perícia estima o prejuízo para fins de fiança e de cálculo da multa.",
+    "limit": "Prova emprestada não significa prova imune à impugnação.",
+    "sourceCheckedAt": "2026-12-02",
+    "chapterBasis": "contextual_prova; fundamento direto no art. 19 da Lei 9.605/1998"
+  },
+  {
+    "id": "E08",
+    "curricularId": "AMB-11",
+    "chapter": "amb-11",
+    "chapterSection": "9",
+    "source": "Lei 9.605/1998, arts. 21 a 23",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/l9605.htm",
+    "scope": "Na hipótese do art. 22, III e § 3º, a proibição não pode exceder dez anos. A mesma previsão abrange a restrição de obter subsídios, subvenções ou doações do Poder Público.",
+    "limit": "Não aplicar esse teto indistintamente a todo regime de sanção administrativa ou penal.",
+    "sourceCheckedAt": "2026-12-02"
+  }
+]

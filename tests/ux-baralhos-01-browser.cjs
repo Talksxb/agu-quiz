@@ -1,5 +1,6 @@
 /* UX-BARALHOS-01 | Chromium real em cinco larguras; somente contexto isolado. */
 'use strict';
+const {expected,deckLabel}=require('./amb-piloto-001-counts.cjs');
 const {chromium}=require('playwright'),axe=require('axe-core'),assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http');
 const ROOT=path.resolve(__dirname,'..'),OUT=path.join(ROOT,'tests','artifacts-ux-baralhos-01');
@@ -22,8 +23,8 @@ async function main(){
   await page.getByRole('button',{name:'Biblioteca Inteligente',exact:true}).click();
   await page.getByRole('button',{name:'Flashcards e revisões',exact:true}).click();
   assert.equal(await page.locator('.agu-deck-tile article').count(),0);
-  assert.equal(await page.locator('.agu-deck-grid article').count(),31);
-  assert.match(await page.locator('#agu-deck-library').innerText(),/109 cartões · 31 baralhos/);
+  assert.equal(await page.locator('.agu-deck-grid article').count(),expected.decks);
+  assert.match(await page.locator('#agu-deck-library').innerText(),deckLabel);
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'sem overflow biblioteca '+width);
   const colors=await page.locator('.agu-deck-grid article').evaluateAll(nodes=>nodes.map(n=>({code:n.querySelector('.agu-deck-code').textContent,accent:getComputedStyle(n).getPropertyValue('--deck-accent').trim()})));
   assert.notEqual(colors.find(c=>c.code==='ADM-06').accent,colors.find(c=>c.code==='CON-02').accent);

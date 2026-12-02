@@ -1,5 +1,6 @@
 /* AUD-UX-001: Chromium isolado, dados sintéticos, sem Android físico/TalkBack. */
 'use strict';
+const {expected,deckLabel}=require('./amb-piloto-001-counts.cjs');
 const {chromium}=require('playwright'),axe=require('axe-core');
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),http=require('node:http');
 const ROOT=path.resolve(__dirname,'..'),OUT=path.join(__dirname,'artifacts-aud-ux-001');
@@ -56,7 +57,7 @@ async function main(){
   const expected=await qp.locator('#agu-review-active .question-title').innerText();
   assert.deepEqual(await stored(qp),oracleBefore,'seleção pela API original não grava aprendizagem');await oracle.close();
   const ctx=await browser.newContext(config),p=await ctx.newPage(),errors=[];p.on('pageerror',e=>errors.push(e.message));p.on('dialog',d=>d.accept());
-  await open(p,base);assert.match(await p.locator('.agu-deck-count').innerText(),/109 cartões · 31 baralhos/);
+  await open(p,base);assert.match(await p.locator('.agu-deck-count').innerText(),deckLabel);
   const before=await stored(p),button=p.locator('#agu-review-now'),y=await button.evaluate(x=>x.getBoundingClientRect().y);
   assert.ok(y>0&&y+44<900,'atalho na primeira tela '+width+' y='+y);assert.ok(y<oldY);
   assert.ok(await button.evaluate(x=>!!(x.compareDocumentPosition(document.getElementById('agu-deck-filter-discipline'))&Node.DOCUMENT_POSITION_FOLLOWING)));
