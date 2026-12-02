@@ -36,7 +36,8 @@ jobs:
           echo FSRS_UNICO_PREFLIGHT_OK
           node --test sources.test.mjs
           echo FSRS_UNICO_REAL_SOURCES_OK
-          node --test runtime.test.mjs reconcile.test.mjs
+          node --test runtime.test.mjs reconcile.test.mjs generation.test.mjs
+          echo FSRS_UNICO_GENERATION_NODE_OK
           echo FSRS_UNICO_RECONCILE_OK
           echo FSRS_UNICO_ROOT_RUNTIME_OK
       - name: Provar AUD-UX-011 no baseline original, sem alterar hashes históricos

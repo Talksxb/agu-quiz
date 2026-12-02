@@ -58,6 +58,35 @@ try{
  },{ancestor:bundle,root:await p.evaluate(()=>AGUBackup20.capture()),at:new Date().toISOString()});
  assert.equal(planResult.status,'ready');assert.equal(planResult.bundle.items[KEY],pendingRaw);assert.equal(planResult.recovered.items[KEY],pendingRaw);
  assert.equal(await raw(p,KEY),pendingRaw);
+ // Native validated generation migration, in the existing synthetic origin.
+ const migration=await p.evaluate(async({ancestor,at})=>{
+  const {generationStore,KEY}=await import('./lab/fsrs-unico-001/generation.mjs');
+  const empty=AGUSimulado.empty(),api=generationStore({storage:localStorage,locks:navigator.locks,s20:AGUBackup20,simAPI:AGUSimulado});
+  const prep=await api.prepare({ancestor,simAncestor:empty,at});
+  if(prep.status!=='ready')throw Error(JSON.stringify(prep.conflicts));
+  const g=await api.activate(prep,prep.recovery);
+  return {g,key:KEY,raw:localStorage.getItem(KEY),recovery:prep.recovery};
+ },{ancestor:bundle,at:new Date().toISOString()});
+ assert.equal(migration.g.items[KEY],pendingRaw);
+ // A separate document deliberately executes the old physical write path.
+ const legacyTab=await c.newPage();await legacyTab.goto(url+'?abrir=backup');
+ await legacyTab.evaluate(({key,value})=>localStorage.setItem(key,value),{key:KEY,value:first});
+ assert.equal(await raw(p,migration.key),migration.raw);
+ const exported=await p.evaluate(async at=>{
+  const {generationStore}=await import('./lab/fsrs-unico-001/generation.mjs');
+  const api=generationStore({storage:localStorage,locks:navigator.locks,s20:AGUBackup20,simAPI:AGUSimulado});
+  if(!api.inspect().legacyChanged)throw Error('legacy mutation not detected');
+  return api.exportCurrent(at);
+ },new Date().toISOString());
+ assert.equal(exported.bundle.items[KEY],pendingRaw);
+ const isolated=await browser.newContext({timezoneId:'America/Sao_Paulo'}),dest=await open(isolated);
+ await dest.evaluate(async raw=>{
+  const {generationStore}=await import('./lab/fsrs-unico-001/generation.mjs');
+  await generationStore({storage:localStorage,locks:navigator.locks,s20:AGUBackup20,simAPI:AGUSimulado}).restoreMissing(raw);
+ },exported.generationRaw);
+ assert.equal(await raw(dest,migration.key),migration.raw);
+ await isolated.close();await legacyTab.close();
+ console.log('FSRS_UNICO_GENERATION_CHROMIUM_OK');
  console.log('FSRS_UNICO_ROOT_CHROMIUM_OK',JSON.stringify({nativeReview:true,staleTab:true,s20NativeRestore:true,legacyReassessment:true,currentQuestion:true,plannerProjection:true,pendingNoFakeSchedule:true,partialBackupConflictBlocked:true,nativeS20ReconcilePreview:true}));
  await c.close();await restored.close();await old.close();
 }finally{await browser.close();await new Promise(r=>server.close(r))}
