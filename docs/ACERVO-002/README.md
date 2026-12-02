@@ -21,6 +21,8 @@ node tests/acervo002-browser.cjs
 
 O segundo comando requer Playwright, axe-core e Chromium, conforme a infraestrutura de testes existente. O workflow próprio instala essas dependências e conserva evidências da árvore ativada, com HEAD da PR, base e checkout do CI no jornada.json. O navegador testa resolução, feedback, filtros, recuperação voluntária, ocultação sem avaliação, retomada, D+1/D+7, backup e acessibilidade com perfis sintéticos. Resultado de CI deve ser vinculado ao HEAD exato; falha, pendência ou inconclusivo não autoriza promoção. A ampliação por viewport 640x450/DPR2 é emulação visual de 200%, sem alegar zoom nativo ou dispositivo físico.
 
+Após a integração, o job pages-publicado executa a mesma jornada com AGU_TEST_URL=https://talksxb.github.io/agu-quiz/. Nesse modo, o teste exige HTTP 200 e os hashes dos três destinos e dos dois datasets, navega na URL pública em contextos novos e registra source=published-url, URL efetiva e checkout no jornada.json. Não abre dados de aprendizagem reais. O resultado em servidor local não substitui essa conferência publicada.
+
 ## Base, concorrência e integração pendente
 
 Base do gate anterior: `035f13392521cb2fd29db1cd3aa2e02a541b4cbf`. Main do Quiz reconferida na ativação: `7ba902ffec2dcd7733936eab8c4725b53753c39f`; seu delta de 213 arquivos fica em fsrs/ e mantém literais os três destinos do patch. Main da auditoria reconferida: `8985b6ded849edb4abd4556e1da6b73464dbbca6`, com avanço trabalhista sem mudança dos documentos PEN pertinentes. O checkpoint AUD03-046 e a fonte NORM-PEN-003 reaproveitados continuam com corte histórico 04/11/2026; a conferência jurídica editorial permanece a de 01/12/2026. Esta ativação técnica não repete a revisão cega ou jurídica.

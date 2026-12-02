@@ -1,14 +1,25 @@
 'use strict';
-const {chromium}=require('playwright'),A=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),u=require('./aud-ux-browser-utils.cjs'),preview=require('./acervo002-preview.cjs');
+const {chromium}=require('playwright'),A=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),crypto=require('node:crypto'),u=require('./aud-ux-browser-utils.cjs'),preview=require('./acervo002-preview.cjs');
 const ROOT=path.resolve(__dirname,'..'),OUT=path.join(__dirname,'artifacts-acervo002'),CORE='agu_quiz_mvp1_2026',SRS='agu_quiz_revisao_inteligente_v1',READER='agu_leitor_juridico_s13_v1',z={AGU_AUTHORED_BACKLOG:[]};z.window=z;vm.runInNewContext(fs.readFileSync(path.join(ROOT,'dados/questoes-autorais-acervo002-pen03.js'),'utf8'),z);const questions=z.AGU_AUTHORED_BACKLOG;
-let browser,server,projected;const results=[],started=Date.now();
+const published=process.env.AGU_TEST_URL?process.env.AGU_TEST_URL.replace(/\/?$/,'/'):null;
+let browser,server,projected;const results=[],publishedFiles=[],started=Date.now();
+async function verifyPublished(){
+ A.equal(published,'https://talksxb.github.io/agu-quiz/','destino público explícito');
+ for(const file of [...Object.keys(projected.sourceFiles),'dados/questoes-autorais-acervo002-pen03.js','dados/flashcards-acervo002-pen03.js']){
+  const response=await fetch(new URL(file+'?acervo002_verify='+Date.now(),published),{cache:'no-store',headers:{'Cache-Control':'no-cache'},signal:AbortSignal.timeout(20000)});
+  A.equal(response.status,200,'HTTP publicado '+file);
+  const bytes=Buffer.from(await response.arrayBuffer()),hash=b=>crypto.createHash('sha256').update(b).digest('hex'),actual=hash(bytes);
+  A.equal(actual,hash(fs.readFileSync(path.join(ROOT,file))),'bytes publicados '+file);
+  publishedFiles.push({file,url:response.url,status:response.status,bytes:bytes.length,sha256:actual,etag:response.headers.get('etag')});
+ }
+}
 const record=(p,key=CORE)=>p.evaluate(k=>JSON.parse(localStorage.getItem(k)),key);
 async function resources(p){await p.evaluate(()=>setView('curriculum'));await p.locator('#agu-curricular-discipline').selectOption('PEN');await p.locator('#agu-curricular-topic').selectOption('PEN-03')}
 async function answer(p,choice,touch=false){const b=p.getByRole('button',{name:choice?'Errado':'Certo',exact:true});if(touch)await b.tap();else await b.press('Space');await p.getByRole('button',{name:'Conferir resposta',exact:true}).press('Enter')}
 (async()=>{
- fs.mkdirSync(OUT,{recursive:true});projected=preview();A.equal(projected.mode,'activated-source');A.equal(projected.root,ROOT);server=await u.server(ROOT);browser=await chromium.launch({headless:true,args:['--no-sandbox'],executablePath:process.env.AGU_CHROMIUM_BIN||undefined});
+ fs.mkdirSync(OUT,{recursive:true});projected=preview();A.equal(projected.mode,'activated-source');A.equal(projected.root,ROOT);server=published?{base:published,close(){}}:await u.server(ROOT);if(published)await verifyPublished();browser=await chromium.launch({headless:true,args:['--no-sandbox'],executablePath:process.env.AGU_CHROMIUM_BIN||undefined});
  for(const width of [320,360,390,430,1280]){
-  const ctx=await browser.newContext({viewport:{width,height:900},hasTouch:width<500,reducedMotion:'reduce',acceptDownloads:true,timezoneId:'America/Sao_Paulo'}),p=await ctx.newPage(),errors=[],scans={};p.on('pageerror',e=>errors.push(e.message));p.on('dialog',d=>d.accept());await p.clock.setFixedTime(new Date('2026-12-01T15:00:00-03:00'));await p.goto(server.base);
+  const ctx=await browser.newContext({viewport:{width,height:900},hasTouch:width<500,reducedMotion:'reduce',acceptDownloads:true,timezoneId:'America/Sao_Paulo'}),p=await ctx.newPage(),errors=[],scans={};p.on('pageerror',e=>errors.push(e.message));p.on('dialog',d=>d.accept());await p.clock.setFixedTime(new Date('2026-12-01T15:00:00-03:00'));const navigation=await p.goto(server.base),initialUrl=p.url();A.equal(navigation.status(),200);if(published)A.equal(initialUrl,published);
   A.deepEqual(await p.evaluate(()=>[AGUAuthoredQuestions.count(),AGUReview.deck().flashcards,AGUReview.deckList().length]),[72,74,18]);
   // Histórico sintético criado com ações reais do produto; não usa dados pessoais.
   A.equal(await p.evaluate(()=>AGUAuthoredQuestions.open('bkl-adm26-01')),true);await answer(p,1,width<500);const priorCore=await record(p);
@@ -33,7 +44,7 @@ async function answer(p,choice,touch=false){const b=p.getByRole('button',{name:c
    const zctx=await browser.newContext({viewport:{width:640,height:450},deviceScaleFactor:2,reducedMotion:'reduce',timezoneId:'America/Sao_Paulo'}),zp=await zctx.newPage();
    await zp.goto(server.base);await resources(zp);A.deepEqual(await zp.evaluate(()=>[innerWidth,innerHeight,devicePixelRatio]),[640,450,2]);scans.zoom200={method:'viewport 640x450 e DPR2, área nominal 1280x900; emulação visual de 200%, sem alegar zoom nativo ou dispositivo físico',...await u.scan(zp)};await zp.screenshot({path:path.join(OUT,'pen03-zoom200.png'),fullPage:true});await zctx.close();
   }
-  A.deepEqual(errors,[]);results.push({width,questionsChecked:checked.length,noAnswerBeforeAttempt:true,oldHistoryPreserved:true,voluntaryReview:true,hideWithoutGrading:true,notebookSynthetic:true,reloadResume:true,intervalsDays:[1,7],backupValidated:true,scans});await ctx.close();
+  A.deepEqual(errors,[]);results.push({width,initialUrl,questionsChecked:checked.length,noAnswerBeforeAttempt:true,oldHistoryPreserved:true,voluntaryReview:true,hideWithoutGrading:true,notebookSynthetic:true,reloadResume:true,intervalsDays:[1,7],backupValidated:true,scans});await ctx.close();
  }
- console.log('ACERVO002_BROWSER_OK',JSON.stringify({mode:projected.mode,widths:results.map(x=>x.width),seconds:(Date.now()-started)/1000,questionAttempts:results.reduce((n,x)=>n+x.questionsChecked,0)}));
-})().catch(e=>{console.error(e.stack);process.exitCode=1}).finally(async()=>{fs.mkdirSync(OUT,{recursive:true});fs.writeFileSync(path.join(OUT,'jornada.json'),JSON.stringify({mode:projected?.mode,source:'repository',sourceFiles:projected?.sourceFiles,ci:{head:process.env.AGU_PR_HEAD_SHA||null,base:process.env.AGU_PR_BASE_SHA||null,checkout:process.env.GITHUB_SHA||null},browser:browser?.version(),seconds:(Date.now()-started)/1000,results},null,2));await browser?.close();server?.close();projected?.cleanup()});
+ console.log('ACERVO002_BROWSER_OK',JSON.stringify({mode:projected.mode,source:published?'published-url':'repository',url:server.base,widths:results.map(x=>x.width),seconds:(Date.now()-started)/1000,questionAttempts:results.reduce((n,x)=>n+x.questionsChecked,0)}));
+})().catch(e=>{console.error(e.stack);process.exitCode=1}).finally(async()=>{fs.mkdirSync(OUT,{recursive:true});fs.writeFileSync(path.join(OUT,'jornada.json'),JSON.stringify({mode:projected?.mode,source:published?'published-url':'repository',url:server?.base,publishedFiles,sourceFiles:projected?.sourceFiles,ci:{head:process.env.AGU_PR_HEAD_SHA||process.env.GITHUB_SHA||null,base:process.env.AGU_PR_BASE_SHA||null,checkout:process.env.GITHUB_SHA||null},browser:browser?.version(),seconds:(Date.now()-started)/1000,results},null,2));await browser?.close();server?.close();projected?.cleanup()});
