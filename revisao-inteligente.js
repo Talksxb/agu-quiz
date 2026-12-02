@@ -108,6 +108,8 @@ const SEG001_CARDS=Array.isArray(global.AGU_SEG001_CARDS)?global.AGU_SEG001_CARD
 const TRAB001_CARDS=Array.isArray(global.AGU_TRAB001_CARDS)?global.AGU_TRAB001_CARDS.filter(x=>x&&x.kind==='flashcard'&&/^trab001-flc-00[12]$/.test(x.id)&&x.code==='TRAB-05'&&typeof x.front==='string'&&typeof x.back==='string'&&typeof x.source==='string'&&/^https:\/\//.test(x.link)&&x.notOfficial===true&&x.sourceKind==='norma_oficial'&&x.validation==='dispositivo_publico_conferido_pontualmente_sem_certificacao_integral'&&x.reviewedAt==='2026-11-28'):[];
 // BACKLOG-TRAB-002: fontes normativas e jurisprudenciais pontuais; motor e agenda únicos.
 const TRAB002_CARDS=Array.isArray(global.AGU_TRAB002_CARDS)?global.AGU_TRAB002_CARDS.filter(x=>x&&x.kind==='flashcard'&&/^trab002-flc-00[12]$/.test(x.id)&&x.code==='TRAB-04'&&typeof x.front==='string'&&typeof x.back==='string'&&typeof x.source==='string'&&/^https:\/\//.test(x.link)&&x.notOfficial===true&&x.sourceKind===(x.id==='trab002-flc-001'?'jurisprudencia_oficial':'norma_oficial')&&x.validation==='dispositivo_publico_conferido_pontualmente_sem_certificacao_integral'&&x.reviewedAt==='2026-11-28'):[];
+// ACERVO-002: adaptador fechado aos oito IDs aprovados; não inclui os quatro recursos ADPF.
+const ACERVO002_CARDS=Array.isArray(global.AGU_ACERVO002_CARDS)?global.AGU_ACERVO002_CARDS.filter(x=>x&&x.kind==='flashcard'&&/^acv001-pen03-f00[1-8]$/.test(x.id)&&x.code==='PEN-03'&&typeof x.front==='string'&&typeof x.back==='string'&&typeof x.source==='string'&&/^https:\/\//.test(x.link)&&x.notOfficial===true&&x.sourceKind==='norma_oficial'&&x.validation==='Revisão independente no recorte; sem certificação integral'&&x.reviewedAt==='2026-12-01'):[];
 // Conserva ID e state de revisão: apenas corrige classificação curricular de cartões legados.
 const CURRICULAR_CORRECTIONS={'ri-pc-01':'PC-03','ri-pc-02':'PC-03','ri-pc-03':'PC-03'};
 for(const c of CARDS)if(CURRICULAR_CORRECTIONS[c.id]){c.code=CURRICULAR_CORRECTIONS[c.id];c.curricularMigration='PC-01 → PC-03 (sem mudar ID, respostas ou histórico)'}
@@ -115,7 +117,7 @@ const S18_ITEMS=Array.isArray(global.AGU_OFFICIAL_S18?.questions)?global.AGU_OFF
 // MÉTODO-AGU-001: adaptador opcional de dados editoriais; intervalos e gravação permanecem no motor original.
 const EDITORIAL_CARDS=(Array.isArray(global.AGU_EDITORIAL_CARDS)?global.AGU_EDITORIAL_CARDS:[]).filter(x=>x&&x.kind==='flashcard'&&/^metodo-[a-z0-9-]+$/.test(x.id)&&typeof x.front==='string'&&typeof x.back==='string'&&/^https:\/\//.test(x.link)&&['aprovado','suspenso'].includes(x.editorialStatus)&&x.approval?.reviewer);
 const editorialEligible=x=>!x.editorialStatus||x.editorialStatus==='aprovado';
-const ALL=[...EDITORIAL_CARDS,...CARDS,...AUD03_CARDS,...AUD02_2015_CARDS,...AUD02_2015_CARDS_02,...AUD02_2015_CARDS_03,...SEG001_CARDS,...TRAB001_CARDS,...TRAB002_CARDS,...OFFICIAL,...S18_ITEMS];
+const ALL=[...EDITORIAL_CARDS,...CARDS,...AUD03_CARDS,...AUD02_2015_CARDS,...AUD02_2015_CARDS_02,...AUD02_2015_CARDS_03,...SEG001_CARDS,...TRAB001_CARDS,...TRAB002_CARDS,...ACERVO002_CARDS,...OFFICIAL,...S18_ITEMS];
 const IDS=ALL.map(x=>x.id);
 if(new Set(IDS).size!==IDS.length)throw Error('IDs duplicados no acervo AGU');
 const INDEX=new Map(ALL.map(x=>[x.id,x]));
@@ -136,7 +138,8 @@ const NOTEBOOK_CARD_HISTORY=Object.freeze(Object.fromEntries([
  ['CON-24','aud02-2015-flc-008',null],
  ['SEG-01','seg001-flc-001 seg001-flc-002',null],
  ['TRAB-05','trab001-flc-001 trab001-flc-002',null],
- ['TRAB-04','trab002-flc-001 trab002-flc-002',null]
+ ['TRAB-04','trab002-flc-001 trab002-flc-002',null],
+ ['PEN-03','acv001-pen03-f001 acv001-pen03-f002 acv001-pen03-f003 acv001-pen03-f004 acv001-pen03-f005 acv001-pen03-f006 acv001-pen03-f007 acv001-pen03-f008',null]
 ].flatMap(([code,ids,topic])=>ids.split(' ').map(id=>[id,Object.freeze({id,code,topic,label:'Flashcard '+id+' · '+code})]))));
 function notebookHistoricCard(id){const x=INDEX.get(id);if(x?.editorialStatus)return {id:x.id,code:x.code,topic:null,label:'Flashcard editorial '+x.id};return typeof id==='string'&&Object.hasOwn(NOTEBOOK_CARD_HISTORY,id)?NOTEBOOK_CARD_HISTORY[id]:null}
 function notebookEligibleCard(id){
@@ -167,7 +170,8 @@ const DECK_TITLES=Object.freeze({
  'CON-24':'Mandado de injunção',
  'SEG-01':'Seguridade social e EC 103/2019',
  'TRAB-05':'Contrato individual de trabalho',
- 'TRAB-04':'Responsabilidade trabalhista estatal'
+ 'TRAB-04':'Responsabilidade trabalhista estatal',
+ 'PEN-03':'Ilicitude e excludentes'
 });
 const esc=x=>String(x==null?'':x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // S33: os três botões comprovadamente substituídos por render() no Chrome.
@@ -944,5 +948,5 @@ function focusedHTML(){
 function attemptsInfo(){return state.attempts.map(a=>({id:a.id,itemId:a.itemId,kind:a.kind,code:a.code,at:a.at,due:a.due,rating:a.rating,correct:a.correct}))}
 function reviewInfo(id){const x=INDEX.get(id);if(!x)return null;const t=stat(id);return {itemId:id,code:x.code,kind:x.kind,seen:t.seen||0,due:t.due||null,rating:t.ease||null}}
 
-global.AGUReview={page,go,reviewNow,select,reveal,answer:chooseAnswer,rate:rating,exportData,importBackup,summary,disciplineMetrics,availableForTopic,focusCard,focusOfficial,focusedHTML,reviewInfo,attemptsInfo,searchCards,notebookDue,notebookStatus,notebookOrigin,notebookReturnPanel,returnFromNotebook,notebookHistoricCard,notebookEligibleCard,notebookSaveCard,notebookOpenCard,validateBackupObject,mergeBackupObject,deckStart,deckShortStart,deckDecide,deckRepeat,deckClearFilters,deckResume,deckPause,deckHide,contextStudy,deckMove,deckFilter,deckMore,deckSuggested,deckDifficulties,deckNotebook,deckList,exactDeck,deckSession:()=>savedSession(),deck:()=>({flashcards:EDITORIAL_CARDS.filter(editorialEligible).length+CARDS.length+AUD03_CARDS.length+AUD02_2015_CARDS.length+AUD02_2015_CARDS_02.length+AUD02_2015_CARDS_03.length+SEG001_CARDS.length+TRAB001_CARDS.length+TRAB002_CARDS.length,lotAud03:AUD03_CARDS.length,lotAud02_2015:AUD02_2015_CARDS.length,lotAud02_2015_02:AUD02_2015_CARDS_02.length,lotAud02_2015_03:AUD02_2015_CARDS_03.length,official:OFFICIAL.length+S18_ITEMS.length,annulled:ALL.filter(x=>x.kind==='official'&&x.status==='anulada').length})};
+global.AGUReview={page,go,reviewNow,select,reveal,answer:chooseAnswer,rate:rating,exportData,importBackup,summary,disciplineMetrics,availableForTopic,focusCard,focusOfficial,focusedHTML,reviewInfo,attemptsInfo,searchCards,notebookDue,notebookStatus,notebookOrigin,notebookReturnPanel,returnFromNotebook,notebookHistoricCard,notebookEligibleCard,notebookSaveCard,notebookOpenCard,validateBackupObject,mergeBackupObject,deckStart,deckShortStart,deckDecide,deckRepeat,deckClearFilters,deckResume,deckPause,deckHide,contextStudy,deckMove,deckFilter,deckMore,deckSuggested,deckDifficulties,deckNotebook,deckList,exactDeck,deckSession:()=>savedSession(),deck:()=>({flashcards:EDITORIAL_CARDS.filter(editorialEligible).length+CARDS.length+AUD03_CARDS.length+AUD02_2015_CARDS.length+AUD02_2015_CARDS_02.length+AUD02_2015_CARDS_03.length+SEG001_CARDS.length+TRAB001_CARDS.length+TRAB002_CARDS.length+ACERVO002_CARDS.length,lotAud03:AUD03_CARDS.length,lotAud02_2015:AUD02_2015_CARDS.length,lotAud02_2015_02:AUD02_2015_CARDS_02.length,lotAud02_2015_03:AUD02_2015_CARDS_03.length,official:OFFICIAL.length+S18_ITEMS.length,annulled:ALL.filter(x=>x.kind==='official'&&x.status==='anulada').length})};
 })(window);

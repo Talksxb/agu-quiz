@@ -1,0 +1,378 @@
+{
+  "lote": "ACERVO-002",
+  "estado": "preparacao_sem_ativacao",
+  "data": "2026-12-01T12:25:47.637605-03:00",
+  "id_curricular": "PEN-03",
+  "bases": {
+    "agu-auditoria": "09a21f837a40adfd497ecb0e54155a4f5cdf4e79",
+    "agu-quiz": "035f13392521cb2fd29db1cd3aa2e02a541b4cbf"
+  },
+  "independencia": {
+    "revisor": "ChatGPT/Codex, sessão de revisão distinta da geração, sem identidade humana",
+    "metodo": "24 respostas próprias e refutações antes dos originais; arquivo cego congelado e persistido antes do confronto.",
+    "sha256_parecer_cego": "c36b51530289ea04f4b709b60c7acda7d58cf1e3990248b598b0cc14da3c4711",
+    "limite": "Não comprova modelo ou hardware diferente; prova de sessão e procedimento, sem aprovação humana."
+  },
+  "quantidades": {
+    "recursos_revisados": 24,
+    "questoes_elegiveis": 12,
+    "flashcards_elegiveis": 8,
+    "segregados": 4,
+    "integrados": 0,
+    "publicados": 0
+  },
+  "aprovados": [
+    {
+      "id": "acv001-pen03-q001",
+      "version": 1,
+      "sha256_objeto_fonte": "fda6a185f432bc2862165fbfa39f368f10a5b6084f5eb19e822be3ec325acf32",
+      "decisao": "aprovado_no_recorte_elegivel_para_preparacao",
+      "fundamento": {
+        "dispositivo_ou_precedente": "Art. 23, III, CP",
+        "fundamento_proprio": "O exercício regular de direito é causa legal expressa de exclusão da ilicitude; a mesma alínea também prevê o estrito cumprimento de dever legal.",
+        "urls": [
+          "https://planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm"
+        ],
+        "consulta": "2026-12-01",
+        "estado": "confirmada pontualmente no recorte textual oficial"
+      },
+      "tentativa_refutacao": "A objeção seria confundir exercício de qualquer direito com seu exercício regular. O item conserva 'regular' e afirma apenas a inclusão no rol; objeção afastada.",
+      "limites": "Não afirma que toda conduta autorizada seja lícita."
+    },
+    {
+      "id": "acv001-pen03-q002",
+      "version": 1,
+      "sha256_objeto_fonte": "5db6644302879d9c2f1e07af82062c0a024db82ac4d3b5e2549af63321a0b55c",
+      "decisao": "aprovado_no_recorte_elegivel_para_preparacao",
+      "fundamento": {
+        "dispositivo_ou_precedente": "Art. 23, parágrafo único, CP",
+        "fundamento_proprio": "A justificante inicial não absorve necessariamente o excesso: a lei prevê responsabilidade pelo excesso doloso ou culposo em qualquer das hipóteses.",
+        "urls": [
+          "https://planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm"
+        ],
+        "consulta": "2026-12-01",
+        "estado": "confirmada pontualmente no recorte textual oficial",
+        "confirmacao_adicional_pos_cega": "CP art.18, parágrafo único, fonte consolidada oficial reaberta em 01/12/2026; confirma reserva legal para modalidade culposa."
+      },
+      "tentativa_refutacao": "Buscou-se uma absorção geral pelo início legítimo da intervenção. A previsão expressa do excesso culposo a refuta; a imputação exige os pressupostos do delito culposo cabível.",
+      "limites": "Não presume punição automática por culpa em tipo sem modalidade culposa. Correção: o agente pode responder pelo excesso doloso ou culposo nos termos legais."
+    },
+    {
+      "id": "acv001-pen03-q003",
+      "version": 1,
+      "sha256_objeto_fonte": "b1a804b88a4fe039cdfd401510e0af597bc119b2ffd05272bdb8aa28229281bc",
+      "decisao": "aprovado_no_recorte_elegivel_para_preparacao",
+      "fundamento": {
+        "dispositivo_ou_precedente": "Art. 24, caput, CP",
+        "fundamento_proprio": "A proteção pode recair sobre direito próprio ou de terceiro. O cenário informa perigo presente, não provocado voluntariamente, ausência de outro modo de salvamento e inexigibilidade do sacrifício do direito protegido.",
+        "urls": [
+          "https://planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm"
+        ],
+        "consulta": "2026-12-01",
+        "estado": "confirmada pontualmente no recorte textual oficial"
+      },
+      "tentativa_refutacao": "Testou-se se só o titular do direito poderia invocar a justificante; o caput aceita direito alheio. A falta de menção ao dever legal não invalida a proposição restrita à titularidade.",
+      "limites": "A aprovação é da conclusão 'titularidade alheia não impede'; não declara reconhecimento judicial completo nem afasta o § 1º."
+    },
+    {
+      "id": "acv001-pen03-q004",
+      "version": 1,
+      "sha256_objeto_fonte": "06426bd89a30713607689830b39bb44bbd90320c0ccde3858cb8da52bbe5554c",
+      "decisao": "aprovado_no_recorte_elegivel_para_preparacao",
+      "fundamento": {
+        "dispositivo_ou_precedente": "Art. 24, caput, CP",
+        "fundamento_proprio": "O dispositivo exige impossibilidade de evitar de outro modo o perigo. A existência de via diversa, eficaz e apta a salvamento elimina o requisito descrito.",
+        "urls": [
+          "https://planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm"
+        ],
+        "consulta": "2026-12-01",
+        "estado": "confirmada pontualmente no recorte textual oficial"
+      },
+      "tentativa_refutacao": "Proteger direito merecedor de tutela não basta para dispensar a subsidiariedade. O enunciado afirma explicitamente uma alternativa eficaz, afastando controvérsia sobre alternativa apenas aparente.",
+      "limites": "Correção: a lesão justificada exige também não ser possível evitar o perigo de outro modo e os demais requisitos legais."
+    },
+    {
+      "id": "acv001-pen03-q005",
+      "version": 1,
+      "sha256_objeto_fonte": "36b1ca011513b0d7c4aed8c8e38b94d6932aadf7bf005654968dbcc804099337",
+      "decisao": "aprovado_no_recorte_elegivel_para_preparacao",
+      "fundamento": {
+        "dispositivo_ou_precedente": "Art. 24, § 1º, CP",
+        "fundamento_proprio": "O impedimento expresso dirige-se a quem tinha dever legal de enfrentar o perigo.",
+        "urls": [
+          "https://planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm"
+        ],
+        "consulta": "2026-12-01",
+        "estado": "confirmada pontualmente no recorte textual oficial"
+      },
+      "tentativa_refutacao": "Tentou-se refutar pela existência de perigos estranhos ao dever funcional ou por sacrifícios extremos. O texto restringe o dever exatamente ao perigo em exame e testa a regra expressa.",
+      "limites": "Não transforma todo dever funcional em obrigação de sacrifício ilimitado nem resolve hipótese supralegal de inexigibilidade."
+    },
+    {
+      "id": "acv001-pen03-q006",
+      "version": 1,
+      "sha256_objeto_fonte": "07980f4c46d8241950f01c00b868a57b6b47d311c2260c601464a0633e82166e",
+      "decisao": "aprovado_no_recorte_elegivel_para_preparacao",
+      "fundamento": {
+        "dispositivo_ou_precedente": "Art. 24, § 2º, CP",
+        "fundamento_proprio": "A faixa prevista é de um a dois terços, com possibilidade de redução; não de um sexto a um terço.",
+        "urls": [
+          "https://planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm"
+        ],
+        "consulta": "2026-12-01",
+        "estado": "confirmada pontualmente no recorte textual oficial"
+      },
+      "tentativa_refutacao": "Procurou-se outro dispositivo que admitisse a faixa menor. O art. 21 trata de erro de proibição evitável; esse regime não substitui o art. 24, § 2º.",
+      "limites": "Correção: a pena poderá ser reduzida de um a dois terços; não se trata de exclusão automática de ilicitude."
+    },
+    {
+      "id": "acv001-pen03-q007",
+      "version": 2,
+      "sha256_objeto_fonte": "ff685f01c799198e5da056cd7b3cd63704d328b7be0e47a5a1cdff93deb3f5bd",
+      "decisao": "aprovado_no_recorte_elegivel_para_preparacao",
+      "fundamento": {
+        "dispositivo_ou_precedente": "Arts. 24, caput, e 25, caput, CP",
+        "fundamento_proprio": "O art. 24 requer perigo atual. O art. 25 comporta agressão injusta atual ou iminente. O enunciado limita a comparação à dimensão temporal.",
+        "urls": [
+          "https://planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm"
+        ],
+        "consulta": "2026-12-01",
+        "estado": "confirmada pontualmente no recorte textual oficial"
+      },
+      "tentativa_refutacao": "Verificou-se se compatibilidade temporal foi usada como suficiência para justificar a conduta. A oração final exclui expressamente essa inferência; não há tal defeito.",
+      "limites": "Perigo já existente deve significar perigo ainda presente, conforme o recorte temporal do item; não inclui perigo definitivamente cessado."
+    },
+    {
+      "id": "acv001-pen03-q008",
+      "version": 1,
+      "sha256_objeto_fonte": "43157f6949f179e25ebc5a3546eac9005931d089f6feb7da811ebf4c320b16c9",
+      "decisao": "aprovado_no_recorte_elegivel_para_preparacao",
+      "fundamento": {
+        "dispositivo_ou_precedente": "Art. 25, caput, CP",
+        "fundamento_proprio": "A reação deve repelir agressão atual ou iminente. Retaliar agressão definitivamente encerrada, sem outra presente ou iminente, não satisfaz o requisito.",
+        "urls": [
+          "https://planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm"
+        ],
+        "consulta": "2026-12-01",
+        "estado": "confirmada pontualmente no recorte textual oficial"
+      },
+      "tentativa_refutacao": "Testou-se a hipótese de agressão continuada ou nova ameaça iminente. O próprio enunciado as exclui; a ligação causal com ofensa passada não substitui atualidade ou iminência.",
+      "limites": "Correção: a ofensa anterior, isoladamente, não autoriza legítima defesa na retaliação descrita."
+    },
+    {
+      "id": "acv001-pen03-q009",
+      "version": 1,
+      "sha256_objeto_fonte": "e09b537f038bec584141422c71cfdfc8312aee4f8c060094526978d492a945c7",
+      "decisao": "aprovado_no_recorte_elegivel_para_preparacao",
+      "fundamento": {
+        "dispositivo_ou_precedente": "Art. 25, caput, CP",
+        "fundamento_proprio": "A legítima defesa abrange direito de outrem e agressão injusta iminente, com necessidade dos meios e moderação no uso.",
+        "urls": [
+          "https://planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm"
+        ],
+        "consulta": "2026-12-01",
+        "estado": "confirmada pontualmente no recorte textual oficial"
+      },
+      "tentativa_refutacao": "A objeção seria limitar a defesa a direito próprio ou exigir que a agressão já estivesse em execução. O caput afasta ambas; a frase conserva a moderação.",
+      "limites": "A expressão 'pode atuar' é condicionada aos requisitos informados, não autorização irrestrita."
+    },
+    {
+      "id": "acv001-pen03-q010",
+      "version": 2,
+      "sha256_objeto_fonte": "5393aef76601113ac159c57daeebbfb23a42cbfc4743b02df248e7d81ecbd8ad",
+      "decisao": "aprovado_no_recorte_elegivel_para_preparacao",
+      "fundamento": {
+        "dispositivo_ou_precedente": "Art. 25, caput e parágrafo único, CP; art. 2º e art. 20 da Lei 13.964/2019",
+        "fundamento_proprio": "A previsão relativa ao agente de segurança pública preserva expressamente os requisitos do caput, inclusive necessidade e moderação. Sua inclusão em 2019 não criou dispensa desses requisitos.",
+        "urls": [
+          "https://planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm",
+          "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2019/lei/l13964.htm"
+        ],
+        "consulta": "2026-12-01",
+        "estado": "confirmada pontualmente no recorte textual oficial"
+      },
+      "tentativa_refutacao": "Buscou-se uma exceção autônoma que autorizasse meios imoderados na defesa de refém. A remissão inicial do parágrafo ao caput impede essa leitura.",
+      "limites": "A lei foi editada em 2019, com vacatio de 30 dias; inclusão legislativa não significa vigência já em dezembro de 2019. Correção: são exigidos os requisitos do caput."
+    },
+    {
+      "id": "acv001-pen03-q011",
+      "version": 1,
+      "sha256_objeto_fonte": "a05eaa8803f25975942721fadd147c66440dd878f9e3aad7ec92b4271b3dbdb4",
+      "decisao": "aprovado_no_recorte_elegivel_para_preparacao",
+      "fundamento": {
+        "dispositivo_ou_precedente": "Art. 25, caput, na redação da Lei 7.209/1984; art. 2º e art. 20 da Lei 13.964/2019",
+        "fundamento_proprio": "O caput anterior já admitia proteção de terceiro. O parágrafo sobre reféns foi introduzido pela lei de 2019, posterior a dezembro de 2018.",
+        "urls": [
+          "https://planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm",
+          "https://www.planalto.gov.br/ccivil_03/leis/1980-1988/l7209.htm",
+          "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2019/lei/l13964.htm"
+        ],
+        "consulta": "2026-12-01",
+        "estado": "confirmada pontualmente no recorte textual oficial"
+      },
+      "tentativa_refutacao": "Verificou-se se a ausência do parágrafo em 2018 equivaleria a proibição de legítima defesa de terceiro. Essa conclusão é incompatível com a redação do caput desde 1984.",
+      "limites": "Não aplica retroativamente uma suposta autorização irrestrita; a defesa de terceiro dependia dos pressupostos já existentes."
+    },
+    {
+      "id": "acv001-pen03-q014",
+      "version": 1,
+      "sha256_objeto_fonte": "060b7ffd0ec8996bae63121b119005a67583189225c8d9eb69aa19360aacff71",
+      "decisao": "aprovado_no_recorte_elegivel_para_preparacao",
+      "fundamento": {
+        "dispositivo_ou_precedente": "Art. 23, III e parágrafo único, CP",
+        "fundamento_proprio": "Autorização administrativa genérica não prova, por si, estrito cumprimento de dever legal ou exercício regular de direito de cada conduta, e não afasta excesso.",
+        "urls": [
+          "https://planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm"
+        ],
+        "consulta": "2026-12-01",
+        "estado": "confirmada pontualmente no recorte textual oficial"
+      },
+      "tentativa_refutacao": "Tentou-se defender o automatismo com presunção de legitimidade do ato administrativo. A autorização para uma atividade não converte qualquer execução em exercício regular nem absorve excessos.",
+      "limites": "Apenas se nega o automatismo. Não se afirma que a autorização seja irrelevante nem se julga um servidor real."
+    },
+    {
+      "id": "acv001-pen03-f001",
+      "version": 1,
+      "sha256_objeto_fonte": "c55a98763a2976848a8147f01d1a6dfbd2569e0c18a0711d6307890a284367b5",
+      "decisao": "aprovado_no_recorte_elegivel_para_preparacao",
+      "fundamento": {
+        "dispositivo_ou_precedente": "Art. 23, I, II e III, CP",
+        "fundamento_proprio": "São quatro hipóteses jurídicas distribuídas em três incisos; o inciso III abriga duas.",
+        "urls": [
+          "https://planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm"
+        ],
+        "consulta": "2026-12-01",
+        "estado": "confirmada pontualmente no recorte textual oficial"
+      },
+      "tentativa_refutacao": "A objeção 'há só três porque existem três incisos' confunde estrutura formal com hipóteses. A distinção é expressa no inciso III.",
+      "limites": "A pergunta delimita o rol expresso do art. 23 e não afirma inexistência de outras hipóteses em regimes específicos."
+    },
+    {
+      "id": "acv001-pen03-f002",
+      "version": 2,
+      "sha256_objeto_fonte": "87ba05b72afcb24d1acd2fe51572e10d99b865d56c5211b7980c9b189d01e172",
+      "decisao": "aprovado_no_recorte_elegivel_para_preparacao",
+      "fundamento": {
+        "dispositivo_ou_precedente": "Art. 23, parágrafo único, CP",
+        "fundamento_proprio": "O dispositivo expressamente prevê as duas modalidades.",
+        "urls": [
+          "https://planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm"
+        ],
+        "consulta": "2026-12-01",
+        "estado": "confirmada pontualmente no recorte textual oficial",
+        "confirmacao_adicional_pos_cega": "CP art.18, parágrafo único, fonte consolidada oficial reaberta em 01/12/2026; confirma reserva legal para modalidade culposa."
+      },
+      "tentativa_refutacao": "Testou-se exigir crime culposo em abstrato no próprio cartão. O comando pede modalidades previstas, não responsabilização automática em qualquer tipo.",
+      "limites": "A aplicação da modalidade culposa exige suporte no tipo penal e demais requisitos; não se inferem requisitos de doutrina além da pergunta."
+    },
+    {
+      "id": "acv001-pen03-f003",
+      "version": 2,
+      "sha256_objeto_fonte": "556333c510fbc8bb87756846e7c1e512accdff6ef513b6c3860b13d91db9165c",
+      "decisao": "aprovado_no_recorte_elegivel_para_preparacao",
+      "fundamento": {
+        "dispositivo_ou_precedente": "Art. 24, caput, CP",
+        "fundamento_proprio": "A resposta precisa recuperar finalidade de salvamento, atualidade, não provocação voluntária, inevitabilidade por outro meio, titularidade própria ou alheia e inexigibilidade do sacrifício.",
+        "urls": [
+          "https://planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm"
+        ],
+        "consulta": "2026-12-01",
+        "estado": "confirmada pontualmente no recorte textual oficial"
+      },
+      "tentativa_refutacao": "Tentou-se reduzir a resposta a 'perigo atual e proporcionalidade'; isso omite condições cumulativas. Também se verificou que dever legal é matéria do § 1º, fora do caput pedido.",
+      "limites": "Cartão tem vários elementos, mas eles integram um único teste cumulativo. Não exige elaboração doutrinária nem equipara texto ao reconhecimento do caso concreto."
+    },
+    {
+      "id": "acv001-pen03-f004",
+      "version": 1,
+      "sha256_objeto_fonte": "1ffaa1b278e3d12ce9e333dad43f0c17cc603d5c28a81134690e8c696ab9b83b",
+      "decisao": "aprovado_no_recorte_elegivel_para_preparacao",
+      "fundamento": {
+        "dispositivo_ou_precedente": "Art. 24, § 1º, CP",
+        "fundamento_proprio": "O limite legal relaciona o dever de enfrentar ao perigo considerado.",
+        "urls": [
+          "https://planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm"
+        ],
+        "consulta": "2026-12-01",
+        "estado": "confirmada pontualmente no recorte textual oficial"
+      },
+      "tentativa_refutacao": "Buscou-se substituir dever legal por qualquer obrigação moral ou contratual. Isso amplia o texto expresso pedido e não é resposta suficiente.",
+      "limites": "Não formula regra de sacrifício ilimitado para qualquer profissional ou perigo estranho à atribuição."
+    },
+    {
+      "id": "acv001-pen03-f005",
+      "version": 1,
+      "sha256_objeto_fonte": "b179605b82a733195e236416d3da0cec78380bcefd2f818f6da6fd39c02202bd",
+      "decisao": "aprovado_no_recorte_elegivel_para_preparacao",
+      "fundamento": {
+        "dispositivo_ou_precedente": "Art. 24, § 2º, CP",
+        "fundamento_proprio": "Quando é razoável exigir o sacrifício do direito ameaçado, a lei admite redução nessa faixa, sem tratar a hipótese como excludente completa.",
+        "urls": [
+          "https://planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm"
+        ],
+        "consulta": "2026-12-01",
+        "estado": "confirmada pontualmente no recorte textual oficial"
+      },
+      "tentativa_refutacao": "Confrontaram-se a faixa do erro de proibição evitável e a ideia de absolvição automática; ambas divergem do dispositivo pedido.",
+      "limites": "Preservar o caráter de possibilidade e o intervalo de um a dois terços."
+    },
+    {
+      "id": "acv001-pen03-f006",
+      "version": 2,
+      "sha256_objeto_fonte": "094b0242d653f734816241449cecc5cdf56a041284c3e0594df69e63fc6f1f87",
+      "decisao": "aprovado_no_recorte_elegivel_para_preparacao",
+      "fundamento": {
+        "dispositivo_ou_precedente": "Art. 25, caput, CP",
+        "fundamento_proprio": "A resposta exige caráter injusto, dimensão temporal, proteção de direito próprio/alheio, necessidade dos meios e moderação em seu uso.",
+        "urls": [
+          "https://planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm"
+        ],
+        "consulta": "2026-12-01",
+        "estado": "confirmada pontualmente no recorte textual oficial"
+      },
+      "tentativa_refutacao": "Tentou-se substituir agressão por qualquer perigo, retirar a iminência ou igualar meio necessário a uso sempre moderado; nenhuma substituição é fiel ao caput.",
+      "limites": "Escopo expresso da legítima defesa real, sem inserir erro putativo ou juízo de honra como justificante."
+    },
+    {
+      "id": "acv001-pen03-f007",
+      "version": 1,
+      "sha256_objeto_fonte": "8cc9c400b5a377c676ed72b16007bdf69d487b67a36df35129d076082bda43bc",
+      "decisao": "aprovado_no_recorte_elegivel_para_preparacao",
+      "fundamento": {
+        "dispositivo_ou_precedente": "Arts. 24 e 25, caput, CP",
+        "fundamento_proprio": "A diferença temporal expressa é a menção à iminência da agressão no art. 25 e à atualidade do perigo no art. 24.",
+        "urls": [
+          "https://planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm"
+        ],
+        "consulta": "2026-12-01",
+        "estado": "confirmada pontualmente no recorte textual oficial"
+      },
+      "tentativa_refutacao": "Testou-se se a semelhança entre perigo e agressão permitiria importar automaticamente iminência para o art. 24. A comparação literal solicitada não autoriza isso.",
+      "limites": "Não resolve controvérsia doutrinária sobre estados de perigo nem converte o critério temporal em requisito suficiente."
+    },
+    {
+      "id": "acv001-pen03-f008",
+      "version": 1,
+      "sha256_objeto_fonte": "0ee98a0551c224f091addc6bf2434ef2349f0276d54e5bd6ee354ba17015bc30",
+      "decisao": "aprovado_no_recorte_elegivel_para_preparacao",
+      "fundamento": {
+        "dispositivo_ou_precedente": "Art. 25, caput e parágrafo único, CP",
+        "fundamento_proprio": "O parágrafo subordina a hipótese de refém aos requisitos do caput.",
+        "urls": [
+          "https://planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm"
+        ],
+        "consulta": "2026-12-01",
+        "estado": "confirmada pontualmente no recorte textual oficial"
+      },
+      "tentativa_refutacao": "A objeção de autorização especial sem moderação é diretamente incompatível com a remissão inicial do parágrafo.",
+      "limites": "A resposta enfatiza a condição preservada; não presume autorização genérica de força letal."
+    }
+  ],
+  "ids_bloqueados_sem_conteudo_ativo": [
+    "acv001-pen03-f009",
+    "acv001-pen03-f010",
+    "acv001-pen03-q012",
+    "acv001-pen03-q013"
+  ],
+  "ativacao": "Aplicar o patch somente após reconfirmar base e concorrência e concluir os gates. Esta preparação não carrega os recursos na entrada pública."
+}

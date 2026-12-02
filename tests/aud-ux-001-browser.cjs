@@ -48,17 +48,22 @@ async function main(){
   await op.route(url=>url.pathname.endsWith('/revisao-inteligente.js'),r=>r.fulfill({status:200,contentType:'application/javascript',body:baseline}));
   await open(op,base);
   const oldY=await op.getByRole('button',{name:'Iniciar seleção automática',exact:true}).evaluate(x=>x.getBoundingClientRect().y);
-  await op.evaluate(()=>AGUReview.go('flashcard'));
-  const expected=await op.locator('.question-title').last().innerText();await old.close();
+  await old.close();
+  // A inclusão de novos IDs muda a fila disponível. Compara-se o atalho à API
+  // original go(), em perfis separados com o mesmo acervo ativo e sem gravação.
+  const oracle=await browser.newContext(config),qp=await oracle.newPage();await open(qp,base);
+  const oracleBefore=await stored(qp);await qp.evaluate(()=>AGUReview.go('flashcard'));
+  const expected=await qp.locator('#agu-review-active .question-title').innerText();
+  assert.deepEqual(await stored(qp),oracleBefore,'seleção pela API original não grava aprendizagem');await oracle.close();
   const ctx=await browser.newContext(config),p=await ctx.newPage(),errors=[];p.on('pageerror',e=>errors.push(e.message));p.on('dialog',d=>d.accept());
-  await open(p,base);assert.match(await p.locator('.agu-deck-count').innerText(),/66 cartões · 17 baralhos/);
+  await open(p,base);assert.match(await p.locator('.agu-deck-count').innerText(),/74 cartões · 18 baralhos/);
   const before=await stored(p),button=p.locator('#agu-review-now'),y=await button.evaluate(x=>x.getBoundingClientRect().y);
   assert.ok(y>0&&y+44<900,'atalho na primeira tela '+width+' y='+y);assert.ok(y<oldY);
   assert.ok(await button.evaluate(x=>!!(x.compareDocumentPosition(document.getElementById('agu-deck-filter-discipline'))&Node.DOCUMENT_POSITION_FOLLOWING)));
   const scans={entry:await accessibility(p,'entrada',width)};
   await p.screenshot({path:path.join(OUT,'entrada-'+width+'.png')});
   if(width<=430)await button.tap();else await button.press('Enter');
-  assert.equal(await p.locator('#agu-review-active .question-title').innerText(),expected,'mesma seleção do motor original');
+  assert.equal(await p.locator('#agu-review-active .question-title').innerText(),expected,'atalho e API original usam a mesma fila do acervo ativo');
   assert.deepEqual(await stored(p),before,'abrir revisão não grava tentativas nem cria sessão');
   assert.equal(await p.locator('#agu-review-active .feedback').count(),0);
   if(width===1280)assert.match(await p.evaluate(()=>document.activeElement.outerHTML),/AGUReview.reveal/);

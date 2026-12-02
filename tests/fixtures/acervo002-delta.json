@@ -1,0 +1,56 @@
+{
+  "index.html": {
+    "before": "a4abba6172d984549a6c41e484a0e41aaaef814ef381d255629f997af4d82c6e",
+    "after": "53bf5fb5d239ebbd60b100538b6238226af812ab4e14d02614952f36f1465152",
+    "changes": [
+      {
+        "before": "<script src=\"dados/flashcards-trab002.js\"></script>",
+        "after": "<script src=\"dados/flashcards-trab002.js\"></script>\n<script src=\"dados/flashcards-acervo002-pen03.js\"></script>"
+      },
+      {
+        "before": "<script src=\"dados/questoes-autorais-backlog-trab002.js\"></script>",
+        "after": "<script src=\"dados/questoes-autorais-backlog-trab002.js\"></script>\n<script src=\"dados/questoes-autorais-acervo002-pen03.js\"></script>"
+      },
+      {
+        "before": "const D=[['ADM','Direito Administrativo',['Organização administrativa','Atos administrativos','Poderes administrativos','Processo administrativo','Licitações e contratos','Responsabilidade civil do Estado']],['CON','Direito Constitucional',['Constituição e poder constituinte','Direitos fundamentais','Organização do Estado','Separação de poderes','Controle de constitucionalidade','Funções essenciais à Justiça']],['FIN','Direito Financeiro',['PPA, LDO e LOA','Receitas e despesas públicas','Lei de Responsabilidade Fiscal','Créditos adicionais','Controle financeiro']],['PC','Direito Processual Civil',['Normas fundamentais','Competência e sujeitos processuais','Tutela provisória','Sentença e coisa julgada','Recursos e precedentes','Fazenda Pública em juízo']],['TRIB','Direito Tributário',['Competências tributárias','Obrigação e crédito tributário','Lançamento e extinção']],['CIV','Direito Civil',['LINDB','Obrigações e contratos']],['EMP','Direito Empresarial',['Sociedades','Recuperação e falência']],['TRAB','Direito do Trabalho',['Relação de emprego','Responsabilidade estatal']],['PREV','Direito Previdenciário',['Seguridade social','RGPS e RPPS']],['INT','Direito Internacional',['Tratados','Responsabilidade internacional']],['AMB','Direito Ambiental',['Princípios e competências','Licenciamento ambiental']],['ECO','Direito Econômico',['Regulação','Concorrência']],['DH','Direitos Humanos',['Sistemas de proteção','Tutela coletiva']],['OUT','Complementares — a auditar',['Demais tópicos condicionados ao edital']]];",
+        "after": "const D=[['ADM','Direito Administrativo',['Organização administrativa','Atos administrativos','Poderes administrativos','Processo administrativo','Licitações e contratos','Responsabilidade civil do Estado']],['CON','Direito Constitucional',['Constituição e poder constituinte','Direitos fundamentais','Organização do Estado','Separação de poderes','Controle de constitucionalidade','Funções essenciais à Justiça']],['FIN','Direito Financeiro',['PPA, LDO e LOA','Receitas e despesas públicas','Lei de Responsabilidade Fiscal','Créditos adicionais','Controle financeiro']],['PC','Direito Processual Civil',['Normas fundamentais','Competência e sujeitos processuais','Tutela provisória','Sentença e coisa julgada','Recursos e precedentes','Fazenda Pública em juízo']],['TRIB','Direito Tributário',['Competências tributárias','Obrigação e crédito tributário','Lançamento e extinção']],['CIV','Direito Civil',['LINDB','Obrigações e contratos']],['EMP','Direito Empresarial',['Sociedades','Recuperação e falência']],['TRAB','Direito do Trabalho',['Relação de emprego','Responsabilidade estatal']],['PREV','Direito Previdenciário',['Seguridade social','RGPS e RPPS']],['INT','Direito Internacional',['Tratados','Responsabilidade internacional']],['AMB','Direito Ambiental',['Princípios e competências','Licenciamento ambiental']],['ECO','Direito Econômico',['Regulação','Concorrência']],['DH','Direitos Humanos',['Sistemas de proteção','Tutela coletiva']],['OUT','Complementares — a auditar',['Demais tópicos condicionados ao edital']]];\n// ACERVO-002: grupo PEN condicionado ao lote de dados, sem remapear o legado.\nif(window.AGU_ACERVO002_CARDS?.length)D.splice(D.length-1,0,['PEN','Direito Penal',['Ilicitude e excludentes']]);"
+      }
+    ]
+  },
+  "catalogo-disciplinas.js": {
+    "before": "5bf2f1b141b7c02632b9775dae713a6427a109174fddfaadbfe6c027b1f6ea44",
+    "after": "41986a516a7d5d4a084a8f0bbc0c9324a1b1baddf53b4fca251a889a98c7a311",
+    "changes": [
+      {
+        "before": "const catalogue=Object.freeze(rows.map(",
+        "after": "// ACERVO-002: identidade pública do único grupo penal preparado.\nif(root.AGU_ACERVO002_CARDS?.length)rows.splice(rows.length-1,0,['PEN','Direito Penal','#753c59','#f7edf2','#e9bdd3','#412c37']);\nconst catalogue=Object.freeze(rows.map("
+      }
+    ]
+  },
+  "revisao-inteligente.js": {
+    "before": "c1de22f268129977b4b121ff37c9f0afc31eb97d8adad97221cb2fbbffddd549",
+    "after": "722b0211d5b670a19c0f10df6865fd1887db39a1850574ec7bbf6b330e0167a3",
+    "changes": [
+      {
+        "before": "// Conserva ID e state de revisão: apenas corrige classificação curricular de cartões legados.",
+        "after": "// ACERVO-002: adaptador fechado aos oito IDs aprovados; não inclui os quatro recursos ADPF.\nconst ACERVO002_CARDS=Array.isArray(global.AGU_ACERVO002_CARDS)?global.AGU_ACERVO002_CARDS.filter(x=>x&&x.kind==='flashcard'&&/^acv001-pen03-f00[1-8]$/.test(x.id)&&x.code==='PEN-03'&&typeof x.front==='string'&&typeof x.back==='string'&&typeof x.source==='string'&&/^https:\\/\\//.test(x.link)&&x.notOfficial===true&&x.sourceKind==='norma_oficial'&&x.validation==='Revisão independente no recorte; sem certificação integral'&&x.reviewedAt==='2026-12-01'):[];\n// Conserva ID e state de revisão: apenas corrige classificação curricular de cartões legados."
+      },
+      {
+        "before": "...TRAB002_CARDS,...OFFICIAL",
+        "after": "...TRAB002_CARDS,...ACERVO002_CARDS,...OFFICIAL"
+      },
+      {
+        "before": " ['TRAB-04','trab002-flc-001 trab002-flc-002',null]",
+        "after": " ['TRAB-04','trab002-flc-001 trab002-flc-002',null],\n ['PEN-03','acv001-pen03-f001 acv001-pen03-f002 acv001-pen03-f003 acv001-pen03-f004 acv001-pen03-f005 acv001-pen03-f006 acv001-pen03-f007 acv001-pen03-f008',null]"
+      },
+      {
+        "before": " 'TRAB-04':'Responsabilidade trabalhista estatal'",
+        "after": " 'TRAB-04':'Responsabilidade trabalhista estatal',\n 'PEN-03':'Ilicitude e excludentes'"
+      },
+      {
+        "before": "+TRAB002_CARDS.length,lotAud03:",
+        "after": "+TRAB002_CARDS.length+ACERVO002_CARDS.length,lotAud03:"
+      }
+    ]
+  }
+}
