@@ -19,7 +19,7 @@ function boot(records={},single=false){
  root.window=root;vm.createContext(root);
  for(const file of ['catalogo-disciplinas.js','dados/flashcards-aud03-lote01.js','dados/questoes-auditadas-s18.js','dados/questoes-auditadas-s19.js','dados/legislacao-s13.js','revisao-inteligente.js','planejamento-semanal.js','estudo-integrado.js','leitor-consolidacao.js','leitor-juridico.js','backup-local-s20.js']){
   let source=read(file);
-  if(single&&file==='revisao-inteligente.js')source=source.replace('const ALL=[...EDITORIAL_CARDS,...CARDS,...AUD03_CARDS,...AUD02_2015_CARDS,...AUD02_2015_CARDS_02,...AUD02_2015_CARDS_03,...SEG001_CARDS,...TRAB001_CARDS,...TRAB002_CARDS,...OFFICIAL,...S18_ITEMS];',"const ALL=[...EDITORIAL_CARDS,...CARDS,...AUD03_CARDS,...AUD02_2015_CARDS,...AUD02_2015_CARDS_02,...AUD02_2015_CARDS_03,...SEG001_CARDS,...TRAB001_CARDS,...TRAB002_CARDS,...OFFICIAL,...S18_ITEMS].filter(x=>x.kind!=='flashcard'||x.id==='ri-adm-01');");
+  if(single&&file==='revisao-inteligente.js')source=source.replace('const ALL=[...EDITORIAL_CARDS,...CARDS,...AUD03_CARDS,...AUD02_2015_CARDS,...AUD02_2015_CARDS_02,...AUD02_2015_CARDS_03,...SEG001_CARDS,...TRAB001_CARDS,...TRAB002_CARDS,...ACERVO002_CARDS,...ACERVO003_CARDS,...OFFICIAL,...S18_ITEMS];',"const ALL=[...EDITORIAL_CARDS,...CARDS,...AUD03_CARDS,...AUD02_2015_CARDS,...AUD02_2015_CARDS_02,...AUD02_2015_CARDS_03,...SEG001_CARDS,...TRAB001_CARDS,...TRAB002_CARDS,...ACERVO002_CARDS,...ACERVO003_CARDS,...OFFICIAL,...S18_ITEMS].filter(x=>x.kind!=='flashcard'||x.id==='ri-adm-01');");
   vm.runInContext(source,root,{filename:file});
  }
  return {root,saved,alerts};
@@ -141,7 +141,7 @@ check('cronograma e leitura não recebem vínculo curricular presumido',()=>{
  assert.equal(sha('planejamento-semanal.js'),f.plannerSha256);
  assert.equal(f.readerAfterSha256,w.readerBeforeSha256);
  assert.equal(sha('leitor-juridico.js'),afterCodigos('leitor-juridico.js',w.readerAfterSha256));
- assert.equal(sha('estudo-integrado.js'),f.studySha256);
+ assert.equal(sha('estudo-integrado.js'),afterCodigos('estudo-integrado.js',f.studySha256));
  assert.equal(sha('dados/legislacao-s13.js'),f.corpusSha256);
  const {root}=boot();root.AGUPlannerContext=()=>({disciplines:[['ADM','Direito Administrativo',['Atos administrativos']]],sessions:[],answers:[],reviews:[],notebook:[],topic:{}});
  const topic=root.AGUPlanner?.generate?.().days.flatMap(x=>x.tasks).find(x=>x.topic);

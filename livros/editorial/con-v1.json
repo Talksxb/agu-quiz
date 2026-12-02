@@ -8,7 +8,7 @@
     "name": "Direito Constitucional"
   },
   "edition": "0.9.7",
-  "metadataVersion": "1.4",
+  "metadataVersion": "1.5",
   "canonical": "livros/fontes/con-v1.md",
   "readerPath": "livros/con-v1.json",
   "reader": {
@@ -522,6 +522,249 @@
       "consultedAt": "2026-11-28",
       "status": "confirmado_pontualmente",
       "scope": "Texto legislativo confrontado; não certifica desfecho de ADI 7881 nem aplicação concreta a pleitos.",
+      "revision": "1"
+    },
+    {
+      "id": "fecha012-src-01",
+      "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao24.htm",
+      "locator": "art. 3º",
+      "consultedAt": "2026-11-29",
+      "status": "confirmado_pontualmente",
+      "scope": "histórico",
+      "revision": "1"
+    },
+    {
+      "id": "fecha012-src-02",
+      "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao91.htm",
+      "locator": "arts. 1º–2º",
+      "consultedAt": "2026-11-29",
+      "status": "confirmado_pontualmente",
+      "scope": "histórico",
+      "revision": "1"
+    },
+    {
+      "id": "fecha012-src-03",
+      "url": "https://www2.camara.leg.br/legin/fed/consti/1988/constituicao-1988-5-outubro-1988-322142-normaatualizada-pl.html",
+      "locator": "art. 2º",
+      "consultedAt": "2026-11-29",
+      "status": "confirmado_pontualmente",
+      "scope": "aplicação do constitucionalismo",
+      "revision": "1"
+    },
+    {
+      "id": "fecha012-src-04",
+      "url": "https://www.planalto.gov.br/ccivil_03/decreto/d0678.htm",
+      "locator": "arts. 44 e 46",
+      "consultedAt": "2026-11-29",
+      "status": "confirmado_pontualmente",
+      "scope": "exemplo institucional, não definição doutrinária de transconstitucionalismo",
+      "revision": "1"
+    },
+    {
+      "id": "fecha012-src-06",
+      "url": "https://www2.camara.leg.br/legin/fed/consti/1988/constituicao-1988-5-outubro-1988-322142-normaatualizada-pl.html",
+      "locator": "art. 5º, §1º; art. 5º, LXXI",
+      "consultedAt": "2026-11-29",
+      "status": "confirmado_pontualmente",
+      "scope": "direito positivo e distinção pedagógica",
+      "revision": "1"
+    },
+    {
+      "id": "fecha012-src-07",
+      "url": "https://noticias.stf.jus.br/postsnoticias/pleno-mantem-supressao-da-frase-sob-a-protecao-de-deus-na-constituicao-do-acre/",
+      "locator": "ADI 2076, notícia institucional de 15/08/2002, resultado do Plenário e fundamento do relator",
+      "consultedAt": "2026-11-29",
+      "status": "confirmado_pontualmente",
+      "scope": "resultado oficial e fundamento pontual, não inteiro teor",
+      "revision": "1"
+    },
+    {
+      "id": "fecha012-src-08",
+      "url": "https://www2.camara.leg.br/legin/fed/consti/1988/constituicao-1988-5-outubro-1988-322142-normaatualizada-pl.html",
+      "locator": "art. 3º, III",
+      "consultedAt": "2026-11-29",
+      "status": "confirmado_pontualmente",
+      "scope": "exemplo de norma programática",
+      "revision": "1"
+    },
+    {
+      "id": "fecha012-src-09",
+      "url": "https://www.planalto.gov.br/ccivil_03/leis/l9868.htm",
+      "locator": "art. 28, parágrafo único",
+      "consultedAt": "2026-11-29",
+      "status": "confirmado_pontualmente",
+      "scope": "direito positivo",
+      "revision": "1"
+    },
+    {
+      "id": "fecha012-src-10",
+      "url": "https://www2.camara.leg.br/legin/fed/consti/1988/constituicao-1988-5-outubro-1988-322142-normaatualizada-pl.html",
+      "locator": "art. 12, §§2º–3º",
+      "consultedAt": "2026-11-29",
+      "status": "confirmado_pontualmente",
+      "scope": "exemplo de unidade",
+      "revision": "1"
+    },
+    {
+      "id": "fecha012-src-11",
+      "url": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del4657compilado.htm",
+      "locator": "art. 20, caput",
+      "consultedAt": "2026-11-29",
+      "status": "confirmado_pontualmente",
+      "scope": "controle da justificação",
+      "revision": "1"
+    },
+    {
+      "id": "fecha012-src-12",
+      "url": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del4657compilado.htm",
+      "locator": "art. 20, parágrafo único",
+      "consultedAt": "2026-11-29",
+      "status": "confirmado_pontualmente",
+      "scope": "proporcionalidade e alternativas",
+      "revision": "1"
+    },
+    {
+      "id": "fecha012-src-13",
+      "url": "https://www2.camara.leg.br/legin/fed/consti/1988/constituicao-1988-5-outubro-1988-322142-normaatualizada-pl.html",
+      "locator": "art. 60, §1º",
+      "consultedAt": "2026-11-29",
+      "status": "confirmado_pontualmente",
+      "scope": "limite circunstancial",
+      "revision": "1"
+    },
+    {
+      "id": "fecha012-src-14",
+      "url": "https://www2.camara.leg.br/legin/fed/consti/1988/constituicao-1988-5-outubro-1988-322142-normaatualizada-pl.html",
+      "locator": "art. 60, §2º",
+      "consultedAt": "2026-11-29",
+      "status": "confirmado_pontualmente",
+      "scope": "limite formal",
+      "revision": "1"
+    },
+    {
+      "id": "fecha012-src-15",
+      "url": "https://www2.camara.leg.br/legin/fed/consti/1988/constituicao-1988-5-outubro-1988-322142-normaatualizada-pl.html",
+      "locator": "art. 60, §4º, II",
+      "consultedAt": "2026-11-29",
+      "status": "confirmado_pontualmente",
+      "scope": "limite material",
+      "revision": "1"
+    },
+    {
+      "id": "fecha012-src-16",
+      "url": "https://www2.camara.leg.br/legin/fed/consti/1988/constituicao-1988-5-outubro-1988-322142-normaatualizada-pl.html",
+      "locator": "art. 5º, §2º",
+      "consultedAt": "2026-11-29",
+      "status": "confirmado_pontualmente",
+      "scope": "abertura material",
+      "revision": "1"
+    },
+    {
+      "id": "fecha012-src-17",
+      "url": "https://www2.camara.leg.br/legin/fed/consti/1988/constituicao-1988-5-outubro-1988-322142-normaatualizada-pl.html",
+      "locator": "art. 5º, §3º",
+      "consultedAt": "2026-11-29",
+      "status": "confirmado_pontualmente",
+      "scope": "incorporação qualificada",
+      "revision": "1"
+    },
+    {
+      "id": "fecha012-src-18",
+      "url": "https://www2.camara.leg.br/legin/fed/consti/1988/constituicao-1988-5-outubro-1988-322142-normaatualizada-pl.html",
+      "locator": "art. 14, §9º",
+      "consultedAt": "2026-11-29",
+      "status": "confirmado_pontualmente",
+      "scope": "reserva de lei complementar; não resolve ADI 7881",
+      "revision": "1"
+    },
+    {
+      "id": "fecha012-src-19",
+      "url": "https://www2.camara.leg.br/legin/fed/consti/1988/constituicao-1988-5-outubro-1988-322142-normaatualizada-pl.html",
+      "locator": "art. 14, §10",
+      "consultedAt": "2026-11-29",
+      "status": "confirmado_pontualmente",
+      "scope": "prazo e pressupostos",
+      "revision": "1"
+    },
+    {
+      "id": "fecha012-src-20",
+      "url": "https://www2.camara.leg.br/legin/fed/consti/1988/constituicao-1988-5-outubro-1988-322142-normaatualizada-pl.html",
+      "locator": "art. 14, §11",
+      "consultedAt": "2026-11-29",
+      "status": "confirmado_pontualmente",
+      "scope": "regime processual",
+      "revision": "1"
+    },
+    {
+      "id": "fecha012-src-22",
+      "url": "https://www2.camara.leg.br/legin/fed/consti/1988/constituicao-1988-5-outubro-1988-322142-normaatualizada-pl.html",
+      "locator": "art. 5º, LV",
+      "consultedAt": "2026-11-29",
+      "status": "confirmado_pontualmente",
+      "scope": "garantia processual",
+      "revision": "1"
+    },
+    {
+      "id": "fecha012-src-23",
+      "url": "https://www2.camara.leg.br/legin/fed/consti/1988/constituicao-1988-5-outubro-1988-322142-normaatualizada-pl.html",
+      "locator": "art. 5º, LIV",
+      "consultedAt": "2026-11-29",
+      "status": "confirmado_pontualmente",
+      "scope": "garantia processual",
+      "revision": "1"
+    },
+    {
+      "id": "fecha012-src-24",
+      "url": "https://www2.camara.leg.br/legin/fed/consti/1988/constituicao-1988-5-outubro-1988-322142-normaatualizada-pl.html",
+      "locator": "art. 5º, LVI",
+      "consultedAt": "2026-11-29",
+      "status": "confirmado_pontualmente",
+      "scope": "garantia probatória",
+      "revision": "1"
+    },
+    {
+      "id": "fecha012-src-25",
+      "url": "https://www2.camara.leg.br/legin/fed/consti/1988/constituicao-1988-5-outubro-1988-322142-normaatualizada-pl.html",
+      "locator": "art. 5º, II",
+      "consultedAt": "2026-11-29",
+      "status": "confirmado_pontualmente",
+      "scope": "legalidade geral",
+      "revision": "1"
+    },
+    {
+      "id": "fecha012-src-26",
+      "url": "https://www2.camara.leg.br/legin/fed/consti/1988/constituicao-1988-5-outubro-1988-322142-normaatualizada-pl.html",
+      "locator": "art. 37, caput; art. 5º, II",
+      "consultedAt": "2026-11-29",
+      "status": "confirmado_pontualmente",
+      "scope": "distinção da legalidade administrativa",
+      "revision": "1"
+    },
+    {
+      "id": "fecha012-src-27",
+      "url": "https://www2.camara.leg.br/legin/fed/consti/1988/constituicao-1988-5-outubro-1988-322142-normaatualizada-pl.html",
+      "locator": "art. 19, I",
+      "consultedAt": "2026-11-29",
+      "status": "confirmado_pontualmente",
+      "scope": "exceção constitucional",
+      "revision": "1"
+    },
+    {
+      "id": "fecha012-src-28",
+      "url": "https://www2.camara.leg.br/legin/fed/consti/1988/constituicao-1988-5-outubro-1988-322142-normaatualizada-pl.html",
+      "locator": "art. 5º, VIII",
+      "consultedAt": "2026-11-29",
+      "status": "confirmado_pontualmente",
+      "scope": "requisitos cumulativos",
+      "revision": "1"
+    },
+    {
+      "id": "fecha012-src-29",
+      "url": "https://www2.camara.leg.br/legin/fed/consti/1988/constituicao-1988-5-outubro-1988-322142-normaatualizada-pl.html",
+      "locator": "art. 5º, IV e XIV",
+      "consultedAt": "2026-11-29",
+      "status": "confirmado_pontualmente",
+      "scope": "distinção constitucional",
       "revision": "1"
     }
   ],
@@ -2994,6 +3237,492 @@
       "relation": "complemento_normativo_da_atividade",
       "version": "1.2",
       "previousCandidateId": "con-v1-fecha003-cand-09"
+    },
+    {
+      "id": "metodo-con-v1-fecha011-cand-01",
+      "sectionId": "con-v1-s02",
+      "activityId": "livro-con-001-c01-ra-a",
+      "curricularIds": [
+        "CON-01"
+      ],
+      "front": "Qual era a forma de governo prevista na Carta de 1824?",
+      "back": "Monarquia hereditária, constitucional e representativa.",
+      "sourceRefs": [
+        "fecha012-src-01"
+      ],
+      "category": "direito_positivo",
+      "cognitiveType": "recuperacao_normativa",
+      "semanticKey": "metodo-con-v1-fecha011-cand-01",
+      "relation": "complemento_normativo_da_atividade",
+      "version": "1.0"
+    },
+    {
+      "id": "metodo-con-v1-fecha011-cand-02",
+      "sectionId": "con-v1-s02",
+      "activityId": "livro-con-001-c01-ra-a",
+      "curricularIds": [
+        "CON-01"
+      ],
+      "front": "O que a Constituição de 1891 estabeleceu quanto às antigas províncias?",
+      "back": "Transformou-as em Estados de uma República Federativa, com união indissolúvel.",
+      "sourceRefs": [
+        "fecha012-src-02"
+      ],
+      "category": "direito_positivo",
+      "cognitiveType": "recuperacao_normativa",
+      "semanticKey": "metodo-con-v1-fecha011-cand-02",
+      "relation": "complemento_normativo_da_atividade",
+      "version": "1.0"
+    },
+    {
+      "id": "metodo-con-v1-fecha011-cand-03",
+      "sectionId": "con-v1-s02",
+      "activityId": "livro-con-001-c01-ra-d",
+      "curricularIds": [
+        "CON-03"
+      ],
+      "front": "A separação de poderes na CF significa que os poderes não se relacionam?",
+      "back": "Não. O art. 2º combina independência e harmonia; é exemplo de contenção constitucional do poder, não isolamento institucional.",
+      "sourceRefs": [
+        "fecha012-src-03"
+      ],
+      "category": "direito_positivo",
+      "cognitiveType": "recuperacao_normativa",
+      "semanticKey": "metodo-con-v1-fecha011-cand-03",
+      "relation": "complemento_normativo_da_atividade",
+      "version": "1.0"
+    },
+    {
+      "id": "metodo-con-v1-fecha011-cand-04",
+      "sectionId": "con-v1-s02",
+      "activityId": "livro-con-001-c01-ra-d",
+      "curricularIds": [
+        "CON-03"
+      ],
+      "front": "Qual mecanismo convencional exemplifica interação entre ordens nacionais e internacionais sem criar um tribunal mundial?",
+      "back": "Petição de pessoa, grupo de pessoas ou entidade não governamental legalmente reconhecida em um ou mais Estados membros da OEA, à Comissão Interamericana, por violação da CADH por Estado-parte. A admissibilidade tem requisitos próprios.",
+      "sourceRefs": [
+        "fecha012-src-04"
+      ],
+      "category": "direito_positivo",
+      "cognitiveType": "recuperacao_normativa",
+      "semanticKey": "metodo-con-v1-fecha011-cand-04",
+      "relation": "complemento_normativo_da_atividade",
+      "version": "1.0"
+    },
+    {
+      "id": "metodo-con-v1-fecha011-cand-06",
+      "sectionId": "con-v1-s03",
+      "activityId": "livro-con-001-c02-ra-b",
+      "curricularIds": [
+        "CON-04"
+      ],
+      "front": "Qual é a regra constitucional sobre aplicação das normas definidoras de direitos e garantias fundamentais?",
+      "back": "Aplicação imediata. Isso não dispensa, em toda hipótese, regulamentação necessária à concretização de uma prestação.",
+      "sourceRefs": [
+        "fecha012-src-06"
+      ],
+      "category": "direito_positivo",
+      "cognitiveType": "recuperacao_normativa",
+      "semanticKey": "metodo-con-v1-fecha011-cand-06",
+      "relation": "complemento_normativo_da_atividade",
+      "version": "1.0"
+    },
+    {
+      "id": "metodo-con-v1-fecha011-cand-07",
+      "sectionId": "con-v1-s03",
+      "activityId": "livro-con-001-c02-ra-e",
+      "curricularIds": [
+        "CON-05"
+      ],
+      "front": "A invocação de Deus no preâmbulo federal é de reprodução obrigatória nas Constituições estaduais?",
+      "back": "Não, segundo a ADI 2076: não possui força normativa autônoma nem constitui norma de reprodução obrigatória.",
+      "sourceRefs": [
+        "fecha012-src-07"
+      ],
+      "category": "direito_positivo",
+      "cognitiveType": "recuperacao_normativa",
+      "semanticKey": "metodo-con-v1-fecha011-cand-07",
+      "relation": "complemento_normativo_da_atividade",
+      "version": "1.0"
+    },
+    {
+      "id": "metodo-con-v1-fecha011-cand-08",
+      "sectionId": "con-v1-s03",
+      "activityId": "livro-con-001-c02-ra-e",
+      "curricularIds": [
+        "CON-05"
+      ],
+      "front": "Que objetivo constitucional orienta políticas de redução de desigualdades?",
+      "back": "Erradicar pobreza e marginalização e reduzir desigualdades sociais e regionais. O art. 3º, III, é objetivo constitucional, não promessa de resultado imediato.",
+      "sourceRefs": [
+        "fecha012-src-08"
+      ],
+      "category": "direito_positivo",
+      "cognitiveType": "recuperacao_normativa",
+      "semanticKey": "metodo-con-v1-fecha011-cand-08",
+      "relation": "complemento_normativo_da_atividade",
+      "version": "1.0"
+    },
+    {
+      "id": "metodo-con-v1-fecha011-cand-09",
+      "sectionId": "con-v1-s04",
+      "activityId": "livro-con-001-c03-q02",
+      "curricularIds": [
+        "CON-07"
+      ],
+      "front": "Que efeito tem a interpretação conforme declarada em controle abstrato nos termos da Lei 9.868?",
+      "back": "Eficácia geral e efeito vinculante para os órgãos judiciais e a Administração Pública nos âmbitos federal, estadual e municipal.",
+      "sourceRefs": [
+        "fecha012-src-09"
+      ],
+      "category": "direito_positivo",
+      "cognitiveType": "recuperacao_normativa",
+      "semanticKey": "metodo-con-v1-fecha011-cand-09",
+      "relation": "complemento_normativo_da_atividade",
+      "version": "1.0"
+    },
+    {
+      "id": "metodo-con-v1-fecha011-cand-10",
+      "sectionId": "con-v1-s04",
+      "activityId": "livro-con-001-c03-ra-a",
+      "curricularIds": [
+        "CON-07"
+      ],
+      "front": "A unidade da Constituição autoriza ignorar distinções estabelecidas pelo próprio texto constitucional?",
+      "back": "Não. A regra de igualdade entre brasileiros natos e naturalizados convive com as distinções constitucionais expressas; deve-se interpretá-las sistematicamente.",
+      "sourceRefs": [
+        "fecha012-src-10"
+      ],
+      "category": "direito_positivo",
+      "cognitiveType": "recuperacao_normativa",
+      "semanticKey": "metodo-con-v1-fecha011-cand-10",
+      "relation": "complemento_normativo_da_atividade",
+      "version": "1.0"
+    },
+    {
+      "id": "metodo-con-v1-fecha011-cand-11",
+      "sectionId": "con-v1-s04",
+      "activityId": "livro-con-001-c03-ra-d",
+      "curricularIds": [
+        "CON-08"
+      ],
+      "front": "O que o art. 20 da LINDB exige ao decidir com base em valores jurídicos abstratos nas esferas administrativa, controladora e judicial?",
+      "back": "Consideração das consequências práticas da decisão.",
+      "sourceRefs": [
+        "fecha012-src-11"
+      ],
+      "category": "direito_positivo",
+      "cognitiveType": "recuperacao_normativa",
+      "semanticKey": "metodo-con-v1-fecha011-cand-11",
+      "relation": "complemento_normativo_da_atividade",
+      "version": "1.0"
+    },
+    {
+      "id": "metodo-con-v1-fecha011-cand-12",
+      "sectionId": "con-v1-s04",
+      "activityId": "livro-con-001-c03-ra-d",
+      "curricularIds": [
+        "CON-08"
+      ],
+      "front": "Como a LINDB exige justificar a medida ou invalidação de ato administrativo?",
+      "back": "Demonstrar necessidade e adequação, inclusive em comparação com alternativas possíveis.",
+      "sourceRefs": [
+        "fecha012-src-12"
+      ],
+      "category": "direito_positivo",
+      "cognitiveType": "recuperacao_normativa",
+      "semanticKey": "metodo-con-v1-fecha011-cand-12",
+      "relation": "complemento_normativo_da_atividade",
+      "version": "1.0"
+    },
+    {
+      "id": "metodo-con-v1-fecha011-cand-13",
+      "sectionId": "con-v1-s05",
+      "activityId": "livro-con-001-c04-ra-b",
+      "curricularIds": [
+        "CON-09"
+      ],
+      "front": "Quais situações impedem a reforma constitucional enquanto perdurarem?",
+      "back": "Intervenção federal, estado de defesa ou estado de sítio.",
+      "sourceRefs": [
+        "fecha012-src-13"
+      ],
+      "category": "direito_positivo",
+      "cognitiveType": "recuperacao_normativa",
+      "semanticKey": "metodo-con-v1-fecha011-cand-13",
+      "relation": "complemento_normativo_da_atividade",
+      "version": "1.0"
+    },
+    {
+      "id": "metodo-con-v1-fecha011-cand-14",
+      "sectionId": "con-v1-s05",
+      "activityId": "livro-con-001-c04-ra-b",
+      "curricularIds": [
+        "CON-09"
+      ],
+      "front": "Qual é o quórum de aprovação de proposta de emenda à Constituição?",
+      "back": "Três quintos dos membros de cada Casa, em dois turnos em cada uma.",
+      "sourceRefs": [
+        "fecha012-src-14"
+      ],
+      "category": "direito_positivo",
+      "cognitiveType": "recuperacao_normativa",
+      "semanticKey": "metodo-con-v1-fecha011-cand-14",
+      "relation": "complemento_normativo_da_atividade",
+      "version": "1.0"
+    },
+    {
+      "id": "metodo-con-v1-fecha011-cand-15",
+      "sectionId": "con-v1-s05",
+      "activityId": "livro-con-001-c04-ra-c",
+      "curricularIds": [
+        "CON-09"
+      ],
+      "front": "Qual é o limite material relativo ao voto na reforma constitucional?",
+      "back": "Não deliberar proposta tendente a abolir o voto direto, secreto, universal e periódico.",
+      "sourceRefs": [
+        "fecha012-src-15"
+      ],
+      "category": "direito_positivo",
+      "cognitiveType": "recuperacao_normativa",
+      "semanticKey": "metodo-con-v1-fecha011-cand-15",
+      "relation": "complemento_normativo_da_atividade",
+      "version": "1.0"
+    },
+    {
+      "id": "metodo-con-v1-fecha011-cand-16",
+      "sectionId": "con-v1-s06",
+      "activityId": "livro-con-001-c05-ra-a",
+      "curricularIds": [
+        "CON-18"
+      ],
+      "front": "O catálogo de direitos expressos da CF é fechado?",
+      "back": "Não. Abrange também direitos decorrentes do regime e princípios constitucionais e de tratados internacionais dos quais o Brasil seja parte.",
+      "sourceRefs": [
+        "fecha012-src-16"
+      ],
+      "category": "direito_positivo",
+      "cognitiveType": "recuperacao_normativa",
+      "semanticKey": "metodo-con-v1-fecha011-cand-16",
+      "relation": "complemento_normativo_da_atividade",
+      "version": "1.0"
+    },
+    {
+      "id": "metodo-con-v1-fecha011-cand-17",
+      "sectionId": "con-v1-s06",
+      "activityId": "livro-con-001-c05-ra-a",
+      "curricularIds": [
+        "CON-18"
+      ],
+      "front": "Qual rito dá equivalência às emendas constitucionais a tratado de direitos humanos?",
+      "back": "Aprovação em cada Casa do Congresso, em dois turnos, por três quintos dos membros.",
+      "sourceRefs": [
+        "fecha012-src-17"
+      ],
+      "category": "direito_positivo",
+      "cognitiveType": "recuperacao_normativa",
+      "semanticKey": "metodo-con-v1-fecha011-cand-17",
+      "relation": "complemento_normativo_da_atividade",
+      "version": "1.0"
+    },
+    {
+      "id": "metodo-con-v1-fecha011-cand-18",
+      "sectionId": "con-v1-s10",
+      "activityId": "livro-con-001-c09-ra-a",
+      "curricularIds": [
+        "CON-19"
+      ],
+      "front": "Qual é o fundamento constitucional para outras hipóteses de inelegibilidade além das previstas diretamente na CF?",
+      "back": "Lei complementar (CF, art. 14, § 9º).",
+      "sourceRefs": [
+        "fecha012-src-18"
+      ],
+      "category": "direito_positivo",
+      "cognitiveType": "recuperacao_normativa",
+      "semanticKey": "metodo-con-v1-fecha011-cand-18",
+      "relation": "complemento_normativo_da_atividade",
+      "version": "1.0"
+    },
+    {
+      "id": "metodo-con-v1-fecha011-cand-19",
+      "sectionId": "con-v1-s10",
+      "activityId": "livro-con-001-c09-ra-a",
+      "curricularIds": [
+        "CON-19"
+      ],
+      "front": "Qual é o prazo constitucional da ação de impugnação de mandato eletivo?",
+      "back": "Quinze dias contados da diplomação.",
+      "sourceRefs": [
+        "fecha012-src-19"
+      ],
+      "category": "direito_positivo",
+      "cognitiveType": "recuperacao_normativa",
+      "semanticKey": "metodo-con-v1-fecha011-cand-19",
+      "relation": "complemento_normativo_da_atividade",
+      "version": "1.0"
+    },
+    {
+      "id": "metodo-con-v1-fecha011-cand-20",
+      "sectionId": "con-v1-s10",
+      "activityId": "livro-con-001-c09-ra-a",
+      "curricularIds": [
+        "CON-19"
+      ],
+      "front": "Como tramita a AIME quanto à publicidade?",
+      "back": "Em segredo de justiça.",
+      "sourceRefs": [
+        "fecha012-src-20"
+      ],
+      "category": "direito_positivo",
+      "cognitiveType": "recuperacao_normativa",
+      "semanticKey": "metodo-con-v1-fecha011-cand-20",
+      "relation": "complemento_normativo_da_atividade",
+      "version": "1.0"
+    },
+    {
+      "id": "metodo-con-v1-fecha011-cand-22",
+      "sectionId": "con-v1-s06",
+      "activityId": "livro-con-001-c05-ra-e",
+      "curricularIds": [
+        "CON-20"
+      ],
+      "front": "Em que âmbitos incidem contraditório e ampla defesa segundo o art. 5º, LV?",
+      "back": "Em processos judiciais e administrativos para litigantes e para acusados em geral.",
+      "sourceRefs": [
+        "fecha012-src-22"
+      ],
+      "category": "direito_positivo",
+      "cognitiveType": "recuperacao_normativa",
+      "semanticKey": "metodo-con-v1-fecha011-cand-22",
+      "relation": "complemento_normativo_da_atividade",
+      "version": "1.0"
+    },
+    {
+      "id": "metodo-con-v1-fecha011-cand-23",
+      "sectionId": "con-v1-s06",
+      "activityId": "livro-con-001-c05-ra-e",
+      "curricularIds": [
+        "CON-20"
+      ],
+      "front": "Qual garantia condiciona a privação de liberdade ou bens?",
+      "back": "Devido processo legal.",
+      "sourceRefs": [
+        "fecha012-src-23"
+      ],
+      "category": "direito_positivo",
+      "cognitiveType": "recuperacao_normativa",
+      "semanticKey": "metodo-con-v1-fecha011-cand-23",
+      "relation": "complemento_normativo_da_atividade",
+      "version": "1.0"
+    },
+    {
+      "id": "metodo-con-v1-fecha011-cand-24",
+      "sectionId": "con-v1-s06",
+      "activityId": "livro-con-001-c05-ra-d",
+      "curricularIds": [
+        "CON-20"
+      ],
+      "front": "Qual a regra constitucional de admissibilidade de prova ilícita?",
+      "back": "É inadmissível no processo. Questões específicas de prova derivada ou exceções demandam análise própria.",
+      "sourceRefs": [
+        "fecha012-src-24"
+      ],
+      "category": "direito_positivo",
+      "cognitiveType": "recuperacao_normativa",
+      "semanticKey": "metodo-con-v1-fecha011-cand-24",
+      "relation": "complemento_normativo_da_atividade",
+      "version": "1.0"
+    },
+    {
+      "id": "metodo-con-v1-fecha011-cand-25",
+      "sectionId": "con-v1-s06",
+      "activityId": "livro-con-001-c05-ra-c",
+      "curricularIds": [
+        "CON-21"
+      ],
+      "front": "Qual a proteção geral da legalidade para o particular?",
+      "back": "Não pode ser obrigado a agir ou deixar de agir senão em virtude de lei.",
+      "sourceRefs": [
+        "fecha012-src-25"
+      ],
+      "category": "direito_positivo",
+      "cognitiveType": "recuperacao_normativa",
+      "semanticKey": "metodo-con-v1-fecha011-cand-25",
+      "relation": "complemento_normativo_da_atividade",
+      "version": "1.0"
+    },
+    {
+      "id": "metodo-con-v1-fecha011-cand-26",
+      "sectionId": "con-v1-s06",
+      "activityId": "livro-con-001-c05-ra-c",
+      "curricularIds": [
+        "CON-21"
+      ],
+      "front": "Por que a Administração não pode tratar a ausência de proibição como autorização irrestrita?",
+      "back": "A Administração está vinculada ao ordenamento, inclusive ao princípio da legalidade do art. 37; a competência e os requisitos legais precisam ser demonstrados.",
+      "sourceRefs": [
+        "fecha012-src-26"
+      ],
+      "category": "direito_positivo",
+      "cognitiveType": "recuperacao_normativa",
+      "semanticKey": "metodo-con-v1-fecha011-cand-26",
+      "relation": "complemento_normativo_da_atividade",
+      "version": "1.0"
+    },
+    {
+      "id": "metodo-con-v1-fecha011-cand-27",
+      "sectionId": "con-v1-s07",
+      "activityId": "livro-con-001-c06-q02",
+      "curricularIds": [
+        "CON-25"
+      ],
+      "front": "A laicidade impede toda cooperação estatal com instituições religiosas?",
+      "back": "Não. O art. 19, I, ressalva colaboração de interesse público na forma da lei, sem dependência ou aliança religiosa.",
+      "sourceRefs": [
+        "fecha012-src-27"
+      ],
+      "category": "direito_positivo",
+      "cognitiveType": "recuperacao_normativa",
+      "semanticKey": "metodo-con-v1-fecha011-cand-27",
+      "relation": "complemento_normativo_da_atividade",
+      "version": "1.0"
+    },
+    {
+      "id": "metodo-con-v1-fecha011-cand-28",
+      "sectionId": "con-v1-s07",
+      "activityId": "livro-con-001-c06-ra-d",
+      "curricularIds": [
+        "CON-25"
+      ],
+      "front": "Qual a condição constitucional para privação de direitos em razão de escusa de consciência?",
+      "back": "Invocação da crença ou convicção para eximir-se de obrigação legal geral, cumulada com recusa de prestação alternativa fixada em lei.",
+      "sourceRefs": [
+        "fecha012-src-28"
+      ],
+      "category": "direito_positivo",
+      "cognitiveType": "recuperacao_normativa",
+      "semanticKey": "metodo-con-v1-fecha011-cand-28",
+      "relation": "complemento_normativo_da_atividade",
+      "version": "1.0"
+    },
+    {
+      "id": "metodo-con-v1-fecha011-cand-29",
+      "sectionId": "con-v1-s07",
+      "activityId": "livro-con-001-c06-ra-c",
+      "curricularIds": [
+        "CON-25"
+      ],
+      "front": "A liberdade de manifestação de pensamento admite anonimato como regra constitucional?",
+      "back": "Não. O anonimato é vedado; isso não exclui o sigilo da fonte, quando necessário ao exercício profissional.",
+      "sourceRefs": [
+        "fecha012-src-29"
+      ],
+      "category": "direito_positivo",
+      "cognitiveType": "recuperacao_normativa",
+      "semanticKey": "metodo-con-v1-fecha011-cand-29",
+      "relation": "complemento_normativo_da_atividade",
+      "version": "1.0"
     }
   ],
   "visualDifferences": [
@@ -3001,7 +3730,7 @@
   ],
   "approval": {
     "status": "aprovado",
-    "inputSha256": "bab4fd32dac4a1117295e38b6eb02a78e3c7e36c3b14ba9fa40f5cdbaefd26a6",
-    "record": "28/11/2026, FECHA-006: revisão independente da autoria anterior, assistida por IA, dos 17 IDs no escopo editorial delimitado. R01–R08 confrontados; 85 atividades e 170 seletores preservados; fundamentos pontuais herdados e verificações diferenciais explícitas. Sem homologação humana ou certificação integral. Aprovação vinculada ao inputHash; publicação condicionada aos gates técnicos. Evidência SHA256 d732d30e740ffe5021fd81c2360555b6df767e13c31395e93bfbdfd7943b1282"
+    "inputSha256": "b7c8e0e24bbdf635a9bf33cd6dee9d29d0bb57d01ec1a4c2cfdb8e9749b19a26",
+    "record": "28/11/2026, FECHA-006: revisão independente da autoria anterior, assistida por IA, dos 17 IDs no escopo editorial delimitado. R01–R08 confrontados; 85 atividades e 170 seletores preservados; fundamentos pontuais herdados e verificações diferenciais explícitas. Sem homologação humana ou certificação integral. Aprovação vinculada ao inputHash; publicação condicionada aos gates técnicos. Evidência SHA256 d732d30e740ffe5021fd81c2360555b6df767e13c31395e93bfbdfd7943b1282 FECHA-013: 27 proposições autorais com pareceres favoráveis FECHA-012 e preflight Node 141366829993; aprovação documental pontual, sujeita a regressão e publicação. Manuscrito e 85 atividades preservados; dois retidos."
   }
 }

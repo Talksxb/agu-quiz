@@ -1,0 +1,11 @@
+{
+  "source_head": "f1b67efc72a21b943dff27421ea080dc7974eb25",
+  "source_package_sha256": "22b07444684981a00fb98a9cd850d3879ad87506d8bb011ec20ad6bf2adb6122",
+  "sha256": {
+    "dados/flashcards-acervo002-pen03.js": "bb46d0fb4a66cb6dd1cdfd66f6ad5ed6410ef64ae29c086677c6ed3941a930ce",
+    "dados/questoes-autorais-acervo002-pen03.js": "a4faa59c3398f88776786be0a05e8e848509e216057ec3c5756a3380191aae2d",
+    "docs/ACERVO-002/revisao-publica.json": "ba142eb821fa8cff4cc9016dcafe8f5634c85351eebc60e3c250ce4b44ea9904",
+    "docs/ACERVO-002/adaptacao-pen03.patch": "aaa0701366c7d3975dea0c68205c5d69f51d46058d1b568edaa3d1e345d5ad0b",
+    "tests/fixtures/acervo002-delta.json": "d0bbcf89af3c65a61d3436dfa5b04b2bf3181806b9eb758993e4303a2a198841"
+  }
+}

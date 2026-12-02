@@ -1,0 +1,10 @@
+{
+  "source_package_sha256": "3bf523b4341ad107fdebcdbb9714376fd0c2b39a8a8ec72e753c0187f1642e49",
+  "candidato_sha256": "cdc658c0b62c9f48e0ecae39b76b9d4ab5b53e30d8cb8e5002b0e2aa3a6ccfe6",
+  "sha256": {
+    "dados/flashcards-acervo003-pen04.js": "d7fa30f40280999a6836c2fc72be6556aa733256e3096b55ce028cc5632c6ff8",
+    "dados/questoes-autorais-acervo003-pen04.js": "26e8377c7b1218d30fa639b90923b78a8c2ae3ea9623bbe6a2fece0aa4017891",
+    "docs/ACERVO-003/revisao-publica.json": "26912b65652f76ea1a71807eb98fae4d80bc377b3866eaa61be81e867d2d1fc6",
+    "tests/fixtures/acervo003-delta.json": "30bd5e51c08d7b2b606c7f04226680424d89f19cb32660b8ad5807b1137da4f9"
+  }
+}

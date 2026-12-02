@@ -54,3 +54,5 @@ console.log('METODO_AGU_001_NODE_OK',JSON.stringify({tests:count,chapters:7,lega
 
 // FECHA-012: acrescenta teste do portão editorial sem substituir regressões anteriores.
 require('./fecha012-con-pipeline.cjs');
+
+require('./fecha013-legislacao-validacao.cjs');

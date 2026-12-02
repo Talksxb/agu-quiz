@@ -21,6 +21,8 @@ const rows=[
  ['DH','Direitos Humanos','#8d3b83','#f9eaf7','#edb9e5','#482643'],
  ['OUT','Complementares — a auditar','#4b5f6b','#eaf0f3','#c5d6e0','#273b47']
 ];
+// ACERVO-002: identidade pública do único grupo penal preparado.
+if(root.AGU_ACERVO002_CARDS?.length)rows.splice(rows.length-1,0,['PEN','Direito Penal','#753c59','#f7edf2','#e9bdd3','#412c37']);
 const catalogue=Object.freeze(rows.map(([code,name,light,lightBg,dark,darkBg])=>Object.freeze({code,name,light,lightBg,dark,darkBg})));
 const byCode=new Map(catalogue.map(x=>[x.code,x]));
 const fallback=Object.freeze({code:'—',name:'Disciplina não identificada',light:'#455a64',lightBg:'#edf2f4',dark:'#d7e3e8',darkBg:'#273b47'});

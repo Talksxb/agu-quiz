@@ -1,0 +1,348 @@
+{
+  "lote": "ACERVO-003",
+  "estado": "preparacao_sem_ativacao",
+  "data": "2026-12-02",
+  "id_curricular": "PEN-04",
+  "bases": {
+    "agu-quiz": "4a6678142b005f8a07d29467bf38e5d033c26fd8",
+    "agu-auditoria": "45e0d1c00c0b1e9f0befdc3f36a9ce8d5c8e43da"
+  },
+  "candidato_sha256": "cdc658c0b62c9f48e0ecae39b76b9d4ab5b53e30d8cb8e5002b0e2aa3a6ccfe6",
+  "revisao_sha256": "3bf523b4341ad107fdebcdbb9714376fd0c2b39a8a8ec72e753c0187f1642e49",
+  "independencia": {
+    "revisor": "ChatGPT, contexto de revisão distinto da geração conforme parecer",
+    "metodo": "respostas próprias e refutações congeladas antes de abrir originais",
+    "sha256_parecer_cego": "a91bf839e8e3ab7c370590b14ed24fc0f78cad1230e792dedc94607b8826ba32",
+    "limite": "Não comprova modelo/hardware diferentes ou revisão humana."
+  },
+  "quantidades": {
+    "questoes_elegiveis": 12,
+    "flashcards_elegiveis": 8,
+    "integrados": 0,
+    "publicados": 0
+  },
+  "aprovados": [
+    {
+      "id": "acv003-pen04-q001",
+      "version": 1,
+      "sha256_objeto_fonte": "b95a45947d75aa52611f5eb005f7d679756006718db87d1cf1ffbb381c5e07a2",
+      "decisao": "aprovado_no_recorte_elegivel_para_preparacao",
+      "fundamento": {
+        "localizador": "CP21 caput",
+        "fundamento": "Erro normativo inevitável isenta; fatos conhecidos afastam erro de tipo como explicação do caso.",
+        "urls": [
+          "https://www2.camara.leg.br/legin/fed/declei/1940-1949/decreto-lei-2848-7-dezembro-1940-412868-normaatualizada-pe.html"
+        ]
+      },
+      "tentativa_refutacao": "O desconhecimento da lei é inescusável, mas não se confunde com erro de ilicitude inevitável expressamente admitido.",
+      "limites": "Premissa de inevitabilidade comprovada; não presume erro pelo desconhecimento.",
+      "parecer_confronto": "Concordância integral com a hipótese e comentário; art.21 distingue erro jurídico de erro sobre elementos fáticos. Não presume inevitabilidade."
+    },
+    {
+      "id": "acv003-pen04-q002",
+      "version": 1,
+      "sha256_objeto_fonte": "037627d7c0ccfb6d68966babb7bbda02698fc7e2d4ec53d9df8fbc89a51874aa",
+      "decisao": "aprovado_no_recorte_elegivel_para_preparacao",
+      "fundamento": {
+        "localizador": "CP21 parágrafo único",
+        "fundamento": "Possibilidade concreta de consciência caracteriza erro evitável, com possível redução de 1/6 a 1/3.",
+        "urls": [
+          "https://www2.camara.leg.br/legin/fed/declei/1940-1949/decreto-lei-2848-7-dezembro-1940-412868-normaatualizada-pe.html"
+        ]
+      },
+      "tentativa_refutacao": "A ausência efetiva de consciência não basta: o teste legal é a possibilidade de alcançá-la.",
+      "limites": "Não decide quantum ou obrigatoriedade da redução.",
+      "parecer_confronto": "Gabarito e redação corrigida preservam possibilidade concreta de consciência e fração legal. Não há afirmação sobre obrigatoriedade da redução."
+    },
+    {
+      "id": "acv003-pen04-q003",
+      "version": 1,
+      "sha256_objeto_fonte": "90facbf9cf3872eeef4d0d4361889a3321a7e956fbdcb41ce53e508a5ca707f3",
+      "decisao": "aprovado_no_recorte_elegivel_para_preparacao",
+      "fundamento": {
+        "localizador": "CP22",
+        "fundamento": "Ordem manifestamente ilegal exclui a hipótese de estrita obediência protegida.",
+        "urls": [
+          "https://www2.camara.leg.br/legin/fed/declei/1940-1949/decreto-lei-2848-7-dezembro-1940-412868-normaatualizada-pe.html"
+        ]
+      },
+      "tentativa_refutacao": "Hierarquia real não sana ilegalidade manifesta, mesmo se o subordinado alega dever de obedecer.",
+      "limites": "Não decide outras excludentes nem tipificação da falsidade.",
+      "parecer_confronto": "Comentário não conclui condenação automática; ordem manifestamente ilegal não satisfaz art.22. Distinto de justificante do art.23."
+    },
+    {
+      "id": "acv003-pen04-q004",
+      "version": 1,
+      "sha256_objeto_fonte": "19aa43be7556d25a3c9670e5b48cadea1b7fc5b3ddbafe9c03008bfbfac004c5",
+      "decisao": "aprovado_no_recorte_elegivel_para_preparacao",
+      "fundamento": {
+        "localizador": "CP22",
+        "fundamento": "Com os requisitos expressamente assumidos, a regra atribui punição apenas ao autor da ordem.",
+        "urls": [
+          "https://www2.camara.leg.br/legin/fed/declei/1940-1949/decreto-lei-2848-7-dezembro-1940-412868-normaatualizada-pe.html"
+        ]
+      },
+      "tentativa_refutacao": "Se a ordem fosse manifestamente ilegal ou houvesse excesso, a regra não se aplicaria; premissa exclui isso.",
+      "limites": "Punição do autor sujeita aos demais requisitos gerais de responsabilização.",
+      "parecer_confronto": "Premissas cumulativas e efeito do art.22 corretos. A literalidade não equivale a punição automática do superior fora dos pressupostos gerais."
+    },
+    {
+      "id": "acv003-pen04-q005",
+      "version": 1,
+      "sha256_objeto_fonte": "6c6262c40ece18c4a1767f575c9558e2277609e7e7f312a17ec4a9b03075a71d",
+      "decisao": "aprovado_no_recorte_elegivel_para_preparacao",
+      "fundamento": {
+        "localizador": "CP22",
+        "fundamento": "Na coação irresistível abrangida pelo dispositivo, somente o coator é punível.",
+        "urls": [
+          "https://www2.camara.leg.br/legin/fed/declei/1940-1949/decreto-lei-2848-7-dezembro-1940-412868-normaatualizada-pe.html"
+        ]
+      },
+      "tentativa_refutacao": "Coação física absoluta poderia afastar a conduta; enunciado delimita a hipótese do art.22, não toda coação.",
+      "limites": "Não confunde coação moral com força física absoluta.",
+      "parecer_confronto": "Coação irresistível expressamente delimitada ao art.22, sem generalizar para violência física absoluta; comentário preserva necessidade de prova."
+    },
+    {
+      "id": "acv003-pen04-q006",
+      "version": 1,
+      "sha256_objeto_fonte": "a8fdaf64b14155b66caa6b2a2ab835f0e419a4b83828a355627bb46e4c8af402",
+      "decisao": "aprovado_no_recorte_elegivel_para_preparacao",
+      "fundamento": {
+        "localizador": "CP26 caput",
+        "fundamento": "Diagnóstico isolado não basta: causa deve produzir incapacidade integral cognitiva ou volitiva no fato.",
+        "urls": [
+          "https://www2.camara.leg.br/legin/fed/declei/1940-1949/decreto-lei-2848-7-dezembro-1940-412868-normaatualizada-pe.html"
+        ]
+      },
+      "tentativa_refutacao": "Critério exclusivamente biológico dispensaria incapacidade, mas contraria requisito expresso do caput.",
+      "limites": "Não avalia perícia ou medida de segurança.",
+      "parecer_confronto": "Comentário e correção incluem causa, nexo, incapacidade inteira alternativa e tempo. Não presume incapacidade ou periculosidade por diagnóstico."
+    },
+    {
+      "id": "acv003-pen04-q007",
+      "version": 1,
+      "sha256_objeto_fonte": "25d24a75cb62991019230ae6a5b8d68f0584177a4bcc2125af149046cc587263",
+      "decisao": "aprovado_no_recorte_elegivel_para_preparacao",
+      "fundamento": {
+        "localizador": "CP26 caput",
+        "fundamento": "Incapacidade volitiva inteira por doença mental no fato é suficiente no critério funcional, mesmo preservada cognição.",
+        "urls": [
+          "https://www2.camara.leg.br/legin/fed/declei/1940-1949/decreto-lei-2848-7-dezembro-1940-412868-normaatualizada-pe.html"
+        ]
+      },
+      "tentativa_refutacao": "Exigir incapacidade simultânea das duas faculdades contraria a alternativa legal.",
+      "limites": "Demais premissas assumidas, sem prognóstico clínico.",
+      "parecer_confronto": "Alternatividade cognitiva/volitiva explicitada; não exige incapacidade cumulativa. Nexo e tempo expressos."
+    },
+    {
+      "id": "acv003-pen04-q008",
+      "version": 1,
+      "sha256_objeto_fonte": "3ac66b6cf956d7fed972adaf6a1ef85754d9b25d1d9fb6c6ff1d11fe1f7e1e30",
+      "decisao": "aprovado_no_recorte_elegivel_para_preparacao",
+      "fundamento": {
+        "localizador": "CP26 parágrafo único",
+        "fundamento": "Capacidade diminuída por perturbação mental permite redução de 1/3 a 2/3, não isenção pelo caput.",
+        "urls": [
+          "https://www2.camara.leg.br/legin/fed/declei/1940-1949/decreto-lei-2848-7-dezembro-1940-412868-normaatualizada-pe.html"
+        ]
+      },
+      "tentativa_refutacao": "Pode haver medida de segurança substitutiva (CP98), mas isso não equipara as hipóteses.",
+      "limites": "Não resolve obrigatoriedade ou dosimetria, nem sistema vicariante.",
+      "parecer_confronto": "Gabarito, comentário e correção distinguem capacidade diminuída e isenção. Fração legal correta. Não soluciona a Q154/sistema vicariante."
+    },
+    {
+      "id": "acv003-pen04-q009",
+      "version": 1,
+      "sha256_objeto_fonte": "1402e5bae70dff9f15075b3c24a419a0b5d27858788af38a5f2d501493e5c391",
+      "decisao": "aprovado_no_recorte_elegivel_para_preparacao",
+      "fundamento": {
+        "localizador": "CP4 e 27; ECA104 caput e parágrafo único",
+        "fundamento": "Idade na conduta, não no resultado; menor de 18 sujeito à legislação especial.",
+        "urls": [
+          "https://www2.camara.leg.br/legin/fed/declei/1940-1949/decreto-lei-2848-7-dezembro-1940-412868-normaatualizada-pe.html",
+          "https://www.planalto.gov.br/ccivil_03/leis/l8069.htm"
+        ]
+      },
+      "tentativa_refutacao": "Consumação após 18 não desloca o marco temporal; hipótese de conduta já praticada, não permanência após 18.",
+      "limites": "Não significa ausência de resposta socioeducativa.",
+      "parecer_confronto": "Marco da ação/omissão, idade inferior a 18 e legislação especial corretos; ressalvas de conduta permanente/continuada não são decididas."
+    },
+    {
+      "id": "acv003-pen04-q010",
+      "version": 1,
+      "sha256_objeto_fonte": "35e9066b16475dbc74f102c7197c6b65a1aea4185d3efc707dae49ac3b89840e",
+      "decisao": "aprovado_no_recorte_elegivel_para_preparacao",
+      "fundamento": {
+        "localizador": "CP28 I",
+        "fundamento": "Emoção ou paixão não afasta imputabilidade por si.",
+        "urls": [
+          "https://www2.camara.leg.br/legin/fed/declei/1940-1949/decreto-lei-2848-7-dezembro-1940-412868-normaatualizada-pe.html"
+        ]
+      },
+      "tentativa_refutacao": "Eventual privilégio ou atenuante por emoção não equivale a inimputabilidade.",
+      "limites": "Não examina outras causas autônomas.",
+      "parecer_confronto": "Art.28 I confirma a negativa; comentário não elimina outras consequências jurídicas da emoção ou causas autônomas."
+    },
+    {
+      "id": "acv003-pen04-q011",
+      "version": 1,
+      "sha256_objeto_fonte": "93f41adda4146e9f635b12b0dccbc2127d9809ab78076e8c6331c03cdc93aad4",
+      "decisao": "aprovado_no_recorte_elegivel_para_preparacao",
+      "fundamento": {
+        "localizador": "CP28 II e §1º",
+        "fundamento": "Embriaguez voluntária ou culposa não exclui imputabilidade; intensidade isolada não altera a regra.",
+        "urls": [
+          "https://www2.camara.leg.br/legin/fed/declei/1940-1949/decreto-lei-2848-7-dezembro-1940-412868-normaatualizada-pe.html"
+        ]
+      },
+      "tentativa_refutacao": "Isenção por embriaguez completa exige origem fortuita/força maior e incapacidade inteira, não voluntariedade.",
+      "limites": "Não presume dolo, culpa ou responsabilidade objetiva.",
+      "parecer_confronto": "Art.28 II confirma a negativa; explicação não presume responsabilidade objetiva. A isenção fortuita não decorre apenas de intensidade."
+    },
+    {
+      "id": "acv003-pen04-q012",
+      "version": 1,
+      "sha256_objeto_fonte": "eaa5ba522dc0544adc1ff624130702b67a08e7318f632a5f74d6a7c05afead9f",
+      "decisao": "aprovado_no_recorte_elegivel_para_preparacao",
+      "fundamento": {
+        "localizador": "CP28 §2º",
+        "fundamento": "Origem fortuita e capacidade não plena no fato permitem redução de 1/3 a 2/3.",
+        "urls": [
+          "https://www2.camara.leg.br/legin/fed/declei/1940-1949/decreto-lei-2848-7-dezembro-1940-412868-normaatualizada-pe.html"
+        ]
+      },
+      "tentativa_refutacao": "Não cabe exigir embriaguez completa para redução; esse requisito está no §1º para isenção.",
+      "limites": "Não decide quantum, nem obrigatoriedade.",
+      "parecer_confronto": "Premissas de causa fortuita, nexo, tempo e capacidade não plena sustentam o §2º e a fração. O §1º também requer embriaguez completa: comentário remete à hipótese ali descrita e f008 explicita; não tratar a frase como enumeração exaustiva."
+    },
+    {
+      "id": "acv003-pen04-f001",
+      "version": 1,
+      "sha256_objeto_fonte": "e4036fb786a6c8e6eca6453b0e459b91cca61b7f280384a5dbfebe21e451cc43",
+      "decisao": "aprovado_no_recorte_elegivel_para_preparacao",
+      "fundamento": {
+        "localizador": "CP21 caput e parágrafo único; CP65 II",
+        "fundamento": "Distinção entre conhecimento normativo formal e consciência da ilicitude concreta.",
+        "urls": [
+          "https://www2.camara.leg.br/legin/fed/declei/1940-1949/decreto-lei-2848-7-dezembro-1940-412868-normaatualizada-pe.html"
+        ]
+      },
+      "tentativa_refutacao": "A atenuante do desconhecimento da lei (CP65 II) não torna ignorância escusável nem a equipara ao erro inevitável.",
+      "limites": "Não confundir com erro de tipo; não afirmar inexistência de qualquer efeito do desconhecimento.",
+      "parecer_confronto": "Verso responde à distinção, fração e critério contextual. A atenuante CP65 II não é negada; não é objeto do cartão."
+    },
+    {
+      "id": "acv003-pen04-f002",
+      "version": 1,
+      "sha256_objeto_fonte": "ce6716ef81a8d7ef49d01b55c85b3fbedd91bd2a6306c1f0ddab947140229fc5",
+      "decisao": "aprovado_no_recorte_elegivel_para_preparacao",
+      "fundamento": {
+        "localizador": "CP22",
+        "fundamento": "Requisitos cumulativos expressos; proteção não decorre da mera ordem.",
+        "urls": [
+          "https://www2.camara.leg.br/legin/fed/declei/1940-1949/decreto-lei-2848-7-dezembro-1940-412868-normaatualizada-pe.html"
+        ]
+      },
+      "tentativa_refutacao": "Ordem manifestamente ilegal ou execução excedente descaracteriza a hipótese; não presume punição automática do superior.",
+      "limites": "Recorte literal; não estender a relações privadas nem definir toda hierarquia.",
+      "parecer_confronto": "Verso enuncia requisitos cumulativos e consequência; trap e caso funcional preservam limites. Não afirma hierarquia privada suficiente."
+    },
+    {
+      "id": "acv003-pen04-f003",
+      "version": 1,
+      "sha256_objeto_fonte": "32b28158eb41ebfbaf54d1f5fec88555b163f0c2a1c3dfa0948994ce471fdf55",
+      "decisao": "aprovado_no_recorte_elegivel_para_preparacao",
+      "fundamento": {
+        "localizador": "CP22",
+        "fundamento": "Inexigibilidade na hipótese legal de coação moral irresistível.",
+        "urls": [
+          "https://www2.camara.leg.br/legin/fed/declei/1940-1949/decreto-lei-2848-7-dezembro-1940-412868-normaatualizada-pe.html"
+        ]
+      },
+      "tentativa_refutacao": "Coação resistível não satisfaz requisito; física absoluta pode excluir conduta, não simplesmente culpabilidade.",
+      "limites": "Não decidir toda espécie de coação nem punição automática.",
+      "parecer_confronto": "Verso e ressalvas delimitam a coação do art.22, afastam presunção por ameaça e excluem violência física eliminadora da ação."
+    },
+    {
+      "id": "acv003-pen04-f004",
+      "version": 1,
+      "sha256_objeto_fonte": "a4e5958ad5973c6cb8e449fc8e7cc6baf99bd43aae2da855841a179a1b5e486e",
+      "decisao": "aprovado_no_recorte_elegivel_para_preparacao",
+      "fundamento": {
+        "localizador": "CP26 caput",
+        "fundamento": "Nexo causal e temporal mais incapacidade integral de uma das faculdades.",
+        "urls": [
+          "https://www2.camara.leg.br/legin/fed/declei/1940-1949/decreto-lei-2848-7-dezembro-1940-412868-normaatualizada-pe.html"
+        ]
+      },
+      "tentativa_refutacao": "Diagnóstico sem repercussão funcional ou incapacidade surgida depois não basta; não se exigem ambas.",
+      "limites": "Não decidir medida de segurança ou perícia.",
+      "parecer_confronto": "Verso exige nexo, momento e incapacidade inteira alternativa. A causa legal já está assumida na frente; não há necessidade de listar diagnósticos."
+    },
+    {
+      "id": "acv003-pen04-f005",
+      "version": 1,
+      "sha256_objeto_fonte": "9beb0c1a6b9ec0833fef6f56b216f1ba0cce7d39a6d34018fd4d53d9e8d1b8f7",
+      "decisao": "aprovado_no_recorte_elegivel_para_preparacao",
+      "fundamento": {
+        "localizador": "CP26 caput e parágrafo único",
+        "fundamento": "Distingue efeitos, causas e grau de capacidade no fato.",
+        "urls": [
+          "https://www2.camara.leg.br/legin/fed/declei/1940-1949/decreto-lei-2848-7-dezembro-1940-412868-normaatualizada-pe.html"
+        ]
+      },
+      "tentativa_refutacao": "Redução não se confunde com isenção; CP98 prevê questão separada de substituição.",
+      "limites": "Não decidir sistema vicariante ou obrigatoriedade da redução.",
+      "parecer_confronto": "Verso compara graus e efeitos com remissão às causas próprias e requisitos; não confunde com substituição por medida de segurança. Não pretende lista exaustiva das causas."
+    },
+    {
+      "id": "acv003-pen04-f006",
+      "version": 1,
+      "sha256_objeto_fonte": "33d99dcd3ec738f89246993eabaf8b7cd05e3a0be29e05c1616c74a301cd0aeb",
+      "decisao": "aprovado_no_recorte_elegivel_para_preparacao",
+      "fundamento": {
+        "localizador": "CP4 e 27; ECA104 caput e parágrafo único",
+        "fundamento": "Marco da conduta e ressalva de resposta especial.",
+        "urls": [
+          "https://www2.camara.leg.br/legin/fed/declei/1940-1949/decreto-lei-2848-7-dezembro-1940-412868-normaatualizada-pe.html",
+          "https://www.planalto.gov.br/ccivil_03/leis/l8069.htm"
+        ]
+      },
+      "tentativa_refutacao": "Resultado posterior não muda idade do fato; conduta permanente que prossiga após 18 exige análise distinta.",
+      "limites": "Não implica impunidade nem medida automática.",
+      "parecer_confronto": "Verso indica idade no fato e legislação especial; nota limita a conduta única. Fonte ECA consta de E06 complementar, além do link primário CP."
+    },
+    {
+      "id": "acv003-pen04-f007",
+      "version": 1,
+      "sha256_objeto_fonte": "33e8f1786e6dc09608135d537d43ada2987f0ae5fd7329bf86d32a59ad54c799",
+      "decisao": "aprovado_no_recorte_elegivel_para_preparacao",
+      "fundamento": {
+        "localizador": "CP28 I–II; CP18",
+        "fundamento": "Imputabilidade não esgota tipicidade subjetiva ou culpabilidade.",
+        "urls": [
+          "https://www2.camara.leg.br/legin/fed/declei/1940-1949/decreto-lei-2848-7-dezembro-1940-412868-normaatualizada-pe.html"
+        ]
+      },
+      "tentativa_refutacao": "Intensidade ou voluntariedade não afastam por si imputabilidade; responsabilidade objetiva não decorre do dispositivo.",
+      "limites": "Não tratar embriaguez patológica nem outras causas autônomas.",
+      "parecer_confronto": "Verso e trap impedem inferência de responsabilidade automática. O objeto é imputabilidade; o meio intoxicante consta do inciso citado, sem generalização adicional."
+    },
+    {
+      "id": "acv003-pen04-f008",
+      "version": 1,
+      "sha256_objeto_fonte": "fc0fc84a9e73969170cb908ecab4486c80a144f868983be1c38ee1b3f8bc8447",
+      "decisao": "aprovado_no_recorte_elegivel_para_preparacao",
+      "fundamento": {
+        "localizador": "CP28 §§1º–2º",
+        "fundamento": "Origem, grau funcional e momento são decisivos; completude expressa no §1º.",
+        "urls": [
+          "https://www2.camara.leg.br/legin/fed/declei/1940-1949/decreto-lei-2848-7-dezembro-1940-412868-normaatualizada-pe.html"
+        ]
+      },
+      "tentativa_refutacao": "Origem fortuita sozinha não isenta; §2º não requer embriaguez completa; não confundir diminuição com incapacidade integral.",
+      "limites": "Não decide quantum, obrigatoriedade ou prova clínica.",
+      "parecer_confronto": "Verso explicita completude da embriaguez no §1º e distingue §2º sem esse requisito; origem, nexo, grau e tempo presentes. A remissão ao §1º na UCJ/E08 não substitui requisitos do verso."
+    }
+  ]
+}
