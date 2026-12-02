@@ -19,7 +19,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node tests/amb-piloto-001-validacao.cjs
+      - run: node tests/acervo004-legado.cjs tests/amb-piloto-001-validacao.cjs
       - run: npm install --no-save playwright axe-core
       - run: npx playwright install --with-deps chromium
-      - run: node tests/amb-piloto-001-browser.cjs
+      - run: node tests/acervo004-legado.cjs tests/amb-piloto-001-browser.cjs

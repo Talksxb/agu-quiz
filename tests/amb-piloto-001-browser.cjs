@@ -1,11 +1,13 @@
 'use strict';
-const {baseline,active}=require('./amb-piloto-001-counts.cjs');
+const counts=require('./amb-piloto-001-counts.cjs');
 const A=require('node:assert/strict'),{chromium}=require('playwright'),u=require('./aud-ux-browser-utils.cjs');
 const fs=require('node:fs'),crypto=require('node:crypto');
 const P=require('node:path'),ROOT=P.resolve(__dirname,'..'),Q=require('../docs/AMB-PILOTO-001/questoes.json');
 const CORE='agu_quiz_mvp1_2026',SRS='agu_quiz_revisao_inteligente_v1';
 const rec=(p,k)=>p.evaluate(k=>JSON.parse(localStorage.getItem(k)),k);
 (async()=>{const url=process.env.AGU_TEST_URL;
+const baseline=url?counts.baselineWithPEN05:counts.baseline;
+const active=url?counts.activatedPEN05:counts.active;
 if(url){
  A.equal(url,'https://talksxb.github.io/agu-quiz/','destino publicado explícito');
  const hash=b=>crypto.createHash('sha256').update(b).digest('hex');
