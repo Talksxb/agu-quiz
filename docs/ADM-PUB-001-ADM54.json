@@ -1,0 +1,128 @@
+{
+  "checkpoint": "ADM-PUB-001",
+  "chapterId": "adm-54",
+  "base": "b74ba990436c08ba10b298b8c0eaf696d6c996c0",
+  "sourceBlob": "b9781b4b1ae485389b517c5753d503cac90495f6",
+  "historicalApproval": {
+    "status": "aprovado",
+    "record": "Transposição de edição já pública na main 423c54c7; sem mudança jurídica. Gate de novas edições permanece explícito.",
+    "inputSha256": "4c9362bc5ac01b6f85cb82d99f1cdc717a45865d0c87e28bd5a30e3e04e5db25"
+  },
+  "review": "Revisão documental assistida por IA; fontes oficiais individualmente conferidas, sem revisão humana independente ou certificação integral.",
+  "cards": [
+    {
+      "schema": "agu-card-candidate-v1",
+      "id": "metodo-adm54-servidor-estatuto",
+      "chapterId": "adm-54",
+      "sectionId": "adm-54-s05",
+      "curricularIds": [
+        "ADM-54"
+      ],
+      "front": "Quem é servidor para os efeitos da Lei 8.112/1990?",
+      "back": "A pessoa legalmente investida em cargo público; a categoria geral de agente público é mais ampla.",
+      "sources": [
+        {
+          "id": "l8112-art2",
+          "url": "https://www.planalto.gov.br/ccivil_03/leis/l8112cons.htm?lang=pt",
+          "locator": "Lei 8.112/1990, art. 2º",
+          "consultedAt": "2026-11-30",
+          "status": "confirmado_pontualmente",
+          "scope": "Definição legal estrita e distinção conceitual.",
+          "revision": "1"
+        }
+      ],
+      "chapterEdition": "1.0",
+      "cardVersion": "1.0",
+      "status": "candidato",
+      "nature": "autoral",
+      "cognitiveType": "recuperacao_fundamentada",
+      "category": "conceito_distincao",
+      "semanticKey": "metodo-adm54-servidor-estatuto",
+      "relation": "recuperacao_da_secao",
+      "dependencies": {
+        "sections": {
+          "adm-54-s05": "619c99162e9d54a851c49c160ebd6e5165874c6d88d9b10dd7377bfcf6d1dc5f"
+        },
+        "sources": {
+          "l8112-art2": "829b1697caa5f182936d9f6be03868c30ac74952a4c5a666cefabf8c4aa27789"
+        }
+      }
+    },
+    {
+      "schema": "agu-card-candidate-v1",
+      "id": "metodo-adm54-emprego-concurso",
+      "chapterId": "adm-54",
+      "sectionId": "adm-54-s06",
+      "curricularIds": [
+        "ADM-54"
+      ],
+      "front": "A adoção de regime celetista dispensa concurso para ingresso em emprego público?",
+      "back": "Não. O art. 37, II, exige concurso para cargo ou emprego; ressalva nomeação comissionada legal, sem transformar emprego em comissão.",
+      "sources": [
+        {
+          "id": "cf37-ii",
+          "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm",
+          "locator": "CF, art. 37, II",
+          "consultedAt": "2026-11-30",
+          "status": "confirmado_pontualmente",
+          "scope": "Âmbito de cargo e emprego e ressalva constitucional.",
+          "revision": "1"
+        }
+      ],
+      "chapterEdition": "1.0",
+      "cardVersion": "1.0",
+      "status": "candidato",
+      "nature": "autoral",
+      "cognitiveType": "recuperacao_fundamentada",
+      "category": "regra_excecao",
+      "semanticKey": "metodo-adm54-emprego-concurso",
+      "relation": "recuperacao_da_secao",
+      "dependencies": {
+        "sections": {
+          "adm-54-s06": "8ba3e9e025258d26774ec1a98a5aa23b8968d4efd86d61a26fb8e78609bc6106"
+        },
+        "sources": {
+          "cf37-ii": "ffb5b52799252d7aad6c42fc8738396827a1ec10f99e13dda5de83e0353f0654"
+        }
+      }
+    },
+    {
+      "schema": "agu-card-candidate-v1",
+      "id": "metodo-adm54-funcao-confianca",
+      "chapterId": "adm-54",
+      "sectionId": "adm-54-s09",
+      "curricularIds": [
+        "ADM-54"
+      ],
+      "front": "Quem pode exercer função de confiança e quais atribuições são admitidas?",
+      "back": "Somente ocupante de cargo efetivo. Funções de confiança e cargos em comissão destinam-se a direção, chefia e assessoramento.",
+      "sources": [
+        {
+          "id": "cf37-v",
+          "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm",
+          "locator": "CF, art. 37, V",
+          "consultedAt": "2026-11-30",
+          "status": "confirmado_pontualmente",
+          "scope": "Exclusividade do cargo efetivo nas funções e âmbito material.",
+          "revision": "1"
+        }
+      ],
+      "chapterEdition": "1.0",
+      "cardVersion": "1.0",
+      "status": "candidato",
+      "nature": "autoral",
+      "cognitiveType": "recuperacao_fundamentada",
+      "category": "competencia_requisito",
+      "semanticKey": "metodo-adm54-funcao-confianca",
+      "relation": "recuperacao_da_secao",
+      "dependencies": {
+        "sections": {
+          "adm-54-s09": "30392378586ccd9931c91d385656b78bee5e4e5838e98bdf027c572bcd5e2c88"
+        },
+        "sources": {
+          "cf37-v": "222ec36589de7e5754749e0c0b6748aa552685e27845e056c1722c440e9bdd9b"
+        }
+      }
+    }
+  ]
+}

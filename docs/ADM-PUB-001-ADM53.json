@@ -1,0 +1,128 @@
+{
+  "checkpoint": "ADM-PUB-001",
+  "chapterId": "adm-53",
+  "base": "b74ba990436c08ba10b298b8c0eaf696d6c996c0",
+  "sourceBlob": "2ead586b3f59ec39830475d0f09e91272ea7a8e8",
+  "historicalApproval": {
+    "status": "aprovado",
+    "record": "Transposição de edição já pública na main 423c54c7; sem mudança jurídica. Gate de novas edições permanece explícito.",
+    "inputSha256": "3ed14bb32099b2f3d5d6455de5f36c50a4aba515c37ef0e01867505c1831b932"
+  },
+  "review": "Revisão documental assistida por IA; fontes oficiais individualmente conferidas, sem revisão humana independente ou certificação integral.",
+  "cards": [
+    {
+      "schema": "agu-card-candidate-v1",
+      "id": "metodo-adm53-tema940-polo-passivo",
+      "chapterId": "adm-53",
+      "sectionId": "adm-53-s07",
+      "curricularIds": [
+        "ADM-53"
+      ],
+      "front": "Quem deve responder à ação indenizatória por dano funcional de agente público, segundo o Tema 940?",
+      "back": "O Estado ou a pessoa jurídica privada prestadora de serviço público; o agente é parte ilegítima nessa ação, com regresso por dolo ou culpa.",
+      "sources": [
+        {
+          "id": "t940",
+          "url": "https://portal.stf.jus.br/jurisprudenciaRepercussao/verAndamentoProcesso.asp?classeProcesso=RE&incidente=5136782&numeroProcesso=1027633&numeroTema=940",
+          "locator": "STF, Tema 940, RE 1.027.633, tese de repercussão geral",
+          "consultedAt": "2026-11-30",
+          "status": "confirmado_pontualmente",
+          "scope": "Legitimidade passiva e regresso; não abrange outras espécies de responsabilização individual.",
+          "revision": "1"
+        }
+      ],
+      "chapterEdition": "1.0",
+      "cardVersion": "1.0",
+      "status": "candidato",
+      "nature": "autoral",
+      "cognitiveType": "recuperacao_fundamentada",
+      "category": "jurisprudencia_limites",
+      "semanticKey": "metodo-adm53-tema940-polo-passivo",
+      "relation": "recuperacao_da_secao",
+      "dependencies": {
+        "sections": {
+          "adm-53-s07": "cf464da593a540518fbb8b6ea2699f59377cece71d91cce67384cbaefcb10815"
+        },
+        "sources": {
+          "t940": "9bd19211e1c567ac6b0cdeb62e7e98911610216d4865d92d5023dc031683cc9f"
+        }
+      }
+    },
+    {
+      "schema": "agu-card-candidate-v1",
+      "id": "metodo-adm53-tema130-nao-usuario",
+      "chapterId": "adm-53",
+      "sectionId": "adm-53-s08",
+      "curricularIds": [
+        "ADM-53"
+      ],
+      "front": "Pedestre não usuário atingido por ônibus concessionado está fora da responsabilidade objetiva?",
+      "back": "Não. O Tema 130 alcança usuários e não usuários; continuam necessários dano, nexo e exame das excludentes.",
+      "sources": [
+        {
+          "id": "t130",
+          "url": "https://portal.stf.jus.br/jurisprudenciaRepercussao/verAndamentoProcesso.asp?classeProcesso=RE&incidente=2635450&numeroTema=130",
+          "locator": "STF, Tema 130, RE 591.874, tese de repercussão geral",
+          "consultedAt": "2026-11-30",
+          "status": "confirmado_pontualmente",
+          "scope": "Terceiros não usuários e limite causal.",
+          "revision": "1"
+        }
+      ],
+      "chapterEdition": "1.0",
+      "cardVersion": "1.0",
+      "status": "candidato",
+      "nature": "autoral",
+      "cognitiveType": "recuperacao_fundamentada",
+      "category": "aplicacao",
+      "semanticKey": "metodo-adm53-tema130-nao-usuario",
+      "relation": "recuperacao_da_secao",
+      "dependencies": {
+        "sections": {
+          "adm-53-s08": "85a5bafe77ebd9fafb22c46ae1d77a8d457aba7f89d7572ac5195b14e7eacb7c"
+        },
+        "sources": {
+          "t130": "f443eb5ca7939c6a0e2f8c006743f20299807849608515f69df694c58b19cec6"
+        }
+      }
+    },
+    {
+      "schema": "agu-card-candidate-v1",
+      "id": "metodo-adm53-tema592-custodia",
+      "chapterId": "adm-53",
+      "sectionId": "adm-53-s08",
+      "curricularIds": [
+        "ADM-53"
+      ],
+      "front": "Qual condição do Tema 592 vincula a morte de detento à responsabilidade estatal?",
+      "back": "A inobservância do dever específico de proteção constitucional do preso, previsto no art. 5º, XLIX; sem automatismo para qualquer óbito.",
+      "sources": [
+        {
+          "id": "t592",
+          "url": "https://portal.stf.jus.br/jurisprudenciaRepercussao/verAndamentoProcesso.asp?classeProcesso=RE&incidente=4645403&numeroProcesso=841526&numeroTema=592",
+          "locator": "STF, Tema 592, RE 841.526, tese de repercussão geral",
+          "consultedAt": "2026-11-30",
+          "status": "confirmado_pontualmente",
+          "scope": "Dever específico de proteção; não extrapolar para toda omissão administrativa.",
+          "revision": "1"
+        }
+      ],
+      "chapterEdition": "1.0",
+      "cardVersion": "1.0",
+      "status": "candidato",
+      "nature": "autoral",
+      "cognitiveType": "recuperacao_fundamentada",
+      "category": "jurisprudencia_limites",
+      "semanticKey": "metodo-adm53-tema592-custodia",
+      "relation": "recuperacao_da_secao",
+      "dependencies": {
+        "sections": {
+          "adm-53-s08": "85a5bafe77ebd9fafb22c46ae1d77a8d457aba7f89d7572ac5195b14e7eacb7c"
+        },
+        "sources": {
+          "t592": "6a017c6c25b9bcae858baffd7f889d59d37d008b8727bf94b8ec65e3e7ecc7af"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "checkpoint": "ADM-PUB-001",
+  "chapterId": "lgpd-adm64b",
+  "base": "b74ba990436c08ba10b298b8c0eaf696d6c996c0",
+  "sourceBlob": "9a7d797f5254485f05b68421b5f3a29eaf77355e",
+  "historicalApproval": {
+    "status": "aprovado",
+    "record": "Transposição de edição já pública na main 423c54c7; sem mudança jurídica. Gate de novas edições permanece explícito.",
+    "inputSha256": "1e227fd92f9d99b1f817d6074f333a61286a85644d4de51c6f3d328aed1697ba"
+  },
+  "review": "Revisão documental assistida por IA; fontes oficiais individualmente conferidas, sem revisão humana independente ou certificação integral.",
+  "cards": [
+    {
+      "schema": "agu-card-candidate-v1",
+      "id": "metodo-adm64b-art23-finalidade",
+      "chapterId": "lgpd-adm64b",
+      "sectionId": "lgpd-adm64b-s06",
+      "curricularIds": [
+        "ADM-64b"
+      ],
+      "front": "O interesse público, isoladamente, basta para tratar dados pessoais pelo Estado?",
+      "back": "Não. O tratamento deve servir à finalidade pública e às competências ou atribuições legais, com transparência nos termos do art. 23.",
+      "sources": [
+        {
+          "id": "art23",
+          "url": "https://planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709compilado.htm",
+          "locator": "Lei 13.709/2018, art. 23, caput e I",
+          "consultedAt": "2026-11-30",
+          "status": "confirmado_pontualmente",
+          "scope": "Finalidade pública, atribuições legais e dever de informar previsão legal, finalidade e práticas.",
+          "revision": "1"
+        }
+      ],
+      "chapterEdition": "2.0",
+      "cardVersion": "1.0",
+      "status": "candidato",
+      "nature": "autoral",
+      "cognitiveType": "recuperacao_fundamentada",
+      "category": "regra_excecao",
+      "semanticKey": "metodo-adm64b-art23-finalidade",
+      "relation": "recuperacao_da_secao",
+      "dependencies": {
+        "sections": {
+          "lgpd-adm64b-s06": "e69c5c3b7c8d936ec445b3cc7d3447f770a8b8340b53d33918ae1ad21352ebdf"
+        },
+        "sources": {
+          "art23": "2633da0ef4cd7cd81d21815982a7116dd24e54427fa2111a6de2572aaf2f87f9"
+        }
+      }
+    },
+    {
+      "schema": "agu-card-candidate-v1",
+      "id": "metodo-adm64b-art26-compartilhamento",
+      "chapterId": "lgpd-adm64b",
+      "sectionId": "lgpd-adm64b-s07",
+      "curricularIds": [
+        "ADM-64b"
+      ],
+      "front": "Um convênio genérico permite compartilhar qualquer base de dados entre órgãos?",
+      "back": "Não. O art. 26 exige finalidades específicas de políticas públicas e atribuição legal, respeitados os princípios da LGPD.",
+      "sources": [
+        {
+          "id": "art26",
+          "url": "https://planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709compilado.htm",
+          "locator": "Lei 13.709/2018, art. 26, caput",
+          "consultedAt": "2026-11-30",
+          "status": "confirmado_pontualmente",
+          "scope": "Requisitos do compartilhamento público; vínculo institucional não dispensa princípios.",
+          "revision": "1"
+        }
+      ],
+      "chapterEdition": "2.0",
+      "cardVersion": "1.0",
+      "status": "candidato",
+      "nature": "autoral",
+      "cognitiveType": "recuperacao_fundamentada",
+      "category": "aplicacao",
+      "semanticKey": "metodo-adm64b-art26-compartilhamento",
+      "relation": "recuperacao_da_secao",
+      "dependencies": {
+        "sections": {
+          "lgpd-adm64b-s07": "dcb803f21ca70aa96a977a54729464acefd7452c36bdead1af9ff98b8cab0f65"
+        },
+        "sources": {
+          "art26": "64a468e48d12b80eff6bd801247f269e3ed445f4d6fe5686f8197f37d03cf986"
+        }
+      }
+    },
+    {
+      "schema": "agu-card-candidate-v1",
+      "id": "metodo-adm64b-art20-revisao",
+      "chapterId": "lgpd-adm64b",
+      "sectionId": "lgpd-adm64b-s09",
+      "curricularIds": [
+        "ADM-64b"
+      ],
+      "front": "Que decisão permite solicitar revisão nos termos do art. 20 da LGPD?",
+      "back": "A tomada exclusivamente com base em tratamento automatizado de dados pessoais e que afete interesses do titular.",
+      "sources": [
+        {
+          "id": "art20",
+          "url": "https://planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709compilado.htm",
+          "locator": "Lei 13.709/2018, art. 20, caput",
+          "consultedAt": "2026-11-30",
+          "status": "confirmado_pontualmente",
+          "scope": "Direito de solicitar revisão; não se afirma obrigação geral literal de revisão humana.",
+          "revision": "1"
+        }
+      ],
+      "chapterEdition": "2.0",
+      "cardVersion": "1.0",
+      "status": "candidato",
+      "nature": "autoral",
+      "cognitiveType": "recuperacao_fundamentada",
+      "category": "requisito",
+      "semanticKey": "metodo-adm64b-art20-revisao",
+      "relation": "recuperacao_da_secao",
+      "dependencies": {
+        "sections": {
+          "lgpd-adm64b-s09": "7a925bab7a75616d062f08d0f45d28c0c9d0ff41f00b1e664ea0075249c2ccae"
+        },
+        "sources": {
+          "art20": "1f88c90dfdf625a26eb55d32d4d75f2731d7e80c93f3d8df758f869562702f90"
+        }
+      }
+    }
+  ]
+}

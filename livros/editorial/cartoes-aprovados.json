@@ -864,6 +864,438 @@
           }
         }
       ]
+    },
+    {
+      "card": {
+        "schema": "agu-card-candidate-v1",
+        "id": "metodo-adm64b-art23-finalidade",
+        "chapterId": "lgpd-adm64b",
+        "sectionId": "lgpd-adm64b-s06",
+        "curricularIds": [
+          "ADM-64b"
+        ],
+        "front": "O interesse público, isoladamente, basta para tratar dados pessoais pelo Estado?",
+        "back": "Não. O tratamento deve servir à finalidade pública e às competências ou atribuições legais, com transparência nos termos do art. 23.",
+        "sources": [
+          {
+            "id": "art23",
+            "url": "https://planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709compilado.htm",
+            "locator": "Lei 13.709/2018, art. 23, caput e I",
+            "consultedAt": "2026-11-30",
+            "status": "confirmado_pontualmente",
+            "scope": "Finalidade pública, atribuições legais e dever de informar previsão legal, finalidade e práticas.",
+            "revision": "1"
+          }
+        ],
+        "chapterEdition": "2.0",
+        "cardVersion": "1.0",
+        "status": "aprovado",
+        "nature": "autoral",
+        "cognitiveType": "recuperacao_fundamentada",
+        "category": "regra_excecao",
+        "semanticKey": "metodo-adm64b-art23-finalidade",
+        "relation": "recuperacao_da_secao",
+        "dependencies": {
+          "sections": {
+            "lgpd-adm64b-s06": "e69c5c3b7c8d936ec445b3cc7d3447f770a8b8340b53d33918ae1ad21352ebdf"
+          },
+          "sources": {
+            "art23": "2633da0ef4cd7cd81d21815982a7116dd24e54427fa2111a6de2572aaf2f87f9"
+          }
+        },
+        "approval": {
+          "reviewer": "Revisão documental jurídico-editorial assistida por IA — ADM-PUB-001",
+          "at": "2026-11-30",
+          "scope": "Proposição autoral individual conferida na fonte primária e seção publicada; aprovação delimitada, não certificação integral ou revisão humana independente.",
+          "evidenceSha256": "55ab75f40f307548917efa9770fe110a335be9b67f06bc96259c1ac845390a3b"
+        }
+      },
+      "contentSha256": "e077941824601085bb2b2c241900cc47930d3b07786fa55c128113440bc0c081",
+      "previousVersions": []
+    },
+    {
+      "card": {
+        "schema": "agu-card-candidate-v1",
+        "id": "metodo-adm64b-art26-compartilhamento",
+        "chapterId": "lgpd-adm64b",
+        "sectionId": "lgpd-adm64b-s07",
+        "curricularIds": [
+          "ADM-64b"
+        ],
+        "front": "Um convênio genérico permite compartilhar qualquer base de dados entre órgãos?",
+        "back": "Não. O art. 26 exige finalidades específicas de políticas públicas e atribuição legal, respeitados os princípios da LGPD.",
+        "sources": [
+          {
+            "id": "art26",
+            "url": "https://planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709compilado.htm",
+            "locator": "Lei 13.709/2018, art. 26, caput",
+            "consultedAt": "2026-11-30",
+            "status": "confirmado_pontualmente",
+            "scope": "Requisitos do compartilhamento público; vínculo institucional não dispensa princípios.",
+            "revision": "1"
+          }
+        ],
+        "chapterEdition": "2.0",
+        "cardVersion": "1.0",
+        "status": "aprovado",
+        "nature": "autoral",
+        "cognitiveType": "recuperacao_fundamentada",
+        "category": "aplicacao",
+        "semanticKey": "metodo-adm64b-art26-compartilhamento",
+        "relation": "recuperacao_da_secao",
+        "dependencies": {
+          "sections": {
+            "lgpd-adm64b-s07": "dcb803f21ca70aa96a977a54729464acefd7452c36bdead1af9ff98b8cab0f65"
+          },
+          "sources": {
+            "art26": "64a468e48d12b80eff6bd801247f269e3ed445f4d6fe5686f8197f37d03cf986"
+          }
+        },
+        "approval": {
+          "reviewer": "Revisão documental jurídico-editorial assistida por IA — ADM-PUB-001",
+          "at": "2026-11-30",
+          "scope": "Proposição autoral individual conferida na fonte primária e seção publicada; aprovação delimitada, não certificação integral ou revisão humana independente.",
+          "evidenceSha256": "55ab75f40f307548917efa9770fe110a335be9b67f06bc96259c1ac845390a3b"
+        }
+      },
+      "contentSha256": "c2502e6934fc5f3217b337e6373ae33873318828e327c4b9f9dc4f904d5222dd",
+      "previousVersions": []
+    },
+    {
+      "card": {
+        "schema": "agu-card-candidate-v1",
+        "id": "metodo-adm64b-art20-revisao",
+        "chapterId": "lgpd-adm64b",
+        "sectionId": "lgpd-adm64b-s09",
+        "curricularIds": [
+          "ADM-64b"
+        ],
+        "front": "Que decisão permite solicitar revisão nos termos do art. 20 da LGPD?",
+        "back": "A tomada exclusivamente com base em tratamento automatizado de dados pessoais e que afete interesses do titular.",
+        "sources": [
+          {
+            "id": "art20",
+            "url": "https://planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709compilado.htm",
+            "locator": "Lei 13.709/2018, art. 20, caput",
+            "consultedAt": "2026-11-30",
+            "status": "confirmado_pontualmente",
+            "scope": "Direito de solicitar revisão; não se afirma obrigação geral literal de revisão humana.",
+            "revision": "1"
+          }
+        ],
+        "chapterEdition": "2.0",
+        "cardVersion": "1.0",
+        "status": "aprovado",
+        "nature": "autoral",
+        "cognitiveType": "recuperacao_fundamentada",
+        "category": "requisito",
+        "semanticKey": "metodo-adm64b-art20-revisao",
+        "relation": "recuperacao_da_secao",
+        "dependencies": {
+          "sections": {
+            "lgpd-adm64b-s09": "7a925bab7a75616d062f08d0f45d28c0c9d0ff41f00b1e664ea0075249c2ccae"
+          },
+          "sources": {
+            "art20": "1f88c90dfdf625a26eb55d32d4d75f2731d7e80c93f3d8df758f869562702f90"
+          }
+        },
+        "approval": {
+          "reviewer": "Revisão documental jurídico-editorial assistida por IA — ADM-PUB-001",
+          "at": "2026-11-30",
+          "scope": "Proposição autoral individual conferida na fonte primária e seção publicada; aprovação delimitada, não certificação integral ou revisão humana independente.",
+          "evidenceSha256": "55ab75f40f307548917efa9770fe110a335be9b67f06bc96259c1ac845390a3b"
+        }
+      },
+      "contentSha256": "59a85ab0905a7f70751da755a0e0c1ad5b1b81e8b41135ca90e3cca7a987ecf4",
+      "previousVersions": []
+    },
+    {
+      "card": {
+        "schema": "agu-card-candidate-v1",
+        "id": "metodo-adm53-tema940-polo-passivo",
+        "chapterId": "adm-53",
+        "sectionId": "adm-53-s07",
+        "curricularIds": [
+          "ADM-53"
+        ],
+        "front": "Quem deve responder à ação indenizatória por dano funcional de agente público, segundo o Tema 940?",
+        "back": "O Estado ou a pessoa jurídica privada prestadora de serviço público; o agente é parte ilegítima nessa ação, com regresso por dolo ou culpa.",
+        "sources": [
+          {
+            "id": "t940",
+            "url": "https://portal.stf.jus.br/jurisprudenciaRepercussao/verAndamentoProcesso.asp?classeProcesso=RE&incidente=5136782&numeroProcesso=1027633&numeroTema=940",
+            "locator": "STF, Tema 940, RE 1.027.633, tese de repercussão geral",
+            "consultedAt": "2026-11-30",
+            "status": "confirmado_pontualmente",
+            "scope": "Legitimidade passiva e regresso; não abrange outras espécies de responsabilização individual.",
+            "revision": "1"
+          }
+        ],
+        "chapterEdition": "1.0",
+        "cardVersion": "1.0",
+        "status": "aprovado",
+        "nature": "autoral",
+        "cognitiveType": "recuperacao_fundamentada",
+        "category": "jurisprudencia_limites",
+        "semanticKey": "metodo-adm53-tema940-polo-passivo",
+        "relation": "recuperacao_da_secao",
+        "dependencies": {
+          "sections": {
+            "adm-53-s07": "cf464da593a540518fbb8b6ea2699f59377cece71d91cce67384cbaefcb10815"
+          },
+          "sources": {
+            "t940": "9bd19211e1c567ac6b0cdeb62e7e98911610216d4865d92d5023dc031683cc9f"
+          }
+        },
+        "approval": {
+          "reviewer": "Revisão documental jurídico-editorial assistida por IA — ADM-PUB-001",
+          "at": "2026-11-30",
+          "scope": "Proposição autoral individual conferida na fonte primária e seção publicada; aprovação delimitada, não certificação integral ou revisão humana independente.",
+          "evidenceSha256": "ca70474ebc81edd37ac335fe679a2a53a25d05712da89f6e1df8aeaa0fe24e32"
+        }
+      },
+      "contentSha256": "e58201f54727516495793646b3bb3300d9361601656b0849884215a586bd77b9",
+      "previousVersions": []
+    },
+    {
+      "card": {
+        "schema": "agu-card-candidate-v1",
+        "id": "metodo-adm53-tema130-nao-usuario",
+        "chapterId": "adm-53",
+        "sectionId": "adm-53-s08",
+        "curricularIds": [
+          "ADM-53"
+        ],
+        "front": "Pedestre não usuário atingido por ônibus concessionado está fora da responsabilidade objetiva?",
+        "back": "Não. O Tema 130 alcança usuários e não usuários; continuam necessários dano, nexo e exame das excludentes.",
+        "sources": [
+          {
+            "id": "t130",
+            "url": "https://portal.stf.jus.br/jurisprudenciaRepercussao/verAndamentoProcesso.asp?classeProcesso=RE&incidente=2635450&numeroTema=130",
+            "locator": "STF, Tema 130, RE 591.874, tese de repercussão geral",
+            "consultedAt": "2026-11-30",
+            "status": "confirmado_pontualmente",
+            "scope": "Terceiros não usuários e limite causal.",
+            "revision": "1"
+          }
+        ],
+        "chapterEdition": "1.0",
+        "cardVersion": "1.0",
+        "status": "aprovado",
+        "nature": "autoral",
+        "cognitiveType": "recuperacao_fundamentada",
+        "category": "aplicacao",
+        "semanticKey": "metodo-adm53-tema130-nao-usuario",
+        "relation": "recuperacao_da_secao",
+        "dependencies": {
+          "sections": {
+            "adm-53-s08": "85a5bafe77ebd9fafb22c46ae1d77a8d457aba7f89d7572ac5195b14e7eacb7c"
+          },
+          "sources": {
+            "t130": "f443eb5ca7939c6a0e2f8c006743f20299807849608515f69df694c58b19cec6"
+          }
+        },
+        "approval": {
+          "reviewer": "Revisão documental jurídico-editorial assistida por IA — ADM-PUB-001",
+          "at": "2026-11-30",
+          "scope": "Proposição autoral individual conferida na fonte primária e seção publicada; aprovação delimitada, não certificação integral ou revisão humana independente.",
+          "evidenceSha256": "ca70474ebc81edd37ac335fe679a2a53a25d05712da89f6e1df8aeaa0fe24e32"
+        }
+      },
+      "contentSha256": "3e2bed57850f1f05cba4f984efdc189fd1fea8e22a0597da7d55a90a27017664",
+      "previousVersions": []
+    },
+    {
+      "card": {
+        "schema": "agu-card-candidate-v1",
+        "id": "metodo-adm53-tema592-custodia",
+        "chapterId": "adm-53",
+        "sectionId": "adm-53-s08",
+        "curricularIds": [
+          "ADM-53"
+        ],
+        "front": "Qual condição do Tema 592 vincula a morte de detento à responsabilidade estatal?",
+        "back": "A inobservância do dever específico de proteção constitucional do preso, previsto no art. 5º, XLIX; sem automatismo para qualquer óbito.",
+        "sources": [
+          {
+            "id": "t592",
+            "url": "https://portal.stf.jus.br/jurisprudenciaRepercussao/verAndamentoProcesso.asp?classeProcesso=RE&incidente=4645403&numeroProcesso=841526&numeroTema=592",
+            "locator": "STF, Tema 592, RE 841.526, tese de repercussão geral",
+            "consultedAt": "2026-11-30",
+            "status": "confirmado_pontualmente",
+            "scope": "Dever específico de proteção; não extrapolar para toda omissão administrativa.",
+            "revision": "1"
+          }
+        ],
+        "chapterEdition": "1.0",
+        "cardVersion": "1.0",
+        "status": "aprovado",
+        "nature": "autoral",
+        "cognitiveType": "recuperacao_fundamentada",
+        "category": "jurisprudencia_limites",
+        "semanticKey": "metodo-adm53-tema592-custodia",
+        "relation": "recuperacao_da_secao",
+        "dependencies": {
+          "sections": {
+            "adm-53-s08": "85a5bafe77ebd9fafb22c46ae1d77a8d457aba7f89d7572ac5195b14e7eacb7c"
+          },
+          "sources": {
+            "t592": "6a017c6c25b9bcae858baffd7f889d59d37d008b8727bf94b8ec65e3e7ecc7af"
+          }
+        },
+        "approval": {
+          "reviewer": "Revisão documental jurídico-editorial assistida por IA — ADM-PUB-001",
+          "at": "2026-11-30",
+          "scope": "Proposição autoral individual conferida na fonte primária e seção publicada; aprovação delimitada, não certificação integral ou revisão humana independente.",
+          "evidenceSha256": "ca70474ebc81edd37ac335fe679a2a53a25d05712da89f6e1df8aeaa0fe24e32"
+        }
+      },
+      "contentSha256": "4d7907f6066abb20335918ca960af8ba9e46f7b224b47bd8df576cf8f5f0c6e5",
+      "previousVersions": []
+    },
+    {
+      "card": {
+        "schema": "agu-card-candidate-v1",
+        "id": "metodo-adm54-servidor-estatuto",
+        "chapterId": "adm-54",
+        "sectionId": "adm-54-s05",
+        "curricularIds": [
+          "ADM-54"
+        ],
+        "front": "Quem é servidor para os efeitos da Lei 8.112/1990?",
+        "back": "A pessoa legalmente investida em cargo público; a categoria geral de agente público é mais ampla.",
+        "sources": [
+          {
+            "id": "l8112-art2",
+            "url": "https://www.planalto.gov.br/ccivil_03/leis/l8112cons.htm?lang=pt",
+            "locator": "Lei 8.112/1990, art. 2º",
+            "consultedAt": "2026-11-30",
+            "status": "confirmado_pontualmente",
+            "scope": "Definição legal estrita e distinção conceitual.",
+            "revision": "1"
+          }
+        ],
+        "chapterEdition": "1.0",
+        "cardVersion": "1.0",
+        "status": "aprovado",
+        "nature": "autoral",
+        "cognitiveType": "recuperacao_fundamentada",
+        "category": "conceito_distincao",
+        "semanticKey": "metodo-adm54-servidor-estatuto",
+        "relation": "recuperacao_da_secao",
+        "dependencies": {
+          "sections": {
+            "adm-54-s05": "619c99162e9d54a851c49c160ebd6e5165874c6d88d9b10dd7377bfcf6d1dc5f"
+          },
+          "sources": {
+            "l8112-art2": "829b1697caa5f182936d9f6be03868c30ac74952a4c5a666cefabf8c4aa27789"
+          }
+        },
+        "approval": {
+          "reviewer": "Revisão documental jurídico-editorial assistida por IA — ADM-PUB-001",
+          "at": "2026-11-30",
+          "scope": "Proposição autoral individual conferida na fonte primária e seção publicada; aprovação delimitada, não certificação integral ou revisão humana independente.",
+          "evidenceSha256": "04220d6e3481389c288767f1abd15079e7ccb4eeb0e5454b2a68af630b6ae5e8"
+        }
+      },
+      "contentSha256": "47bf9eb003c3070a7e3bc5361d2ae808371180853ce73a79dd2b53bd204a122e",
+      "previousVersions": []
+    },
+    {
+      "card": {
+        "schema": "agu-card-candidate-v1",
+        "id": "metodo-adm54-emprego-concurso",
+        "chapterId": "adm-54",
+        "sectionId": "adm-54-s06",
+        "curricularIds": [
+          "ADM-54"
+        ],
+        "front": "A adoção de regime celetista dispensa concurso para ingresso em emprego público?",
+        "back": "Não. O art. 37, II, exige concurso para cargo ou emprego; ressalva nomeação comissionada legal, sem transformar emprego em comissão.",
+        "sources": [
+          {
+            "id": "cf37-ii",
+            "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm",
+            "locator": "CF, art. 37, II",
+            "consultedAt": "2026-11-30",
+            "status": "confirmado_pontualmente",
+            "scope": "Âmbito de cargo e emprego e ressalva constitucional.",
+            "revision": "1"
+          }
+        ],
+        "chapterEdition": "1.0",
+        "cardVersion": "1.0",
+        "status": "aprovado",
+        "nature": "autoral",
+        "cognitiveType": "recuperacao_fundamentada",
+        "category": "regra_excecao",
+        "semanticKey": "metodo-adm54-emprego-concurso",
+        "relation": "recuperacao_da_secao",
+        "dependencies": {
+          "sections": {
+            "adm-54-s06": "8ba3e9e025258d26774ec1a98a5aa23b8968d4efd86d61a26fb8e78609bc6106"
+          },
+          "sources": {
+            "cf37-ii": "ffb5b52799252d7aad6c42fc8738396827a1ec10f99e13dda5de83e0353f0654"
+          }
+        },
+        "approval": {
+          "reviewer": "Revisão documental jurídico-editorial assistida por IA — ADM-PUB-001",
+          "at": "2026-11-30",
+          "scope": "Proposição autoral individual conferida na fonte primária e seção publicada; aprovação delimitada, não certificação integral ou revisão humana independente.",
+          "evidenceSha256": "04220d6e3481389c288767f1abd15079e7ccb4eeb0e5454b2a68af630b6ae5e8"
+        }
+      },
+      "contentSha256": "48caf849383d33ed5f4adf63f76cf413b60ae20076336fbad5e743349a647fe7",
+      "previousVersions": []
+    },
+    {
+      "card": {
+        "schema": "agu-card-candidate-v1",
+        "id": "metodo-adm54-funcao-confianca",
+        "chapterId": "adm-54",
+        "sectionId": "adm-54-s09",
+        "curricularIds": [
+          "ADM-54"
+        ],
+        "front": "Quem pode exercer função de confiança e quais atribuições são admitidas?",
+        "back": "Somente ocupante de cargo efetivo. Funções de confiança e cargos em comissão destinam-se a direção, chefia e assessoramento.",
+        "sources": [
+          {
+            "id": "cf37-v",
+            "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm",
+            "locator": "CF, art. 37, V",
+            "consultedAt": "2026-11-30",
+            "status": "confirmado_pontualmente",
+            "scope": "Exclusividade do cargo efetivo nas funções e âmbito material.",
+            "revision": "1"
+          }
+        ],
+        "chapterEdition": "1.0",
+        "cardVersion": "1.0",
+        "status": "aprovado",
+        "nature": "autoral",
+        "cognitiveType": "recuperacao_fundamentada",
+        "category": "competencia_requisito",
+        "semanticKey": "metodo-adm54-funcao-confianca",
+        "relation": "recuperacao_da_secao",
+        "dependencies": {
+          "sections": {
+            "adm-54-s09": "30392378586ccd9931c91d385656b78bee5e4e5838e98bdf027c572bcd5e2c88"
+          },
+          "sources": {
+            "cf37-v": "222ec36589de7e5754749e0c0b6748aa552685e27845e056c1722c440e9bdd9b"
+          }
+        },
+        "approval": {
+          "reviewer": "Revisão documental jurídico-editorial assistida por IA — ADM-PUB-001",
+          "at": "2026-11-30",
+          "scope": "Proposição autoral individual conferida na fonte primária e seção publicada; aprovação delimitada, não certificação integral ou revisão humana independente.",
+          "evidenceSha256": "04220d6e3481389c288767f1abd15079e7ccb4eeb0e5454b2a68af630b6ae5e8"
+        }
+      },
+      "contentSha256": "714998ad8db90b622bb3ee937139dda5c2b76d29f7017358b3bba426d1106f95",
+      "previousVersions": []
     }
   ]
 }

@@ -26,7 +26,7 @@
   ],
   "dates": {
     "edition": "2026-11-18",
-    "legalConsultation": "Declarada na obra: 2026-11-18; não reconferida nesta migração",
+    "legalConsultation": "Edição original preservada; reconsulta pontual de três proposições ADM-PUB-001 em 30/11/2026. Sem revalidação integral.",
     "auditCutoff": "2026-11-04",
     "migration": "2026-11-22"
   },
@@ -186,6 +186,33 @@
       "status": "parcial",
       "scope": "Conferência declarada na edição original; não revalidada pelo compilador",
       "revision": "1"
+    },
+    {
+      "id": "t940",
+      "url": "https://portal.stf.jus.br/jurisprudenciaRepercussao/verAndamentoProcesso.asp?classeProcesso=RE&incidente=5136782&numeroProcesso=1027633&numeroTema=940",
+      "locator": "STF, Tema 940, RE 1.027.633, tese de repercussão geral",
+      "consultedAt": "2026-11-30",
+      "status": "confirmado_pontualmente",
+      "scope": "Legitimidade passiva e regresso; não abrange outras espécies de responsabilização individual.",
+      "revision": "1"
+    },
+    {
+      "id": "t130",
+      "url": "https://portal.stf.jus.br/jurisprudenciaRepercussao/verAndamentoProcesso.asp?classeProcesso=RE&incidente=2635450&numeroTema=130",
+      "locator": "STF, Tema 130, RE 591.874, tese de repercussão geral",
+      "consultedAt": "2026-11-30",
+      "status": "confirmado_pontualmente",
+      "scope": "Terceiros não usuários e limite causal.",
+      "revision": "1"
+    },
+    {
+      "id": "t592",
+      "url": "https://portal.stf.jus.br/jurisprudenciaRepercussao/verAndamentoProcesso.asp?classeProcesso=RE&incidente=4645403&numeroProcesso=841526&numeroTema=592",
+      "locator": "STF, Tema 592, RE 841.526, tese de repercussão geral",
+      "consultedAt": "2026-11-30",
+      "status": "confirmado_pontualmente",
+      "scope": "Dever específico de proteção; não extrapolar para toda omissão administrativa.",
+      "revision": "1"
     }
   ],
   "resources": [],
@@ -234,14 +261,60 @@
       ]
     }
   ],
-  "propositions": [],
+  "propositions": [
+    {
+      "id": "metodo-adm53-tema940-polo-passivo",
+      "sectionId": "adm-53-s07",
+      "activityId": "adm-53-recuperacao",
+      "sourceRefs": [
+        "t940"
+      ],
+      "category": "jurisprudencia_limites",
+      "cognitiveType": "recuperacao_fundamentada",
+      "semanticKey": "metodo-adm53-tema940-polo-passivo",
+      "front": "Quem deve responder à ação indenizatória por dano funcional de agente público, segundo o Tema 940?",
+      "back": "O Estado ou a pessoa jurídica privada prestadora de serviço público; o agente é parte ilegítima nessa ação, com regresso por dolo ou culpa.",
+      "version": "1.0",
+      "relation": "recuperacao_da_secao"
+    },
+    {
+      "id": "metodo-adm53-tema130-nao-usuario",
+      "sectionId": "adm-53-s08",
+      "activityId": "adm-53-recuperacao",
+      "sourceRefs": [
+        "t130"
+      ],
+      "category": "aplicacao",
+      "cognitiveType": "recuperacao_fundamentada",
+      "semanticKey": "metodo-adm53-tema130-nao-usuario",
+      "front": "Pedestre não usuário atingido por ônibus concessionado está fora da responsabilidade objetiva?",
+      "back": "Não. O Tema 130 alcança usuários e não usuários; continuam necessários dano, nexo e exame das excludentes.",
+      "version": "1.0",
+      "relation": "recuperacao_da_secao"
+    },
+    {
+      "id": "metodo-adm53-tema592-custodia",
+      "sectionId": "adm-53-s08",
+      "activityId": "adm-53-recuperacao",
+      "sourceRefs": [
+        "t592"
+      ],
+      "category": "jurisprudencia_limites",
+      "cognitiveType": "recuperacao_fundamentada",
+      "semanticKey": "metodo-adm53-tema592-custodia",
+      "front": "Qual condição do Tema 592 vincula a morte de detento à responsabilidade estatal?",
+      "back": "A inobservância do dever específico de proteção constitucional do preso, previsto no art. 5º, XLIX; sem automatismo para qualquer óbito.",
+      "version": "1.0",
+      "relation": "recuperacao_da_secao"
+    }
+  ],
   "visualDifferences": [
     "Ajustes de tipografia e paginação web; texto integral preservado por bloco.",
     "Fonte estruturada recuperada da transcrição pública; cabeçalhos, rodapés e quebras preservados. Hierarquia e imagens do PDF não certificadas; não se afirma fidelidade visual ao PDF/Word."
   ],
   "approval": {
     "status": "aprovado",
-    "record": "Transposição de edição já pública na main 423c54c7; sem mudança jurídica. Gate de novas edições permanece explícito.",
-    "inputSha256": "3ed14bb32099b2f3d5d6455de5f36c50a4aba515c37ef0e01867505c1831b932"
+    "inputSha256": "a96980c03f5e5eec8fef2a6b44512373c9639e464129ae2d5d22c19c32e575ae",
+    "record": "ADM-PUB-001: delta de metadados, prosa e edição intactas; revisão documental pontual assistida por IA; docs/ADM-PUB-001-ADM53.json; SHA-256 ca70474ebc81edd37ac335fe679a2a53a25d05712da89f6e1df8aeaa0fe24e32"
   }
 }

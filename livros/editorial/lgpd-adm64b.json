@@ -26,7 +26,7 @@
   ],
   "dates": {
     "edition": "2026-11-20",
-    "legalConsultation": "Declarada na obra: 2026-11-20; não reconferida nesta migração",
+    "legalConsultation": "Edição original preservada; reconsulta pontual de três proposições ADM-PUB-001 em 30/11/2026. Sem revalidação integral.",
     "auditCutoff": "2026-11-04",
     "migration": "2026-11-22"
   },
@@ -210,6 +210,33 @@
       "status": "parcial",
       "scope": "Conferência declarada na edição original; não revalidada pelo compilador",
       "revision": "1"
+    },
+    {
+      "id": "art23",
+      "url": "https://planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709compilado.htm",
+      "locator": "Lei 13.709/2018, art. 23, caput e I",
+      "consultedAt": "2026-11-30",
+      "status": "confirmado_pontualmente",
+      "scope": "Finalidade pública, atribuições legais e dever de informar previsão legal, finalidade e práticas.",
+      "revision": "1"
+    },
+    {
+      "id": "art26",
+      "url": "https://planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709compilado.htm",
+      "locator": "Lei 13.709/2018, art. 26, caput",
+      "consultedAt": "2026-11-30",
+      "status": "confirmado_pontualmente",
+      "scope": "Requisitos do compartilhamento público; vínculo institucional não dispensa princípios.",
+      "revision": "1"
+    },
+    {
+      "id": "art20",
+      "url": "https://planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709compilado.htm",
+      "locator": "Lei 13.709/2018, art. 20, caput",
+      "consultedAt": "2026-11-30",
+      "status": "confirmado_pontualmente",
+      "scope": "Direito de solicitar revisão; não se afirma obrigação geral literal de revisão humana.",
+      "revision": "1"
     }
   ],
   "resources": [],
@@ -266,14 +293,60 @@
       ]
     }
   ],
-  "propositions": [],
+  "propositions": [
+    {
+      "id": "metodo-adm64b-art23-finalidade",
+      "sectionId": "lgpd-adm64b-s06",
+      "activityId": "lgpd-adm64b-recuperacao",
+      "sourceRefs": [
+        "art23"
+      ],
+      "category": "regra_excecao",
+      "cognitiveType": "recuperacao_fundamentada",
+      "semanticKey": "metodo-adm64b-art23-finalidade",
+      "front": "O interesse público, isoladamente, basta para tratar dados pessoais pelo Estado?",
+      "back": "Não. O tratamento deve servir à finalidade pública e às competências ou atribuições legais, com transparência nos termos do art. 23.",
+      "version": "1.0",
+      "relation": "recuperacao_da_secao"
+    },
+    {
+      "id": "metodo-adm64b-art26-compartilhamento",
+      "sectionId": "lgpd-adm64b-s07",
+      "activityId": "lgpd-adm64b-recuperacao",
+      "sourceRefs": [
+        "art26"
+      ],
+      "category": "aplicacao",
+      "cognitiveType": "recuperacao_fundamentada",
+      "semanticKey": "metodo-adm64b-art26-compartilhamento",
+      "front": "Um convênio genérico permite compartilhar qualquer base de dados entre órgãos?",
+      "back": "Não. O art. 26 exige finalidades específicas de políticas públicas e atribuição legal, respeitados os princípios da LGPD.",
+      "version": "1.0",
+      "relation": "recuperacao_da_secao"
+    },
+    {
+      "id": "metodo-adm64b-art20-revisao",
+      "sectionId": "lgpd-adm64b-s09",
+      "activityId": "lgpd-adm64b-recuperacao",
+      "sourceRefs": [
+        "art20"
+      ],
+      "category": "requisito",
+      "cognitiveType": "recuperacao_fundamentada",
+      "semanticKey": "metodo-adm64b-art20-revisao",
+      "front": "Que decisão permite solicitar revisão nos termos do art. 20 da LGPD?",
+      "back": "A tomada exclusivamente com base em tratamento automatizado de dados pessoais e que afete interesses do titular.",
+      "version": "1.0",
+      "relation": "recuperacao_da_secao"
+    }
+  ],
   "visualDifferences": [
     "Ajustes de tipografia e paginação web; texto integral preservado por bloco.",
     "Fonte estruturada recuperada da transcrição pública; cabeçalhos, rodapés e quebras preservados. Hierarquia e imagens do PDF não certificadas; não se afirma fidelidade visual ao PDF/Word."
   ],
   "approval": {
     "status": "aprovado",
-    "record": "Transposição de edição já pública na main 423c54c7; sem mudança jurídica. Gate de novas edições permanece explícito.",
-    "inputSha256": "1e227fd92f9d99b1f817d6074f333a61286a85644d4de51c6f3d328aed1697ba"
+    "inputSha256": "7a6c1816a2553ab9aaea4b74c89bd3071f63213b8bc653b72296801e7ec0d700",
+    "record": "ADM-PUB-001: delta de metadados, prosa e edição intactas; revisão documental pontual assistida por IA; docs/ADM-PUB-001-LGPD.json; SHA-256 55ab75f40f307548917efa9770fe110a335be9b67f06bc96259c1ac845390a3b"
   }
 }
