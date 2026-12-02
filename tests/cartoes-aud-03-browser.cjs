@@ -16,11 +16,11 @@ async function main(){
  for(const width of [320,360,390,430,1280]){
   const context=await browser.newContext({viewport:{width,height:850},reducedMotion:'reduce'}),page=await context.newPage(),errors=[];
   page.on('pageerror',e=>errors.push(e.message));await page.goto(origin,{waitUntil:'load'});
-  assert.deepEqual(await page.evaluate(()=>[AGUReview.deck().flashcards,AGUReview.deck().lotAud02_2015_03,AGUReview.deckList().length]),[74,3,18]);
+  assert.deepEqual(await page.evaluate(()=>[AGUReview.deck().flashcards,AGUReview.deck().lotAud02_2015_03,AGUReview.deckList().length]),[82,3,19]);
   assert.equal(await page.evaluate(()=>AGUReview.exactDeck('ADM/Atos administrativos')),null);
   await page.getByRole('button',{name:'Biblioteca Inteligente',exact:true}).click();
   await page.getByRole('button',{name:'Flashcards e revisões',exact:true}).click();
-  assert.match(await page.locator('#agu-deck-library').innerText(),/74 cartões · 18 baralhos/);
+  assert.match(await page.locator('#agu-deck-library').innerText(),/82 cartões · 19 baralhos/);
   await page.locator('#agu-deck-filter-topic').fill('ADM-17');await page.locator('#agu-deck-filter-topic').press('Tab');
   assert.equal(await page.locator('.agu-deck-grid article').count(),1);
   await page.locator('.agu-deck-grid article').getByRole('button',{name:'Estudar baralho'}).click();
