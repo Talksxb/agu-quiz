@@ -1,0 +1,114 @@
+{
+  "schema": 1,
+  "base": "7ba902ffec2dcd7733936eab8c4725b53753c39f",
+  "sourceParent": "73b4b677b2cdffa4cef087694297a8645d7d3f69",
+  "source": "index.html",
+  "hunks": [
+    {
+      "at": 62,
+      "before": [
+        "<script src=\"revisao-inteligente.js?v=20261116-cards-aud03\"></script>"
+      ],
+      "after": [
+        "<script src=\"simulados-agu.js\"></script>",
+        "<script src=\"fsrs-unico-runtime.js\"></script>",
+        "<script src=\"revisao-inteligente.js?v=fsrs-unico-002\"></script>"
+      ]
+    },
+    {
+      "at": 177,
+      "before": [
+        "let real;try{real=JSON.parse(localStorage.getItem(STORE))||fresh()}catch{real=fresh()};let data=real,demo=false,view='dashboard',current=null,selected=null,answerText='',feedback=null,followup=false,topicChoice='ADM/Atos administrativos',timerStart=null,timerElapsed=0,timerRunning=false,sessionStart=null;"
+      ],
+      "after": [
+        "let expectedMain=localStorage.getItem(STORE),real;try{real=JSON.parse(expectedMain)||fresh()}catch{real=fresh()};let data=real,demo=false,view='dashboard',current=null,selected=null,answerText='',feedback=null,followup=false,topicChoice='ADM/Atos administrativos',timerStart=null,timerElapsed=0,timerRunning=false,sessionStart=null;"
+      ]
+    },
+    {
+      "at": 251,
+      "before": [
+        "function persist(){if(!demo){localStorage.setItem(STORE,JSON.stringify(real))}}"
+      ],
+      "after": [
+        "function persist(){if(!demo){expectedMain=window.AGUFSRS.replaceRaw(localStorage,STORE,expectedMain,real)}}"
+      ]
+    },
+    {
+      "at": 279,
+      "before": [
+        "function dueReview(){return data.reviews.filter(r=>new Date(r.due)<=new Date())}",
+        "function questionFor(t){const qs=Q.filter(q=>q.topic===t&&(quizMode==='ce'?q.type==='ce':true));const past=data.answers.filter(a=>a.topic===t);if(!qs.length)return null;const used=new Set(past.slice(-qs.length).map(a=>a.question));const candidates=qs.filter(q=>!used.has(q.id));return (candidates.length?candidates:qs).sort((a,b)=>{const ai=past.filter(x=>x.question===a.id).length,bi=past.filter(x=>x.question===b.id).length;return ai-bi||a.level-b.level})[0]}"
+      ],
+      "after": [
+        "function fsrsTopicRows(){",
+        " if(demo||!window.AGUFSRS?.ready)return [];",
+        " const source=window.AGUFSRS;",
+        " const main=source.objectiveRows('main',data.answers,(a,q)=>a.origin==='inédita'&&(a.selected===q.right)===a.correct);",
+        " let current=[];try{const v=JSON.parse(localStorage.getItem('agu_gov_003_treino_vigente_v1')||'{\"schema\":1,\"attempts\":[]}');if(window.AGUVigenteContract.validHistory(v,window.AGUCurrentQuestions.items))current=source.objectiveRows('current',v.attempts,(a,q)=>window.AGUVigenteContract.grade(q,a.selected)===a.correct)}catch{}",
+        " let sim=[];try{const db=window.AGUSimulado.load(localStorage).db;sim=source.simulationRows(db)}catch{}return [...main,...current,...sim];",
+        "}",
+        "function dueReview(){return fsrsTopicRows().filter(r=>r.status==='scheduled'&&Date.parse(r.due)<=Date.now())}",
+        "function questionFor(t){const qs=Q.filter(q=>q.topic===t&&(quizMode==='ce'?q.type==='ce':true));const past=data.answers.filter(a=>a.topic===t);if(!qs.length)return null;const used=new Set(past.slice(-qs.length).map(a=>a.question));const fsrs=window.AGUFSRS;const eligible=qs.filter(q=>fsrs.eligible('main',q.id));const priority=q=>{const p=fsrs.projection('main',q.id,fsrs.objectiveEvents(past,q.id,a=>a.origin==='inédita'&&(a.selected===q.right)===a.correct));return fsrs.due(p)?0:p.status==='needs_reassessment'?1:p.status==='new'?2:3};if(!demo&&eligible.length){const queue=eligible.filter(q=>priority(q)<3);if(queue.length)return queue.sort((a,b)=>priority(a)-priority(b)||a.id.localeCompare(b.id))[0]}const candidates=qs.filter(q=>!used.has(q.id));return (candidates.length?candidates:qs).sort((a,b)=>{const ai=past.filter(x=>x.question===a.id).length,bi=past.filter(x=>x.question===b.id).length;return ai-bi||a.level-b.level})[0]}"
+      ]
+    },
+    {
+      "at": 328,
+      "before": [
+        "function updateTopic(t,credit,dim,verified){let p=data.topic[t]||{score:0,evidence:0,state:'Não iniciado'};p.score=Math.max(0,(p.score||0)+credit);p.evidence=(p.evidence||0)+(credit>0?1:0);p.last=now();p.dims=p.dims||{};if(credit>0)p.dims[dim]=true;let n=Object.keys(p.dims).length;p.state=credit<0?'Revisão necessária':p.score>=3&&n>=2?'Aplicação satisfatória (a homologar)':p.score>=1?'Compreensão inicial':'Em investigação';data.topic[t]=p;if(credit<0)schedule(t,1);persist()}",
+        "function schedule(t,stage){const delays=[1,7,21,45];let due=new Date(Date.now()+delays[Math.min(stage-1,3)]*86400000).toISOString();data.reviews=data.reviews.filter(x=>x.topic!==t);data.reviews.push({topic:t,due,stage});persist()}",
+        "function submitAnswer(){if(!current||feedback)return;let q=current;if(q.opts){if(selected===null)return;let correct=selected===q.right;data.answers.push({id:crypto.randomUUID(),question:q.id,topic:q.topic,curricular_id:questionMappings[q.id]||(q.curricularIds?.length===1?q.curricularIds[0]:null),dim:q.dim,date:now(),selected,correct,origin:'inédita',sourceStatus:AUTHOR_NORM_AUDIT[q.id]?'base_normativa_pontualmente_conferida_sem_homologacao':'pendente',legalEvidence:LEGAL_EVIDENCE[q.id]?.ref||null});const earlier=data.answers.slice(0,-1).some(a=>a.question===q.id&&a.correct===true);const audited=!!AUTHOR_NORM_AUDIT[q.id];updateTopic(q.topic,correct&&audited?(earlier?0:0.8):correct?0:-1,q.dim,false);feedback={correct,title:correct?'Resposta correta — fundamente':'Revisão necessária',text:q.why,askWhy:correct,graded:!correct};if(correct){const old=data.reviews.find(r=>r.topic===q.topic);schedule(q.topic,old?Math.min(4,old.stage+1):1)}else schedule(q.topic,1)}else{if(answerText.trim().length<20)return;data.answers.push({id:crypto.randomUUID(),question:q.id,topic:q.topic,curricular_id:questionMappings[q.id]||(q.curricularIds?.length===1?q.curricularIds[0]:null),dim:q.dim,date:now(),text:answerText,correct:null,origin:'inédita',sourceStatus:q.source.status});feedback={title:'Rascunho armazenado — não avaliado',text:'O texto fica preservado apenas para futura correção jurídica. Não será considerado acerto, nem evidência de domínio.',graded:false}}persist();render()}"
+      ],
+      "after": [
+        "function updateTopic(t,credit,dim,verified){let p=data.topic[t]||{score:0,evidence:0,state:'Não iniciado'};p.score=Math.max(0,(p.score||0)+credit);p.evidence=(p.evidence||0)+(credit>0?1:0);p.last=now();p.dims=p.dims||{};if(credit>0)p.dims[dim]=true;let n=Object.keys(p.dims).length;p.state=credit<0?'Revisão necessária':p.score>=3&&n>=2?'Aplicação satisfatória (a homologar)':p.score>=1?'Compreensão inicial':'Em investigação';data.topic[t]=p}",
+        "// data.reviews is historical archive only; never a source of new scheduling.",
+        "let fsrsAnswerBusy=false;",
+        "function submitAnswer(){if(fsrsAnswerBusy||!current||feedback)return false;const q=current,choice=selected,snapshot=expectedMain;fsrsAnswerBusy=true;return window.AGUFSRS.withLock(()=>{if(current!==q||selected!==choice||feedback||expectedMain!==snapshot||!demo&&localStorage.getItem(STORE)!==snapshot)throw Error('Resposta obsoleta. Recarregue.');return submitAnswerNow()}).catch(e=>{alert(e.message);return false}).finally(()=>{fsrsAnswerBusy=false})}",
+        "function submitAnswerNow(){if(!current||feedback)return;const original=data,originalFeedback=feedback;data=structuredClone(data);try{let q=current;if(q.opts){if(selected===null){data=original;return}let correct=selected===q.right;const attemptId=crypto.randomUUID(),at=now(),fsrsV1=demo?null:window.AGUFSRS.stamp('main',q.id,window.AGUFSRS.objectiveEvents(data.answers,q.id,a=>a.origin==='inédita'&&(a.selected===q.right)===a.correct),{id:attemptId,at,grade:correct?'lembrei':'errei'});data.answers.push({...(fsrsV1?{fsrsV1}:{}),id:attemptId,question:q.id,topic:q.topic,curricular_id:questionMappings[q.id]||(q.curricularIds?.length===1?q.curricularIds[0]:null),dim:q.dim,date:at,selected,correct,origin:'inédita',sourceStatus:AUTHOR_NORM_AUDIT[q.id]?'base_normativa_pontualmente_conferida_sem_homologacao':'pendente',legalEvidence:LEGAL_EVIDENCE[q.id]?.ref||null});const earlier=data.answers.slice(0,-1).some(a=>a.question===q.id&&a.correct===true);const audited=!!AUTHOR_NORM_AUDIT[q.id];updateTopic(q.topic,correct&&audited?(earlier?0:0.8):correct?0:-1,q.dim,false);feedback={correct,title:correct?'Resposta correta — fundamente':'Revisão necessária',text:q.why,askWhy:correct,graded:!correct};}else{if(answerText.trim().length<20){data=original;return}data.answers.push({id:crypto.randomUUID(),question:q.id,topic:q.topic,curricular_id:questionMappings[q.id]||(q.curricularIds?.length===1?q.curricularIds[0]:null),dim:q.dim,date:now(),text:answerText,correct:null,origin:'inédita',sourceStatus:q.source.status});feedback={title:'Rascunho armazenado — não avaliado',text:'O texto fica preservado apenas para futura correção jurídica. Não será considerado acerto, nem evidência de domínio.',graded:false}}if(!demo){expectedMain=window.AGUFSRS.replaceRaw(localStorage,STORE,expectedMain,data);real=data}}catch(e){data=original;feedback=originalFeedback;throw e}render();return true}"
+      ]
+    },
+    {
+      "at": 334,
+      "before": [
+        "function saveRubric(){alert('Autoavaliação desativada: requer validação jurídica independente.');return;let c=[...document.querySelectorAll('.rubric:checked')].map(x=>Number(x.value));let a=data.answers[data.answers.length-1];a.selfRubric=c;a.correct=null;a.selfAssessment=c.length+'/5';a.correctionStatus='autoavaliação declarada';let p=data.topic[a.topic]||{score:0,evidence:0};p.last=now();p.state=p.score>0?'Compreensão inicial':'Em investigação';data.topic[a.topic]=p;feedback.graded=true;feedback.text=`Autoavaliação ${c.length}/5 registrada. A resposta não promove domínio demonstrado sem correção externa ou verificação posterior.`;schedule(a.topic,1);persist();render()}"
+      ],
+      "after": [
+        "function saveRubric(){alert('Autoavaliação desativada: requer validação jurídica independente.');return;let c=[...document.querySelectorAll('.rubric:checked')].map(x=>Number(x.value));let a=data.answers[data.answers.length-1];a.selfRubric=c;a.correct=null;a.selfAssessment=c.length+'/5';a.correctionStatus='autoavaliação declarada';let p=data.topic[a.topic]||{score:0,evidence:0};p.last=now();p.state=p.score>0?'Compreensão inicial':'Em investigação';data.topic[a.topic]=p;feedback.graded=true;feedback.text=`Autoavaliação ${c.length}/5 registrada. A resposta não promove domínio demonstrado sem correção externa ou verificação posterior.`;persist();render()}"
+      ]
+    },
+    {
+      "at": 364,
+      "before": [
+        "  localStorage.setItem(STORE,JSON.stringify(next));real=next;data=real;demo=false;render();"
+      ],
+      "after": [
+        "  expectedMain=window.AGUFSRS.replaceRaw(localStorage,STORE,expectedMain,next);real=next;data=real;demo=false;render();"
+      ]
+    },
+    {
+      "at": 474,
+      "before": [
+        "function render(){const pages={dashboard,study,library,evolution,organization,planner:()=>window.AGUPlanner.page(),explore,curriculum,matrix:matrixPage,quiz,officialExam,review:()=>window.AGUReview.page(),legal:()=>(window.AGUHome?.notebookReturnPanel?.()||'')+(window.AGUReview?.notebookReturnPanel?.()||'')+window.AGULegal.page(),sessions,notebook,settings};if(!pages[view])view='dashboard';$('#main').innerHTML=navigationInside()+pages[view]();document.querySelectorAll('.nav').forEach(x=>{const active=x.dataset.view===currentGroup();x.classList.toggle('active',active);if(active)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')})}"
+      ],
+      "after": [
+        "function render(){if(!window.AGUFSRS.ready){document.getElementById('main').textContent='Preparando agenda FSRS…';window.AGUFSRS.loadSimCatalog().catch(()=>null).then(()=>window.AGUFSRS.start()).then(()=>render()).catch(()=>{document.getElementById('main').textContent='FSRS indisponível. Dados preservados; recarregue a página.'});return}const pages={dashboard,study,library,evolution,organization,planner:()=>window.AGUPlanner.page(),explore,curriculum,matrix:matrixPage,quiz,officialExam,review:()=>window.AGUReview.page(),legal:()=>(window.AGUHome?.notebookReturnPanel?.()||'')+(window.AGUReview?.notebookReturnPanel?.()||'')+window.AGULegal.page(),sessions,notebook,settings};if(!pages[view])view='dashboard';$('#main').innerHTML=navigationInside()+pages[view]();document.querySelectorAll('.nav').forEach(x=>{const active=x.dataset.view===currentGroup();x.classList.toggle('active',active);if(active)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')})}"
+      ]
+    },
+    {
+      "at": 476,
+      "before": [
+        "window.AGUPlannerContext=()=>({disciplines:D,sessions:data.sessions,answers:data.answers,reviews:data.reviews,notebook:data.notebook,topic:data.topic});window.setOrganizationMode=setOrganizationMode;window.openAudited2015=openAudited2015;window.chooseOfficial=chooseOfficial;window.chooseOfficialLetter=chooseOfficialLetter;window.gradeOfficial=gradeOfficial;window.nextOfficial=nextOfficial;window.importMatrixPrompt=importMatrixPrompt;window.importCurriculum=importCurriculum;window.saveQuestionMap=saveQuestionMap;window.unmapQuestion=unmapQuestion;window.matrixTopic=matrixTopic;window.setMatrixDisc=setMatrixDisc;window.matrixSearchChanged=matrixSearchChanged;window.exportIntegration=exportIntegration;window.quizSeen=quizSeen;window.setView=setView;window.startQuiz=startQuiz;window.choose=choose;window.submitAnswer=submitAnswer;window.saveJustification=saveJustification;window.saveRubric=saveRubric;window.nextQuestion=nextQuestion;window.toggleTimer=toggleTimer;window.confirmTimer=confirmTimer;window.addManual=addManual;window.makeNotebook=makeNotebook;window.downloadMarkdown=downloadMarkdown;window.switchDemo=switchDemo;window.exportJSON=exportJSON;window.importJSON=importJSON;window.resetReal=resetReal;window.render=render;"
+      ],
+      "after": [
+        "window.AGUPlannerContext=()=>({disciplines:D,sessions:data.sessions,answers:data.answers,reviews:fsrsTopicRows(),notebook:data.notebook,topic:data.topic});window.setOrganizationMode=setOrganizationMode;window.openAudited2015=openAudited2015;window.chooseOfficial=chooseOfficial;window.chooseOfficialLetter=chooseOfficialLetter;window.gradeOfficial=gradeOfficial;window.nextOfficial=nextOfficial;window.importMatrixPrompt=importMatrixPrompt;window.importCurriculum=importCurriculum;window.saveQuestionMap=saveQuestionMap;window.unmapQuestion=unmapQuestion;window.matrixTopic=matrixTopic;window.setMatrixDisc=setMatrixDisc;window.matrixSearchChanged=matrixSearchChanged;window.exportIntegration=exportIntegration;window.quizSeen=quizSeen;window.setView=setView;window.startQuiz=startQuiz;window.choose=choose;window.submitAnswer=submitAnswer;window.saveJustification=saveJustification;window.saveRubric=saveRubric;window.nextQuestion=nextQuestion;window.toggleTimer=toggleTimer;window.confirmTimer=confirmTimer;window.addManual=addManual;window.makeNotebook=makeNotebook;window.downloadMarkdown=downloadMarkdown;window.switchDemo=switchDemo;window.exportJSON=exportJSON;window.importJSON=importJSON;window.resetReal=resetReal;window.render=render;"
+      ]
+    },
+    {
+      "at": 486,
+      "before": [],
+      "after": [
+        "window.AGUFSRS.register('main',Q,q=>Array.isArray(q.opts)&&Number.isInteger(q.right)&&window.AGUFSRS.approved(q));",
+        "window.AGUFSRS.register('current',window.AGUCurrentQuestions?.items||[],q=>window.AGUVigenteContract.eligible(q));"
+      ]
+    }
+  ]
+}

@@ -28,14 +28,7 @@
     opened = false; panel.hidden = true; $('catalog').hidden = before.catalog; $('book').hidden = before.book; trigger?.focus();
   }
   async function loadBank() {
-    const r = await fetch('dados/simulados-agu.json', { cache: 'no-cache' }); if (!r.ok) throw Error('Não foi possível carregar as questões. Tente novamente.');
-    const data = await r.json(); if (!E.bankOK(data)) throw Error('O banco de questões está incompatível.');
-    const chapters = new Map(await Promise.all([...new Set(data.questions.map(q => q.chapterId))].map(async id => {
-      const r = await fetch('livros/metodo/' + id + '.json', { cache: 'no-cache' }); if (!r.ok) throw Error('Índice do capítulo indisponível.'); return [id, await r.json()];
-    })));
-    const questions = data.questions.filter(q => { const c = chapters.get(q.chapterId); return c.edition === q.chapterEdition && c.sections.some(s => s.id === q.sectionId && s.sha256 === q.sectionSha256); });
-    if (questions.length !== data.questions.length) message('Questões com seção ou edição alterada foram retiradas deste treino até nova conferência.');
-    return { ...data, questions };
+    const data=await window.AGUFSRS.loadSimCatalog();await window.AGUFSRS.start();return data;
   }
   async function open(chapterId = '', source = launch) {
     filter = chapterId; trigger = source;
@@ -85,7 +78,7 @@
     } catch (e) { message(e.message); }
   }
   function change(index, value) {
-    try { if (locked) throw Error('O histórico mudou; exporte esta sessão antes de recarregar.'); state.active = E.mark(state.active, index, value); commit(); updateCounts(); return true; }
+    try { if (locked) throw Error('O histórico mudou; exporte esta sessão antes de recarregar.'); const next=E.mark(state.active,index,value);if(value.revealed===true){const meta=window.AGUFSRS.assessSimulation(state,next,index);if(meta)next.answers[index].fsrsV1=meta;}state.active=next;commit();updateCounts();return true; }
     catch (e) { if (state.active && E.expired(state.active)) finish(); else message(e.message); return false; }
   }
   function updateCounts() {
@@ -132,7 +125,7 @@
   }
   function finish() {
     clearInterval(tickHandle); if (!state?.active) return;
-    resultId = state.active.id; state = E.finish(state); commit(); if (opened) renderResult();
+    try{const prior=state,next=E.finish(state),session=next.history.at(-1);for(let i=0;i<session.answers.length;i++){const a=session.answers[i];if(!a.fsrsV1){const meta=window.AGUFSRS.assessSimulation(prior,session,i);if(meta)a.fsrsV1=meta;}}resultId=session.id;state=next;commit();if(opened)renderResult()}catch(e){message(e.message)}
   }
   function reading(q, label = 'Estudar esta seção') {
     const a = el('a', label, 'sim-reading'); a.href = 'livros-agu.html?livro=' + encodeURIComponent(q.chapterId) + '&secao=' + encodeURIComponent(q.sectionId); return a;

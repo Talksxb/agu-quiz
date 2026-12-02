@@ -42,6 +42,8 @@
       const a = s.answers[i];
       if (!obj(a) || !(a.choice === null || (Number.isInteger(a.choice) && a.choice >= 0 && a.choice < s.questions[i].options.length)) || ![null, 'baixa', 'media', 'alta'].includes(a.confidence) || typeof a.revealed !== 'boolean') return false;
       if (s.mode === 'simulado' && a.revealed) return false;
+      if(a.answeredAt!==undefined&&(!stamp(a.answeredAt)||a.choice===null||Date.parse(a.answeredAt)<Date.parse(s.startedAt)||complete&&Date.parse(a.answeredAt)>Date.parse(s.finishedAt)||s.deadlineAt&&Date.parse(a.answeredAt)>=Date.parse(s.deadlineAt)))return false;
+      if(a.fsrsV1!==undefined&&(!obj(a.fsrsV1)||a.fsrsV1.model!=='FSRS-6'||!a.answeredAt||!stamp(a.fsrsV1.dueAt)||Date.parse(a.fsrsV1.dueAt)<=Date.parse(a.answeredAt)||!/^[a-f0-9]{64}$/.test(a.fsrsV1.version||'')||typeof a.fsrsV1.epoch!=='string'||(!complete&&!a.revealed)))return false;
     }
     return complete ? stamp(s.finishedAt) && Date.parse(s.finishedAt) >= Date.parse(s.startedAt) && ['manual', 'tempo'].includes(s.reason) : !s.finishedAt && !s.reason;
   }
@@ -101,6 +103,7 @@
     assert(Number.isInteger(index) && index >= 0 && index < s.questions.length, 'Questão inexistente.');
     assert(!s.answers[index].revealed, 'A resposta já foi conferida neste treino.');
     const next = copy(s); next.answers[index] = { ...next.answers[index], ...change };
+    if(Object.hasOwn(change,'choice')&&change.choice!==s.answers[index].choice){delete next.answers[index].fsrsV1;if(change.choice===null)delete next.answers[index].answeredAt;else next.answers[index].answeredAt=new Date(now).toISOString();}
     assert(sessionOK(next, false), 'Resposta inválida.'); return next;
   }
   function finish(db, now = Date.now()) {

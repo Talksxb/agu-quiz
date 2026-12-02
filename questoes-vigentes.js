@@ -27,7 +27,9 @@ let history={schema:1,attempts:[]},position=0,discipline='all',filter='all',choi
 try{const raw=localStorage.getItem(KEY);if(raw){const v=JSON.parse(raw);if(validHistory(v,items))history=v;else notice='Histórico local inválido; nenhuma alteração foi feita.'}}catch{notice='Histórico local indisponível.'}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safeUrl=u=>typeof u==='string'&&u.startsWith('https://')?esc(u):'#';
-const save=v=>{if(!validHistory(v,items))throw Error('Histórico inválido');localStorage.setItem(KEY,JSON.stringify(v));history=v};
+let expectedVig=localStorage.getItem(KEY),busyVig=false;
+const save=v=>{if(!validHistory(v,items))throw Error('Histórico inválido');expectedVig=root.AGUFSRS.replaceRaw(localStorage,KEY,expectedVig,v);history=v};
+root.AGUFSRS.register('current',items,eligible);
 const params=new URLSearchParams(root.location.search);
 const requestedStatus=params.get('situacao');
 filter=requestedStatus==='erros'?'wrong':requestedStatus==='nao-resolvidas'?'new':'all';
@@ -58,7 +60,7 @@ function render(focus){
  by('vig-discipline').onchange=e=>{discipline=e.target.value;position=0;reset();render('vig-discipline')};
  by('vig-filter').onchange=e=>{filter=e.target.value;position=0;reset();render('vig-filter')};
  if(q){by('vig-form').onchange=e=>{if(!shown&&choices(q).some(o=>o.key===e.target.value)){choice=e.target.value;by('vig-submit').disabled=false}};
- by('vig-form').onsubmit=e=>{e.preventDefault();if(shown||grade(q,choice)===null)return;try{const entry={id:crypto.randomUUID(),question:q.id,selected:choice,correct:grade(q,choice),date:new Date().toISOString()};save({schema:1,attempts:[...history.attempts,entry]});shown=true;filter='all';position=filtered().findIndex(x=>x.id===q.id);notice='Tentativa registrada neste navegador.';render('vig-feedback')}catch{notice='Não foi possível salvar; nenhuma tentativa foi registrada.';render('vig-notice')}};
+ by('vig-form').onsubmit=async e=>{e.preventDefault();if(busyVig||shown||grade(q,choice)===null)return;const selected=choice,expected=expectedVig;busyVig=true;try{await root.AGUFSRS.withLock(()=>{if(shown||choice!==selected||expectedVig!==expected||localStorage.getItem(KEY)!==expected)throw Error('stale');const id=crypto.randomUUID(),date=new Date().toISOString(),correct=grade(q,selected),fsrsV1=root.AGUFSRS.stamp('current',q.id,root.AGUFSRS.objectiveEvents(history.attempts,q.id,a=>grade(q,a.selected)===a.correct),{id,at:date,grade:correct?'lembrei':'errei'});const entry={id,question:q.id,selected,correct,date,fsrsV1};save({schema:1,attempts:[...history.attempts,entry]});shown=true;filter='all';position=filtered().findIndex(x=>x.id===q.id);notice='Tentativa registrada neste navegador.';render('vig-feedback')})}catch{notice='Não foi possível salvar; nenhuma tentativa foi registrada.';render('vig-notice')}finally{busyVig=false}};
  by('vig-prev').onclick=()=>{if(position>0){position--;reset();render('vig-title')}};
  by('vig-next').onclick=()=>{if(position<list.length-1){position++;reset();render('vig-title')}};
  by('vig-retry').onclick=()=>{reset();render('vig-title')};
@@ -67,5 +69,5 @@ function render(focus){
  by('vig-import').onchange=async e=>{const file=e.target.files?.[0];if(!file)return;try{if(file.size>2*1024*1024)throw Error('Arquivo muito grande');const v=JSON.parse(await file.text());if(!validHistory(v,items))throw Error('Formato inválido');const m=new Map(history.attempts.map(a=>[a.id,a]));for(const a of v.attempts){if(m.has(a.id)&&JSON.stringify(m.get(a.id))!==JSON.stringify(a))throw Error('Conflito de ID');m.set(a.id,a)}save({schema:1,attempts:[...m.values()]});notice='Backup combinado com sucesso.';position=0;reset()}catch{notice='Backup recusado; histórico anterior preservado.'}render('vig-notice')};
  if(focus){const el=by(focus);if(el){if(focus==='vig-notice')el.tabIndex=-1;el.focus()}}
 }
-render();
+root.AGUFSRS.start().then(()=>render()).catch(()=>{host.textContent='FSRS indisponível; dados preservados. Recarregue.'});
 })(typeof window==='undefined'?globalThis:window);
