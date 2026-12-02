@@ -22,11 +22,13 @@ for(const o of [...C,...Q]){
 A.match(Q[4].stem,/não chegou sequer à tentativa nem foi consumado/);A.match(C[5].front,/não chegou sequer à tentativa nem se consumou/);
 A.equal(new Set([...Q,...C].flatMap(o=>o.ucj_ids)).size,5);
 for(const f of ['index.html','revisao-inteligente.js']){
- const actual=fs.readFileSync(f,'utf8'),prev=project(f,actual);
+ const live=fs.readFileSync(f,'utf8'),actual=require('./pc16-legado.cjs').ifActive(f,live),prev=project(f,actual);
  A.notEqual(actual,prev);A.equal(project.history(f,prev),prev);
  const amb=require('./amb-piloto-001-legado.cjs');
  A.equal(amb.history(f,actual),amb.history(f,prev),'os consumidores legados diretos autenticam PEN-05 antes de AMB');
  A.throws(()=>amb.history(f,actual+'\n'),/produto exato/);
+ A.equal(amb.history(f,live),amb.history(f,prev),'PC-16 e PEN-05 autenticados antes de AMB');
+ A.throws(()=>amb.history(f,live+'\n'),/produto exato/);
 
  A.throws(()=>project.history(f,actual+'\n'),/produto exato/);
  A.throws(()=>project.history(f,prev+'\n'),/produto exato/);

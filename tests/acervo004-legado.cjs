@@ -2,8 +2,10 @@
 // Projeta somente o delta do piloto. O trabalho antigo é testado em cópia,
 // nunca com hashes atualizados por conveniência ou com asserções omitidas.
 const A=require('node:assert/strict'), fs=require('node:fs'),path=require('node:path'),os=require('node:os'),crypto=require('node:crypto'),cp=require('node:child_process'),delta=require('./fixtures/acervo004-delta.json');
+const pc16=require('./pc16-legado.cjs');
 const hash=s=>crypto.createHash('sha256').update(s).digest('hex');
 function project(file,s){
+ s=pc16.ifActive(file,s);
  const d=delta[file];A.ok(d,'projeção não autorizada para '+file);A.equal(hash(s),d.after,'ACERVO-004 produto exato '+file);
  for(const c of [...d.changes].reverse()){A.equal(s.split(c.after).length,2,'ACERVO-004 trecho único '+file);s=s.replace(c.after,()=>c.before);}
  A.equal(hash(s),d.before,'ACERVO-004 restituição literal '+file);return s;

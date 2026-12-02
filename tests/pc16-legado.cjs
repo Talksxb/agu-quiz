@@ -1,0 +1,12 @@
+'use strict';
+const A=require('node:assert/strict'),crypto=require('node:crypto'),delta=require('./fixtures/pc16-delta.json');
+const hash=s=>crypto.createHash('sha256').update(s).digest('hex');
+function project(f,s){
+ const d=delta[f];A.ok(d,'PC-16 arquivo não autorizado '+f);
+ A.equal(hash(s),d.after,'PC-16 produto exato '+f);
+ for(const c of [...d.changes].reverse()){A.equal(s.split(c.after).length,2,'PC-16 trecho único '+f);s=s.replace(c.after,()=>c.before);}
+ A.equal(hash(s),d.before,'PC-16 predecessor literal '+f);
+ return s;
+}
+project.ifActive=(file,s)=>delta[file]?.after===hash(s)?project(file,s):s;
+module.exports=project;
