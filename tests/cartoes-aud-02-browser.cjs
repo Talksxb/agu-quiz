@@ -16,7 +16,7 @@ async function main(){
  for(const width of [320,360,390,430,1280]){
   const context=await browser.newContext({viewport:{width,height:850},reducedMotion:'reduce'}),page=await context.newPage(),errors=[];
   page.on('pageerror',e=>errors.push(e.message));await page.goto(origin,{waitUntil:'load'});
-  assert.deepEqual(await page.evaluate(()=>[AGUReview.deck().flashcards,AGUReview.deckList().length,AGUReview.deck().lotAud02_2015_02]),[82,19,4]);
+  assert.deepEqual(await page.evaluate(()=>[AGUReview.deck().flashcards,AGUReview.deckList().length,AGUReview.deck().lotAud02_2015_02]),(process.env.AGU_TEST_URL?[90,23,4]:[82,19,4]));
   assert.equal(await page.evaluate(()=>AGUReview.exactDeck('ADM/Atos administrativos')),null);
   await page.getByRole('button',{name:'Biblioteca Inteligente',exact:true}).click();
   await page.getByRole('button',{name:'Flashcards e revisões',exact:true}).click();

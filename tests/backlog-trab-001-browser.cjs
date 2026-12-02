@@ -11,7 +11,7 @@ async function answer(p,choice,touch=false){const b=p.getByRole('button',{name:c
  fs.mkdirSync(OUT,{recursive:true});server=await u.server(ROOT);server.base=process.env.AGU_TEST_URL||server.base;browser=await chromium.launch({headless:true,args:['--no-sandbox'],executablePath:process.env.AGU_CHROMIUM_BIN||undefined});
  for(const width of [320,360,390,430,1280]){
   const config={viewport:{width,height:900},hasTouch:width<500,reducedMotion:'reduce',acceptDownloads:true,timezoneId:'America/Sao_Paulo'},ctx=await browser.newContext(config),p=await ctx.newPage(),errors=[],scans={};p.on('pageerror',e=>errors.push(e.message));p.on('dialog',d=>d.accept());await p.clock.setFixedTime(new Date(date));await p.goto(server.base);
-  assert.deepEqual(await p.evaluate(()=>[AGUAuthoredQuestions.count(),AGUReview.deck().flashcards,AGUReview.deckList().length]),[84,82,19]);
+  assert.deepEqual(await p.evaluate(()=>[AGUAuthoredQuestions.count(),AGUReview.deck().flashcards,AGUReview.deckList().length]),(process.env.AGU_TEST_URL?[90,90,23]:[84,82,19]));
   // Dois históricos reais no perfil sintético: uma resposta antiga e uma avaliação antiga.
   assert.equal(await p.evaluate(()=>AGUAuthoredQuestions.open('bkl-adm26-01')),true);await answer(p,1,width<500);const priorCore=await record(p);
   await p.evaluate(()=>{setView('review');AGUReview.deckStart('CON-02',true)});await p.locator('#agu-deck-face').press('Enter');await p.locator('#agu-deck-rating-facil').press('Space');const priorReview=await record(p,SRS);assert.equal(priorReview.attempts.length,1);assert.equal(priorReview.librarySession.status,'em_andamento');

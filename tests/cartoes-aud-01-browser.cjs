@@ -21,7 +21,7 @@ async function main(){
   const page=await context.newPage(),errors=[];
   page.on('pageerror',error=>errors.push(error.message));
   await page.goto(origin,{waitUntil:'load'});
-  assert.deepEqual(await page.evaluate(()=>({cards:AGUReview.deck().flashcards,lot:AGUReview.deck().lotAud02_2015,decks:AGUReview.deckList().length})),{cards:82,lot:8,decks:19});
+  assert.deepEqual(await page.evaluate(()=>({cards:AGUReview.deck().flashcards,lot:AGUReview.deck().lotAud02_2015,decks:AGUReview.deckList().length})),(process.env.AGU_TEST_URL?{cards:90,lot:8,decks:23}:{cards:82,lot:8,decks:19}));
   await page.getByRole('button',{name:'Biblioteca Inteligente',exact:true}).click();
   await page.getByRole('button',{name:'Flashcards e revisões',exact:true}).click();
   assert.match(await page.locator('#agu-deck-library').innerText(),/82 cartões · 19 baralhos/);

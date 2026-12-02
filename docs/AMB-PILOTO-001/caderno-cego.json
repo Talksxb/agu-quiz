@@ -1,0 +1,112 @@
+{
+  "questoes": [
+    {
+      "id": "amb-piloto-q001",
+      "curricularIds": [
+        "AMB-03"
+      ],
+      "stem": "O Estado celebrou convênio para delegar a execução de uma ação ambiental a Município que dispõe de conselho e de técnicos habilitados, em número suficiente, por meio de consórcio. A ausência de quadro técnico próprio não impede a delegação pelo art. 5º da LC 140.",
+      "opts": [
+        "Certo",
+        "Errado"
+      ]
+    },
+    {
+      "id": "amb-piloto-q002",
+      "curricularIds": [
+        "AMB-06"
+      ],
+      "stem": "Ao identificar que uma informação ambiental pertinente não existe, a Administração conclui que a PNMA garante apenas acesso a registros prontos e jamais prevê sua produção. A conclusão é compatível com o art. 9º, XI.",
+      "opts": [
+        "Certo",
+        "Errado"
+      ]
+    },
+    {
+      "id": "amb-piloto-q003",
+      "curricularIds": [
+        "AMB-06"
+      ],
+      "stem": "Os interessados propõem servidão ambiental temporária e onerosa de oito anos. O caráter oneroso permite fixar esse prazo mesmo abaixo do mínimo previsto para a servidão temporária.",
+      "opts": [
+        "Certo",
+        "Errado"
+      ]
+    },
+    {
+      "id": "amb-piloto-q004",
+      "curricularIds": [
+        "AMB-08"
+      ],
+      "stem": "Uma empresa fabrica produto acabado sujeito à repartição, resultante de dois acessos distintos. Para calcular a repartição desse único produto, os acessos não são computados cumulativamente.",
+      "opts": [
+        "Certo",
+        "Errado"
+      ]
+    },
+    {
+      "id": "amb-piloto-q005",
+      "curricularIds": [
+        "AMB-11"
+      ],
+      "stem": "O juiz pretende aproveitar perícia sobre dano ambiental produzida em inquérito civil, assegurando às partes no processo penal oportunidade de contraditá-la. A origem cível da perícia não impede, por si só, o aproveitamento.",
+      "opts": [
+        "Certo",
+        "Errado"
+      ]
+    },
+    {
+      "id": "amb-piloto-q006",
+      "curricularIds": [
+        "AMB-11"
+      ],
+      "stem": "Ao condenar pessoa jurídica por crime ambiental, o juiz pode, nos termos do art. 22 da Lei 9.605, proibi-la de contratar com o Poder Público por doze anos, se justificar a gravidade do fato.",
+      "opts": [
+        "Certo",
+        "Errado"
+      ]
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "amb-piloto-f001",
+      "code": "AMB-03",
+      "front": "Para aferir se um órgão municipal é capacitado a receber execução delegada, seus técnicos precisam integrar quadro próprio?"
+    },
+    {
+      "id": "amb-piloto-f002",
+      "code": "AMB-03",
+      "front": "A LC 140 impõe termo final a todo acordo de cooperação técnica entre órgãos públicos?"
+    },
+    {
+      "id": "amb-piloto-f003",
+      "code": "AMB-06",
+      "front": "Na PNMA, como diferenciar o relatório anual de qualidade ambiental da garantia de informações ambientais?"
+    },
+    {
+      "id": "amb-piloto-f004",
+      "code": "AMB-06",
+      "front": "Uma servidão ambiental temporária pode ser onerosa? Qual o menor prazo legal?"
+    },
+    {
+      "id": "amb-piloto-f005",
+      "code": "AMB-08",
+      "front": "O que acontece, no cálculo da repartição de benefícios, se um único produto acabado resulta de dois acessos distintos?"
+    },
+    {
+      "id": "amb-piloto-f006",
+      "code": "AMB-08",
+      "front": "É correto aplicar indistintamente o prazo de até 365 dias após a notificação para apresentar o acordo de repartição?"
+    },
+    {
+      "id": "amb-piloto-f007",
+      "code": "AMB-11",
+      "front": "Em que condição a perícia produzida no inquérito civil pode ser aproveitada no processo penal ambiental?"
+    },
+    {
+      "id": "amb-piloto-f008",
+      "code": "AMB-11",
+      "front": "Qual o limite temporal da pena de proibição de contratar com o Poder Público imposta à pessoa jurídica nos termos da Lei de Crimes Ambientais?"
+    }
+  ]
+}

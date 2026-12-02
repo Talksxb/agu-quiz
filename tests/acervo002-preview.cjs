@@ -5,15 +5,16 @@ const hash=s=>crypto.createHash('sha256').update(s).digest('hex');
 module.exports=function activatedProduct(){
  const source=path.resolve(__dirname,'..'),root=fs.mkdtempSync(path.join(os.tmpdir(),'agu-acervo002-')),predecessor=fs.mkdtempSync(path.join(os.tmpdir(),'agu-acervo003-predecessor-'));
  const currentDelta=require('./fixtures/acervo003-delta.json'),currentOrigin=require('./fixtures/acervo003-origem.json'),project=require('./acervo002-legado.cjs').pen04;
+ const amb=process.env.AGU_TEST_URL?require('./amb-piloto-001-legado.cjs'):null;const stripAmb=(s,file)=>amb&&Object.hasOwn(require('./fixtures/amb-piloto-001-delta.json'),file)?amb(file,s):s;
  const delta=JSON.parse(fs.readFileSync(path.join(source,'tests/fixtures/acervo002-delta.json'),'utf8'));
  const origin=JSON.parse(fs.readFileSync(path.join(source,'tests/fixtures/acervo002-origem.json'),'utf8')),sourceFiles={};
  try{
   for(const [file,sha]of Object.entries(origin.sha256))A.equal(hash(fs.readFileSync(path.join(source,file))),sha,'origem editorial intacta '+file);
   for(const [file,sha]of Object.entries(currentOrigin.sha256))A.equal(hash(fs.readFileSync(path.join(source,file))),sha,'origem editorial PEN-04 intacta '+file);
-  for(const [file,d]of Object.entries(currentDelta)){const s=fs.readFileSync(path.join(source,file),'utf8');A.equal(hash(s),d.after,'PEN-04 produto ativado literal '+file);A.equal(hash(project(s,file)),d.before,'PEN-04 predecessor literal '+file)}
-  for(const [file,d]of Object.entries(delta)){const s=fs.readFileSync(path.join(source,file),'utf8');sourceFiles[file]=hash(s);A.equal(hash(project(s,file)),d.after,'PEN-03 produto preservado literal '+file)}
+  for(const [file,d]of Object.entries(currentDelta)){const s=fs.readFileSync(path.join(source,file),'utf8');A.equal(hash(stripAmb(s,file)),d.after,'PEN-04 produto ativado literal '+file);A.equal(hash(project(stripAmb(s,file),file)),d.before,'PEN-04 predecessor literal '+file)}
+  for(const [file,d]of Object.entries(delta)){const s=fs.readFileSync(path.join(source,file),'utf8');sourceFiles[file]=hash(s);A.equal(hash(project(stripAmb(s,file),file)),d.after,'PEN-03 produto preservado literal '+file)}
   fs.cpSync(source,root,{recursive:true,filter:p=>!p.split(path.sep).some(x=>x==='.git'||x==='node_modules'||x.startsWith('artifacts-'))});
-  for(const file of Object.keys(currentDelta)){const p=path.join(root,file);fs.writeFileSync(p,project(fs.readFileSync(p,'utf8'),file))}
+  for(const file of Object.keys(currentDelta)){const p=path.join(root,file);fs.writeFileSync(p,project(stripAmb(fs.readFileSync(p,'utf8'),file),file))}
   fs.cpSync(root,predecessor,{recursive:true});
   const patch=path.join(root,'docs/ACERVO-002/adaptacao-pen03.patch');
   cp.execFileSync('git',['apply','--reverse','--check','--unidiff-zero',patch],{cwd:root,stdio:'pipe'});

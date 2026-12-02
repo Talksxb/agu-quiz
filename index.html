@@ -58,6 +58,7 @@ select,input{max-width:100%}
 <script src="dados/flashcards-trab002.js"></script>
 <script src="dados/flashcards-acervo002-pen03.js"></script>
 <script src="dados/flashcards-acervo003-pen04.js"></script>
+<script src="dados/flashcards-amb-piloto-001.js"></script>
 <script src="dados/questoes-auditadas-s18.js?v=20261112-s18a"></script>
 <script src="dados/questoes-auditadas-s19.js?v=20261112-s19a"></script>
 <script src="catalogo-disciplinas.js?v=20261115-ux01"></script>
@@ -84,6 +85,7 @@ select,input{max-width:100%}
 <script src="dados/questoes-autorais-backlog-trab002.js"></script>
 <script src="dados/questoes-autorais-acervo002-pen03.js"></script>
 <script src="dados/questoes-autorais-acervo003-pen04.js"></script>
+<script src="dados/questoes-autorais-amb-piloto-001.js"></script>
 <script src="recursos-curriculares.js"></script>
 <script src="backup-local-s20.js?v=20261123-metodo03"></script>
 <script src="meu-estudo.js?v=20261115-leg12"></script>
@@ -98,6 +100,7 @@ const D=[['ADM','Direito Administrativo',['Organização administrativa','Atos a
 // ACERVO-002: grupo PEN condicionado ao lote de dados, sem remapear o legado.
 if(window.AGU_ACERVO002_CARDS?.length)D.splice(D.length-1,0,['PEN','Direito Penal',['Ilicitude e excludentes']]);
 if(window.AGU_ACERVO003_CARDS?.length)D.find(d=>d[0]==='PEN')?.[2].push('Culpabilidade');
+if(window.AGU_AMB_PILOTO_001_CARDS?.length)D.find(d=>d[0]==='AMB')?.[2].push('SISNAMA e PNMA','Biodiversidade','Crimes ambientais');
 const topicId=(d,t)=>d+'/'+t, now=()=>new Date().toISOString(), day=s=>new Date(s).toLocaleDateString('pt-BR'), mins=m=>Math.floor(m/60)+'h '+String(m%60).padStart(2,'0')+'m';
 const sourceAdm={label:'Lei 9.784/1999, arts. 11 a 15',url:'https://www.planalto.gov.br/ccivil_03/leis/l9784.htm',verified:'2026-11-04',status:'referência pré-cadastrada; revalidação pendente'};
 const sourceLrf={label:'LC 101/2000, arts. 1º e 2º',url:'https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp101.htm',verified:'2026-11-04',status:'referência pré-cadastrada; revalidação pendente'};
