@@ -1,4 +1,4 @@
-name: ACERVO-002 · Preparação PEN-03 sem ativação
+name: ACERVO-002 · Ativação PEN-03 em branch
 on:
   pull_request:
     branches: [main]
@@ -6,21 +6,24 @@ on:
 permissions:
   contents: read
 jobs:
-  preparacao:
+  ativacao:
     runs-on: ubuntu-latest
+    env:
+      AGU_PR_HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+      AGU_PR_BASE_SHA: ${{ github.event.pull_request.base.sha || '' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Objetos elegíveis, segregação, legado e aplicação isolada
+      - name: Produto ativado, origem editorial, segregação e reversão literal
         run: node tests/acervo002-validacao.cjs
       - name: Dependências de navegador usadas pelo projeto
         run: npm install --no-save playwright axe-core && npx playwright install --with-deps chromium
-      - name: Navegação, recuperação, persistência e acessibilidade no preview
+      - name: Produto da branch, recuperação, persistência e acessibilidade
         run: node tests/acervo002-browser.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: acervo002-preview
+          name: acervo002-ativacao
           path: tests/artifacts-acervo002

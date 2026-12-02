@@ -13,7 +13,8 @@ function boot(root,active=false,initial){
 }
 const projected=preview();
 try{
- const before=boot(ROOT),after=boot(projected.root,true),oldCards=copy(before.z.AGUReview.deckList()).flatMap(x=>x.cards),newCards=copy(after.z.AGUReview.deckList()).flatMap(x=>x.cards),oldIds=new Set(oldCards.map(x=>x.id)),all=after.questions;
+ A.equal(projected.mode,'activated-source');A.equal(projected.root,ROOT);
+ const before=boot(projected.baselineRoot),after=boot(ROOT,true),oldCards=copy(before.z.AGUReview.deckList()).flatMap(x=>x.cards),newCards=copy(after.z.AGUReview.deckList()).flatMap(x=>x.cards),oldIds=new Set(oldCards.map(x=>x.id)),all=after.questions;
  A.equal(before.questions.length,60);A.equal(all.length,72);A.deepEqual(all.slice(0,60),before.questions);A.equal(new Set(all.map(x=>x.id)).size,72);
  A.equal(oldCards.length,66);A.equal(newCards.length,74);A.deepEqual(newCards.filter(x=>oldIds.has(x.id)),oldCards,'objetos legados de revisão preservados integralmente');
  const addedQ=all.slice(60),addedC=newCards.filter(x=>!oldIds.has(x.id)),ids=new Set([...addedQ,...addedC].map(x=>x.id));A.equal(ids.size,20);
@@ -29,7 +30,7 @@ try{
  before.z.AGUReview.deckStart('CON-02');before.z.AGUReview.reveal();before.z.AGUReview.rate('facil');const prior=JSON.parse(before.data.get(KEY));
  const resumed=boot(projected.root,true,prior);A.equal(resumed.data.get(KEY),JSON.stringify(prior));A.equal(resumed.z.AGUCurriculum.cards(true,'PEN-03'),true);A.equal(resumed.data.get(KEY),JSON.stringify(prior),'seleção voluntária não avalia');A.equal(resumed.z.AGUReview.deckDecide('novo'),true);resumed.z.AGUReview.reveal();resumed.z.AGUReview.rate('lembrei');
  const next=JSON.parse(resumed.data.get(KEY));A.deepEqual(next.attempts.slice(0,prior.attempts.length),prior.attempts);A.deepEqual(next.cards['ri-con-01'],prior.cards['ri-con-01']);A.equal(next.cards['acv001-pen03-f001'].seen,1);A.equal(resumed.z.AGUReview.validateBackupObject({schema:'agu-review-backup-v1',exported:new Date().toISOString(),data:next}).length,next.attempts.length);
- const baseReview=read(ROOT,'revisao-inteligente.js'),nextReview=read(projected.root,'revisao-inteligente.js');A.equal(nextReview.slice(nextReview.indexOf('const esc=')).replace('+TRAB002_CARDS.length+ACERVO002_CARDS.length,lotAud03:','+TRAB002_CARDS.length,lotAud03:'),baseReview.slice(baseReview.indexOf('const esc=')),'motor integral após configuração permanece byte a byte; único delta final é o contador de acervo');
- const delta=JSON.parse(read(ROOT,'tests/fixtures/acervo002-delta.json'));for(const[file,d]of Object.entries(delta)){let s=read(projected.root,file);for(const c of [...d.changes].reverse()){A.equal(s.split(c.after).length,2);s=s.replace(c.after,()=>c.before)}A.equal(s,read(ROOT,file),'restituição literal '+file)}
- console.log('ACERVO002_NODE_OK: 20 hashes aprovados vinculados; 12 questões/8 cartões no preview; 4 segregados; 60 questões/66 cartões legados, motor, IDs, Q153, agenda e backup preservados. Entrada pública sem ativação.');
+ const baseReview=read(projected.baselineRoot,'revisao-inteligente.js'),nextReview=read(ROOT,'revisao-inteligente.js');A.equal(nextReview.slice(nextReview.indexOf('const esc=')).replace('+TRAB002_CARDS.length+ACERVO002_CARDS.length,lotAud03:','+TRAB002_CARDS.length,lotAud03:'),baseReview.slice(baseReview.indexOf('const esc=')),'motor integral após configuração permanece byte a byte; único delta final é o contador de acervo');
+ const delta=JSON.parse(read(ROOT,'tests/fixtures/acervo002-delta.json'));for(const[file,d]of Object.entries(delta)){let s=read(ROOT,file);for(const c of [...d.changes].reverse()){A.equal(s.split(c.after).length,2);s=s.replace(c.after,()=>c.before)}A.equal(s,read(projected.baselineRoot,file),'restituição literal '+file)}
+ console.log('ACERVO002_NODE_OK: produto ativado na árvore da branch; origem editorial intacta; 12 questões/8 cartões ativos; 4 segregados; 60 questões/66 cartões legados, motor, IDs, Q153, agenda e backup preservados; reversão literal conferida.');
 }finally{projected.cleanup()}
