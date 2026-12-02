@@ -1,0 +1,53 @@
+{
+  "id": "pc-volume-3",
+  "edition": "0.4",
+  "sourceSha256": "369dc6cbac766b2db81201105664d085450fc35c7d0e16c8b9107b01f05ce879",
+  "inputSha256": "fb9f68985b4ac772f1fb89ed52ef21531e0a3a78aab72002e395187e3112ca3a",
+  "sections": [
+    {
+      "id": "pc-volume-3-abertura",
+      "sha256": "fe32654763aec65dee45f54250be38e0f744e011d748b745f05af44173605863",
+      "characters": 3390
+    },
+    {
+      "id": "pc-volume-3-pc-21",
+      "sha256": "1b49567f2e27b295ab1c3ebea2b1c1cc1195598d2d407d8a75b2637440a04a03",
+      "characters": 11216
+    },
+    {
+      "id": "pc-volume-3-pc-22",
+      "sha256": "963fe963d401a55f55e09b9b652a8b0e9be655a2dcb088bed0773bf2fee15dec",
+      "characters": 16965
+    },
+    {
+      "id": "pc-volume-3-pc-22-b",
+      "sha256": "491badcccd45bbe7ad4e567d22e9a4a980d6fa15bb8a50e96d3e9de28fbc52b6",
+      "characters": 7244
+    },
+    {
+      "id": "pc-volume-3-pc-23",
+      "sha256": "c3e4c6ecfc4e61ea85ebc13964b6a0d43cd00b85594d9bb0124f91d26a7a541f",
+      "characters": 14954
+    },
+    {
+      "id": "pc-volume-3-pc-28",
+      "sha256": "b7fc98ce285310d80e6e388b3b185123f123e25c8a8e9efb8781926c1389212b",
+      "characters": 12062
+    },
+    {
+      "id": "pc-volume-3-transferencia",
+      "sha256": "bbd1fdf4d05dbd17365d4c246c111ba3f25298bc6747dbafda2b172dc0d44140",
+      "characters": 1035
+    },
+    {
+      "id": "pc-volume-3-respostas",
+      "sha256": "54107f88fb3f5098cca5fc1b434adca53eec6d0010a54b6d4bc2e76847f25853",
+      "characters": 687
+    }
+  ],
+  "textualLosses": [],
+  "visualDifferences": [
+    "O caderno de respostas é carregado apenas em navegação explícita, fora do leitor e do Método."
+  ],
+  "resources": []
+}
