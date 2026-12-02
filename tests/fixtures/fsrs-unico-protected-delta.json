@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "base": "7ba902ffec2dcd7733936eab8c4725b53753c39f",
+  "sourceParent": "cc80489d0cc33b27c3201005e3e57f9ba73cbeee",
+  "files": {
+    "planejamento-semanal.js": {
+      "source": "planejamento-semanal.js",
+      "hunks": [
+        {
+          "at": 27,
+          "before": [],
+          "after": [
+            " const currentDue={};",
+            " for(const rv of d.reviews||[])if(['current','sim'].includes(rv.source)&&rv.status==='scheduled'&&rv.due&&Date.parse(rv.due)<=Date.now()){const disc=String(rv.topic).split('-')[0];currentDue[disc]=(currentDue[disc]||0)+1}"
+          ]
+        },
+        {
+          "at": 36,
+          "before": [
+            " for(const rv of d.reviews||[]){const x=stat[rv.topic];if(x&&rv.due&&String(rv.due).slice(0,10)<=today)x.due++}"
+          ],
+          "after": [
+            " for(const rv of d.reviews||[]){const x=stat[rv.topic];if(x&&rv.status==='scheduled'&&rv.due&&Date.parse(rv.due)<=Date.now())x.due++}"
+          ]
+        },
+        {
+          "at": 39,
+          "before": [
+            "  x.priority=x.due*12+x.errors*8+(rs.errors||0)*2+(rs.due||0)*3+(x.active?4:0);"
+          ],
+          "after": [
+            "  x.priority=x.due*12+x.errors*8+(rs.errors||0)*2+(rs.due||0)*3+(currentDue[x.disc]||0)*3+(x.active?4:0);"
+          ]
+        }
+      ]
+    },
+    "questoes-vigentes.js": {
+      "source": "questoes-vigentes.js",
+      "hunks": [
+        {
+          "at": 29,
+          "before": [
+            "const save=v=>{if(!validHistory(v,items))throw Error('Histórico inválido');localStorage.setItem(KEY,JSON.stringify(v));history=v};"
+          ],
+          "after": [
+            "let expectedVig=localStorage.getItem(KEY),busyVig=false;",
+            "const save=v=>{if(!validHistory(v,items))throw Error('Histórico inválido');expectedVig=root.AGUFSRS.replaceRaw(localStorage,KEY,expectedVig,v);history=v};",
+            "root.AGUFSRS.register('current',items,eligible);"
+          ]
+        },
+        {
+          "at": 62,
+          "before": [
+            " by('vig-form').onsubmit=e=>{e.preventDefault();if(shown||grade(q,choice)===null)return;try{const entry={id:crypto.randomUUID(),question:q.id,selected:choice,correct:grade(q,choice),date:new Date().toISOString()};save({schema:1,attempts:[...history.attempts,entry]});shown=true;filter='all';position=filtered().findIndex(x=>x.id===q.id);notice='Tentativa registrada neste navegador.';render('vig-feedback')}catch{notice='Não foi possível salvar; nenhuma tentativa foi registrada.';render('vig-notice')}};"
+          ],
+          "after": [
+            " by('vig-form').onsubmit=async e=>{e.preventDefault();if(busyVig||shown||grade(q,choice)===null)return;const selected=choice,expected=expectedVig;busyVig=true;try{await root.AGUFSRS.withLock(()=>{if(shown||choice!==selected||expectedVig!==expected||localStorage.getItem(KEY)!==expected)throw Error('stale');const id=crypto.randomUUID(),date=new Date().toISOString(),correct=grade(q,selected),fsrsV1=root.AGUFSRS.stamp('current',q.id,root.AGUFSRS.objectiveEvents(history.attempts,q.id,a=>grade(q,a.selected)===a.correct),{id,at:date,grade:correct?'lembrei':'errei'});const entry={id,question:q.id,selected,correct,date,fsrsV1};save({schema:1,attempts:[...history.attempts,entry]});shown=true;filter='all';position=filtered().findIndex(x=>x.id===q.id);notice='Tentativa registrada neste navegador.';render('vig-feedback')})}catch{notice='Não foi possível salvar; nenhuma tentativa foi registrada.';render('vig-notice')}finally{busyVig=false}};"
+          ]
+        },
+        {
+          "at": 71,
+          "before": [
+            "render();"
+          ],
+          "after": [
+            "root.AGUFSRS.start().then(()=>render()).catch(()=>{host.textContent='FSRS indisponível; dados preservados. Recarregue.'});"
+          ]
+        }
+      ]
+    }
+  }
+}
