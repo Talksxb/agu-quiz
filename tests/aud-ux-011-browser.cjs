@@ -48,6 +48,20 @@ async function main(){
    const before=await raw(p);await p.getByRole('button',{name:'Mostrar resposta',exact:true}).press('Enter');
    assert.equal(await link(p).count(),1);assert.equal(await link(p).getAttribute('href'),'livros-agu.html?livro='+chapter+'&secao='+section);assert.equal(await link(p).getAttribute('target'),'_blank');assert.equal(await raw(p),before);
   }
+  // FECHA-015: navegação real de um cartão complementar por seção, em cada largura.
+  const extra=rows.slice(9),seen=new Set();assert.equal(extra.length,27);
+  assert.deepEqual(await p.evaluate(()=>[AGUReview.deck().flashcards,AGUReview.deckList().length,AGUAuthoredQuestions.count(),AGUReview.exactDeck('PEN-03').count,AGUReview.exactDeck('PEN-04').count]),[109,31,84,8,8]);
+  for(const [id,code,chapter,section] of extra){
+   if(seen.has(section))continue;seen.add(section);
+   await p.evaluate(id=>AGUReview.select(id),id);await p.getByRole('button',{name:'Mostrar resposta',exact:true}).press('Enter');
+   const before=await raw(p),popup=context.waitForEvent('page');if(width<=430)await link(p).tap();else await link(p).press('Enter');const r=await popup;
+   await r.locator('#book[data-chapter-id="con-v1"]').waitFor({state:'visible'});assert.equal(new URL(r.url()).searchParams.get('secao'),section);assert.equal(await r.locator('#page').inputValue(),String(Number(section.slice(-2))));assert.equal(await r.evaluate(()=>window.opener===null),true);
+   await r.close();await p.bringToFront();assert.equal(await raw(p),before);
+  }
+  assert.equal(seen.size,new Set(extra.map(r=>r[3])).size);
+  await p.screenshot({path:path.join(OUT,'fecha015-verso-'+width+'.png')});
+  fs.writeFileSync(path.join(OUT,'fecha015-links-'+width+'.json'),JSON.stringify({width,links:rows.length,complementary:extra.length,sections:[...seen],statePreserved:true},null,2)+'\n');
+  for(const id of ['ri-con-01','ri-con-02']){await p.evaluate(id=>AGUReview.select(id),id);await p.getByRole('button',{name:'Mostrar resposta',exact:true}).press('Enter');assert.equal(await link(p).count(),0);}
   // Um cartão legado com o mesmo ID curricular não herda o vínculo.
   await p.evaluate(()=>AGUReview.select('aud02-2015-flc-008'));await p.getByRole('button',{name:'Mostrar resposta',exact:true}).press('Enter');assert.match(await p.locator('#agu-review-active').innerText(),/CON-24/);assert.equal(await link(p).count(),0);
   // Metadados alterados recusam o vínculo; nenhuma escrita.
@@ -65,7 +79,7 @@ async function main(){
   const saved=await p.evaluate(()=>AGUReview.deckSession()),savedRaw=await raw(p),bundle=await p.evaluate(()=>AGUBackup20.capture());assert.equal(bundle.items[KEY],savedRaw);
   const restored=await browser.newContext(config),rp=await restored.newPage();await open(rp,base);await rp.evaluate(b=>AGUBackup20.importMissing(b),bundle);await rp.reload();await rp.evaluate(()=>setView('review'));await rp.locator('#agu-deck-resume').press('Enter');assert.deepEqual(await rp.evaluate(()=>AGUReview.deckSession()),saved);assert.equal(await raw(rp),savedRaw);
   await rp.getByRole('button',{name:'← Anterior',exact:true}).press('Enter');assert.equal(await link(rp).count(),1);assert.equal(await rp.evaluate(()=>AGUReview.rate('facil',true)),false);assert.equal(await rp.evaluate(()=>AGUReview.attemptsInfo().length),attempts+1);await accessibility(rp,'retomada',width);
-  assert.deepEqual(errors,[]);await restored.close();await context.close();console.log('AUD_UX_011_FC08_OK',width);
+  assert.deepEqual(errors,[]);await restored.close();await context.close();console.log('AUD_UX_011_FC08_OK',width);console.log('FECHA015_CON_LINKS_OK',width,rows.length);
  }
 }
 main().catch(e=>{console.error(e.stack);process.exitCode=1}).finally(async()=>{await browser?.close();server.close()});

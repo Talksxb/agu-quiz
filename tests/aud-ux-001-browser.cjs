@@ -56,7 +56,7 @@ async function main(){
   const expected=await qp.locator('#agu-review-active .question-title').innerText();
   assert.deepEqual(await stored(qp),oracleBefore,'seleção pela API original não grava aprendizagem');await oracle.close();
   const ctx=await browser.newContext(config),p=await ctx.newPage(),errors=[];p.on('pageerror',e=>errors.push(e.message));p.on('dialog',d=>d.accept());
-  await open(p,base);assert.match(await p.locator('.agu-deck-count').innerText(),/82 cartões · 19 baralhos/);
+  await open(p,base);assert.match(await p.locator('.agu-deck-count').innerText(),/109 cartões · 31 baralhos/);
   const before=await stored(p),button=p.locator('#agu-review-now'),y=await button.evaluate(x=>x.getBoundingClientRect().y);
   assert.ok(y>0&&y+44<900,'atalho na primeira tela '+width+' y='+y);assert.ok(y<oldY);
   assert.ok(await button.evaluate(x=>!!(x.compareDocumentPosition(document.getElementById('agu-deck-filter-discipline'))&Node.DOCUMENT_POSITION_FOLLOWING)));

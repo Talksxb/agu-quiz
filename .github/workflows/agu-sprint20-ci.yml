@@ -290,6 +290,7 @@ jobs:
         with:
           name: agu-s20-chromium-viewports
           path: |
+            tests/artifacts-aud-ux-011/
             tests/artifacts-backlog-trab-002/
             tests/artifacts-backlog-trab-001/
             tests/artifacts-backlog-seg-001/
@@ -583,6 +584,7 @@ jobs:
         with:
           name: agu-work01-publicado
           path: |
+            tests/artifacts-aud-ux-011/
             tests/artifacts-acervo002/
             tests/artifacts-acervo003/
             tests/artifacts-backlog-trab-002/
