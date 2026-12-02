@@ -12,7 +12,12 @@ function project(file,s){
 // restituição histórica. A fonte ativa e a URL continuam intactas.
 project.history=(file,s)=>{
  const d=delta[file];A.ok(d,'projeção não autorizada para '+file);
- return hash(s)===d.before?s:project(file,s);
+ const fingerprint=hash(s);
+ if(fingerprint===d.before)return s;
+ if(fingerprint===d.after)return project(file,s);
+ // Callers that validate the active branch (and Pages) may start from
+ // PEN-05 + AMB. Authenticate and remove only PEN-05 before restoring AMB.
+ return project(file,require('./acervo004-legado.cjs').history(file,s));
 };
 module.exports=project;
 if(require.main===module){

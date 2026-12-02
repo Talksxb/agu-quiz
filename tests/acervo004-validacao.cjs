@@ -24,6 +24,10 @@ A.equal(new Set([...Q,...C].flatMap(o=>o.ucj_ids)).size,5);
 for(const f of ['index.html','revisao-inteligente.js']){
  const actual=fs.readFileSync(f,'utf8'),prev=project(f,actual);
  A.notEqual(actual,prev);A.equal(project.history(f,prev),prev);
+ const amb=require('./amb-piloto-001-legado.cjs');
+ A.equal(amb.history(f,actual),amb.history(f,prev),'os consumidores legados diretos autenticam PEN-05 antes de AMB');
+ A.throws(()=>amb.history(f,actual+'\n'),/produto exato/);
+
  A.throws(()=>project.history(f,actual+'\n'),/produto exato/);
  A.throws(()=>project.history(f,prev+'\n'),/produto exato/);
 }
