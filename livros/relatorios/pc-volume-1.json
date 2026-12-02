@@ -1,0 +1,103 @@
+{
+  "id": "pc-volume-1",
+  "edition": "0.2",
+  "sourceSha256": "a88e11f3306ceaf9c73ec559b85205142cd3bfac3fdc1f9b8ae7180999d274b3",
+  "inputSha256": "29a3152b7194eaef85be791a7bcd694351fa8bf3831a2506cb6b16e40628b122",
+  "sections": [
+    {
+      "id": "pc-volume-1-abertura",
+      "sha256": "4756af6b891ea415ed309f310a1e22bf4a50fce02fa65e142b719260f5aab261",
+      "characters": 4107
+    },
+    {
+      "id": "pc-volume-1-cap-01",
+      "sha256": "cfc85b8407d4f01584d8fa6ee4e75f6c5c8819ba8578249a3f39587ebb613912",
+      "characters": 20822
+    },
+    {
+      "id": "pc-volume-1-cap-02",
+      "sha256": "0bfe3077a76eb5b9defaeec8a68acddc9c6029251c41339de1aad38b68e2bf81",
+      "characters": 16193
+    },
+    {
+      "id": "pc-volume-1-cap-03",
+      "sha256": "abe47e0532432a663ae082b2f406e333fa09801458e1cefc83acf32013db5bd0",
+      "characters": 1349
+    },
+    {
+      "id": "pc-volume-1-cap-03-s2",
+      "sha256": "d949f64746fa24cf958cebcc9ecd5d39bf933b583a8619f9562ef033c29c3714",
+      "characters": 3333
+    },
+    {
+      "id": "pc-volume-1-cap-03-s3",
+      "sha256": "f4756b2bfaa06f743bd75983acd4915addb0ce1bf099212c3f805fbe4d279cf9",
+      "characters": 4662
+    },
+    {
+      "id": "pc-volume-1-cap-03-s4",
+      "sha256": "7669f3de1415a8086fbd26cabc299ac39f28c0e202beef97e3b0c92cec1d896a",
+      "characters": 7664
+    },
+    {
+      "id": "pc-volume-1-cap-04",
+      "sha256": "dae306976e4a1cbce067b770cd36a9be22ae6b63bbc50d1142840d0a5d010279",
+      "characters": 1424
+    },
+    {
+      "id": "pc-volume-1-cap-04-s2",
+      "sha256": "edbcdc4cf03daeabc1db1749d1ea796815d34660543d9c17be59008ae9a7c1e8",
+      "characters": 1942
+    },
+    {
+      "id": "pc-volume-1-cap-04-s3",
+      "sha256": "2bc1e216528dc53ed4452ebad46adf19ed981d67717ba46b469fc006f3ad6e51",
+      "characters": 3754
+    },
+    {
+      "id": "pc-volume-1-cap-04-s4",
+      "sha256": "e1abe977f66a40abd5a9c8135170e64aa18938bdf1ea4969739d7decb0bfa3da",
+      "characters": 3184
+    },
+    {
+      "id": "pc-volume-1-cap-04-s5",
+      "sha256": "685a07adf6dc1fb1da7f77d13f02ac285257800b1fd8e4a38c3be6a28142faa3",
+      "characters": 5543
+    },
+    {
+      "id": "pc-volume-1-cap-05",
+      "sha256": "de0a00cfdc58ca3c85325cb1ed97a0b6553f5dd1ea325e5134abfb472b59b6cb",
+      "characters": 1396
+    },
+    {
+      "id": "pc-volume-1-cap-05-s2",
+      "sha256": "a25fd251afe5741a4354722767ebd57f7edd165fc572da6f67c2fb8b11df1153",
+      "characters": 4641
+    },
+    {
+      "id": "pc-volume-1-cap-05-s3",
+      "sha256": "2a64f1f85c06bc4aaed3f599f2123338def48bc4a058a7c8c393fc42bd587db8",
+      "characters": 2035
+    },
+    {
+      "id": "pc-volume-1-cap-05-s4",
+      "sha256": "cbaa0331f487b7e5ee169a76c5e361c2c6d7558786e355519ca57bf7a45f0a5f",
+      "characters": 2843
+    },
+    {
+      "id": "pc-volume-1-cap-05-s5",
+      "sha256": "68b6d04a3f5d7a0255e976fa47d5373d45bce901c895583d99d8b2aa90050c28",
+      "characters": 6668
+    },
+    {
+      "id": "pc-volume-1-cap-06",
+      "sha256": "b00cc425a0ae892437e36c33f56ada3ea3dc1fe3a3edd2c29e737c64bdd6e30d",
+      "characters": 11704
+    }
+  ],
+  "textualLosses": [],
+  "visualDifferences": [
+    "Caderno separado; navegação explícita."
+  ],
+  "resources": []
+}
