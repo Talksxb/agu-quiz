@@ -1,5 +1,6 @@
 /* UX03 — cinco larguras reais de Chromium, apenas perfil efêmero e sintético. */
 'use strict';
+const {expected,deckLabel}=require('./amb-piloto-001-counts.cjs');
 async function advanced(p){if(!await p.locator('#agu-deck-filter-status').isVisible())await p.locator('#agu-deck-options > summary').click()}
 const {chromium}=require('playwright'),axe=require('axe-core'),assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http');
@@ -30,7 +31,7 @@ async function main(){
   await page.goto(origin,{waitUntil:'load'});
   await page.getByRole('button',{name:'Biblioteca Inteligente',exact:true}).click();
   await page.getByRole('button',{name:'Flashcards e revisões',exact:true}).click();
-  assert.match(await page.locator('#agu-deck-library').innerText(),/82 cartões · 19 baralhos/);
+  assert.match(await page.locator('#agu-deck-library').innerText(),deckLabel);
   assert.equal(await page.evaluate(()=>AGUReview.exactDeck('ADM/Atos administrativos')),null);
   assert.equal(await page.evaluate(()=>AGUReview.exactDeck('ADM-06').count),12);
   assert.equal(await page.evaluate(()=>AGUReview.reviewInfo('ri-con-01').seen),0);

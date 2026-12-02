@@ -26,31 +26,35 @@ jobs:
         with:
           node-version: '22'
       - name: AUD-UX-011 — snapshots, hashes e restituição FC-08
-        run: node tests/aud-ux-011-validacao.cjs
+        run: node tests/amb-piloto-001-legado.cjs tests/aud-ux-011-validacao.cjs
+      - name: PC-16 — integridade dos 18 recursos revisados
+        run: node tests/pc16-validacao.cjs
       - name: BACKLOG-TRAB-002 — TRAB-04, fontes, casos e acervo preservado
-        run: node tests/backlog-trab-002-validacao.cjs
+        run: node tests/amb-piloto-001-legado.cjs tests/backlog-trab-002-validacao.cjs
       - name: BACKLOG-TRAB-001 — TRAB-05, quatro casos, dois cartões e preservação
-        run: node tests/backlog-trab-001-validacao.cjs
+        run: node tests/amb-piloto-001-legado.cjs tests/backlog-trab-001-validacao.cjs
       - name: BACKLOG-SEG-001 — SEG-01, quatro casos, dois cartões e legado íntegro
-        run: node tests/backlog-seg-001-validacao.cjs
+        run: node tests/amb-piloto-001-legado.cjs tests/backlog-seg-001-validacao.cjs
       - name: BACKLOG-ADM-002 — ADM-53, 44 preservadas e quatro vínculos ao capítulo
-        run: node tests/backlog-adm-002-validacao.cjs
+        run: node tests/amb-piloto-001-legado.cjs tests/backlog-adm-002-validacao.cjs
       - name: BACKLOG-ADM-001 — quatro questões, IDs e legado preservado
-        run: node tests/backlog-adm-001-validacao.cjs
+        run: node tests/amb-piloto-001-legado.cjs tests/backlog-adm-001-validacao.cjs
       - name: AUD-UX-004 — catálogo público, identidades e validação de sufixos
-        run: node tests/aud-ux-004-validacao.cjs
+        run: node tests/amb-piloto-001-legado.cjs tests/aud-ux-004-validacao.cjs
       - name: AUD-UX-003 — contrato único e backup do treino vigente
-        run: node tests/aud-ux-003-validacao.cjs
+        run: node tests/amb-piloto-001-legado.cjs tests/aud-ux-003-validacao.cjs
       - name: Node.js runtime
         run: node --version
       - name: SIMULADOS-AGU-001 — questões, cronômetro, correção, versões e preservação
         run: node scripts/gerar-simulados.cjs --check && node tests/simulados-agu-001.cjs
       - name: LEIT-META-001 — fluxo sintético, integridade e persistência segregada
         run: node tests/leitura-meta-001-validacao.js
+      - name: PUB-LIVROS-AMB-001 — cinco capítulos, 11 IDs e hashes legados
+        run: node tests/pub-livros-amb-001-validacao.cjs
       - name: LIVROS-LEIT-001 — integridade do acervo, capítulo completo e hashes legados
-        run: node tests/livros-leit-001-validacao.js
+        run: node tests/amb-piloto-001-legado.cjs tests/livros-leit-001-validacao.js
       - name: MÉTODO-AGU-001 — ingestão, segurança editorial e idempotência
-        run: node scripts/metodo-agu.cjs --check && node tests/metodo-agu-001-validacao.cjs
+        run: node scripts/metodo-agu.cjs --check && node tests/amb-piloto-001-legado.cjs tests/metodo-agu-001-validacao.cjs
       - name: PUB-LIVRO-AMB-004 — edição e candidatos AMB-06
         run: node tests/pub-livro-amb-004-validacao.cjs
       - name: MÉTODO-AGU-003 — percurso no backup, compatibilidade e restauração não destrutiva
@@ -62,15 +66,15 @@ jobs:
       - name: LIVRO-SITES-001 — atalho público sem vazar acervo privado
         run: node tests/livro-sites-001-validacao.js
       - name: CARTOES-AUD-01 — fontes públicas, 8 cartas e motor preservado
-        run: node tests/cartoes-aud-01-validacao.js
+        run: node tests/amb-piloto-001-legado.cjs tests/cartoes-aud-01-validacao.js
       - name: CARTOES-AUD-02 — quatro cartas, 2015, fontes e revisão preservada
-        run: node tests/cartoes-aud-02-validacao.js
+        run: node tests/amb-piloto-001-legado.cjs tests/cartoes-aud-02-validacao.js
       - name: CARTOES-AUD-03 — três cartas, gabarito histórico e estado preservado
-        run: node tests/cartoes-aud-03-validacao.js
+        run: node tests/amb-piloto-001-legado.cjs tests/cartoes-aud-03-validacao.js
       - name: Regressão Sprint 19
-        run: node tests/sprint19-validacao.js
+        run: node tests/amb-piloto-001-legado.cjs tests/sprint19-validacao.js
       - name: Regressão Sprint 20
-        run: node tests/sprint20-validacao.js
+        run: node tests/amb-piloto-001-legado.cjs tests/sprint20-validacao.js
       - name: Sprint 25 — limite em bytes e recuperação UTF-8 não destrutiva
         run: node tests/sprint25-validacao.js
       - name: Sprint 26 — anotações do Leitor devem ser texto válido
@@ -92,27 +96,27 @@ jobs:
       - name: LEG-07 — Para meu caderno, IDs, origem, backup e contratos
         run: node tests/leg07-validacao.js
       - name: LEG-08 — revisão programada, pendências e cronograma preservado
-        run: node tests/leg08-validacao.js
+        run: node tests/amb-piloto-001-legado.cjs tests/leg08-validacao.js
       - name: LEG-09 — Estudo Integrado, mesma lista e backup compatível
-        run: node tests/leg09-validacao.js
+        run: node tests/amb-piloto-001-legado.cjs tests/leg09-validacao.js
       - name: UX-BARALHOS-01 — catálogo, sessão e backup compatíveis
-        run: node tests/ux-baralhos-01-validacao.js
+        run: node tests/amb-piloto-001-legado.cjs tests/ux-baralhos-01-validacao.js
       - name: UX-BARALHOS-02 — seleção, progresso e histórico preservado
-        run: node tests/ux-baralhos-02-validacao.js
+        run: node tests/amb-piloto-001-legado.cjs tests/ux-baralhos-02-validacao.js
       - name: UX-BARALHOS-03 — histórico importado e ponte curricular literal
-        run: node tests/ux-baralhos-03-validacao.js
+        run: node tests/amb-piloto-001-legado.cjs tests/ux-baralhos-03-validacao.js
       - name: UX-BARALHOS-04 — histórico coerente no modo legado e preservação
-        run: node tests/ux-baralhos-04-validacao.js
+        run: node tests/amb-piloto-001-legado.cjs tests/ux-baralhos-04-validacao.js
       - name: UX-BARALHOS-05 — histórico longo, LEG12 e restauração adversarial
         run: node tests/ux-baralhos-05-validacao.js
       - name: LEG-10 — questões oficiais verificadas, mesma lista e backup compatível
-        run: node tests/leg10-validacao.js
+        run: node tests/amb-piloto-001-legado.cjs tests/leg10-validacao.js
       - name: LEG-11 — flashcards existentes, mesma lista e backup compatível
-        run: node tests/leg11-validacao.js
+        run: node tests/amb-piloto-001-legado.cjs tests/leg11-validacao.js
       - name: LEG-12 — Home, contador validado, lista única e backup preservado
-        run: node tests/leg12-validacao.js
+        run: node tests/amb-piloto-001-legado.cjs tests/leg12-validacao.js
       - name: LEG-13 — portão do acesso Home, foco e armazenamento adversarial
-        run: node tests/leg13-validacao.js
+        run: node tests/amb-piloto-001-legado.cjs tests/leg13-validacao.js
       - name: LEG-06 — Ação Popular integral, fonte e persistência
         run: node tests/leg06-validacao.js
       - name: LEG-05 — LINDB integral, fonte e persistência
@@ -131,6 +135,8 @@ jobs:
         run: node tests/sprint35-validacao.js
       - name: Códigos CC/CPC — corpus aditivo, seleção e preservação S20
         run: node tests/codigos-cc-cpc-validacao.js
+      - name: LEI-001 — seleção parcial, preservação e restituição de bytes
+        run: node tests/lei001-validacao.cjs
       - name: Biblioteca 02 — matérias editoriais, filtros e preservação de dados
         run: node tests/biblioteca-leis-02-validacao.js
   exportacao-editorial:
@@ -166,16 +172,18 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: AUD-UX-011 — vínculos editoriais, retomada e acessibilidade
         run: node tests/aud-ux-011-browser.cjs
+      - name: PC-16 — jornada real de treino e backup em Chromium
+        run: node tests/pc16-browser.cjs
       - name: BACKLOG-TRAB-002 — responsabilidade estatal, sessão, foco e backup
-        run: node tests/backlog-trab-002-browser.cjs
+        run: node tests/amb-piloto-001-legado.cjs tests/backlog-trab-002-browser.cjs
       - name: BACKLOG-TRAB-001 — Trabalho, teclado, sessão, erro e backup nas cinco larguras
-        run: node tests/backlog-trab-001-browser.cjs
+        run: node tests/amb-piloto-001-legado.cjs tests/backlog-trab-001-browser.cjs
       - name: BACKLOG-SEG-001 — questões, cartões, erro, retomada e backup nas cinco larguras
-        run: node tests/backlog-seg-001-browser.cjs
+        run: node tests/amb-piloto-001-legado.cjs tests/backlog-seg-001-browser.cjs
       - name: BACKLOG-ADM-002 — resposta, erro, capítulo e backup nas cinco larguras
-        run: node tests/backlog-adm-002-browser.cjs
+        run: node tests/amb-piloto-001-legado.cjs tests/backlog-adm-002-browser.cjs
       - name: BACKLOG-ADM-001 — zero para dois por assunto, resposta, revisão e backup
-        run: node tests/backlog-adm-001-browser.cjs
+        run: node tests/amb-piloto-001-legado.cjs tests/backlog-adm-001-browser.cjs
       - name: UX-LEITOR-ARTIGOS-001 — lista, foco, filtros e backup em cinco larguras
         run: node tests/ux-leitor-artigos-001-browser.cjs
       - name: AUD-UX-004 — recursos exatos, teclado, sessão e proteção do PDF
@@ -183,9 +191,9 @@ jobs:
       - name: AUD-UX-003 — questões, erros, URL e backup nas cinco larguras
         run: node tests/aud-ux-003-browser.cjs
       - name: AUD-UX-002 — filtros, assunto, retomada e acessibilidade
-        run: node tests/aud-ux-002-browser.cjs
+        run: node tests/amb-piloto-001-legado.cjs tests/aud-ux-002-browser.cjs
       - name: AUD-UX-001 — atalho, fila original, cinco larguras, acessibilidade e backup
-        run: node tests/aud-ux-001-browser.cjs
+        run: node tests/amb-piloto-001-legado.cjs tests/aud-ux-001-browser.cjs
       - name: SIMULADOS-AGU-001 — móvel, retomada, correção, cartões e axe
         run: node tests/simulados-agu-001-browser.cjs
       - name: INTERFACE-AGU-001 — topo, navegação móvel, reflow e histórico preservado
@@ -194,6 +202,8 @@ jobs:
         run: node tests/interface-agu-002-browser.cjs
       - name: LEIT-META-002 — leitor real em Chromium, acessibilidade e viewports móveis
         run: node tests/leitura-meta-002-browser.cjs
+      - name: PUB-LIVROS-AMB-001 — novos livros em quatro viewports
+        run: node tests/pub-livros-amb-001-browser.cjs
       - name: MÉTODO-AGU-001 — quatro capítulos, atividades, legado e acessibilidade móvel
         run: node tests/metodo-agu-001-browser.cjs
       - name: MÉTODO-AGU-003 — arquivo real, perfis independentes, conflitos e quota sintética
@@ -204,16 +214,18 @@ jobs:
         run: node tests/livro-sites-001-browser.cjs
       - name: Códigos CC/CPC — uma norma por vez, cinco viewports e axe
         run: node tests/codigos-cc-cpc-browser.cjs
+      - name: LEI-001 — filtro, acesso direto e backup em três larguras
+        run: node tests/lei001-browser.cjs
       - name: Biblioteca 02 — filtros por matéria, teclado, toque e axe
         run: node tests/biblioteca-leis-02-browser.cjs
       - name: CARTOES-AUD-01 — novas cartas, referência histórica, teclado e axe
-        run: node tests/cartoes-aud-01-browser.cjs
+        run: node tests/amb-piloto-001-legado.cjs tests/cartoes-aud-01-browser.cjs
       - name: CARTOES-AUD-02 — lote público, cinco viewports, foco e axe
-        run: node tests/cartoes-aud-02-browser.cjs
+        run: node tests/amb-piloto-001-legado.cjs tests/cartoes-aud-02-browser.cjs
       - name: CARTOES-AUD-03 — lote público, cinco viewports, foco e axe
-        run: node tests/cartoes-aud-03-browser.cjs
+        run: node tests/amb-piloto-001-legado.cjs tests/cartoes-aud-03-browser.cjs
       - name: LEG-11 — flashcards, cinco viewports, foco e backup
-        run: node tests/leg11-browser.cjs
+        run: node tests/amb-piloto-001-legado.cjs tests/leg11-browser.cjs
       - name: LEG-12 — Home, lista única, cinco viewports, foco, axe e backup
         run: node tests/leg12-browser.cjs
       - name: LEG-13 — foco, filtros, armazenamento e axe em cinco viewports
@@ -225,15 +237,15 @@ jobs:
       - name: LEG-08 — revisão com caderno, cinco viewports e restauração
         run: node tests/leg08-browser.cjs
       - name: UX-BARALHOS-01 — biblioteca e sessões reais em cinco viewports
-        run: node tests/ux-baralhos-01-browser.cjs
+        run: node tests/amb-piloto-001-legado.cjs tests/ux-baralhos-01-browser.cjs
       - name: UX-BARALHOS-02 — filtros combinados, escolha e progressão
-        run: node tests/ux-baralhos-02-browser.cjs
+        run: node tests/amb-piloto-001-legado.cjs tests/ux-baralhos-02-browser.cjs
       - name: UX-BARALHOS-03 — progressão e agenda no Chromium
-        run: node tests/ux-baralhos-03-browser.cjs
+        run: node tests/amb-piloto-001-legado.cjs tests/ux-baralhos-03-browser.cjs
       - name: UX-BARALHOS-04 — histórico, caderno e retomada no Chromium
-        run: node tests/ux-baralhos-04-browser.cjs
+        run: node tests/amb-piloto-001-legado.cjs tests/ux-baralhos-04-browser.cjs
       - name: UX-BARALHOS-05 — sessões, quatro origens e S20 em cinco viewports
-        run: node tests/ux-baralhos-05-browser.cjs
+        run: node tests/amb-piloto-001-legado.cjs tests/ux-baralhos-05-browser.cjs
       - name: LEG-07 — caderno físico, cinco viewports e backup sintético
         run: node tests/leg07-browser.cjs
       - name: LEG-06 — Ação Popular, cinco viewports e recuperação
@@ -241,9 +253,9 @@ jobs:
       - name: LEG-05 — LINDB, cinco viewports e recuperação
         run: node tests/leg05-browser.cjs
       - name: LEG-04 — LC73, cinco viewports e recuperação
-        run: node tests/leg04-browser.cjs
+        run: node tests/amb-piloto-001-legado.cjs tests/leg04-browser.cjs
       - name: LEG-03 — LRF, cinco viewports e recuperação de dados anteriores
-        run: node tests/leg03-browser.cjs
+        run: node tests/amb-piloto-001-legado.cjs tests/leg03-browser.cjs
       - name: LEG-02 — lei integral, cinco viewports e restauração sintética
         run: node tests/leg02-browser.cjs
       - name: Fluxo real no navegador (emulação de viewport, não Android físico)
@@ -251,7 +263,7 @@ jobs:
       - name: Sprint 21 — quatro itens, viewport, teclas e restauração real
         run: node tests/sprint21-browser.cjs
       - name: Sprint 22 — backup completo de nove categorias e jornada mobile
-        run: node tests/sprint22-browser.cjs
+        run: node tests/amb-piloto-001-legado.cjs tests/sprint22-browser.cjs
       - name: Sprint 22 — axe-core diagnóstico de acessibilidade
         run: node tests/sprint22-axe.cjs
       - name: Sprint 23 — foco, nove categorias e arquivos adversariais
@@ -290,6 +302,7 @@ jobs:
         with:
           name: agu-s20-chromium-viewports
           path: |
+            tests/artifacts-aud-ux-011/
             tests/artifacts-backlog-trab-002/
             tests/artifacts-backlog-trab-001/
             tests/artifacts-backlog-seg-001/
@@ -449,6 +462,18 @@ jobs:
           node -e "fetch('https://talksxb.github.io/agu-quiz/laboratorio-leitura.html').then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.text()}).then(t=>{if(!t.includes('Laboratório de Leitura Jurídica'))throw Error('Conteúdo divergente'); console.log('LAB_PUBLICADO_OK')}).catch(e=>{console.error(e);process.exit(1)})"
       - name: Instalar navegador para validar a URL publicada
         run: npm install --no-save playwright axe-core && npx playwright install --with-deps chromium
+      - name: PC-16 — hashes HTTP e 18 recursos autorais na URL publicada
+        env:
+          AGU_TEST_URL: https://talksxb.github.io/agu-quiz/
+        run: node tests/pc16-browser.cjs
+      - name: ACERVO-004 — hashes HTTP e jornada PEN-05 no produto publicado
+        env:
+          AGU_TEST_URL: https://talksxb.github.io/agu-quiz/
+        run: node tests/acervo004-browser.cjs
+      - name: AMB-PILOTO-001 — bytes reais e jornadas na URL publicada
+        env:
+          AGU_TEST_URL: https://talksxb.github.io/agu-quiz/
+        run: node tests/amb-piloto-001-browser.cjs
       - name: ACERVO-002/003 — sete hashes e jornadas PEN-03/PEN-04 na URL publicada
         env:
           AGU_TEST_URL: https://talksxb.github.io/agu-quiz/
@@ -583,6 +608,7 @@ jobs:
         with:
           name: agu-work01-publicado
           path: |
+            tests/artifacts-aud-ux-011/
             tests/artifacts-acervo002/
             tests/artifacts-acervo003/
             tests/artifacts-backlog-trab-002/

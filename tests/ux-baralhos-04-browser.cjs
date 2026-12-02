@@ -1,5 +1,6 @@
 /* UX04 — Chromium isolado: coerência entre visão legada, biblioteca, agenda e LEG11. */
 'use strict';
+const {expected,deckLabel}=require('./amb-piloto-001-counts.cjs');
 async function advanced(p){if(!await p.locator('#agu-deck-filter-status').isVisible())await p.locator('#agu-deck-options > summary').click()}
 const {chromium}=require('playwright'),axe=require('axe-core'),assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http');
@@ -31,7 +32,7 @@ async function main(){
   await page.goto(origin,{waitUntil:'load'});
   await page.getByRole('button',{name:'Biblioteca Inteligente',exact:true}).click();
   await page.getByRole('button',{name:'Flashcards e revisões',exact:true}).click();
-  assert.match(await page.locator('#agu-deck-library').innerText(),/82 cartões · 19 baralhos/);
+  assert.match(await page.locator('#agu-deck-library').innerText(),deckLabel);
   const before=await page.evaluate(({review,plan})=>({review:localStorage.getItem(review),plan:localStorage.getItem(plan)}),{review:REVIEW,plan:PLAN});
   await page.evaluate(()=>AGUReview.select('ri-con-01'));
   assert.match(await page.locator('#main').innerText(),/Avaliações anteriores: 1 · sem agenda local/);

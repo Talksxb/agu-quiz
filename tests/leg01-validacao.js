@@ -43,7 +43,7 @@ check('mesmo backup restaura notas antigas e novas sem sobrescrever',()=>{const 
 check('índice de versões legado continua referenciando unidades presentes',()=>{const z={};z.window=z;vm.runInNewContext(read('dados/versoes-normativas-s17.js'),z);const ids=new Set(identity.units.map(u=>u.id));assert.ok(z.AGU_LEGAL_VERSIONS.entries.every(v=>ids.has(v.deviceId)));assert.equal(z.AGU_LEGAL_VERSIONS.entries.length,18)});
 console.log('LEG01_VALIDACAO_OK',JSON.stringify({checks:n,...counts,syntheticExtraUnits:1}));
 
-// LEI-001: candidata não carregada no produto. Exercita o contrato existente sem alterar baselines.
+// LEI-001: candidata carregada apenas no ramo de revisão. Exercita o contrato existente sem alterar baselines.
 {
  const w={};w.window=w;
  vm.runInNewContext(read('dados/legislacao-s13.js'),w);
@@ -56,7 +56,7 @@ console.log('LEG01_VALIDACAO_OK',JSON.stringify({checks:n,...counts,syntheticExt
  assert.deepEqual(after.laws.slice(0,before.laws.length),before.laws);
  const added=after.laws.slice(before.laws.length);
  assert.deepEqual(added.map(l=>({id:l.id,articles:l.articles.length,units:l.articles.reduce((n,a)=>n+a.clauses.length,0)})),[{"id":"L5172","articles":9,"units":27},{"id":"L8112","articles":9,"units":56},{"id":"L9469","articles":5,"units":18},{"id":"DL2848","articles":11,"units":28}]);
- assert.ok(added.every(l=>l.contentCoverage==='partial'&&l.contentImport==='mirror_unverified'&&l.articles.every(a=>a.topic===null)));
+ assert.ok(added.every(l=>l.contentCoverage==='partial'&&l.contentImport==='primary_selected'&&l.publicavel===false&&l.articles.every(a=>a.topic===null)));
  vm.runInNewContext(read('dados/legislacao-lei001.js'),w);
  assert.deepEqual(copy(w.AGU_LEGAL_CORPUS),after);
  console.log('LEI001_CANDIDATA_CONTRATO_OK (não certifica texto jurídico nem publicação)');

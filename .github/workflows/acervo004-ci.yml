@@ -1,0 +1,26 @@
+name: ACERVO-004 · PEN-05
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/acervo004-ci.yml'
+      - 'docs/ACERVO-004/**'
+      - 'dados/*acervo004-pen05.js'
+      - 'tests/acervo004-*'
+      - 'tests/fixtures/acervo004-delta.json'
+      - 'index.html'
+      - 'revisao-inteligente.js'
+permissions:
+  contents: read
+jobs:
+  pen05:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node tests/acervo004-validacao.cjs
+      - run: npm install --no-save playwright axe-core
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/acervo004-browser.cjs

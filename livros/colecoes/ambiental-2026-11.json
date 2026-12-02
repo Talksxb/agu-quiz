@@ -1,0 +1,210 @@
+{
+  "schema": "agu-collection-v1",
+  "id": "ambiental-2026-11",
+  "title": "Direito Ambiental — oito livros autorais",
+  "planningNote": "Coleção canônica da produção LIVRO-AMB-001 a 008. O arquivo ambiental.json anterior permanece inalterado como histórico. Leitura não é domínio.",
+  "program": {
+    "url": "https://cdn.cebraspe.org.br/concursos/agu_22_advogado/arquivos/ED_1_2022_AGU_ADVOGADO_ABERTURA.PDF",
+    "locator": "17.2.1, Direito Ambiental, página impressa 42",
+    "consultedAt": "2026-11-22",
+    "status": "literalidade_dos_11_itens_conferida_no_edital_de_abertura",
+    "gaps": [
+      "Retificações posteriores não inventariadas integralmente nesta execução"
+    ]
+  },
+  "coveragePolicy": "Contabilizar apenas subitem com seção e revisão expressas; conexões não somam cobertura. Não calcular porcentagem de domínio por livros ou cartões.",
+  "sharedFoundations": [
+    {
+      "key": "cf-131-consultoria-executivo",
+      "cardId": "aud03-flc-013",
+      "relation": "fundamento_institucional_complementar; não amplia cobertura AMB"
+    }
+  ],
+  "chapters": [
+    {
+      "editorialId": "LIVRO-AMB-001",
+      "chapterId": "amb-001",
+      "title": "Fundamentos do Direito Ambiental: princípios, Constituição e competências federativas",
+      "order": 1,
+      "curricular": [
+        {
+          "id": "AMB-01",
+          "subitems": [],
+          "coverage": "delimitado_no_texto_nao_certificado_integralmente"
+        },
+        {
+          "id": "AMB-02",
+          "subitems": [],
+          "coverage": "delimitado_no_texto_nao_certificado_integralmente"
+        },
+        {
+          "id": "AMB-03",
+          "subitems": [],
+          "coverage": "delimitado_no_texto_nao_certificado_integralmente"
+        }
+      ],
+      "status": {
+        "production": "produzido",
+        "review": "revisao_pontual_1_0_1_sujeita_a_gate",
+        "publication": "publicado"
+      },
+      "edition": "1.0.1",
+      "resources": "livros/metodo/amb-001.json"
+    },
+    {
+      "editorialId": "LIVRO-AMB-002",
+      "chapterId": "amb-04",
+      "title": "Poder de polícia e licenciamento ambiental",
+      "order": 2,
+      "curricular": [
+        {
+          "id": "AMB-04",
+          "subitems": [],
+          "coverage": "delimitado_no_texto_nao_certificado_integralmente"
+        }
+      ],
+      "status": {
+        "production": "produzido",
+        "review": "revisao_pontual_1_0_1_sujeita_a_gate",
+        "publication": "publicado"
+      },
+      "edition": "1.0.1",
+      "resources": "livros/metodo/amb-04.json"
+    },
+    {
+      "editorialId": "LIVRO-AMB-003",
+      "chapterId": "amb-05",
+      "title": "Responsabilidade e reparação ambiental",
+      "order": 3,
+      "curricular": [
+        {
+          "id": "AMB-05",
+          "subitems": [],
+          "coverage": "delimitado_no_texto_nao_certificado_integralmente"
+        }
+      ],
+      "status": {
+        "production": "produzido",
+        "review": "revisao_pontual_1_0_1_sujeita_a_gate",
+        "publication": "publicado"
+      },
+      "edition": "1.0.1",
+      "resources": "livros/metodo/amb-05.json"
+    },
+    {
+      "editorialId": "LIVRO-AMB-004",
+      "chapterId": "amb-06",
+      "title": "SISNAMA, PNMA, Política Energética e Saneamento",
+      "order": 4,
+      "curricular": [
+        {
+          "id": "AMB-06",
+          "subitems": [],
+          "coverage": "delimitado_no_texto_nao_certificado_integralmente"
+        }
+      ],
+      "status": {
+        "production": "produzido",
+        "review": "edicao_publica_1_1_preservada",
+        "publication": "publicado"
+      },
+      "edition": "1.1",
+      "resources": "livros/metodo/amb-06.json"
+    },
+    {
+      "editorialId": "LIVRO-AMB-005",
+      "chapterId": "amb-07",
+      "title": "Estudo de Impacto Ambiental e Avaliação de Impactos",
+      "order": 5,
+      "curricular": [
+        {
+          "id": "AMB-07",
+          "subitems": [],
+          "coverage": "delimitado_no_texto_nao_certificado_integralmente"
+        }
+      ],
+      "status": {
+        "production": "produzido",
+        "review": "revisao_pontual_1_0_1_sujeita_a_gate",
+        "publication": "publicado"
+      },
+      "edition": "1.0.1",
+      "resources": "livros/metodo/amb-07.json"
+    },
+    {
+      "editorialId": "LIVRO-AMB-006",
+      "chapterId": "amb-08",
+      "title": "Biodiversidade, acesso e conhecimento tradicional",
+      "order": 6,
+      "curricular": [
+        {
+          "id": "AMB-08",
+          "subitems": [],
+          "coverage": "delimitado_no_texto_nao_certificado_integralmente"
+        }
+      ],
+      "status": {
+        "production": "produzido",
+        "review": "edicao_publica_1_1_preservada",
+        "publication": "publicado"
+      },
+      "edition": "1.1",
+      "resources": "livros/metodo/amb-08.json"
+    },
+    {
+      "editorialId": "LIVRO-AMB-007",
+      "chapterId": "amb-09-10",
+      "title": "Proteção às florestas, APPs e unidades de conservação",
+      "order": 7,
+      "curricular": [
+        {
+          "id": "AMB-09",
+          "subitems": [],
+          "coverage": "delimitado_no_texto_nao_certificado_integralmente"
+        },
+        {
+          "id": "AMB-10",
+          "subitems": [],
+          "coverage": "delimitado_no_texto_nao_certificado_integralmente"
+        }
+      ],
+      "status": {
+        "production": "produzido",
+        "review": "revisao_pontual_1_0_1_sujeita_a_gate",
+        "publication": "publicado"
+      },
+      "edition": "1.0.1",
+      "resources": "livros/metodo/amb-09-10.json"
+    },
+    {
+      "editorialId": "LIVRO-AMB-008",
+      "chapterId": "amb-11",
+      "title": "Crimes contra o meio ambiente",
+      "order": 8,
+      "curricular": [
+        {
+          "id": "AMB-11",
+          "subitems": [],
+          "coverage": "delimitado_no_texto_nao_certificado_integralmente"
+        }
+      ],
+      "status": {
+        "production": "produzido",
+        "review": "edicao_publica_1_1_preservada",
+        "publication": "publicado"
+      },
+      "edition": "1.1",
+      "resources": "livros/metodo/amb-11.json"
+    }
+  ],
+  "legacyAliases": [
+    {
+      "chapterId": "amb-03",
+      "originalEditorialId": "LIVRO-AMB-001",
+      "cur": [
+        "AMB-03"
+      ],
+      "status": "historico_preservado_nao_contabilizar_duas_vezes"
+    }
+  ]
+}

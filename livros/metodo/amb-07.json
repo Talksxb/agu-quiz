@@ -1,0 +1,389 @@
+{
+  "schema": "agu-chapter-v1",
+  "id": "amb-07",
+  "editorialId": "LIVRO-AMB-005",
+  "title": "Estudo de Impacto Ambiental e Avaliação de Impactos",
+  "discipline": {
+    "id": "AMB",
+    "name": "Direito Ambiental"
+  },
+  "edition": "1.0.1",
+  "metadataVersion": "1.0",
+  "canonical": "livros/fontes/amb-07.md",
+  "readerPath": "livros/amb-07.json",
+  "curricularIds": [
+    "AMB-07"
+  ],
+  "verification": {
+    "status": "parcial",
+    "consultedAt": "2026-11-29",
+    "note": "Não é certificação integral; legalidade e conteúdo sujeitos a revisão formal da PR."
+  },
+  "sections": [
+    {
+      "id": "amb-07-s01",
+      "marker": "01",
+      "title": "Apresentação e escopo",
+      "page": 0,
+      "headings": [
+        {
+          "id": "amb-07-s01-h1",
+          "level": 1,
+          "title": "LIVRO-AMB-005 — Estudo de Impacto Ambiental e Avaliação de Impactos"
+        }
+      ]
+    },
+    {
+      "id": "amb-07-s02",
+      "marker": "02",
+      "title": "0. Mapa curricular e limites desta edição",
+      "page": 1,
+      "headings": [
+        {
+          "id": "amb-07-s02-h1",
+          "level": 2,
+          "title": "0. Mapa curricular e limites desta edição"
+        }
+      ]
+    },
+    {
+      "id": "amb-07-s03",
+      "marker": "03",
+      "title": "1. Problema gerador: a rodovia que economiza quilômetros e perde a bacia",
+      "page": 2,
+      "headings": [
+        {
+          "id": "amb-07-s03-h1",
+          "level": 2,
+          "title": "1. Problema gerador: a rodovia que economiza quilômetros e perde a bacia"
+        }
+      ]
+    },
+    {
+      "id": "amb-07-s04",
+      "marker": "04",
+      "title": "2. AIA: instrumento de política pública anterior e mais amplo que o EIA",
+      "page": 3,
+      "headings": [
+        {
+          "id": "amb-07-s04-h1",
+          "level": 2,
+          "title": "2. AIA: instrumento de política pública anterior e mais amplo que o EIA"
+        }
+      ]
+    },
+    {
+      "id": "amb-07-s05",
+      "marker": "05",
+      "title": "3. O fundamento constitucional: prévio, significativo e público",
+      "page": 4,
+      "headings": [
+        {
+          "id": "amb-07-s05-h1",
+          "level": 2,
+          "title": "3. O fundamento constitucional: prévio, significativo e público"
+        }
+      ]
+    },
+    {
+      "id": "amb-07-s06",
+      "marker": "06",
+      "title": "4. Vocabulário: impacto, efeito, dano, estudo e relatório",
+      "page": 5,
+      "headings": [
+        {
+          "id": "amb-07-s06-h1",
+          "level": 2,
+          "title": "4. Vocabulário: impacto, efeito, dano, estudo e relatório"
+        }
+      ]
+    },
+    {
+      "id": "amb-07-s07",
+      "marker": "07",
+      "title": "5. Natureza jurídica: estudo instrutório obrigatório, não licença nem sentença técnica",
+      "page": 6,
+      "headings": [
+        {
+          "id": "amb-07-s07-h1",
+          "level": 2,
+          "title": "5. Natureza jurídica: estudo instrutório obrigatório, não licença nem sentença técnica"
+        }
+      ]
+    },
+    {
+      "id": "amb-07-s08",
+      "marker": "08",
+      "title": "6. Enquadramento: quando exigir EIA/RIMA e quando exigir outros estudos",
+      "page": 7,
+      "headings": [
+        {
+          "id": "amb-07-s08-h1",
+          "level": 2,
+          "title": "6. Enquadramento: quando exigir EIA/RIMA e quando exigir outros estudos"
+        }
+      ]
+    },
+    {
+      "id": "amb-07-s09",
+      "marker": "09",
+      "title": "7. Escopo e termo de referência: definir o problema antes de produzir respostas",
+      "page": 8,
+      "headings": [
+        {
+          "id": "amb-07-s09-h1",
+          "level": 2,
+          "title": "7. Escopo e termo de referência: definir o problema antes de produzir respostas"
+        }
+      ]
+    },
+    {
+      "id": "amb-07-s10",
+      "marker": "10",
+      "title": "8. O EIA por dentro: diagnóstico, alternativas e prognóstico",
+      "page": 9,
+      "headings": [
+        {
+          "id": "amb-07-s10-h1",
+          "level": 2,
+          "title": "8. O EIA por dentro: diagnóstico, alternativas e prognóstico"
+        }
+      ]
+    },
+    {
+      "id": "amb-07-s11",
+      "marker": "11",
+      "title": "9. Impactos acumulativos, sinérgicos, indiretos e risco de fragmentação",
+      "page": 10,
+      "headings": [
+        {
+          "id": "amb-07-s11-h1",
+          "level": 2,
+          "title": "9. Impactos acumulativos, sinérgicos, indiretos e risco de fragmentação"
+        }
+      ]
+    },
+    {
+      "id": "amb-07-s12",
+      "marker": "12",
+      "title": "10. Prevenir, mitigar, compensar, recuperar e monitorar: uma ordem de raciocínio",
+      "page": 11,
+      "headings": [
+        {
+          "id": "amb-07-s12-h1",
+          "level": 2,
+          "title": "10. Prevenir, mitigar, compensar, recuperar e monitorar: uma ordem de raciocínio"
+        }
+      ]
+    },
+    {
+      "id": "amb-07-s13",
+      "marker": "13",
+      "title": "11. Competências: quem exige, analisa e aprova o estudo",
+      "page": 12,
+      "headings": [
+        {
+          "id": "amb-07-s13-h1",
+          "level": 2,
+          "title": "11. Competências: quem exige, analisa e aprova o estudo"
+        }
+      ]
+    },
+    {
+      "id": "amb-07-s14",
+      "marker": "14",
+      "title": "12. RIMA, publicidade e participação: informação compreensível e tempo útil",
+      "page": 13,
+      "headings": [
+        {
+          "id": "amb-07-s14-h1",
+          "level": 2,
+          "title": "12. RIMA, publicidade e participação: informação compreensível e tempo útil"
+        }
+      ]
+    },
+    {
+      "id": "amb-07-s15",
+      "marker": "15",
+      "title": "13. Defeitos técnicos, complementação, decisão e nulidades",
+      "page": 14,
+      "headings": [
+        {
+          "id": "amb-07-s15-h1",
+          "level": 2,
+          "title": "13. Defeitos técnicos, complementação, decisão e nulidades"
+        }
+      ]
+    },
+    {
+      "id": "amb-07-s16",
+      "marker": "16",
+      "title": "14. A relação com o licenciamento em 2026 e a falsa segurança das modalidades simplificadas",
+      "page": 15,
+      "headings": [
+        {
+          "id": "amb-07-s16-h1",
+          "level": 2,
+          "title": "14. A relação com o licenciamento em 2026 e a falsa segurança das modalidades simplificadas"
+        }
+      ]
+    },
+    {
+      "id": "amb-07-s17",
+      "marker": "17",
+      "title": "15. Jurisprudência do STF e do STJ: ratio, distinção e cautelas",
+      "page": 16,
+      "headings": [
+        {
+          "id": "amb-07-s17-h1",
+          "level": 2,
+          "title": "15. Jurisprudência do STF e do STJ: ratio, distinção e cautelas"
+        },
+        {
+          "id": "amb-07-s17-h2",
+          "level": 3,
+          "title": "15.1 STJ — REsp 1.216.188/PR: bacia e impacto relevante"
+        },
+        {
+          "id": "amb-07-s17-h3",
+          "level": 3,
+          "title": "15.2 STJ — REsp 1.213.046/MT: a desnecessidade de EIA não significa ausência de controle"
+        },
+        {
+          "id": "amb-07-s17-h4",
+          "level": 3,
+          "title": "15.3 STF — ADI 6.808: inconstitucionalidade de liberação automática não elimina todo rito simplificado"
+        },
+        {
+          "id": "amb-07-s17-h5",
+          "level": 3,
+          "title": "15.4 STF — controle da Lei Geral: ações existentes não são decisão de mérito"
+        },
+        {
+          "id": "amb-07-s17-h6",
+          "level": 3,
+          "title": "15.5 O que não se deve atribuir a um julgado"
+        }
+      ]
+    },
+    {
+      "id": "amb-07-s18",
+      "marker": "18",
+      "title": "16. Caso AGU — parecer consultivo resolvido",
+      "page": 17,
+      "headings": [
+        {
+          "id": "amb-07-s18-h1",
+          "level": 2,
+          "title": "16. Caso AGU — parecer consultivo resolvido"
+        },
+        {
+          "id": "amb-07-s18-h2",
+          "level": 3,
+          "title": "16.1 Consulta, premissas e questão jurídica"
+        },
+        {
+          "id": "amb-07-s18-h3",
+          "level": 3,
+          "title": "16.2 Competência e enquadramento"
+        },
+        {
+          "id": "amb-07-s18-h4",
+          "level": 3,
+          "title": "16.3 Vícios materiais identificados"
+        },
+        {
+          "id": "amb-07-s18-h5",
+          "level": 3,
+          "title": "16.4 Vício participativo e necessidade de reabertura"
+        },
+        {
+          "id": "amb-07-s18-h6",
+          "level": 3,
+          "title": "16.5 Alternativas decisórias e objeção forte do empreendedor"
+        },
+        {
+          "id": "amb-07-s18-h7",
+          "level": 3,
+          "title": "16.6 Minuta de conclusão de parecer"
+        }
+      ]
+    },
+    {
+      "id": "amb-07-s19",
+      "marker": "19",
+      "title": "17. Quadros de distinção — leitura após a explicação",
+      "page": 18,
+      "headings": [
+        {
+          "id": "amb-07-s19-h1",
+          "level": 2,
+          "title": "17. Quadros de distinção — leitura após a explicação"
+        }
+      ]
+    },
+    {
+      "id": "amb-07-s20",
+      "marker": "20",
+      "title": "18. Questões autorais comentadas — teste de transferência jurídica",
+      "page": 19,
+      "headings": [
+        {
+          "id": "amb-07-s20-h1",
+          "level": 2,
+          "title": "18. Questões autorais comentadas — teste de transferência jurídica"
+        },
+        {
+          "id": "amb-07-s20-h2",
+          "level": 3,
+          "title": "18.1 Gabarito fundamentado"
+        }
+      ]
+    },
+    {
+      "id": "amb-07-s21",
+      "marker": "21",
+      "title": "19. Síntese estruturante e recuperação ativa",
+      "page": 20,
+      "headings": [
+        {
+          "id": "amb-07-s21-h1",
+          "level": 2,
+          "title": "19. Síntese estruturante e recuperação ativa"
+        },
+        {
+          "id": "amb-07-s21-h2",
+          "level": 3,
+          "title": "19.1 Chave de recuperação — consultar somente após tentar"
+        }
+      ]
+    },
+    {
+      "id": "amb-07-s22",
+      "marker": "22",
+      "title": "20. Fontes oficiais, vigência e trilha de atualização",
+      "page": 21,
+      "headings": [
+        {
+          "id": "amb-07-s22-h1",
+          "level": 2,
+          "title": "20. Fontes oficiais, vigência e trilha de atualização"
+        },
+        {
+          "id": "amb-07-s22-h2",
+          "level": 3,
+          "title": "20.1 Reservas abertas e rastreabilidade de atualização"
+        }
+      ]
+    }
+  ],
+  "activities": [],
+  "reviewCards": [],
+  "resources": [],
+  "publicationGate": {
+    "status": "pr_rascunho_aguardando_revisao",
+    "sourceType": "extracao_textual_de_obra_autoral",
+    "approvalByEditionAndHash": "pendente",
+    "legalUpdate": "decisao_STF_pos_sessao_pendente"
+  }
+}

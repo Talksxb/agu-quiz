@@ -1,5 +1,6 @@
 /* LEG11 — jornada sintética de flashcard real para a lista única do caderno físico. */
 'use strict';
+const {expected,deckLabel}=require('./amb-piloto-001-counts.cjs');
 const {chromium}=require('playwright'),axe=require('axe-core'),assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http');
 const ROOT=path.resolve(__dirname,'..'),OUT=path.join(ROOT,'tests','artifacts-leg11');
@@ -31,7 +32,7 @@ async function main(){
   await p.goto(origin,{waitUntil:'load'});
   await p.getByRole('button',{name:'Biblioteca Inteligente',exact:true}).click();
   await p.getByRole('button',{name:'Flashcards e revisões',exact:true}).click();
-  assert.match(await p.locator('#agu-deck-library').innerText(),/82 cartões · 19 baralhos/);
+  assert.match(await p.locator('#agu-deck-library').innerText(),deckLabel);
   const deck=p.locator('.agu-deck-grid article').filter({has:p.locator('.agu-deck-code:text-is("ADM-06")')});
   await deck.getByRole('button',{name:'Estudar baralho'}).click();
   const session=await p.evaluate(()=>AGUReview.deckSession());assert.equal(session.status,'em_andamento');assert.equal(session.order[0],'ri-adm-01');

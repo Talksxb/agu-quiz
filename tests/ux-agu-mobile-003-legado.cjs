@@ -2,6 +2,8 @@
 const assert=require('node:assert/strict'),crypto=require('node:crypto'),delta=require('./fixtures/ux-agu-mobile-003-delta.json');
 const blob=s=>crypto.createHash('sha1').update('blob '+Buffer.byteLength(s)+'\0').update(s).digest('hex');
 module.exports=(s,file)=>{
+ if(file==='leitor-juridico.js')s=require('./lei001-historico.cjs').ifActive(s,file);
+ if(file==='dados/questoes-vigentes-gov003.js')s=require('./aud02-135-legado.cjs')(s,file);
  if(file==='index.html'||file==='catalogo-disciplinas.js')s=require('./acervo002-legado.cjs')(s,file);
  const d=delta[file];if(!d)return s;
  assert.equal(blob(s),d.after,'MOBILE-003: somente delta explícito; entrada exata '+file);

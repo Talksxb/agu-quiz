@@ -1,4 +1,4 @@
-/* LEI-001: candidata parcial, sem carregamento no produto até gate jurídico e regressões. */
+/* LEI-001: seleção oficial parcial, ativação exclusiva para revisão da PR #154. */
 (function(root){'use strict';const base=root.AGU_LEGAL_CORPUS;if(!base||base.schema!=='agu-legal-reader-v1')return;const laws=[
   {
     "id": "L5172",
@@ -6,19 +6,19 @@
     "kind": "law",
     "number": "5172",
     "year": 1966,
-    "section": "Seleção prioritária LEI-001 — candidata não publicada",
+    "section": "LEI-001 · seleção parcial em ramo de revisão",
     "source": "https://www2.camara.leg.br/legin/fed/lei/1960-1969/lei-5172-25-outubro-1966-358971-normaatualizada-pl.html",
     "sourceAuthority": "Câmara dos Deputados",
-    "sourceVersion": "Espelho LawCodex de 12/10/2026; consulta oficial pontual em 02/12/2026; cotejo final pendente",
+    "sourceVersion": "Texto atualizado oficial da Câmara · seleção de artigos cotejada em 02/12/2026",
     "checkedOn": "2026-12-02",
-    "textVersionId": "L5172@2026-10-12-lei001-841ff0882196",
-    "auditStatus": "candidata_cotejo_pontual_pendente_final",
+    "textVersionId": "L5172@2026-12-02-lei001-camara-dc32f69ddba5",
+    "auditStatus": "parcial_nao_certificado",
     "contentCoverage": "partial",
-    "contentImport": "mirror_unverified",
+    "contentImport": "primary_selected",
     "textVerification": {
-      "status": "legacy_point_check",
+      "status": "compared",
       "checkedOn": "2026-12-02",
-      "scope": "selected_articles_not_final"
+      "scope": "selected_articles"
     },
     "sourceMirror": {
       "repository": "https://github.com/LawCodex/br",
@@ -47,7 +47,15 @@
             "label": "Caput",
             "kind": "caput",
             "parentId": "L5172:art3",
-            "text": "Tributo é toda prestação pecuniária compulsória, em moeda ou cujo valor nela se possa exprimir, que não constitua sanção de ato ilícito, instituída em lei e cobrada mediante atividade administrativa plenamente vinculada."
+            "text": "Tributo é toda prestação pecuniária compulsória, em moeda ou cujo valor nela se possa exprimir, que não constitua sanção de ato ilícito, instituída em lei e cobrada mediante atividade administrativa plenamente vinculada.",
+            "sourceLocator": "Art. 3 · Caput"
+          }
+        ],
+        "sourceLocator": "Art. 3",
+        "sourceNotices": [
+          {
+            "text": "Texto oficial atual para esta seleção; não reconstitui redação na data dos concursos históricos. Não extrapolar para os dispositivos alterados pela LC 236/2026, não incluídos neste lote.",
+            "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp236.htm"
           }
         ]
       },
@@ -64,21 +72,31 @@
             "label": "Caput",
             "kind": "caput",
             "parentId": "L5172:art4",
-            "text": "A natureza jurídica específica do tributo é determinada pelo fato gerador da respectiva obrigação, sendo irrelevantes para qualificá-la:"
+            "text": "A natureza jurídica específica do tributo é determinada pelo fato gerador da respectiva obrigação, sendo irrelevantes para qualificá-la:",
+            "sourceLocator": "Art. 4 · Caput"
           },
           {
             "id": "L5172:art4:I",
             "label": "Inciso I",
             "kind": "item",
             "parentId": "L5172:art4",
-            "text": "a denominação e demais características formais adotadas pela lei;"
+            "text": "a denominação e demais características formais adotadas pela lei;",
+            "sourceLocator": "Art. 4 · Inciso I"
           },
           {
             "id": "L5172:art4:II",
             "label": "Inciso II",
             "kind": "item",
             "parentId": "L5172:art4",
-            "text": "a destinação legal do produto da sua arrecadação."
+            "text": "a destinação legal do produto da sua arrecadação.",
+            "sourceLocator": "Art. 4 · Inciso II"
+          }
+        ],
+        "sourceLocator": "Art. 4",
+        "sourceNotices": [
+          {
+            "text": "Texto oficial atual para esta seleção; não reconstitui redação na data dos concursos históricos. Não extrapolar para os dispositivos alterados pela LC 236/2026, não incluídos neste lote.",
+            "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp236.htm"
           }
         ]
       },
@@ -95,7 +113,15 @@
             "label": "Caput",
             "kind": "caput",
             "parentId": "L5172:art5",
-            "text": "Os tributos são impostos, taxas e contribuições de melhoria."
+            "text": "Os tributos são impostos, taxas e contribuições de melhoria.",
+            "sourceLocator": "Art. 5 · Caput"
+          }
+        ],
+        "sourceLocator": "Art. 5",
+        "sourceNotices": [
+          {
+            "text": "Texto oficial atual para esta seleção; não reconstitui redação na data dos concursos históricos. Não extrapolar para os dispositivos alterados pela LC 236/2026, não incluídos neste lote.",
+            "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp236.htm"
           }
         ]
       },
@@ -112,49 +138,63 @@
             "label": "Caput",
             "kind": "caput",
             "parentId": "L5172:art108",
-            "text": "Na ausência de disposição expressa, a autoridade competente para aplicar a legislação tributária utilizará sucessivamente, na ordem indicada:"
+            "text": "Na ausência de disposição expressa, a autoridade competente para aplicar a legislação tributária utilizará sucessivamente, na ordem indicada:",
+            "sourceLocator": "Art. 108 · Caput"
           },
           {
             "id": "L5172:art108:I",
             "label": "Inciso I",
             "kind": "item",
             "parentId": "L5172:art108",
-            "text": "a analogia;"
+            "text": "a analogia;",
+            "sourceLocator": "Art. 108 · Inciso I"
           },
           {
             "id": "L5172:art108:II",
             "label": "Inciso II",
             "kind": "item",
             "parentId": "L5172:art108",
-            "text": "os princípios gerais de direito tributário;"
+            "text": "os princípios gerais de direito tributário;",
+            "sourceLocator": "Art. 108 · Inciso II"
           },
           {
             "id": "L5172:art108:III",
             "label": "Inciso III",
             "kind": "item",
             "parentId": "L5172:art108",
-            "text": "os princípios gerais de direito público;"
+            "text": "os princípios gerais de direito público;",
+            "sourceLocator": "Art. 108 · Inciso III"
           },
           {
             "id": "L5172:art108:IV",
             "label": "Inciso IV",
             "kind": "item",
             "parentId": "L5172:art108",
-            "text": "a eqüidade."
+            "text": "a eqüidade.",
+            "sourceLocator": "Art. 108 · Inciso IV"
           },
           {
             "id": "L5172:art108:p1",
             "label": "§ 1º",
             "kind": "paragraph",
             "parentId": "L5172:art108",
-            "text": "O emprêgo da analogia não poderá resultar na exigência de tributo não previsto em lei."
+            "text": "O emprego da analogia não poderá resultar na exigência de tributo não previsto em lei.",
+            "sourceLocator": "Art. 108 · § 1º"
           },
           {
             "id": "L5172:art108:p2",
             "label": "§ 2º",
             "kind": "paragraph",
             "parentId": "L5172:art108",
-            "text": "O emprêgo da eqüidade não poderá resultar na dispensa do pagamento de tributo devido."
+            "text": "O emprego da eqüidade não poderá resultar na dispensa do pagamento de tributo devido.",
+            "sourceLocator": "Art. 108 · § 2º"
+          }
+        ],
+        "sourceLocator": "Art. 108",
+        "sourceNotices": [
+          {
+            "text": "Texto oficial atual para esta seleção; não reconstitui redação na data dos concursos históricos. Não extrapolar para os dispositivos alterados pela LC 236/2026, não incluídos neste lote.",
+            "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp236.htm"
           }
         ]
       },
@@ -171,7 +211,15 @@
             "label": "Caput",
             "kind": "caput",
             "parentId": "L5172:art109",
-            "text": "Os princípios gerais de direito privado utilizam-se para pesquisa da definição, do conteúdo e do alcance de seus institutos, conceitos e formas, mas não para definição dos respectivos efeitos tributários."
+            "text": "Os princípios gerais de direito privado utilizam-se para pesquisa da definição, do conteúdo e do alcance de seus institutos, conceitos e formas, mas não para definição dos respectivos efeitos tributários.",
+            "sourceLocator": "Art. 109 · Caput"
+          }
+        ],
+        "sourceLocator": "Art. 109",
+        "sourceNotices": [
+          {
+            "text": "Texto oficial atual para esta seleção; não reconstitui redação na data dos concursos históricos. Não extrapolar para os dispositivos alterados pela LC 236/2026, não incluídos neste lote.",
+            "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp236.htm"
           }
         ]
       },
@@ -188,7 +236,15 @@
             "label": "Caput",
             "kind": "caput",
             "parentId": "L5172:art110",
-            "text": "A lei tributária não pode alterar a definição, o conteúdo e o alcance de institutos, conceitos e formas de direito privado, utilizados, expressa ou implicitamente, pela Constituição Federal, pelas Constituições dos Estados, ou pelas Leis Orgânicas do Distrito Federal ou dos Municípios, para definir ou limitar competências tributárias."
+            "text": "A lei tributária não pode alterar a definição, o conteúdo e o alcance de institutos, conceitos e formas de direito privado, utilizados, expressa ou implicitamente, pela Constituição Federal, pelas Constituições dos Estados, ou pelas Leis Orgânicas do Distrito Federal ou dos Municípios, para definir ou limitar competências tributárias.",
+            "sourceLocator": "Art. 110 · Caput"
+          }
+        ],
+        "sourceLocator": "Art. 110",
+        "sourceNotices": [
+          {
+            "text": "Texto oficial atual para esta seleção; não reconstitui redação na data dos concursos históricos. Não extrapolar para os dispositivos alterados pela LC 236/2026, não incluídos neste lote.",
+            "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp236.htm"
           }
         ]
       },
@@ -205,28 +261,39 @@
             "label": "Caput",
             "kind": "caput",
             "parentId": "L5172:art111",
-            "text": "Interpreta-se literalmente a legislação tributária que disponha sôbre:"
+            "text": "Interpreta-se literalmente a legislação tributária que disponha sobre:",
+            "sourceLocator": "Art. 111 · Caput"
           },
           {
             "id": "L5172:art111:I",
             "label": "Inciso I",
             "kind": "item",
             "parentId": "L5172:art111",
-            "text": "suspensão ou exclusão do crédito tributário;"
+            "text": "suspensão ou exclusão do crédito tributário;",
+            "sourceLocator": "Art. 111 · Inciso I"
           },
           {
             "id": "L5172:art111:II",
             "label": "Inciso II",
             "kind": "item",
             "parentId": "L5172:art111",
-            "text": "outorga de isenção;"
+            "text": "outorga de isenção;",
+            "sourceLocator": "Art. 111 · Inciso II"
           },
           {
             "id": "L5172:art111:III",
             "label": "Inciso III",
             "kind": "item",
             "parentId": "L5172:art111",
-            "text": "dispensa do cumprimento de obrigações tributárias acessórias."
+            "text": "dispensa do cumprimento de obrigações tributárias acessórias.",
+            "sourceLocator": "Art. 111 · Inciso III"
+          }
+        ],
+        "sourceLocator": "Art. 111",
+        "sourceNotices": [
+          {
+            "text": "Texto oficial atual para esta seleção; não reconstitui redação na data dos concursos históricos. Não extrapolar para os dispositivos alterados pela LC 236/2026, não incluídos neste lote.",
+            "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp236.htm"
           }
         ]
       },
@@ -243,35 +310,47 @@
             "label": "Caput",
             "kind": "caput",
             "parentId": "L5172:art112",
-            "text": "A lei tributária que define infrações, ou lhe comina penalidades, interpreta-se da maneira mais favorável ao acusado, em caso de dúvida quanto:"
+            "text": "A lei tributária que define infrações, ou lhe comina penalidades, interpreta-se da maneira mais favorável ao acusado, em caso de dúvida quanto:",
+            "sourceLocator": "Art. 112 · Caput"
           },
           {
             "id": "L5172:art112:I",
             "label": "Inciso I",
             "kind": "item",
             "parentId": "L5172:art112",
-            "text": "à capitulação legal do fato;"
+            "text": "à capitulação legal do fato;",
+            "sourceLocator": "Art. 112 · Inciso I"
           },
           {
             "id": "L5172:art112:II",
             "label": "Inciso II",
             "kind": "item",
             "parentId": "L5172:art112",
-            "text": "à natureza ou às circunstâncias materiais do fato, ou à natureza ou extensão dos seus efeitos;"
+            "text": "à natureza ou às circunstâncias materiais do fato, ou à natureza ou extensão dos seus efeitos;",
+            "sourceLocator": "Art. 112 · Inciso II"
           },
           {
             "id": "L5172:art112:III",
             "label": "Inciso III",
             "kind": "item",
             "parentId": "L5172:art112",
-            "text": "à autoria, imputabilidade, ou punibilidade;"
+            "text": "à autoria, imputabilidade, ou punibilidade;",
+            "sourceLocator": "Art. 112 · Inciso III"
           },
           {
             "id": "L5172:art112:IV",
             "label": "Inciso IV",
             "kind": "item",
             "parentId": "L5172:art112",
-            "text": "à natureza da penalidade aplicável, ou à sua graduação."
+            "text": "à natureza da penalidade aplicável, ou à sua graduação.",
+            "sourceLocator": "Art. 112 · Inciso IV"
+          }
+        ],
+        "sourceLocator": "Art. 112",
+        "sourceNotices": [
+          {
+            "text": "Texto oficial atual para esta seleção; não reconstitui redação na data dos concursos históricos. Não extrapolar para os dispositivos alterados pela LC 236/2026, não incluídos neste lote.",
+            "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp236.htm"
           }
         ]
       },
@@ -288,32 +367,50 @@
             "label": "Caput",
             "kind": "caput",
             "parentId": "L5172:art113",
-            "text": "A obrigação tributária é principal ou acessória."
+            "text": "A obrigação tributária é principal ou acessória.",
+            "sourceLocator": "Art. 113 · Caput"
           },
           {
             "id": "L5172:art113:p1",
             "label": "§ 1º",
             "kind": "paragraph",
             "parentId": "L5172:art113",
-            "text": "A obrigação principal surge com a ocorrência do fato gerador, tem por objeto o pagamento de tributo ou penalidade pecuniária e extingue-se juntamente com o crédito dela decorrente."
+            "text": "A obrigação principal surge com a ocorrência do fato gerador, tem por objeto o pagamento de tributo ou penalidade pecuniária e extingue-se juntamente com o crédito dela decorrente.",
+            "sourceLocator": "Art. 113 · § 1º"
           },
           {
             "id": "L5172:art113:p2",
             "label": "§ 2º",
             "kind": "paragraph",
             "parentId": "L5172:art113",
-            "text": "A obrigação acessória decorre da legislação tributária e tem por objeto as prestações, positivas ou negativas, nela previstas no interêsse da arrecadação ou da fiscalização dos tributos."
+            "text": "A obrigação acessória decorre da legislação tributária e tem por objeto as prestações, positivas ou negativas, nela previstas no interesse da arrecadação ou da fiscalização dos tributos.",
+            "sourceLocator": "Art. 113 · § 2º"
           },
           {
             "id": "L5172:art113:p3",
             "label": "§ 3º",
             "kind": "paragraph",
             "parentId": "L5172:art113",
-            "text": "A obrigação acessória, pelo simples fato da sua inobservância, converte-se em obrigação principal relativamente à penalidade pecuniária."
+            "text": "A obrigação acessória, pelo simples fato da sua inobservância, converte-se em obrigação principal relativamente a penalidade pecuniária.",
+            "sourceLocator": "Art. 113 · § 3º"
+          }
+        ],
+        "sourceLocator": "Art. 113",
+        "sourceNotices": [
+          {
+            "text": "Texto oficial atual para esta seleção; não reconstitui redação na data dos concursos históricos. Não extrapolar para os dispositivos alterados pela LC 236/2026, não incluídos neste lote.",
+            "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp236.htm"
           }
         ]
       }
-    ]
+    ],
+    "publicavel": false,
+    "sourceCapture": {
+      "sha256": "dc32f69ddba5b4c0cdd7952091c74d755c1e0e699a444aa3566819b94422b650",
+      "source": "https://www2.camara.leg.br/legin/fed/lei/1960-1969/lei-5172-25-outubro-1966-358971-normaatualizada-pl.html",
+      "consultedAt": "2026-12-02",
+      "comparison": "docs/LEI-001/cotejo-fonte.csv"
+    }
   },
   {
     "id": "L8112",
@@ -321,19 +418,19 @@
     "kind": "law",
     "number": "8112",
     "year": 1990,
-    "section": "Seleção prioritária LEI-001 — candidata não publicada",
+    "section": "LEI-001 · seleção parcial em ramo de revisão",
     "source": "https://www2.camara.leg.br/legin/fed/lei/1990/lei-8112-11-dezembro-1990-322161-normaatualizada-pl.html",
     "sourceAuthority": "Câmara dos Deputados",
-    "sourceVersion": "Espelho LawCodex de 12/10/2026; consulta oficial pontual em 02/12/2026; cotejo final pendente",
+    "sourceVersion": "Texto atualizado oficial da Câmara · seleção de artigos cotejada em 02/12/2026",
     "checkedOn": "2026-12-02",
-    "textVersionId": "L8112@2026-10-12-lei001-4e08912b42ce",
-    "auditStatus": "candidata_cotejo_pontual_pendente_final",
+    "textVersionId": "L8112@2026-12-02-lei001-camara-2ceed7c5d4c9",
+    "auditStatus": "parcial_nao_certificado",
     "contentCoverage": "partial",
-    "contentImport": "mirror_unverified",
+    "contentImport": "primary_selected",
     "textVerification": {
-      "status": "legacy_point_check",
+      "status": "compared",
       "checkedOn": "2026-12-02",
-      "scope": "selected_articles_not_final"
+      "scope": "selected_articles"
     },
     "sourceMirror": {
       "repository": "https://github.com/LawCodex/br",
@@ -359,63 +456,72 @@
             "label": "Caput",
             "kind": "caput",
             "parentId": "L8112:art116",
-            "text": "São deveres do servidor:"
+            "text": "São deveres do servidor:",
+            "sourceLocator": "Art. 116 · Caput"
           },
           {
             "id": "L8112:art116:I",
             "label": "Inciso I",
             "kind": "item",
             "parentId": "L8112:art116",
-            "text": "exercer com zelo e dedicação as atribuições do cargo;"
+            "text": "exercer com zelo e dedicação as atribuições do cargo;",
+            "sourceLocator": "Art. 116 · Inciso I"
           },
           {
             "id": "L8112:art116:II",
             "label": "Inciso II",
             "kind": "item",
             "parentId": "L8112:art116",
-            "text": "ser leal às instituições a que servir;"
+            "text": "ser leal às instituições a que servir;",
+            "sourceLocator": "Art. 116 · Inciso II"
           },
           {
             "id": "L8112:art116:III",
             "label": "Inciso III",
             "kind": "item",
             "parentId": "L8112:art116",
-            "text": "observar as normas legais e regulamentares;"
+            "text": "observar as normas legais e regulamentares;",
+            "sourceLocator": "Art. 116 · Inciso III"
           },
           {
             "id": "L8112:art116:IV",
             "label": "Inciso IV",
             "kind": "item",
             "parentId": "L8112:art116",
-            "text": "cumprir as ordens superiores, exceto quando manifestamente ilegais;"
+            "text": "cumprir as ordens superiores, exceto quando manifestamente ilegais;",
+            "sourceLocator": "Art. 116 · Inciso IV"
           },
           {
             "id": "L8112:art116:V",
             "label": "Inciso V",
             "kind": "item",
             "parentId": "L8112:art116",
-            "text": "atender com presteza:"
+            "text": "atender com presteza:",
+            "sourceLocator": "Art. 116 · Inciso V"
           },
           {
             "id": "L8112:art116:V:a",
             "label": "Alínea a",
             "kind": "subitem",
             "parentId": "L8112:art116:V",
-            "text": "ao público em geral, prestando as informações requeridas, ressalvadas as protegidas por sigilo;"
+            "text": "ao público em geral, prestando as informações requeridas, ressalvadas as protegidas por sigilo;",
+            "sourceLocator": "Art. 116 · Alínea a"
           },
           {
             "id": "L8112:art116:V:b",
             "label": "Alínea b",
             "kind": "subitem",
             "parentId": "L8112:art116:V",
-            "text": "à expedição de certidões requeridas para defesa de direito ou esclarecimento de situações de interesse pessoal;"
+            "text": "à expedição de certidões requeridas para defesa de direito ou esclarecimento de situações de interesse pessoal;",
+            "sourceLocator": "Art. 116 · Alínea b"
           },
           {
             "id": "L8112:art116:V:c",
             "label": "Alínea c",
             "kind": "subitem",
             "parentId": "L8112:art116:V",
-            "text": "às requisições para a defesa da Fazenda Pública."
+            "text": "às requisições para a defesa da Fazenda Pública.",
+            "sourceLocator": "Art. 116 · Alínea c"
           },
           {
             "id": "L8112:art116:VI",
@@ -430,58 +536,67 @@
                   "https://www2.camara.leg.br/legin/fed/lei/1990/lei-8112-11-dezembro-1990-322161-normaatualizada-pl.html"
                 ]
               }
-            ]
+            ],
+            "sourceLocator": "Art. 116 · Inciso VI"
           },
           {
             "id": "L8112:art116:VII",
             "label": "Inciso VII",
             "kind": "item",
             "parentId": "L8112:art116",
-            "text": "zelar pela economia do material e a conservação do patrimônio público;"
+            "text": "zelar pela economia do material e a conservação do patrimônio público;",
+            "sourceLocator": "Art. 116 · Inciso VII"
           },
           {
             "id": "L8112:art116:VIII",
             "label": "Inciso VIII",
             "kind": "item",
             "parentId": "L8112:art116",
-            "text": "guardar sigilo sobre assunto da repartição;"
+            "text": "guardar sigilo sobre assunto da repartição;",
+            "sourceLocator": "Art. 116 · Inciso VIII"
           },
           {
             "id": "L8112:art116:IX",
             "label": "Inciso IX",
             "kind": "item",
             "parentId": "L8112:art116",
-            "text": "manter conduta compatível com a moralidade administrativa;"
+            "text": "manter conduta compatível com a moralidade administrativa;",
+            "sourceLocator": "Art. 116 · Inciso IX"
           },
           {
             "id": "L8112:art116:X",
             "label": "Inciso X",
             "kind": "item",
             "parentId": "L8112:art116",
-            "text": "ser assíduo e pontual ao serviço;"
+            "text": "ser assíduo e pontual ao serviço;",
+            "sourceLocator": "Art. 116 · Inciso X"
           },
           {
             "id": "L8112:art116:XI",
             "label": "Inciso XI",
             "kind": "item",
             "parentId": "L8112:art116",
-            "text": "tratar com urbanidade as pessoas;"
+            "text": "tratar com urbanidade as pessoas;",
+            "sourceLocator": "Art. 116 · Inciso XI"
           },
           {
             "id": "L8112:art116:XII",
             "label": "Inciso XII",
             "kind": "item",
             "parentId": "L8112:art116",
-            "text": "representar contra ilegalidade, omissão ou abuso de poder."
+            "text": "representar contra ilegalidade, omissão ou abuso de poder.",
+            "sourceLocator": "Art. 116 · Inciso XII"
           },
           {
             "id": "L8112:art116:pu",
             "label": "Parágrafo único",
             "kind": "paragraph",
             "parentId": "L8112:art116",
-            "text": "A representação de que trata o inciso XII será encaminhada pela via hierárquica e apreciada pela autoridade superior àquela contra a qual é formulada, assegurando-se ao representando ampla defesa."
+            "text": "A representação de que trata o inciso XII será encaminhada pela via hierárquica e apreciada pela autoridade superior àquela contra a qual é formulada, assegurando-se ao representando ampla defesa.",
+            "sourceLocator": "Art. 116 · Parágrafo único"
           }
-        ]
+        ],
+        "sourceLocator": "Art. 116"
       },
       {
         "id": "L8112:art117",
@@ -504,70 +619,80 @@
                   "https://www2.camara.leg.br/legin/fed/lei/1990/lei-8112-11-dezembro-1990-322161-normaatualizada-pl.html"
                 ]
               }
-            ]
+            ],
+            "sourceLocator": "Art. 117 · Caput"
           },
           {
             "id": "L8112:art117:I",
             "label": "Inciso I",
             "kind": "item",
             "parentId": "L8112:art117",
-            "text": "ausentar-se do serviço durante o expediente, sem prévia autorização do chefe imediato;"
+            "text": "ausentar-se do serviço durante o expediente, sem prévia autorização do chefe imediato;",
+            "sourceLocator": "Art. 117 · Inciso I"
           },
           {
             "id": "L8112:art117:II",
             "label": "Inciso II",
             "kind": "item",
             "parentId": "L8112:art117",
-            "text": "retirar, sem prévia anuência da autoridade competente, qualquer documento ou objeto da repartição;"
+            "text": "retirar, sem prévia anuência da autoridade competente, qualquer documento ou objeto da repartição;",
+            "sourceLocator": "Art. 117 · Inciso II"
           },
           {
             "id": "L8112:art117:III",
             "label": "Inciso III",
             "kind": "item",
             "parentId": "L8112:art117",
-            "text": "recusar fé a documentos públicos;"
+            "text": "recusar fé a documentos públicos;",
+            "sourceLocator": "Art. 117 · Inciso III"
           },
           {
             "id": "L8112:art117:IV",
             "label": "Inciso IV",
             "kind": "item",
             "parentId": "L8112:art117",
-            "text": "opor resistência injustificada ao andamento de documento e processo ou execução de serviço;"
+            "text": "opor resistência injustificada ao andamento de documento e processo ou execução de serviço;",
+            "sourceLocator": "Art. 117 · Inciso IV"
           },
           {
             "id": "L8112:art117:V",
             "label": "Inciso V",
             "kind": "item",
             "parentId": "L8112:art117",
-            "text": "promover manifestação de apreço ou desapreço no recinto da repartição;"
+            "text": "promover manifestação de apreço ou desapreço no recinto da repartição;",
+            "sourceLocator": "Art. 117 · Inciso V"
           },
           {
             "id": "L8112:art117:VI",
             "label": "Inciso VI",
             "kind": "item",
             "parentId": "L8112:art117",
-            "text": "cometer a pessoa estranha à repartição, fora dos casos previstos em lei, o desempenho de atribuição que seja de sua responsabilidade ou de seu subordinado;"
+            "text": "cometer a pessoa estranha à repartição, fora dos casos previstos em lei, o desempenho de atribuição que seja de sua responsabilidade ou de seu subordinado;",
+            "sourceLocator": "Art. 117 · Inciso VI"
           },
           {
             "id": "L8112:art117:VII",
             "label": "Inciso VII",
             "kind": "item",
             "parentId": "L8112:art117",
-            "text": "coagir ou aliciar subordinados no sentido de filiarem-se a associação profissional ou sindical, ou a partido político;"
+            "text": "coagir ou aliciar subordinados no sentido de filiarem-se a associação profissional ou sindical, ou a partido político;",
+            "sourceLocator": "Art. 117 · Inciso VII"
           },
           {
             "id": "L8112:art117:VIII",
             "label": "Inciso VIII",
             "kind": "item",
             "parentId": "L8112:art117",
-            "text": "manter sob sua chefia imediata, em cargo ou função de confiança, cônjuge, companheiro ou parente até o segundo grau civil;"
+            "text": "manter sob sua chefia imediata, em cargo ou função de confiança, cônjuge, companheiro ou parente até o segundo grau civil;",
+            "sourceLocator": "Art. 117 · Inciso VIII"
           },
           {
             "id": "L8112:art117:IX",
             "label": "Inciso IX",
             "kind": "item",
             "parentId": "L8112:art117",
-            "text": "valer-se do cargo para lograr proveito pessoal ou de outrem, em detrimento da dignidade da função pública;"
+            "text": "valer-se do cargo para lograr proveito pessoal ou de outrem, em detrimento da dignidade da função pública;",
+            "sourceLocator": "Art. 117 · Inciso IX"
           },
           {
             "id": "L8112:art117:X",
@@ -582,63 +707,72 @@
                   "https://www2.camara.leg.br/legin/fed/lei/1990/lei-8112-11-dezembro-1990-322161-normaatualizada-pl.html"
                 ]
               }
-            ]
+            ],
+            "sourceLocator": "Art. 117 · Inciso X"
           },
           {
             "id": "L8112:art117:XI",
             "label": "Inciso XI",
             "kind": "item",
             "parentId": "L8112:art117",
-            "text": "atuar, como procurador ou intermediário, junto a repartições públicas, salvo quando se tratar de benefícios previdenciários ou assistenciais de parentes até o segundo grau, e de cônjuge ou companheiro;"
+            "text": "atuar, como procurador ou intermediário, junto a repartições públicas, salvo quando se tratar de benefícios previdenciários ou assistenciais de parentes até o segundo grau, e de cônjuge ou companheiro;",
+            "sourceLocator": "Art. 117 · Inciso XI"
           },
           {
             "id": "L8112:art117:XII",
             "label": "Inciso XII",
             "kind": "item",
             "parentId": "L8112:art117",
-            "text": "receber propina, comissão, presente ou vantagem de qualquer espécie, em razão de suas atribuições;"
+            "text": "receber propina, comissão, presente ou vantagem de qualquer espécie, em razão de suas atribuições;",
+            "sourceLocator": "Art. 117 · Inciso XII"
           },
           {
             "id": "L8112:art117:XIII",
             "label": "Inciso XIII",
             "kind": "item",
             "parentId": "L8112:art117",
-            "text": "aceitar comissão, emprego ou pensão de estado estrangeiro;"
+            "text": "aceitar comissão, emprego ou pensão de estado estrangeiro;",
+            "sourceLocator": "Art. 117 · Inciso XIII"
           },
           {
             "id": "L8112:art117:XIV",
             "label": "Inciso XIV",
             "kind": "item",
             "parentId": "L8112:art117",
-            "text": "praticar usura sob qualquer de suas formas;"
+            "text": "praticar usura sob qualquer de suas formas;",
+            "sourceLocator": "Art. 117 · Inciso XIV"
           },
           {
             "id": "L8112:art117:XV",
             "label": "Inciso XV",
             "kind": "item",
             "parentId": "L8112:art117",
-            "text": "proceder de forma desidiosa;"
+            "text": "proceder de forma desidiosa;",
+            "sourceLocator": "Art. 117 · Inciso XV"
           },
           {
             "id": "L8112:art117:XVI",
             "label": "Inciso XVI",
             "kind": "item",
             "parentId": "L8112:art117",
-            "text": "utilizar pessoal ou recursos materiais da repartição em serviços ou atividades particulares;"
+            "text": "utilizar pessoal ou recursos materiais da repartição em serviços ou atividades particulares;",
+            "sourceLocator": "Art. 117 · Inciso XVI"
           },
           {
             "id": "L8112:art117:XVII",
             "label": "Inciso XVII",
             "kind": "item",
             "parentId": "L8112:art117",
-            "text": "cometer a outro servidor atribuições estranhas ao cargo que ocupa, exceto em situações de emergência e transitórias;"
+            "text": "cometer a outro servidor atribuições estranhas ao cargo que ocupa, exceto em situações de emergência e transitórias;",
+            "sourceLocator": "Art. 117 · Inciso XVII"
           },
           {
             "id": "L8112:art117:XVIII",
             "label": "Inciso XVIII",
             "kind": "item",
             "parentId": "L8112:art117",
-            "text": "exercer quaisquer atividades que sejam incompatíveis com o exercício do cargo ou função e com o horário de trabalho;"
+            "text": "exercer quaisquer atividades que sejam incompatíveis com o exercício do cargo ou função e com o horário de trabalho;",
+            "sourceLocator": "Art. 117 · Inciso XVIII"
           },
           {
             "id": "L8112:art117:XIX",
@@ -653,7 +787,8 @@
                   "https://www2.camara.leg.br/legin/fed/lei/1990/lei-8112-11-dezembro-1990-322161-normaatualizada-pl.html"
                 ]
               }
-            ]
+            ],
+            "sourceLocator": "Art. 117 · Inciso XIX"
           },
           {
             "id": "L8112:art117:pu",
@@ -668,7 +803,8 @@
                   "https://www2.camara.leg.br/legin/fed/lei/1990/lei-8112-11-dezembro-1990-322161-normaatualizada-pl.html"
                 ]
               }
-            ]
+            ],
+            "sourceLocator": "Art. 117 · Parágrafo único"
           },
           {
             "id": "L8112:art117:pu:I",
@@ -683,7 +819,8 @@
                   "https://www2.camara.leg.br/legin/fed/lei/1990/lei-8112-11-dezembro-1990-322161-normaatualizada-pl.html"
                 ]
               }
-            ]
+            ],
+            "sourceLocator": "Art. 117 · Inciso I"
           },
           {
             "id": "L8112:art117:pu:II",
@@ -693,14 +830,14 @@
             "text": "gozo de licença para o trato de interesses particulares, na forma do art. 91 desta Lei, observada a legislação sobre conflito de interesses.",
             "editorialNotes": [
               {
-                "text": "(Incluído pela Lei nº 11.784, de 2008",
-                "sourceLinks": [
-                  "https://www2.camara.leg.br/legin/fed/lei/1990/lei-8112-11-dezembro-1990-322161-normaatualizada-pl.html"
-                ]
+                "text": "(Parágrafo único acrescido pela Medida Provisória nº 431, de 14/5/2008, convertida na Lei nº 11.784, de 22/9/2008)",
+                "url": "https://www2.camara.leg.br/legin/fed/lei/1990/lei-8112-11-dezembro-1990-322161-normaatualizada-pl.html"
               }
-            ]
+            ],
+            "sourceLocator": "Art. 117 · Inciso II"
           }
-        ]
+        ],
+        "sourceLocator": "Art. 117"
       },
       {
         "id": "L8112:art122",
@@ -715,30 +852,35 @@
             "label": "Caput",
             "kind": "caput",
             "parentId": "L8112:art122",
-            "text": "A responsabilidade civil decorre de ato omissivo ou comissivo, doloso ou culposo, que resulte em prejuízo ao erário ou a terceiros."
+            "text": "A responsabilidade civil decorre de ato omissivo ou comissivo, doloso ou culposo, que resulte em prejuízo ao erário ou a terceiros.",
+            "sourceLocator": "Art. 122 · Caput"
           },
           {
             "id": "L8112:art122:p1",
             "label": "§ 1º",
             "kind": "paragraph",
             "parentId": "L8112:art122",
-            "text": "A indenização de prejuízo dolosamente causado ao erário somente será liquidada na forma prevista no art. 46, na falta de outros bens que assegurem a execução do débito pela via judicial."
+            "text": "A indenização de prejuízo dolosamente causado ao erário somente será liquidada na forma prevista no art. 46, na falta de outros bens que assegurem a execução do débito pela via judicial.",
+            "sourceLocator": "Art. 122 · § 1º"
           },
           {
             "id": "L8112:art122:p2",
             "label": "§ 2º",
             "kind": "paragraph",
             "parentId": "L8112:art122",
-            "text": "Tratando-se de dano causado a terceiros, responderá o servidor perante a Fazenda Pública, em ação regressiva."
+            "text": "Tratando-se de dano causado a terceiros, responderá o servidor perante a Fazenda Pública, em ação regressiva.",
+            "sourceLocator": "Art. 122 · § 2º"
           },
           {
             "id": "L8112:art122:p3",
             "label": "§ 3º",
             "kind": "paragraph",
             "parentId": "L8112:art122",
-            "text": "A obrigação de reparar o dano estende-se aos sucessores e contra eles será executada, até o limite do valor da herança recebida."
+            "text": "A obrigação de reparar o dano estende-se aos sucessores e contra eles será executada, até o limite do valor da herança recebida.",
+            "sourceLocator": "Art. 122 · § 3º"
           }
-        ]
+        ],
+        "sourceLocator": "Art. 122"
       },
       {
         "id": "L8112:art123",
@@ -753,9 +895,11 @@
             "label": "Caput",
             "kind": "caput",
             "parentId": "L8112:art123",
-            "text": "A responsabilidade penal abrange os crimes e contravenções imputadas ao servidor, nessa qualidade."
+            "text": "A responsabilidade penal abrange os crimes e contravenções imputadas ao servidor, nessa qualidade.",
+            "sourceLocator": "Art. 123 · Caput"
           }
-        ]
+        ],
+        "sourceLocator": "Art. 123"
       },
       {
         "id": "L8112:art124",
@@ -770,9 +914,11 @@
             "label": "Caput",
             "kind": "caput",
             "parentId": "L8112:art124",
-            "text": "A responsabilidade civil-administrativa resulta de ato omissivo ou comissivo praticado no desempenho do cargo ou função."
+            "text": "A responsabilidade civil-administrativa resulta de ato omissivo ou comissivo praticado no desempenho do cargo ou função.",
+            "sourceLocator": "Art. 124 · Caput"
           }
-        ]
+        ],
+        "sourceLocator": "Art. 124"
       },
       {
         "id": "L8112:art125",
@@ -787,9 +933,11 @@
             "label": "Caput",
             "kind": "caput",
             "parentId": "L8112:art125",
-            "text": "As sanções civis, penais e administrativas poderão cumular-se, sendo independentes entre si."
+            "text": "As sanções civis, penais e administrativas poderão cumular-se, sendo independentes entre si.",
+            "sourceLocator": "Art. 125 · Caput"
           }
-        ]
+        ],
+        "sourceLocator": "Art. 125"
       },
       {
         "id": "L8112:art126",
@@ -804,9 +952,11 @@
             "label": "Caput",
             "kind": "caput",
             "parentId": "L8112:art126",
-            "text": "A responsabilidade administrativa do servidor será afastada no caso de absolvição criminal que negue a existência do fato ou sua autoria."
+            "text": "A responsabilidade administrativa do servidor será afastada no caso de absolvição criminal que negue a existência do fato ou sua autoria.",
+            "sourceLocator": "Art. 126 · Caput"
           }
-        ]
+        ],
+        "sourceLocator": "Art. 126"
       },
       {
         "id": "L8112:art126-A",
@@ -829,9 +979,11 @@
                   "https://www2.camara.leg.br/legin/fed/lei/1990/lei-8112-11-dezembro-1990-322161-normaatualizada-pl.html"
                 ]
               }
-            ]
+            ],
+            "sourceLocator": "Art. 126-A · Caput"
           }
-        ]
+        ],
+        "sourceLocator": "Art. 126-A"
       },
       {
         "id": "L8112:art127",
@@ -846,28 +998,32 @@
             "label": "Caput",
             "kind": "caput",
             "parentId": "L8112:art127",
-            "text": "São penalidades disciplinares:"
+            "text": "São penalidades disciplinares:",
+            "sourceLocator": "Art. 127 · Caput"
           },
           {
             "id": "L8112:art127:I",
             "label": "Inciso I",
             "kind": "item",
             "parentId": "L8112:art127",
-            "text": "advertência;"
+            "text": "advertência;",
+            "sourceLocator": "Art. 127 · Inciso I"
           },
           {
             "id": "L8112:art127:II",
             "label": "Inciso II",
             "kind": "item",
             "parentId": "L8112:art127",
-            "text": "suspensão;"
+            "text": "suspensão;",
+            "sourceLocator": "Art. 127 · Inciso II"
           },
           {
             "id": "L8112:art127:III",
             "label": "Inciso III",
             "kind": "item",
             "parentId": "L8112:art127",
-            "text": "demissão;"
+            "text": "demissão;",
+            "sourceLocator": "Art. 127 · Inciso III"
           },
           {
             "id": "L8112:art127:IV",
@@ -882,25 +1038,36 @@
                   "https://www2.camara.leg.br/legin/fed/lei/1990/lei-8112-11-dezembro-1990-322161-normaatualizada-pl.html"
                 ]
               }
-            ]
+            ],
+            "sourceLocator": "Art. 127 · Inciso IV"
           },
           {
             "id": "L8112:art127:V",
             "label": "Inciso V",
             "kind": "item",
             "parentId": "L8112:art127",
-            "text": "destituição de cargo em comissão;"
+            "text": "destituição de cargo em comissão;",
+            "sourceLocator": "Art. 127 · Inciso V"
           },
           {
             "id": "L8112:art127:VI",
             "label": "Inciso VI",
             "kind": "item",
             "parentId": "L8112:art127",
-            "text": "destituição de função comissionada."
+            "text": "destituição de função comissionada.",
+            "sourceLocator": "Art. 127 · Inciso VI"
           }
-        ]
+        ],
+        "sourceLocator": "Art. 127"
       }
-    ]
+    ],
+    "publicavel": false,
+    "sourceCapture": {
+      "sha256": "2ceed7c5d4c9ef2b466ccba6e37abf93425285cc71afbe9e8641ceb28b9d44cb",
+      "source": "https://www2.camara.leg.br/legin/fed/lei/1990/lei-8112-11-dezembro-1990-322161-normaatualizada-pl.html",
+      "consultedAt": "2026-12-02",
+      "comparison": "docs/LEI-001/cotejo-fonte.csv"
+    }
   },
   {
     "id": "L9469",
@@ -908,19 +1075,19 @@
     "kind": "law",
     "number": "9469",
     "year": 1997,
-    "section": "Seleção prioritária LEI-001 — candidata não publicada",
-    "source": "https://www.planalto.gov.br/ccivil_03/leis/l9469compilado.htm",
-    "sourceAuthority": "Presidência da República — Planalto",
-    "sourceVersion": "Espelho LawCodex de 12/10/2026; consulta oficial pontual em 02/12/2026; cotejo final pendente",
+    "section": "LEI-001 · seleção parcial em ramo de revisão",
+    "source": "https://www2.camara.leg.br/legin/fed/lei/1997/lei-9469-10-julho-1997-365364-normaatualizada-pl.html",
+    "sourceAuthority": "Câmara dos Deputados",
+    "sourceVersion": "Texto atualizado oficial da Câmara · seleção de artigos cotejada em 02/12/2026",
     "checkedOn": "2026-12-02",
-    "textVersionId": "L9469@2026-10-12-lei001-0bd29db9925a",
-    "auditStatus": "candidata_cotejo_pontual_pendente_final",
+    "textVersionId": "L9469@2026-12-02-lei001-camara-7d9e9561c29a",
+    "auditStatus": "parcial_nao_certificado",
     "contentCoverage": "partial",
-    "contentImport": "mirror_unverified",
+    "contentImport": "primary_selected",
     "textVerification": {
-      "status": "legacy_point_check",
+      "status": "compared",
       "checkedOn": "2026-12-02",
-      "scope": "selected_articles_not_final"
+      "scope": "selected_articles"
     },
     "sourceMirror": {
       "repository": "https://github.com/LawCodex/br",
@@ -950,24 +1117,11 @@
             "text": "O Advogado-Geral da União, diretamente ou mediante delegação, e os dirigentes máximos das empresas públicas federais, em conjunto com o dirigente estatutário da área afeta ao assunto, poderão autorizar a realização de acordos ou transações para prevenir ou terminar litígios, inclusive os judiciais.",
             "editorialNotes": [
               {
-                "text": "(Redação dada pela Lei nº 13.140, de 2015)",
-                "sourceLinks": [
-                  "https://www.planalto.gov.br/ccivil_03/leis/l9469compilado.htm"
-                ]
-              },
-              {
-                "text": "(Vigência)",
-                "sourceLinks": [
-                  "https://www.planalto.gov.br/ccivil_03/leis/l9469compilado.htm"
-                ]
-              },
-              {
-                "text": "(Vide Lei nº 14.057, de 2020)",
-                "sourceLinks": [
-                  "https://www.planalto.gov.br/ccivil_03/leis/l9469compilado.htm"
-                ]
+                "text": "(“Caput” do artigo com redação dada pela Lei nº 13.140, de 26/6/2015, publicada no DOU de 29/6/2015, em vigor após decorridos 180 dias de sua publicação)",
+                "url": "https://www2.camara.leg.br/legin/fed/lei/1997/lei-9469-10-julho-1997-365364-normaatualizada-pl.html"
               }
-            ]
+            ],
+            "sourceLocator": "Art. 1 · Caput"
           },
           {
             "id": "L9469:art1:p1",
@@ -988,22 +1142,24 @@
                   "https://www.planalto.gov.br/ccivil_03/leis/l9469compilado.htm"
                 ]
               }
-            ]
+            ],
+            "sourceLocator": "Art. 1 · § 1º"
           },
           {
             "id": "L9469:art1:p2",
             "label": "§ 2º",
             "kind": "paragraph",
             "parentId": "L9469:art1",
-            "text": "(Revogado pela Lei nº 12.348, de 2010).",
-            "textStatus": "revoked_in_source"
+            "text": "(Revogado pela Medida Provisória nº 496, de 19/7/2010, convertida na Lei nº 12.348, de 15/12/2010)",
+            "textStatus": "revoked_in_source",
+            "sourceLocator": "Art. 1 · § 2º"
           },
           {
             "id": "L9469:art1:p3",
             "label": "§ 3º",
             "kind": "paragraph",
             "parentId": "L9469:art1",
-            "text": "Regulamento disporá sobre a forma de composição das câmaras de que trata o § 1º, que deverão ter como integrante pelo menos um membro efetivo da Advocacia-Geral da União ou, no caso das empresas públicas, um assistente jurídico ou ocupante de função equivalente.",
+            "text": "Regulamento disporá sobre a forma de composição das câmaras de que trata o § 1o, que deverão ter como integrante pelo menos um membro efetivo da Advocacia-Geral da União ou, no caso das empresas públicas, um assistente jurídico ou ocupante de função equivalente.",
             "editorialNotes": [
               {
                 "text": "(Redação dada pela Lei nº 13.140, de 2015)",
@@ -1017,7 +1173,8 @@
                   "https://www.planalto.gov.br/ccivil_03/leis/l9469compilado.htm"
                 ]
               }
-            ]
+            ],
+            "sourceLocator": "Art. 1 · § 3º"
           },
           {
             "id": "L9469:art1:p4",
@@ -1044,7 +1201,8 @@
                   "https://www.planalto.gov.br/ccivil_03/leis/l9469compilado.htm"
                 ]
               }
-            ]
+            ],
+            "sourceLocator": "Art. 1 · § 4º"
           },
           {
             "id": "L9469:art1:p5",
@@ -1065,9 +1223,11 @@
                   "https://www.planalto.gov.br/ccivil_03/leis/l9469compilado.htm"
                 ]
               }
-            ]
+            ],
+            "sourceLocator": "Art. 1 · § 5º"
           }
-        ]
+        ],
+        "sourceLocator": "Art. 1"
       },
       {
         "id": "L9469:art1-A",
@@ -1090,7 +1250,8 @@
                   "https://www.planalto.gov.br/ccivil_03/leis/l9469compilado.htm"
                 ]
               }
-            ]
+            ],
+            "sourceLocator": "Art. 1-A · Caput"
           },
           {
             "id": "L9469:art1-A:pu",
@@ -1105,9 +1266,11 @@
                   "https://www.planalto.gov.br/ccivil_03/leis/l9469compilado.htm"
                 ]
               }
-            ]
+            ],
+            "sourceLocator": "Art. 1-A · Parágrafo único"
           }
-        ]
+        ],
+        "sourceLocator": "Art. 1-A"
       },
       {
         "id": "L9469:art1-C",
@@ -1130,9 +1293,11 @@
                   "https://www.planalto.gov.br/ccivil_03/leis/l9469compilado.htm"
                 ]
               }
-            ]
+            ],
+            "sourceLocator": "Art. 1-C · Caput"
           }
-        ]
+        ],
+        "sourceLocator": "Art. 1-C"
       },
       {
         "id": "L9469:art4-A",
@@ -1155,7 +1320,8 @@
                   "https://www.planalto.gov.br/ccivil_03/leis/l9469compilado.htm"
                 ]
               }
-            ]
+            ],
+            "sourceLocator": "Art. 4-A · Caput"
           },
           {
             "id": "L9469:art4-A:I",
@@ -1170,7 +1336,8 @@
                   "https://www.planalto.gov.br/ccivil_03/leis/l9469compilado.htm"
                 ]
               }
-            ]
+            ],
+            "sourceLocator": "Art. 4-A · Inciso I"
           },
           {
             "id": "L9469:art4-A:II",
@@ -1185,7 +1352,8 @@
                   "https://www.planalto.gov.br/ccivil_03/leis/l9469compilado.htm"
                 ]
               }
-            ]
+            ],
+            "sourceLocator": "Art. 4-A · Inciso II"
           },
           {
             "id": "L9469:art4-A:III",
@@ -1200,7 +1368,8 @@
                   "https://www.planalto.gov.br/ccivil_03/leis/l9469compilado.htm"
                 ]
               }
-            ]
+            ],
+            "sourceLocator": "Art. 4-A · Inciso III"
           },
           {
             "id": "L9469:art4-A:IV",
@@ -1215,7 +1384,8 @@
                   "https://www.planalto.gov.br/ccivil_03/leis/l9469compilado.htm"
                 ]
               }
-            ]
+            ],
+            "sourceLocator": "Art. 4-A · Inciso IV"
           },
           {
             "id": "L9469:art4-A:V",
@@ -1230,7 +1400,8 @@
                   "https://www.planalto.gov.br/ccivil_03/leis/l9469compilado.htm"
                 ]
               }
-            ]
+            ],
+            "sourceLocator": "Art. 4-A · Inciso V"
           },
           {
             "id": "L9469:art4-A:pu",
@@ -1245,9 +1416,11 @@
                   "https://www.planalto.gov.br/ccivil_03/leis/l9469compilado.htm"
                 ]
               }
-            ]
+            ],
+            "sourceLocator": "Art. 4-A · Parágrafo único"
           }
-        ]
+        ],
+        "sourceLocator": "Art. 4-A"
       },
       {
         "id": "L9469:art5",
@@ -1262,18 +1435,28 @@
             "label": "Caput",
             "kind": "caput",
             "parentId": "L9469:art5",
-            "text": "A União poderá intervir nas causas em que figurarem, como autoras ou rés, autarquias, fundações públicas, sociedades de economia mista e empresas públicas federais."
+            "text": "A União poderá intervir nas causas em que figurarem, como autoras ou rés, autarquias, fundações públicas, sociedades de economia mista e empresas públicas federais.",
+            "sourceLocator": "Art. 5 · Caput"
           },
           {
             "id": "L9469:art5:pu",
             "label": "Parágrafo único",
             "kind": "paragraph",
             "parentId": "L9469:art5",
-            "text": "As pessoas jurídicas de direito público poderão, nas causas cuja decisão possa ter reflexos, ainda que indiretos, de natureza econômica, intervir, independentemente da demonstração de interesse jurídico, para esclarecer questões de fato e de direito, podendo juntar documentos e memoriais reputados úteis ao exame da matéria e, se for o caso, recorrer, hipótese em que, para fins de deslocamento de competência, serão consideradas partes."
+            "text": "As pessoas jurídicas de direito público poderão, nas causas cuja decisão possa ter reflexos, ainda que indiretos, de natureza econômica, intervir, independentemente da demonstração de interesse jurídico, para esclarecer questões de fato e de direito, podendo juntar documentos e memoriais reputados úteis ao exame da matéria e, se for o caso, recorrer, hipótese em que, para fins de deslocamento de competência, serão consideradas partes.",
+            "sourceLocator": "Art. 5 · Parágrafo único"
           }
-        ]
+        ],
+        "sourceLocator": "Art. 5"
       }
-    ]
+    ],
+    "publicavel": false,
+    "sourceCapture": {
+      "sha256": "7d9e9561c29ac8c30e36b2ea13b0a4e9ac7ca07bc022e5c2fa1419a5911cf53f",
+      "source": "https://www2.camara.leg.br/legin/fed/lei/1997/lei-9469-10-julho-1997-365364-normaatualizada-pl.html",
+      "consultedAt": "2026-12-02",
+      "comparison": "docs/LEI-001/cotejo-fonte.csv"
+    }
   },
   {
     "id": "DL2848",
@@ -1281,19 +1464,19 @@
     "kind": "decree_law",
     "number": "2848",
     "year": 1940,
-    "section": "Seleção prioritária LEI-001 — candidata não publicada",
+    "section": "LEI-001 · seleção parcial em ramo de revisão",
     "source": "https://www2.camara.leg.br/legin/fed/declei/1940-1949/decreto-lei-2848-7-dezembro-1940-412868-normaatualizada-pe.html",
     "sourceAuthority": "Câmara dos Deputados",
-    "sourceVersion": "Espelho LawCodex de 12/10/2026; consulta oficial pontual em 02/12/2026; cotejo final pendente",
+    "sourceVersion": "Texto atualizado oficial da Câmara · seleção de artigos cotejada em 02/12/2026",
     "checkedOn": "2026-12-02",
-    "textVersionId": "DL2848@2026-10-12-lei001-39ad7a5bc37b",
-    "auditStatus": "candidata_cotejo_pontual_pendente_final",
+    "textVersionId": "DL2848@2026-12-02-lei001-camara-57547f371c5d",
+    "auditStatus": "parcial_nao_certificado",
     "contentCoverage": "partial",
-    "contentImport": "mirror_unverified",
+    "contentImport": "primary_selected",
     "textVerification": {
-      "status": "legacy_point_check",
+      "status": "compared",
       "checkedOn": "2026-12-02",
-      "scope": "selected_articles_not_final"
+      "scope": "selected_articles"
     },
     "sourceMirror": {
       "repository": "https://github.com/LawCodex/br",
@@ -1330,7 +1513,8 @@
                   "https://www2.camara.leg.br/legin/fed/declei/1940-1949/decreto-lei-2848-7-dezembro-1940-412868-normaatualizada-pe.html"
                 ]
               }
-            ]
+            ],
+            "sourceLocator": "Art. 1 · Caput"
           }
         ],
         "mirrorEditorialHeadings": [
@@ -1338,7 +1522,8 @@
             "text": "Lei penal no tempo",
             "afterClause": "DL2848:art1:caput"
           }
-        ]
+        ],
+        "sourceLocator": "Art. 1"
       },
       {
         "id": "DL2848:art2",
@@ -1361,7 +1546,8 @@
                   "https://www2.camara.leg.br/legin/fed/declei/1940-1949/decreto-lei-2848-7-dezembro-1940-412868-normaatualizada-pe.html"
                 ]
               }
-            ]
+            ],
+            "sourceLocator": "Art. 2 · Caput"
           },
           {
             "id": "DL2848:art2:pu",
@@ -1376,7 +1562,8 @@
                   "https://www2.camara.leg.br/legin/fed/declei/1940-1949/decreto-lei-2848-7-dezembro-1940-412868-normaatualizada-pe.html"
                 ]
               }
-            ]
+            ],
+            "sourceLocator": "Art. 2 · Parágrafo único"
           }
         ],
         "mirrorEditorialHeadings": [
@@ -1384,7 +1571,8 @@
             "text": "Lei excepcional ou temporária",
             "afterClause": "DL2848:art2:pu"
           }
-        ]
+        ],
+        "sourceLocator": "Art. 2"
       },
       {
         "id": "DL2848:art4",
@@ -1407,7 +1595,8 @@
                   "https://www2.camara.leg.br/legin/fed/declei/1940-1949/decreto-lei-2848-7-dezembro-1940-412868-normaatualizada-pe.html"
                 ]
               }
-            ]
+            ],
+            "sourceLocator": "Art. 4 · Caput"
           }
         ],
         "mirrorEditorialHeadings": [
@@ -1415,7 +1604,8 @@
             "text": "Territorialidade",
             "afterClause": "DL2848:art4:caput"
           }
-        ]
+        ],
+        "sourceLocator": "Art. 4"
       },
       {
         "id": "DL2848:art13",
@@ -1438,7 +1628,8 @@
                   "https://www2.camara.leg.br/legin/fed/declei/1940-1949/decreto-lei-2848-7-dezembro-1940-412868-normaatualizada-pe.html"
                 ]
               }
-            ]
+            ],
+            "sourceLocator": "Art. 13 · Caput"
           },
           {
             "id": "DL2848:art13:p1",
@@ -1453,7 +1644,8 @@
                   "https://www2.camara.leg.br/legin/fed/declei/1940-1949/decreto-lei-2848-7-dezembro-1940-412868-normaatualizada-pe.html"
                 ]
               }
-            ]
+            ],
+            "sourceLocator": "Art. 13 · § 1º"
           },
           {
             "id": "DL2848:art13:p2",
@@ -1468,7 +1660,8 @@
                   "https://www2.camara.leg.br/legin/fed/declei/1940-1949/decreto-lei-2848-7-dezembro-1940-412868-normaatualizada-pe.html"
                 ]
               }
-            ]
+            ],
+            "sourceLocator": "Art. 13 · § 2º"
           },
           {
             "id": "DL2848:art13:p2:a",
@@ -1483,7 +1676,8 @@
                   "https://www2.camara.leg.br/legin/fed/declei/1940-1949/decreto-lei-2848-7-dezembro-1940-412868-normaatualizada-pe.html"
                 ]
               }
-            ]
+            ],
+            "sourceLocator": "Art. 13 · Alínea a"
           },
           {
             "id": "DL2848:art13:p2:b",
@@ -1498,7 +1692,8 @@
                   "https://www2.camara.leg.br/legin/fed/declei/1940-1949/decreto-lei-2848-7-dezembro-1940-412868-normaatualizada-pe.html"
                 ]
               }
-            ]
+            ],
+            "sourceLocator": "Art. 13 · Alínea b"
           },
           {
             "id": "DL2848:art13:p2:c",
@@ -1513,7 +1708,8 @@
                   "https://www2.camara.leg.br/legin/fed/declei/1940-1949/decreto-lei-2848-7-dezembro-1940-412868-normaatualizada-pe.html"
                 ]
               }
-            ]
+            ],
+            "sourceLocator": "Art. 13 · Alínea c"
           }
         ],
         "mirrorEditorialHeadings": [
@@ -1525,7 +1721,8 @@
             "text": "Relevância da omissão",
             "afterClause": "DL2848:art13:p1"
           }
-        ]
+        ],
+        "sourceLocator": "Art. 13"
       },
       {
         "id": "DL2848:art14",
@@ -1548,7 +1745,8 @@
                   "https://www2.camara.leg.br/legin/fed/declei/1940-1949/decreto-lei-2848-7-dezembro-1940-412868-normaatualizada-pe.html"
                 ]
               }
-            ]
+            ],
+            "sourceLocator": "Art. 14 · Caput"
           },
           {
             "id": "DL2848:art14:I",
@@ -1563,7 +1761,8 @@
                   "https://www2.camara.leg.br/legin/fed/declei/1940-1949/decreto-lei-2848-7-dezembro-1940-412868-normaatualizada-pe.html"
                 ]
               }
-            ]
+            ],
+            "sourceLocator": "Art. 14 · Inciso I"
           },
           {
             "id": "DL2848:art14:II",
@@ -1578,7 +1777,8 @@
                   "https://www2.camara.leg.br/legin/fed/declei/1940-1949/decreto-lei-2848-7-dezembro-1940-412868-normaatualizada-pe.html"
                 ]
               }
-            ]
+            ],
+            "sourceLocator": "Art. 14 · Inciso II"
           },
           {
             "id": "DL2848:art14:pu",
@@ -1593,7 +1793,8 @@
                   "https://www2.camara.leg.br/legin/fed/declei/1940-1949/decreto-lei-2848-7-dezembro-1940-412868-normaatualizada-pe.html"
                 ]
               }
-            ]
+            ],
+            "sourceLocator": "Art. 14 · Parágrafo único"
           }
         ],
         "mirrorEditorialHeadings": [
@@ -1613,7 +1814,8 @@
             "text": "Desistência voluntária e arrependimento eficaz",
             "afterClause": "DL2848:art14:pu"
           }
-        ]
+        ],
+        "sourceLocator": "Art. 14"
       },
       {
         "id": "DL2848:art17",
@@ -1636,9 +1838,11 @@
                   "https://www2.camara.leg.br/legin/fed/declei/1940-1949/decreto-lei-2848-7-dezembro-1940-412868-normaatualizada-pe.html"
                 ]
               }
-            ]
+            ],
+            "sourceLocator": "Art. 17 · Caput"
           }
-        ]
+        ],
+        "sourceLocator": "Art. 17"
       },
       {
         "id": "DL2848:art18",
@@ -1661,7 +1865,8 @@
                   "https://www2.camara.leg.br/legin/fed/declei/1940-1949/decreto-lei-2848-7-dezembro-1940-412868-normaatualizada-pe.html"
                 ]
               }
-            ]
+            ],
+            "sourceLocator": "Art. 18 · Caput"
           },
           {
             "id": "DL2848:art18:I",
@@ -1676,7 +1881,8 @@
                   "https://www2.camara.leg.br/legin/fed/declei/1940-1949/decreto-lei-2848-7-dezembro-1940-412868-normaatualizada-pe.html"
                 ]
               }
-            ]
+            ],
+            "sourceLocator": "Art. 18 · Inciso I"
           },
           {
             "id": "DL2848:art18:II",
@@ -1691,7 +1897,8 @@
                   "https://www2.camara.leg.br/legin/fed/declei/1940-1949/decreto-lei-2848-7-dezembro-1940-412868-normaatualizada-pe.html"
                 ]
               }
-            ]
+            ],
+            "sourceLocator": "Art. 18 · Inciso II"
           },
           {
             "id": "DL2848:art18:pu",
@@ -1706,7 +1913,8 @@
                   "https://www2.camara.leg.br/legin/fed/declei/1940-1949/decreto-lei-2848-7-dezembro-1940-412868-normaatualizada-pe.html"
                 ]
               }
-            ]
+            ],
+            "sourceLocator": "Art. 18 · Parágrafo único"
           }
         ],
         "mirrorEditorialHeadings": [
@@ -1722,7 +1930,8 @@
             "text": "Agravação pelo resultado",
             "afterClause": "DL2848:art18:pu"
           }
-        ]
+        ],
+        "sourceLocator": "Art. 18"
       },
       {
         "id": "DL2848:art19",
@@ -1745,7 +1954,8 @@
                   "https://www2.camara.leg.br/legin/fed/declei/1940-1949/decreto-lei-2848-7-dezembro-1940-412868-normaatualizada-pe.html"
                 ]
               }
-            ]
+            ],
+            "sourceLocator": "Art. 19 · Caput"
           }
         ],
         "mirrorEditorialHeadings": [
@@ -1753,7 +1963,8 @@
             "text": "Erro sobre elementos do tipo",
             "afterClause": "DL2848:art19:caput"
           }
-        ]
+        ],
+        "sourceLocator": "Art. 19"
       },
       {
         "id": "DL2848:art22",
@@ -1776,7 +1987,8 @@
                   "https://www2.camara.leg.br/legin/fed/declei/1940-1949/decreto-lei-2848-7-dezembro-1940-412868-normaatualizada-pe.html"
                 ]
               }
-            ]
+            ],
+            "sourceLocator": "Art. 22 · Caput"
           }
         ],
         "mirrorEditorialHeadings": [
@@ -1784,7 +1996,8 @@
             "text": "Exclusão de ilicitude",
             "afterClause": "DL2848:art22:caput"
           }
-        ]
+        ],
+        "sourceLocator": "Art. 22"
       },
       {
         "id": "DL2848:art23",
@@ -1807,7 +2020,8 @@
                   "https://www2.camara.leg.br/legin/fed/declei/1940-1949/decreto-lei-2848-7-dezembro-1940-412868-normaatualizada-pe.html"
                 ]
               }
-            ]
+            ],
+            "sourceLocator": "Art. 23 · Caput"
           },
           {
             "id": "DL2848:art23:I",
@@ -1822,7 +2036,8 @@
                   "https://www2.camara.leg.br/legin/fed/declei/1940-1949/decreto-lei-2848-7-dezembro-1940-412868-normaatualizada-pe.html"
                 ]
               }
-            ]
+            ],
+            "sourceLocator": "Art. 23 · Inciso I"
           },
           {
             "id": "DL2848:art23:II",
@@ -1843,7 +2058,8 @@
                   "https://www2.camara.leg.br/legin/fed/declei/1940-1949/decreto-lei-2848-7-dezembro-1940-412868-normaatualizada-pe.html"
                 ]
               }
-            ]
+            ],
+            "sourceLocator": "Art. 23 · Inciso II"
           },
           {
             "id": "DL2848:art23:III",
@@ -1858,7 +2074,8 @@
                   "https://www2.camara.leg.br/legin/fed/declei/1940-1949/decreto-lei-2848-7-dezembro-1940-412868-normaatualizada-pe.html"
                 ]
               }
-            ]
+            ],
+            "sourceLocator": "Art. 23 · Inciso III"
           },
           {
             "id": "DL2848:art23:pu",
@@ -1873,7 +2090,8 @@
                   "https://www2.camara.leg.br/legin/fed/declei/1940-1949/decreto-lei-2848-7-dezembro-1940-412868-normaatualizada-pe.html"
                 ]
               }
-            ]
+            ],
+            "sourceLocator": "Art. 23 · Parágrafo único"
           }
         ],
         "mirrorEditorialHeadings": [
@@ -1891,7 +2109,8 @@
             "text": "A fonte oficial remete à ADPF 779. O texto do código não substitui o exame do alcance do julgamento; revisão material específica pendente.",
             "url": "https://www2.camara.leg.br/legin/fed/declei/1940-1949/decreto-lei-2848-7-dezembro-1940-412868-normaatualizada-pe.html"
           }
-        ]
+        ],
+        "sourceLocator": "Art. 23"
       },
       {
         "id": "DL2848:art25",
@@ -1920,7 +2139,8 @@
                   "https://www2.camara.leg.br/legin/fed/declei/1940-1949/decreto-lei-2848-7-dezembro-1940-412868-normaatualizada-pe.html"
                 ]
               }
-            ]
+            ],
+            "sourceLocator": "Art. 25 · Caput"
           },
           {
             "id": "DL2848:art25:pu",
@@ -1930,18 +2150,11 @@
             "text": "Observados os requisitos previstos no caput deste artigo, considera-se também em legítima defesa o agente de segurança pública que repele agressão ou risco de agressão a vítima mantida refém durante a prática de crimes.",
             "editorialNotes": [
               {
-                "text": "(Incluído pela Lei nº 13.964, de 2019)",
-                "sourceLinks": [
-                  "https://www2.camara.leg.br/legin/fed/declei/1940-1949/decreto-lei-2848-7-dezembro-1940-412868-normaatualizada-pe.html"
-                ]
-              },
-              {
-                "text": "(Vide ADPF 779)",
-                "sourceLinks": [
-                  "https://www2.camara.leg.br/legin/fed/declei/1940-1949/decreto-lei-2848-7-dezembro-1940-412868-normaatualizada-pe.html"
-                ]
+                "text": "(Parágrafo único acrescido pela Lei nº 13.964, de 24/12/2019, publicada na Edição Extra do DOU de 24/12/2019, em vigor 30 dias após a publicação)",
+                "url": "https://www2.camara.leg.br/legin/fed/declei/1940-1949/decreto-lei-2848-7-dezembro-1940-412868-normaatualizada-pe.html"
               }
-            ]
+            ],
+            "sourceLocator": "Art. 25 · Parágrafo único"
           }
         ],
         "sourceNotices": [
@@ -1949,8 +2162,17 @@
             "text": "A fonte oficial remete à ADPF 779. O texto do código não substitui o exame do alcance do julgamento; revisão material específica pendente.",
             "url": "https://www2.camara.leg.br/legin/fed/declei/1940-1949/decreto-lei-2848-7-dezembro-1940-412868-normaatualizada-pe.html"
           }
-        ]
+        ],
+        "sourceLocator": "Art. 25"
       }
-    ]
+    ],
+    "publicavel": false,
+    "sourceCapture": {
+      "sha256": "57547f371c5dd6e609f453397d2098e3930876b03f7233096b0dff907832b3e4",
+      "source": "https://www2.camara.leg.br/legin/fed/declei/1940-1949/decreto-lei-2848-7-dezembro-1940-412868-normaatualizada-pe.html",
+      "consultedAt": "2026-12-02",
+      "comparison": "docs/LEI-001/cotejo-fonte.csv"
+    }
   }
-];for(const law of laws){if(!base.laws.some(x=>x.id===law.id))base.laws.push(law)}})(window);
+];
+for(const law of laws){if(!base.laws.some(x=>x.id===law.id))base.laws.push(law)}})(window);

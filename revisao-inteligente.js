@@ -112,6 +112,13 @@ const TRAB002_CARDS=Array.isArray(global.AGU_TRAB002_CARDS)?global.AGU_TRAB002_C
 const ACERVO002_CARDS=Array.isArray(global.AGU_ACERVO002_CARDS)?global.AGU_ACERVO002_CARDS.filter(x=>x&&x.kind==='flashcard'&&/^acv001-pen03-f00[1-8]$/.test(x.id)&&x.code==='PEN-03'&&typeof x.front==='string'&&typeof x.back==='string'&&typeof x.source==='string'&&/^https:\/\//.test(x.link)&&x.notOfficial===true&&x.sourceKind==='norma_oficial'&&x.validation==='Revisão independente no recorte; sem certificação integral'&&x.reviewedAt==='2026-12-01'):[];
 // ACERVO-003: somente oito cartões PEN-04 elegíveis; mesmos requisitos de admissão.
 const ACERVO003_CARDS=Array.isArray(global.AGU_ACERVO003_CARDS)?global.AGU_ACERVO003_CARDS.filter(x=>x&&x.kind==='flashcard'&&/^acv003-pen04-f00[1-8]$/.test(x.id)&&x.code==='PEN-04'&&typeof x.front==='string'&&typeof x.back==='string'&&typeof x.source==='string'&&/^https:\/\//.test(x.link)&&x.notOfficial===true&&x.sourceKind==='norma_oficial'&&x.validation==='Revisão independente no recorte; sem certificação integral'&&x.reviewedAt==='2026-12-02'):[];
+// AMB-PILOTO-001: oito IDs aprovados, duas entradas por tópico; nenhuma alteração na agenda.
+const AMB_PILOTO_CODES=['AMB-03','AMB-06','AMB-08','AMB-11'];
+const AMB_PILOTO_CARDS=Array.isArray(global.AGU_AMB_PILOTO_001_CARDS)?global.AGU_AMB_PILOTO_001_CARDS.filter(x=>x&&x.kind==='flashcard'&&/^amb-piloto-f00[1-8]$/.test(x.id)&&x.code===AMB_PILOTO_CODES[Math.floor((Number(x.id.slice(-1))-1)/2)]&&typeof x.front==='string'&&typeof x.back==='string'&&typeof x.source==='string'&&x.link?.startsWith('https://www.planalto.gov.br/')&&x.notOfficial===true&&x.sourceKind==='norma_oficial'&&x.validation==='Revisão independente no recorte; sem certificação integral'&&x.reviewedAt==='2026-12-02'):[];
+// ACERVO-004: sete cartões PEN-05 aprovados em revisão independente.
+const ACERVO004_CARDS=Array.isArray(global.AGU_ACERVO004_CARDS)?global.AGU_ACERVO004_CARDS.filter(x=>x&&x.kind==='flashcard'&&/^acv004-pen05-f00[1-7]$/.test(x.id)&&x.code==='PEN-05'&&typeof x.front==='string'&&typeof x.back==='string'&&typeof x.source==='string'&&x.link?.startsWith('https://www.planalto.gov.br/')&&x.notOfficial===true&&x.publicavel===true&&x.sourceKind==='norma_oficial'&&x.validation==='Revisão independente no recorte; sem certificação integral'&&x.reviewedAt==='2026-12-02'):[];
+// PC-16: somente o lote autorizado; conserva o motor e histórico.
+const PC16_CARDS=Array.isArray(global.AGU_PC16_CARDS)?global.AGU_PC16_CARDS.filter(x=>x&&x.kind==='flashcard'&&/^pc16-piloto-f0(?:0[1-9]|10)$/.test(x.id)&&x.code==='PC-16'&&typeof x.front==='string'&&typeof x.back==='string'&&typeof x.source==='string'&&/^https:\/\//.test(x.link)&&x.notOfficial===true&&x.publicavel===true&&x.validation==='Revisão independente no recorte; sem certificação integral'&&x.reviewedAt==='2026-12-02'):[];
 // Conserva ID e state de revisão: apenas corrige classificação curricular de cartões legados.
 const CURRICULAR_CORRECTIONS={'ri-pc-01':'PC-03','ri-pc-02':'PC-03','ri-pc-03':'PC-03'};
 for(const c of CARDS)if(CURRICULAR_CORRECTIONS[c.id]){c.code=CURRICULAR_CORRECTIONS[c.id];c.curricularMigration='PC-01 → PC-03 (sem mudar ID, respostas ou histórico)'}
@@ -119,7 +126,7 @@ const S18_ITEMS=Array.isArray(global.AGU_OFFICIAL_S18?.questions)?global.AGU_OFF
 // MÉTODO-AGU-001: adaptador opcional de dados editoriais; intervalos e gravação permanecem no motor original.
 const EDITORIAL_CARDS=(Array.isArray(global.AGU_EDITORIAL_CARDS)?global.AGU_EDITORIAL_CARDS:[]).filter(x=>x&&x.kind==='flashcard'&&/^metodo-[a-z0-9-]+$/.test(x.id)&&typeof x.front==='string'&&typeof x.back==='string'&&/^https:\/\//.test(x.link)&&['aprovado','suspenso'].includes(x.editorialStatus)&&x.approval?.reviewer);
 const editorialEligible=x=>!x.editorialStatus||x.editorialStatus==='aprovado';
-const ALL=[...EDITORIAL_CARDS,...CARDS,...AUD03_CARDS,...AUD02_2015_CARDS,...AUD02_2015_CARDS_02,...AUD02_2015_CARDS_03,...SEG001_CARDS,...TRAB001_CARDS,...TRAB002_CARDS,...ACERVO002_CARDS,...ACERVO003_CARDS,...OFFICIAL,...S18_ITEMS];
+const ALL=[...EDITORIAL_CARDS,...CARDS,...AUD03_CARDS,...AUD02_2015_CARDS,...AUD02_2015_CARDS_02,...AUD02_2015_CARDS_03,...SEG001_CARDS,...TRAB001_CARDS,...TRAB002_CARDS,...ACERVO002_CARDS,...ACERVO003_CARDS,...ACERVO004_CARDS,...AMB_PILOTO_CARDS,...PC16_CARDS,...OFFICIAL,...S18_ITEMS];
 const IDS=ALL.map(x=>x.id);
 if(new Set(IDS).size!==IDS.length)throw Error('IDs duplicados no acervo AGU');
 const INDEX=new Map(ALL.map(x=>[x.id,x]));
@@ -142,7 +149,12 @@ const NOTEBOOK_CARD_HISTORY=Object.freeze(Object.fromEntries([
  ['TRAB-05','trab001-flc-001 trab001-flc-002',null],
  ['TRAB-04','trab002-flc-001 trab002-flc-002',null],
  ['PEN-03','acv001-pen03-f001 acv001-pen03-f002 acv001-pen03-f003 acv001-pen03-f004 acv001-pen03-f005 acv001-pen03-f006 acv001-pen03-f007 acv001-pen03-f008',null],
- ['PEN-04','acv003-pen04-f001 acv003-pen04-f002 acv003-pen04-f003 acv003-pen04-f004 acv003-pen04-f005 acv003-pen04-f006 acv003-pen04-f007 acv003-pen04-f008',null]
+ ['PEN-04','acv003-pen04-f001 acv003-pen04-f002 acv003-pen04-f003 acv003-pen04-f004 acv003-pen04-f005 acv003-pen04-f006 acv003-pen04-f007 acv003-pen04-f008',null],
+ ['PEN-05','acv004-pen05-f001 acv004-pen05-f002 acv004-pen05-f003 acv004-pen05-f004 acv004-pen05-f005 acv004-pen05-f006 acv004-pen05-f007',null],
+ ['AMB-03','amb-piloto-f001 amb-piloto-f002',null],
+ ['AMB-06','amb-piloto-f003 amb-piloto-f004',null],
+ ['AMB-08','amb-piloto-f005 amb-piloto-f006',null],
+ ['AMB-11','amb-piloto-f007 amb-piloto-f008',null]
 ].flatMap(([code,ids,topic])=>ids.split(' ').map(id=>[id,Object.freeze({id,code,topic,label:'Flashcard '+id+' · '+code})]))));
 function notebookHistoricCard(id){const x=INDEX.get(id);if(x?.editorialStatus)return {id:x.id,code:x.code,topic:null,label:'Flashcard editorial '+x.id};return typeof id==='string'&&Object.hasOwn(NOTEBOOK_CARD_HISTORY,id)?NOTEBOOK_CARD_HISTORY[id]:null}
 function notebookEligibleCard(id){
@@ -164,6 +176,7 @@ const DECK_TITLES=Object.freeze({
  'ADM-13':'Supervisão ministerial e autonomia',
  'ADM-23':'Motivo, motivação e convalidação',
  'PC-03':'Normas fundamentais do processo civil',
+ 'PC-16':'Tutela provisória e Fazenda Pública',
  'CON-02':'Constituição e teoria constitucional',
  'CON-50':'Advocacia-Geral da União e PGFN',
  'ADM-25':'Licitações, contratos e registro de preços',
@@ -779,6 +792,330 @@ const BOOK_CARD_LINKS=Object.freeze([
     "45c7931c47a276bacb7f4ef76fd04550670bac6d508ca82a1a7fff35cbe90098",
     "Capítulo 8 — Garantias e remédios constitucionais",
     "d732d30e740ffe5021fd81c2360555b6df767e13c31395e93bfbdfd7943b1282"
+  ],
+  [
+    "metodo-con-v1-fecha011-cand-01",
+    "CON-01",
+    "con-v1",
+    "con-v1-s02",
+    "0.9.7",
+    "1.0",
+    "d7c735162dcee0e89e74d37f6558f8b7525377ab1f47eabe9650e97a34391c1d",
+    "b4f3869ca470aec82c85ce7e1b64552185f6c23a00c0577bf91ed7a2c32dc012",
+    "Capítulo 1 — Formação histórica do Direito Constitucional",
+    "25c2dbc7b12be2f378c5edb8263026127a6346ae972d7589713076de1aaa0fc9"
+  ],
+  [
+    "metodo-con-v1-fecha011-cand-02",
+    "CON-01",
+    "con-v1",
+    "con-v1-s02",
+    "0.9.7",
+    "1.0",
+    "03fb4a4cbd3bd62525e89257d2bf91bba518729fb489ceb19c4b749340d79710",
+    "b4f3869ca470aec82c85ce7e1b64552185f6c23a00c0577bf91ed7a2c32dc012",
+    "Capítulo 1 — Formação histórica do Direito Constitucional",
+    "25c2dbc7b12be2f378c5edb8263026127a6346ae972d7589713076de1aaa0fc9"
+  ],
+  [
+    "metodo-con-v1-fecha011-cand-03",
+    "CON-03",
+    "con-v1",
+    "con-v1-s02",
+    "0.9.7",
+    "1.0",
+    "b96e1d0870a2d7a2a77b3c3a34c23fbabe128963a02777ba6f47e880237eb44c",
+    "b4f3869ca470aec82c85ce7e1b64552185f6c23a00c0577bf91ed7a2c32dc012",
+    "Capítulo 1 — Formação histórica do Direito Constitucional",
+    "25c2dbc7b12be2f378c5edb8263026127a6346ae972d7589713076de1aaa0fc9"
+  ],
+  [
+    "metodo-con-v1-fecha011-cand-04",
+    "CON-03",
+    "con-v1",
+    "con-v1-s02",
+    "0.9.7",
+    "1.0",
+    "395d4adf83749f5315ce3f9830819c6fbba2b3dcbe624761eb30c56170480f38",
+    "b4f3869ca470aec82c85ce7e1b64552185f6c23a00c0577bf91ed7a2c32dc012",
+    "Capítulo 1 — Formação histórica do Direito Constitucional",
+    "25c2dbc7b12be2f378c5edb8263026127a6346ae972d7589713076de1aaa0fc9"
+  ],
+  [
+    "metodo-con-v1-fecha011-cand-06",
+    "CON-04",
+    "con-v1",
+    "con-v1-s03",
+    "0.9.7",
+    "1.0",
+    "0f41e2db8250bc89ddacdfbaf82bf9cf1182a4d5c2e58fcf84091643bd7e9bdc",
+    "26296b999810046aa52f4a4820528a4fb7d6caf5129f4313a7e1d8c72b33799f",
+    "Capítulo 2 — Teoria das normas constitucionais",
+    "25c2dbc7b12be2f378c5edb8263026127a6346ae972d7589713076de1aaa0fc9"
+  ],
+  [
+    "metodo-con-v1-fecha011-cand-07",
+    "CON-05",
+    "con-v1",
+    "con-v1-s03",
+    "0.9.7",
+    "1.0",
+    "dfbe64264a7bf55400165089d4d9a3ec5edc46e120b54980bb24995ce8a87acd",
+    "26296b999810046aa52f4a4820528a4fb7d6caf5129f4313a7e1d8c72b33799f",
+    "Capítulo 2 — Teoria das normas constitucionais",
+    "25c2dbc7b12be2f378c5edb8263026127a6346ae972d7589713076de1aaa0fc9"
+  ],
+  [
+    "metodo-con-v1-fecha011-cand-08",
+    "CON-05",
+    "con-v1",
+    "con-v1-s03",
+    "0.9.7",
+    "1.0",
+    "e8eb821e569bfe9b4244cafafc9af8883fa6025f7ab34df0fc84bb895fd10c64",
+    "26296b999810046aa52f4a4820528a4fb7d6caf5129f4313a7e1d8c72b33799f",
+    "Capítulo 2 — Teoria das normas constitucionais",
+    "25c2dbc7b12be2f378c5edb8263026127a6346ae972d7589713076de1aaa0fc9"
+  ],
+  [
+    "metodo-con-v1-fecha011-cand-09",
+    "CON-07",
+    "con-v1",
+    "con-v1-s04",
+    "0.9.7",
+    "1.0",
+    "a0d2e691cca324effc7e3cd083f2b172a1ef7aacf7540437a5e2637782dd820a",
+    "0a31c914e423b35f6fd840cd1bcdd85c9315dfd0fc70c399408672dad98ba1c3",
+    "Capítulo 3 — Interpretação constitucional",
+    "25c2dbc7b12be2f378c5edb8263026127a6346ae972d7589713076de1aaa0fc9"
+  ],
+  [
+    "metodo-con-v1-fecha011-cand-10",
+    "CON-07",
+    "con-v1",
+    "con-v1-s04",
+    "0.9.7",
+    "1.0",
+    "784b5cacceeb48bf688abaea78b7857a909032cfbacf8ccad622aee676e1e607",
+    "0a31c914e423b35f6fd840cd1bcdd85c9315dfd0fc70c399408672dad98ba1c3",
+    "Capítulo 3 — Interpretação constitucional",
+    "25c2dbc7b12be2f378c5edb8263026127a6346ae972d7589713076de1aaa0fc9"
+  ],
+  [
+    "metodo-con-v1-fecha011-cand-11",
+    "CON-08",
+    "con-v1",
+    "con-v1-s04",
+    "0.9.7",
+    "1.0",
+    "03ddf7a5d0ce960caaca7075fe222237f196bd4b021c799ccebdc827752bee37",
+    "0a31c914e423b35f6fd840cd1bcdd85c9315dfd0fc70c399408672dad98ba1c3",
+    "Capítulo 3 — Interpretação constitucional",
+    "25c2dbc7b12be2f378c5edb8263026127a6346ae972d7589713076de1aaa0fc9"
+  ],
+  [
+    "metodo-con-v1-fecha011-cand-12",
+    "CON-08",
+    "con-v1",
+    "con-v1-s04",
+    "0.9.7",
+    "1.0",
+    "173dba272c924e3808bd177da0f34a052165940b25f188f77c474fdd3a00d165",
+    "0a31c914e423b35f6fd840cd1bcdd85c9315dfd0fc70c399408672dad98ba1c3",
+    "Capítulo 3 — Interpretação constitucional",
+    "25c2dbc7b12be2f378c5edb8263026127a6346ae972d7589713076de1aaa0fc9"
+  ],
+  [
+    "metodo-con-v1-fecha011-cand-13",
+    "CON-09",
+    "con-v1",
+    "con-v1-s05",
+    "0.9.7",
+    "1.0",
+    "8a1a3d12cb2dbdf71fdf7f3efe2e5366f0b21de6e9b4c3e8ceeb6739682b1918",
+    "f801ab198f5772077d829f4dc8d44af630a061b63cbcde6844ca8557730c195e",
+    "Capítulo 4 — Poder constituinte",
+    "25c2dbc7b12be2f378c5edb8263026127a6346ae972d7589713076de1aaa0fc9"
+  ],
+  [
+    "metodo-con-v1-fecha011-cand-14",
+    "CON-09",
+    "con-v1",
+    "con-v1-s05",
+    "0.9.7",
+    "1.0",
+    "bb35b08de47cbc4e3d26fb8ac7dd5794e0496a284944da6267991aa1df4a5ada",
+    "f801ab198f5772077d829f4dc8d44af630a061b63cbcde6844ca8557730c195e",
+    "Capítulo 4 — Poder constituinte",
+    "25c2dbc7b12be2f378c5edb8263026127a6346ae972d7589713076de1aaa0fc9"
+  ],
+  [
+    "metodo-con-v1-fecha011-cand-15",
+    "CON-09",
+    "con-v1",
+    "con-v1-s05",
+    "0.9.7",
+    "1.0",
+    "89c43bb5957e3b96fda6b7fe3fafc768be9b4be194ef26b620f2f0ff6074b71b",
+    "f801ab198f5772077d829f4dc8d44af630a061b63cbcde6844ca8557730c195e",
+    "Capítulo 4 — Poder constituinte",
+    "25c2dbc7b12be2f378c5edb8263026127a6346ae972d7589713076de1aaa0fc9"
+  ],
+  [
+    "metodo-con-v1-fecha011-cand-16",
+    "CON-18",
+    "con-v1",
+    "con-v1-s06",
+    "0.9.7",
+    "1.0",
+    "838efc1aa3ec9ac765516c4d74de5d79c8595e5985db1eafcff833680f76d5e7",
+    "bee424220284a0a5fbabf8745d3e8457cef32cbc89c6e2ac8518f8d47c7e1967",
+    "Capítulo 5 — Teoria geral dos direitos fundamentais",
+    "25c2dbc7b12be2f378c5edb8263026127a6346ae972d7589713076de1aaa0fc9"
+  ],
+  [
+    "metodo-con-v1-fecha011-cand-17",
+    "CON-18",
+    "con-v1",
+    "con-v1-s06",
+    "0.9.7",
+    "1.0",
+    "7074b8ab2a35818586f6f5c2938ad1835eed78eae071462c6888e1cbf54ecf4e",
+    "bee424220284a0a5fbabf8745d3e8457cef32cbc89c6e2ac8518f8d47c7e1967",
+    "Capítulo 5 — Teoria geral dos direitos fundamentais",
+    "25c2dbc7b12be2f378c5edb8263026127a6346ae972d7589713076de1aaa0fc9"
+  ],
+  [
+    "metodo-con-v1-fecha011-cand-18",
+    "CON-19",
+    "con-v1",
+    "con-v1-s10",
+    "0.9.7",
+    "1.0",
+    "b985998bb3ccfe4a683d85cbde8a3fe9e0d3c5b8b2f812e702efcb894cda6240",
+    "d855654d15e28415db4559cf6e425b3be3f9f55b4ad60dbbbcb2a3f6ae41bb75",
+    "Capítulo 9 — Democracia e direitos políticos",
+    "25c2dbc7b12be2f378c5edb8263026127a6346ae972d7589713076de1aaa0fc9"
+  ],
+  [
+    "metodo-con-v1-fecha011-cand-19",
+    "CON-19",
+    "con-v1",
+    "con-v1-s10",
+    "0.9.7",
+    "1.0",
+    "40b18b4cc8b4266500147aca58194ae818b9104aa6c8e6b1c59c48696a128076",
+    "d855654d15e28415db4559cf6e425b3be3f9f55b4ad60dbbbcb2a3f6ae41bb75",
+    "Capítulo 9 — Democracia e direitos políticos",
+    "25c2dbc7b12be2f378c5edb8263026127a6346ae972d7589713076de1aaa0fc9"
+  ],
+  [
+    "metodo-con-v1-fecha011-cand-20",
+    "CON-19",
+    "con-v1",
+    "con-v1-s10",
+    "0.9.7",
+    "1.0",
+    "56a2e9e4e782a6608050c9c25836164d1911d57440a70f11dd311ae19cf1e24b",
+    "d855654d15e28415db4559cf6e425b3be3f9f55b4ad60dbbbcb2a3f6ae41bb75",
+    "Capítulo 9 — Democracia e direitos políticos",
+    "25c2dbc7b12be2f378c5edb8263026127a6346ae972d7589713076de1aaa0fc9"
+  ],
+  [
+    "metodo-con-v1-fecha011-cand-22",
+    "CON-20",
+    "con-v1",
+    "con-v1-s06",
+    "0.9.7",
+    "1.0",
+    "aaa547fb5f8441c9a55425283aae3bbee900a831eb3726f181c1c09ad1ac33d8",
+    "bee424220284a0a5fbabf8745d3e8457cef32cbc89c6e2ac8518f8d47c7e1967",
+    "Capítulo 5 — Teoria geral dos direitos fundamentais",
+    "25c2dbc7b12be2f378c5edb8263026127a6346ae972d7589713076de1aaa0fc9"
+  ],
+  [
+    "metodo-con-v1-fecha011-cand-23",
+    "CON-20",
+    "con-v1",
+    "con-v1-s06",
+    "0.9.7",
+    "1.0",
+    "f5604fb9e012c74db3d3950dea86285de24e579bdd0537d345833d27b0ad91e0",
+    "bee424220284a0a5fbabf8745d3e8457cef32cbc89c6e2ac8518f8d47c7e1967",
+    "Capítulo 5 — Teoria geral dos direitos fundamentais",
+    "25c2dbc7b12be2f378c5edb8263026127a6346ae972d7589713076de1aaa0fc9"
+  ],
+  [
+    "metodo-con-v1-fecha011-cand-24",
+    "CON-20",
+    "con-v1",
+    "con-v1-s06",
+    "0.9.7",
+    "1.0",
+    "c64167e7b4b773425e58dd0575bc1527e5d0c584c47e8abf5c610890d26d0e2d",
+    "bee424220284a0a5fbabf8745d3e8457cef32cbc89c6e2ac8518f8d47c7e1967",
+    "Capítulo 5 — Teoria geral dos direitos fundamentais",
+    "25c2dbc7b12be2f378c5edb8263026127a6346ae972d7589713076de1aaa0fc9"
+  ],
+  [
+    "metodo-con-v1-fecha011-cand-25",
+    "CON-21",
+    "con-v1",
+    "con-v1-s06",
+    "0.9.7",
+    "1.0",
+    "31372d337b856d7f4006041f35b12578a3c4c45f881a0b2b5f895f3bec03e5de",
+    "bee424220284a0a5fbabf8745d3e8457cef32cbc89c6e2ac8518f8d47c7e1967",
+    "Capítulo 5 — Teoria geral dos direitos fundamentais",
+    "25c2dbc7b12be2f378c5edb8263026127a6346ae972d7589713076de1aaa0fc9"
+  ],
+  [
+    "metodo-con-v1-fecha011-cand-26",
+    "CON-21",
+    "con-v1",
+    "con-v1-s06",
+    "0.9.7",
+    "1.0",
+    "978d99d66ada4b071b9bab8819c26efd2f71629c1e77136812dffe437f45e499",
+    "bee424220284a0a5fbabf8745d3e8457cef32cbc89c6e2ac8518f8d47c7e1967",
+    "Capítulo 5 — Teoria geral dos direitos fundamentais",
+    "25c2dbc7b12be2f378c5edb8263026127a6346ae972d7589713076de1aaa0fc9"
+  ],
+  [
+    "metodo-con-v1-fecha011-cand-27",
+    "CON-25",
+    "con-v1",
+    "con-v1-s07",
+    "0.9.7",
+    "1.0",
+    "642512a3183db64c611ede789e0a594c827717d74a1ac6cef59eb6e796914e8b",
+    "7e1c7f82aca8db38f88fdb1ee0d84463d987c0af67288f6fb7021c9c784b9a19",
+    "Capítulo 6 — Igualdade, diversidade e liberdades",
+    "25c2dbc7b12be2f378c5edb8263026127a6346ae972d7589713076de1aaa0fc9"
+  ],
+  [
+    "metodo-con-v1-fecha011-cand-28",
+    "CON-25",
+    "con-v1",
+    "con-v1-s07",
+    "0.9.7",
+    "1.0",
+    "99ad883f4d015f05e9aca6b319710b81e8ef9dcf49f0d07a95a35548f3f352fc",
+    "7e1c7f82aca8db38f88fdb1ee0d84463d987c0af67288f6fb7021c9c784b9a19",
+    "Capítulo 6 — Igualdade, diversidade e liberdades",
+    "25c2dbc7b12be2f378c5edb8263026127a6346ae972d7589713076de1aaa0fc9"
+  ],
+  [
+    "metodo-con-v1-fecha011-cand-29",
+    "CON-25",
+    "con-v1",
+    "con-v1-s07",
+    "0.9.7",
+    "1.0",
+    "84c44c2aad6662c266ddca51ceb8a9b7c770b424c47573bb2b2b13ecd52b6322",
+    "7e1c7f82aca8db38f88fdb1ee0d84463d987c0af67288f6fb7021c9c784b9a19",
+    "Capítulo 6 — Igualdade, diversidade e liberdades",
+    "25c2dbc7b12be2f378c5edb8263026127a6346ae972d7589713076de1aaa0fc9"
   ]
 ]);
 function chapterCardHTML(x){
@@ -796,6 +1133,7 @@ function flashDetails(x){
    x.historicalExam?'<details class="agu-card-detail"><summary>Referência histórica · prova AGU 2015</summary><p>Questão '+esc(x.historicalExam.number)+' · caderno '+esc(x.historicalExam.exam)+' · gabarito definitivo histórico: '+esc(x.historicalExam.key)+'. Este flashcard é autoral e aborda fundamento normativo atual. O gabarito de 2015 não certifica a interpretação jurídica atual.</p><a href="'+esc(x.historicalExam.examUrl)+'" target="_blank" rel="noopener noreferrer">Caderno original (PDF)</a> · <a href="'+esc(x.historicalExam.keyUrl)+'" target="_blank" rel="noopener noreferrer">Gabarito definitivo (PDF)</a></details>':'',
    contextQuestionHTML(x),
    chapterCardHTML(x),
+   x.additionalSources?.length?'<details class="agu-card-detail"><summary>Outras fontes oficiais</summary><ul>'+x.additionalSources.map(f=>'<li><a href="'+esc(f.url)+'" target="_blank" rel="noopener noreferrer">'+esc(f.label)+'</a></li>').join('')+'</ul></details>':'',
    x.audit?'<details class="agu-card-detail"><summary>Rastreabilidade da evidência</summary><p>'+esc(x.audit.round)+' / '+esc(x.audit.lot)+' · '+esc(x.audit.item_id)+' · '+esc(x.audit.localizer)+' · status: '+esc(x.audit.evidenceStatus)+' (verificação pontual)</p></details>':'',
    '<details class="agu-card-detail"><summary>Fonte e estado jurídico</summary><p>'+esc(x.source)+(x.checked?' · '+esc(x.checked):'')+(x.reviewedAt?' · '+esc(x.reviewedAt):'')+'</p>'+(x.link?'<a href="'+esc(x.link)+'" target="_blank" rel="noopener noreferrer">Consultar fonte oficial</a>':'<p>Fonte de aula/Caderno; conferência independente pendente.</p>')+'<p>Cartão de recuperação ativa. A verificação pontual não equivale a certificação integral do tema.</p></details>'
  ].filter(Boolean).join('');
@@ -952,5 +1290,5 @@ function focusedHTML(){
 function attemptsInfo(){return state.attempts.map(a=>({id:a.id,itemId:a.itemId,kind:a.kind,code:a.code,at:a.at,due:a.due,rating:a.rating,correct:a.correct}))}
 function reviewInfo(id){const x=INDEX.get(id);if(!x)return null;const t=stat(id);return {itemId:id,code:x.code,kind:x.kind,seen:t.seen||0,due:t.due||null,rating:t.ease||null}}
 
-global.AGUReview={page,go,reviewNow,select,reveal,answer:chooseAnswer,rate:rating,exportData,importBackup,summary,disciplineMetrics,availableForTopic,focusCard,focusOfficial,focusedHTML,reviewInfo,attemptsInfo,searchCards,notebookDue,notebookStatus,notebookOrigin,notebookReturnPanel,returnFromNotebook,notebookHistoricCard,notebookEligibleCard,notebookSaveCard,notebookOpenCard,validateBackupObject,mergeBackupObject,deckStart,deckShortStart,deckDecide,deckRepeat,deckClearFilters,deckResume,deckPause,deckHide,contextStudy,deckMove,deckFilter,deckMore,deckSuggested,deckDifficulties,deckNotebook,deckList,exactDeck,deckSession:()=>savedSession(),deck:()=>({flashcards:EDITORIAL_CARDS.filter(editorialEligible).length+CARDS.length+AUD03_CARDS.length+AUD02_2015_CARDS.length+AUD02_2015_CARDS_02.length+AUD02_2015_CARDS_03.length+SEG001_CARDS.length+TRAB001_CARDS.length+TRAB002_CARDS.length+ACERVO002_CARDS.length+ACERVO003_CARDS.length,lotAud03:AUD03_CARDS.length,lotAud02_2015:AUD02_2015_CARDS.length,lotAud02_2015_02:AUD02_2015_CARDS_02.length,lotAud02_2015_03:AUD02_2015_CARDS_03.length,official:OFFICIAL.length+S18_ITEMS.length,annulled:ALL.filter(x=>x.kind==='official'&&x.status==='anulada').length})};
+global.AGUReview={page,go,reviewNow,select,reveal,answer:chooseAnswer,rate:rating,exportData,importBackup,summary,disciplineMetrics,availableForTopic,focusCard,focusOfficial,focusedHTML,reviewInfo,attemptsInfo,searchCards,notebookDue,notebookStatus,notebookOrigin,notebookReturnPanel,returnFromNotebook,notebookHistoricCard,notebookEligibleCard,notebookSaveCard,notebookOpenCard,validateBackupObject,mergeBackupObject,deckStart,deckShortStart,deckDecide,deckRepeat,deckClearFilters,deckResume,deckPause,deckHide,contextStudy,deckMove,deckFilter,deckMore,deckSuggested,deckDifficulties,deckNotebook,deckList,exactDeck,deckSession:()=>savedSession(),deck:()=>({flashcards:EDITORIAL_CARDS.filter(editorialEligible).length+CARDS.length+AUD03_CARDS.length+AUD02_2015_CARDS.length+AUD02_2015_CARDS_02.length+AUD02_2015_CARDS_03.length+SEG001_CARDS.length+TRAB001_CARDS.length+TRAB002_CARDS.length+ACERVO002_CARDS.length+ACERVO003_CARDS.length+ACERVO004_CARDS.length+AMB_PILOTO_CARDS.length+PC16_CARDS.length,lotAud03:AUD03_CARDS.length,lotAud02_2015:AUD02_2015_CARDS.length,lotAud02_2015_02:AUD02_2015_CARDS_02.length,lotAud02_2015_03:AUD02_2015_CARDS_03.length,official:OFFICIAL.length+S18_ITEMS.length,annulled:ALL.filter(x=>x.kind==='official'&&x.status==='anulada').length})};
 })(window);

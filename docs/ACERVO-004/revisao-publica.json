@@ -1,0 +1,132 @@
+{
+  "lote": "ACERVO-004",
+  "curricular_id": "PEN-05",
+  "independencia_conferida": true,
+  "autorizacao_lote_conferida": true,
+  "provas_sha256": {
+    "PEN-05-PARECER-INDEPENDENTE.md": "9d1fac4279b75bf6b59258f235e5fea21d6b5bd3ae00366f9337af800c7cc652",
+    "PEN-05-OBJETOS-VERIFICADOS.tsv": "6b071dc36d0ec15da8bed76b57cb8652d48119732083898154a826c226ad278e",
+    "PEN-05-PARECER-DIFERENCIAL.md": "87d5f01539f2fba8f1123c32eebb1b206543c693f41694ec285acafc8c6e71b8"
+  },
+  "itens": [
+    {
+      "id": "acv004-pen05-q001",
+      "decisao": "elegivel",
+      "versao_fonte": 1,
+      "sha256_objeto": "8d148dc71e7ac05eccfa2f86675979e6f70cd44b970421a4568a4a72d32c1253",
+      "data_revisao": "2026-12-02"
+    },
+    {
+      "id": "acv004-pen05-q002",
+      "decisao": "elegivel",
+      "versao_fonte": 1,
+      "sha256_objeto": "6cc6c1a48edf83a5c6f49c14aad13316f61a0aebb7ec1bd07c53b928712e2714",
+      "data_revisao": "2026-12-02"
+    },
+    {
+      "id": "acv004-pen05-q003",
+      "decisao": "elegivel",
+      "versao_fonte": 1,
+      "sha256_objeto": "b03d2750a6e20a9ad888a48746185af1664624fbf8ee62e232eb8cc29c3a9d74",
+      "data_revisao": "2026-12-02"
+    },
+    {
+      "id": "acv004-pen05-q004",
+      "decisao": "elegivel",
+      "versao_fonte": 1,
+      "sha256_objeto": "a87b27c980b34f99fb424e65c32980bdad2cacefa18ec052096cf93db974f3f9",
+      "data_revisao": "2026-12-02"
+    },
+    {
+      "id": "acv004-pen05-q005",
+      "decisao": "elegivel",
+      "versao_fonte": 2,
+      "sha256_objeto": "0d313fd2442ed323d158507547408d1a655c056b128771856a0c866331fcd05f",
+      "data_revisao": "2026-12-02"
+    },
+    {
+      "id": "acv004-pen05-q006",
+      "decisao": "elegivel",
+      "versao_fonte": 1,
+      "sha256_objeto": "0ed29e37026d9340e75bc451e99a210ef4b43b4980c5bf70fd4f9bf10acfa06a",
+      "data_revisao": "2026-12-02"
+    },
+    {
+      "id": "acv004-pen05-q007",
+      "decisao": "elegivel",
+      "versao_fonte": 1,
+      "sha256_objeto": "96e7a5c78762724033e1e3e6d01632086dda651739c13bc67af3c08ed9d1bf62",
+      "data_revisao": "2026-12-02"
+    },
+    {
+      "id": "acv004-pen05-q008",
+      "decisao": "elegivel",
+      "versao_fonte": 1,
+      "sha256_objeto": "fc238a84be03f60a483123142b0d68c4ec027c502bc97e026f261e5c6a5fbf77",
+      "data_revisao": "2026-12-02"
+    },
+    {
+      "id": "acv004-pen05-q009",
+      "decisao": "elegivel",
+      "versao_fonte": 1,
+      "sha256_objeto": "d9b57ee94411b1b539278d82f0f3b23e7dc9a29204bc397a0d8bf4e36eee67e4",
+      "data_revisao": "2026-12-02"
+    },
+    {
+      "id": "acv004-pen05-q010",
+      "decisao": "elegivel",
+      "versao_fonte": 1,
+      "sha256_objeto": "98db4ce6efec9f525948702f8c86cd5484448fdfff08281855efd88dd45cc0d2",
+      "data_revisao": "2026-12-02"
+    },
+    {
+      "id": "acv004-pen05-f001",
+      "decisao": "elegivel",
+      "versao_fonte": 1,
+      "sha256_objeto": "1e0a69dc1ca115b7d8dd328f13dd32822374dc6ec279756b3ab6aaf3d0da6078",
+      "data_revisao": "2026-12-02"
+    },
+    {
+      "id": "acv004-pen05-f002",
+      "decisao": "elegivel",
+      "versao_fonte": 1,
+      "sha256_objeto": "38248e7ac8c1a5ca5d8e81b1afcde26e8dd64c5473a11558a918639ef4b33e43",
+      "data_revisao": "2026-12-02"
+    },
+    {
+      "id": "acv004-pen05-f003",
+      "decisao": "elegivel",
+      "versao_fonte": 1,
+      "sha256_objeto": "528a1e05b8036acacbd436331cbc68bf1fb6f78349b72d1218f280d6ae8e9d6e",
+      "data_revisao": "2026-12-02"
+    },
+    {
+      "id": "acv004-pen05-f004",
+      "decisao": "elegivel",
+      "versao_fonte": 1,
+      "sha256_objeto": "485a401bffe30280f8bb161b4fb184ff302232ae7308760fa177d92dd945eb92",
+      "data_revisao": "2026-12-02"
+    },
+    {
+      "id": "acv004-pen05-f005",
+      "decisao": "elegivel",
+      "versao_fonte": 1,
+      "sha256_objeto": "a61da2d3bd19cf2493ee801db07e712f5d2691e33e41ce8dfa35c224160c45af",
+      "data_revisao": "2026-12-02"
+    },
+    {
+      "id": "acv004-pen05-f006",
+      "decisao": "elegivel",
+      "versao_fonte": 2,
+      "sha256_objeto": "315709c1966515f856ddb84432715c73f84390043c0ada0a7291cd7f499ee6f2",
+      "data_revisao": "2026-12-02"
+    },
+    {
+      "id": "acv004-pen05-f007",
+      "decisao": "elegivel",
+      "versao_fonte": 1,
+      "sha256_objeto": "84b9ca4567c26ae975c5069976ef721e4143ce3db463f5b47bfe050b9c9606d6",
+      "data_revisao": "2026-12-02"
+    }
+  ]
+}

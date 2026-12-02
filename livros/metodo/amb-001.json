@@ -1,0 +1,787 @@
+{
+  "schema": "agu-chapter-v1",
+  "id": "amb-001",
+  "editorialId": "LIVRO-AMB-001",
+  "title": "Fundamentos do Direito Ambiental: princípios, Constituição e competências federativas",
+  "discipline": {
+    "id": "AMB",
+    "name": "Direito Ambiental"
+  },
+  "edition": "1.0.1",
+  "metadataVersion": "1.0",
+  "canonical": "livros/fontes/amb-001.md",
+  "readerPath": "livros/amb-001.json",
+  "curricularIds": [
+    "AMB-01",
+    "AMB-02",
+    "AMB-03"
+  ],
+  "verification": {
+    "status": "parcial",
+    "consultedAt": "2026-11-29",
+    "note": "Não é certificação integral; legalidade e conteúdo sujeitos a revisão formal da PR."
+  },
+  "sections": [
+    {
+      "id": "amb-001-s01",
+      "marker": "01",
+      "title": "Apresentação e escopo",
+      "page": 0,
+      "headings": [
+        {
+          "id": "amb-001-s01-h1",
+          "level": 1,
+          "title": "LIVRO-AMB-001 — Fundamentos do Direito Ambiental: princípios, Constituição e competências federativas"
+        }
+      ]
+    },
+    {
+      "id": "amb-001-s02",
+      "marker": "02",
+      "title": "Mapa de cobertura e verificação do edital",
+      "page": 1,
+      "headings": [
+        {
+          "id": "amb-001-s02-h1",
+          "level": 2,
+          "title": "Mapa de cobertura e verificação do edital"
+        }
+      ]
+    },
+    {
+      "id": "amb-001-s03",
+      "marker": "03",
+      "title": "Abertura: o empreendimento, a comunidade e a decisão que a AGU precisa sustentar",
+      "page": 2,
+      "headings": [
+        {
+          "id": "amb-001-s03-h1",
+          "level": 2,
+          "title": "Abertura: o empreendimento, a comunidade e a decisão que a AGU precisa sustentar"
+        },
+        {
+          "id": "amb-001-s03-h2",
+          "level": 1,
+          "title": "PARTE I — FUNDAMENTOS E PRINCÍPIOS DO DIREITO AMBIENTAL"
+        }
+      ]
+    },
+    {
+      "id": "amb-001-s04",
+      "marker": "04",
+      "title": "1. Por que existe um Direito Ambiental autônomo?",
+      "page": 3,
+      "headings": [
+        {
+          "id": "amb-001-s04-h1",
+          "level": 2,
+          "title": "1. Por que existe um Direito Ambiental autônomo?"
+        }
+      ]
+    },
+    {
+      "id": "amb-001-s05",
+      "marker": "05",
+      "title": "2. Desenvolvimento sustentável: reconciliar fins sem fingir que não há custos",
+      "page": 4,
+      "headings": [
+        {
+          "id": "amb-001-s05-h1",
+          "level": 2,
+          "title": "2. Desenvolvimento sustentável: reconciliar fins sem fingir que não há custos"
+        }
+      ]
+    },
+    {
+      "id": "amb-001-s06",
+      "marker": "06",
+      "title": "3. Prevenção: quando o risco já é conhecido",
+      "page": 5,
+      "headings": [
+        {
+          "id": "amb-001-s06-h1",
+          "level": 2,
+          "title": "3. Prevenção: quando o risco já é conhecido"
+        }
+      ]
+    },
+    {
+      "id": "amb-001-s07",
+      "marker": "07",
+      "title": "4. Precaução: decidir diante de incerteza científica relevante",
+      "page": 6,
+      "headings": [
+        {
+          "id": "amb-001-s07-h1",
+          "level": 2,
+          "title": "4. Precaução: decidir diante de incerteza científica relevante"
+        }
+      ]
+    },
+    {
+      "id": "amb-001-s08",
+      "marker": "08",
+      "title": "5. Poluidor-pagador e usuário-pagador: custos internalizados, e não licença para destruir",
+      "page": 7,
+      "headings": [
+        {
+          "id": "amb-001-s08-h1",
+          "level": 2,
+          "title": "5. Poluidor-pagador e usuário-pagador: custos internalizados, e não licença para destruir"
+        }
+      ]
+    },
+    {
+      "id": "amb-001-s09",
+      "marker": "09",
+      "title": "6. Informação e participação ambiental: condições de uma escolha pública inteligível",
+      "page": 8,
+      "headings": [
+        {
+          "id": "amb-001-s09-h1",
+          "level": 2,
+          "title": "6. Informação e participação ambiental: condições de uma escolha pública inteligível"
+        }
+      ]
+    },
+    {
+      "id": "amb-001-s10",
+      "marker": "10",
+      "title": "7. Cooperação e solidariedade: corresponsabilidade sem licença duplicada",
+      "page": 9,
+      "headings": [
+        {
+          "id": "amb-001-s10-h1",
+          "level": 2,
+          "title": "7. Cooperação e solidariedade: corresponsabilidade sem licença duplicada"
+        }
+      ]
+    },
+    {
+      "id": "amb-001-s11",
+      "marker": "11",
+      "title": "8. Equidade entre gerações e tutela dos ausentes",
+      "page": 10,
+      "headings": [
+        {
+          "id": "amb-001-s11-h1",
+          "level": 2,
+          "title": "8. Equidade entre gerações e tutela dos ausentes"
+        }
+      ]
+    },
+    {
+      "id": "amb-001-s12",
+      "marker": "12",
+      "title": "9. Vedação de retrocesso socioambiental: força argumentativa e seus limites",
+      "page": 11,
+      "headings": [
+        {
+          "id": "amb-001-s12-h1",
+          "level": 2,
+          "title": "9. Vedação de retrocesso socioambiental: força argumentativa e seus limites"
+        }
+      ]
+    },
+    {
+      "id": "amb-001-s13",
+      "marker": "13",
+      "title": "10. Integração dos princípios: como raciocinar sem transformá-los em slogans",
+      "page": 12,
+      "headings": [
+        {
+          "id": "amb-001-s13-h1",
+          "level": 2,
+          "title": "10. Integração dos princípios: como raciocinar sem transformá-los em slogans"
+        },
+        {
+          "id": "amb-001-s13-h2",
+          "level": 1,
+          "title": "PARTE II — O MEIO AMBIENTE NA CONSTITUIÇÃO DE 1988"
+        }
+      ]
+    },
+    {
+      "id": "amb-001-s14",
+      "marker": "14",
+      "title": "11. O artigo 225 como direito fundamental e como dever de organização",
+      "page": 13,
+      "headings": [
+        {
+          "id": "amb-001-s14-h1",
+          "level": 2,
+          "title": "11. O artigo 225 como direito fundamental e como dever de organização"
+        }
+      ]
+    },
+    {
+      "id": "amb-001-s15",
+      "marker": "15",
+      "title": "12. O conteúdo do § 1º: deveres específicos do Poder Público",
+      "page": 14,
+      "headings": [
+        {
+          "id": "amb-001-s15-h1",
+          "level": 2,
+          "title": "12. O conteúdo do § 1º: deveres específicos do Poder Público"
+        },
+        {
+          "id": "amb-001-s15-h2",
+          "level": 3,
+          "title": "12.1. Processos ecológicos, diversidade genética e fiscalização de pesquisa — incisos I e II"
+        },
+        {
+          "id": "amb-001-s15-h3",
+          "level": 3,
+          "title": "12.2. Espaços especialmente protegidos — inciso III"
+        },
+        {
+          "id": "amb-001-s15-h4",
+          "level": 3,
+          "title": "12.3. Estudo prévio de impacto e publicidade — inciso IV"
+        },
+        {
+          "id": "amb-001-s15-h5",
+          "level": 3,
+          "title": "12.4. Controle de substâncias e técnicas; educação ambiental — incisos V e VI"
+        },
+        {
+          "id": "amb-001-s15-h6",
+          "level": 3,
+          "title": "12.5. Fauna, flora e bem-estar animal; tributação ambiental — incisos VII e VIII"
+        }
+      ]
+    },
+    {
+      "id": "amb-001-s16",
+      "marker": "16",
+      "title": "13. Os §§ 2º a 7º e seus efeitos jurídicos distintos",
+      "page": 15,
+      "headings": [
+        {
+          "id": "amb-001-s16-h1",
+          "level": 2,
+          "title": "13. Os §§ 2º a 7º e seus efeitos jurídicos distintos"
+        }
+      ]
+    },
+    {
+      "id": "amb-001-s17",
+      "marker": "17",
+      "title": "14. Meio ambiente, propriedade e ordem econômica",
+      "page": 16,
+      "headings": [
+        {
+          "id": "amb-001-s17-h1",
+          "level": 2,
+          "title": "14. Meio ambiente, propriedade e ordem econômica"
+        }
+      ]
+    },
+    {
+      "id": "amb-001-s18",
+      "marker": "18",
+      "title": "15. Constituição ecológica, planejamento público e responsabilidade por omissão",
+      "page": 17,
+      "headings": [
+        {
+          "id": "amb-001-s18-h1",
+          "level": 2,
+          "title": "15. Constituição ecológica, planejamento público e responsabilidade por omissão"
+        }
+      ]
+    },
+    {
+      "id": "amb-001-s19",
+      "marker": "19",
+      "title": "16. Vias de tutela constitucional, coletiva e administrativa",
+      "page": 18,
+      "headings": [
+        {
+          "id": "amb-001-s19-h1",
+          "level": 2,
+          "title": "16. Vias de tutela constitucional, coletiva e administrativa"
+        }
+      ]
+    },
+    {
+      "id": "amb-001-s20",
+      "marker": "20",
+      "title": "17. Síntese constitucional antes do estudo federativo",
+      "page": 19,
+      "headings": [
+        {
+          "id": "amb-001-s20-h1",
+          "level": 2,
+          "title": "17. Síntese constitucional antes do estudo federativo"
+        },
+        {
+          "id": "amb-001-s20-h2",
+          "level": 1,
+          "title": "PARTE III — FEDERALISMO AMBIENTAL E NORMAS DE COOPERAÇÃO"
+        }
+      ]
+    },
+    {
+      "id": "amb-001-s21",
+      "marker": "21",
+      "title": "18. Federalismo ambiental: unidade de proteção e pluralidade de autoridades",
+      "page": 20,
+      "headings": [
+        {
+          "id": "amb-001-s21-h1",
+          "level": 2,
+          "title": "18. Federalismo ambiental: unidade de proteção e pluralidade de autoridades"
+        }
+      ]
+    },
+    {
+      "id": "amb-001-s22",
+      "marker": "22",
+      "title": "19. Constituição: os quatro pilares e sua articulação",
+      "page": 21,
+      "headings": [
+        {
+          "id": "amb-001-s22-h1",
+          "level": 2,
+          "title": "19. Constituição: os quatro pilares e sua articulação"
+        },
+        {
+          "id": "amb-001-s22-h2",
+          "level": 3,
+          "title": "19.1. Artigo 23 — competência administrativa comum"
+        },
+        {
+          "id": "amb-001-s22-h3",
+          "level": 3,
+          "title": "19.2. Artigo 24 — legislação concorrente e suas camadas"
+        },
+        {
+          "id": "amb-001-s22-h4",
+          "level": 3,
+          "title": "19.3. Artigo 30 — interesse local e suplementação municipal"
+        },
+        {
+          "id": "amb-001-s22-h5",
+          "level": 3,
+          "title": "19.4. Artigo 225 — dever fundamental de proteção e controle das escolhas administrativas"
+        },
+        {
+          "id": "amb-001-s22-h6",
+          "level": 3,
+          "title": "Árvore conceitual — a Constituição não tem uma competência ambiental única"
+        }
+      ]
+    },
+    {
+      "id": "amb-001-s23",
+      "marker": "23",
+      "title": "20. Lei Complementar 140/2011: cooperação que não se confunde com indistinção",
+      "page": 22,
+      "headings": [
+        {
+          "id": "amb-001-s23-h1",
+          "level": 2,
+          "title": "20. Lei Complementar 140/2011: cooperação que não se confunde com indistinção"
+        },
+        {
+          "id": "amb-001-s23-h2",
+          "level": 3,
+          "title": "20.1. Instrumentos de cooperação e delegação de execução"
+        },
+        {
+          "id": "amb-001-s23-h3",
+          "level": 3,
+          "title": "20.2. União, Estados, DF e Municípios — a lógica de atribuições"
+        },
+        {
+          "id": "amb-001-s23-h4",
+          "level": 3,
+          "title": "20.3. O tratamento específico das APAs e das autorizações de vegetação"
+        },
+        {
+          "id": "amb-001-s23-h5",
+          "level": 3,
+          "title": "20.4. Um ente licencia; vários entes podem se manifestar"
+        },
+        {
+          "id": "amb-001-s23-h6",
+          "level": 3,
+          "title": "20.5. Supletividade, subsidiariedade e mora"
+        },
+        {
+          "id": "amb-001-s23-h7",
+          "level": 3,
+          "title": "20.6. Prazo, renovação e transição da LC 140"
+        }
+      ]
+    },
+    {
+      "id": "amb-001-s24",
+      "marker": "24",
+      "title": "21. Fiscalizar, licenciar e sancionar: três operações jurídicas distintas",
+      "page": 23,
+      "headings": [
+        {
+          "id": "amb-001-s24-h1",
+          "level": 2,
+          "title": "21. Fiscalizar, licenciar e sancionar: três operações jurídicas distintas"
+        },
+        {
+          "id": "amb-001-s24-h2",
+          "level": 3,
+          "title": "21.1. O conflito novo: art. 65 da Lei 15.190/2025 versus LC 140 e ADI 4.757"
+        },
+        {
+          "id": "amb-001-s24-h3",
+          "level": 3,
+          "title": "21.2. Fluxo decisório de competência e fiscalização"
+        }
+      ]
+    },
+    {
+      "id": "amb-001-s25",
+      "marker": "25",
+      "title": "22. Compatibilização das leis ambientais na edição de novembro de 2026",
+      "page": 24,
+      "headings": [
+        {
+          "id": "amb-001-s25-h1",
+          "level": 2,
+          "title": "22. Compatibilização das leis ambientais na edição de novembro de 2026"
+        },
+        {
+          "id": "amb-001-s25-h2",
+          "level": 3,
+          "title": "22.1. Lei 6.938/1981: sistema e exigência de licença"
+        },
+        {
+          "id": "amb-001-s25-h3",
+          "level": 3,
+          "title": "22.2. Lei 15.190/2025: regime geral, vigência e passagem de regimes"
+        },
+        {
+          "id": "amb-001-s25-h4",
+          "level": 3,
+          "title": "22.3. Lei 15.300/2025 e a licença ambiental especial"
+        },
+        {
+          "id": "amb-001-s25-h5",
+          "level": 3,
+          "title": "22.4. Quadro de vigência — três relógios que não podem ser misturados"
+        },
+        {
+          "id": "amb-001-s25-h6",
+          "level": 1,
+          "title": "PARTE IV — Jurisprudência, controle constitucional e controvérsias de aplicação"
+        }
+      ]
+    },
+    {
+      "id": "amb-001-s26",
+      "marker": "26",
+      "title": "23. Como ler precedentes em matéria ambiental: a tese e o que ela não resolve",
+      "page": 25,
+      "headings": [
+        {
+          "id": "amb-001-s26-h1",
+          "level": 2,
+          "title": "23. Como ler precedentes em matéria ambiental: a tese e o que ela não resolve"
+        }
+      ]
+    },
+    {
+      "id": "amb-001-s27",
+      "marker": "27",
+      "title": "24. ADI 4.757/DF: cooperação não pode ser pretexto para omissão",
+      "page": 26,
+      "headings": [
+        {
+          "id": "amb-001-s27-h1",
+          "level": 2,
+          "title": "24. ADI 4.757/DF: cooperação não pode ser pretexto para omissão"
+        }
+      ]
+    },
+    {
+      "id": "amb-001-s28",
+      "marker": "28",
+      "title": "25. Tema 145 do STF: interesse local é competência, não isolamento",
+      "page": 27,
+      "headings": [
+        {
+          "id": "amb-001-s28-h1",
+          "level": 2,
+          "title": "25. Tema 145 do STF: interesse local é competência, não isolamento"
+        }
+      ]
+    },
+    {
+      "id": "amb-001-s29",
+      "marker": "29",
+      "title": "26. Tema 970 do STF: proteção local e distribuição de sacolas plásticas",
+      "page": 28,
+      "headings": [
+        {
+          "id": "amb-001-s29-h1",
+          "level": 2,
+          "title": "26. Tema 970 do STF: proteção local e distribuição de sacolas plásticas"
+        }
+      ]
+    },
+    {
+      "id": "amb-001-s30",
+      "marker": "30",
+      "title": "27. ADPF 708: o dever ambiental inclui políticas e orçamento",
+      "page": 29,
+      "headings": [
+        {
+          "id": "amb-001-s30-h1",
+          "level": 2,
+          "title": "27. ADPF 708: o dever ambiental inclui políticas e orçamento"
+        }
+      ]
+    },
+    {
+      "id": "amb-001-s31",
+      "marker": "31",
+      "title": "28. Código Florestal, controle de constitucionalidade e vedação de retrocesso",
+      "page": 30,
+      "headings": [
+        {
+          "id": "amb-001-s31-h1",
+          "level": 2,
+          "title": "28. Código Florestal, controle de constitucionalidade e vedação de retrocesso"
+        }
+      ]
+    },
+    {
+      "id": "amb-001-s32",
+      "marker": "32",
+      "title": "29. Precedentes do STJ: prova, fato consumado e fiscalização comum",
+      "page": 31,
+      "headings": [
+        {
+          "id": "amb-001-s32-h1",
+          "level": 2,
+          "title": "29. Precedentes do STJ: prova, fato consumado e fiscalização comum"
+        }
+      ]
+    },
+    {
+      "id": "amb-001-s33",
+      "marker": "33",
+      "title": "30. Litígios novos sobre a Lei Geral do Licenciamento: cuidado com o tempo",
+      "page": 32,
+      "headings": [
+        {
+          "id": "amb-001-s33-h1",
+          "level": 2,
+          "title": "30. Litígios novos sobre a Lei Geral do Licenciamento: cuidado com o tempo"
+        }
+      ]
+    },
+    {
+      "id": "amb-001-s34",
+      "marker": "34",
+      "title": "31. Conflitos federativos: a objeção correta nem sempre exige judicialização",
+      "page": 33,
+      "headings": [
+        {
+          "id": "amb-001-s34-h1",
+          "level": 2,
+          "title": "31. Conflitos federativos: a objeção correta nem sempre exige judicialização"
+        },
+        {
+          "id": "amb-001-s34-h2",
+          "level": 1,
+          "title": "PARTE V — Caso institucional resolvido: a Advocacia Pública diante da obra e do ambiente"
+        }
+      ]
+    },
+    {
+      "id": "amb-001-s35",
+      "marker": "35",
+      "title": "32. Manifestação consultiva: como sustentar juridicamente o interesse público",
+      "page": 34,
+      "headings": [
+        {
+          "id": "amb-001-s35-h1",
+          "level": 2,
+          "title": "32. Manifestação consultiva: como sustentar juridicamente o interesse público"
+        },
+        {
+          "id": "amb-001-s35-h2",
+          "level": 3,
+          "title": "32.1. Fatos delimitados e elementos que devem ser provados"
+        },
+        {
+          "id": "amb-001-s35-h3",
+          "level": 3,
+          "title": "32.2. Licenciamento e exigências interfederativas"
+        },
+        {
+          "id": "amb-001-s35-h4",
+          "level": 3,
+          "title": "32.3. Fiscalização concorrente, autos e dano emergencial"
+        },
+        {
+          "id": "amb-001-s35-h5",
+          "level": 3,
+          "title": "32.4. Omissão em renovação e licença tácita"
+        },
+        {
+          "id": "amb-001-s35-h6",
+          "level": 3,
+          "title": "32.5. O argumento da LAE e sua resposta"
+        },
+        {
+          "id": "amb-001-s35-h7",
+          "level": 3,
+          "title": "32.6. Manifestação jurídica conclusiva — minuta de nota técnica AGU"
+        },
+        {
+          "id": "amb-001-s35-h8",
+          "level": 3,
+          "title": "32.7. Diagrama da resolução"
+        },
+        {
+          "id": "amb-001-s35-h9",
+          "level": 1,
+          "title": "PARTE VI — Consolidação, questões e recuperação ativa"
+        }
+      ]
+    },
+    {
+      "id": "amb-001-s36",
+      "marker": "36",
+      "title": "33. Uma síntese que conserva a complexidade",
+      "page": 35,
+      "headings": [
+        {
+          "id": "amb-001-s36-h1",
+          "level": 2,
+          "title": "33. Uma síntese que conserva a complexidade"
+        }
+      ]
+    },
+    {
+      "id": "amb-001-s37",
+      "marker": "37",
+      "title": "34. Questões autorais: padrão certo ou errado",
+      "page": 36,
+      "headings": [
+        {
+          "id": "amb-001-s37-h1",
+          "level": 2,
+          "title": "34. Questões autorais: padrão certo ou errado"
+        }
+      ]
+    },
+    {
+      "id": "amb-001-s38",
+      "marker": "38",
+      "title": "35. Gabarito comentado das questões autorais",
+      "page": 37,
+      "headings": [
+        {
+          "id": "amb-001-s38-h1",
+          "level": 2,
+          "title": "35. Gabarito comentado das questões autorais"
+        }
+      ]
+    },
+    {
+      "id": "amb-001-s39",
+      "marker": "39",
+      "title": "36. Recuperação ativa: reconstruir sem consultar",
+      "page": 38,
+      "headings": [
+        {
+          "id": "amb-001-s39-h1",
+          "level": 2,
+          "title": "36. Recuperação ativa: reconstruir sem consultar"
+        }
+      ]
+    },
+    {
+      "id": "amb-001-s40",
+      "marker": "40",
+      "title": "37. Respostas de referência para a recuperação ativa",
+      "page": 39,
+      "headings": [
+        {
+          "id": "amb-001-s40-h1",
+          "level": 2,
+          "title": "37. Respostas de referência para a recuperação ativa"
+        }
+      ]
+    },
+    {
+      "id": "amb-001-s41",
+      "marker": "41",
+      "title": "38. Encerramento: retornar ao problema institucional",
+      "page": 40,
+      "headings": [
+        {
+          "id": "amb-001-s41-h1",
+          "level": 2,
+          "title": "38. Encerramento: retornar ao problema institucional"
+        },
+        {
+          "id": "amb-001-s41-h2",
+          "level": 1,
+          "title": "Fontes oficiais, proveniência e critérios de atualização"
+        }
+      ]
+    },
+    {
+      "id": "amb-001-s42",
+      "marker": "42",
+      "title": "39. Fontes utilizadas e localizadores de verificação",
+      "page": 41,
+      "headings": [
+        {
+          "id": "amb-001-s42-h1",
+          "level": 2,
+          "title": "39. Fontes utilizadas e localizadores de verificação"
+        }
+      ]
+    },
+    {
+      "id": "amb-001-s43",
+      "marker": "43",
+      "title": "40. Proveniência da auditoria, revalidação e ressalvas",
+      "page": 42,
+      "headings": [
+        {
+          "id": "amb-001-s43-h1",
+          "level": 2,
+          "title": "40. Proveniência da auditoria, revalidação e ressalvas"
+        }
+      ]
+    },
+    {
+      "id": "amb-001-s44",
+      "marker": "44",
+      "title": "41. Roteiro editorial das unidades ambientais seguintes",
+      "page": 43,
+      "headings": [
+        {
+          "id": "amb-001-s44-h1",
+          "level": 2,
+          "title": "41. Roteiro editorial das unidades ambientais seguintes"
+        }
+      ]
+    }
+  ],
+  "activities": [],
+  "reviewCards": [],
+  "resources": [],
+  "publicationGate": {
+    "status": "pr_rascunho_aguardando_revisao",
+    "sourceType": "extracao_textual_de_obra_autoral",
+    "approvalByEditionAndHash": "pendente",
+    "legalUpdate": "decisao_STF_pos_sessao_pendente"
+  }
+}

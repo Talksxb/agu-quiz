@@ -1,0 +1,25 @@
+name: AMB-PILOTO-001 · Integridade e jornada
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/amb-piloto-001-ci.yml'
+      - 'docs/AMB-PILOTO-001/**'
+      - 'dados/*amb-piloto-001.js'
+      - 'tests/amb-piloto-001-*.cjs'
+      - 'index.html'
+      - 'revisao-inteligente.js'
+permissions:
+  contents: read
+jobs:
+  ambiental:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node tests/acervo004-legado.cjs tests/amb-piloto-001-validacao.cjs
+      - run: npm install --no-save playwright axe-core
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/acervo004-legado.cjs tests/amb-piloto-001-browser.cjs
