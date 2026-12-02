@@ -23,5 +23,8 @@ assert.equal(restore(bytes,snapshot.file).includes('AUD02-135'),false);
 assert.throws(()=>restore(bytes+'\n',snapshot.file));assert.throws(()=>restore(' '+bytes,snapshot.file));
 const both={schema:1,attempts:[full[0],lot[0]].map((q,i)=>({id:String(i),question:q.id,selected:q.currentKey,correct:true,date:'2026-12-02T12:00:00Z'}))};
 assert(model.validHistory(both,full));
+const catalog=require('../recursos-curriculares.js').collect({AGUCurrentQuestions:{items:full},AGUVigenteContract:model});
+assert.equal(catalog.topics.reduce((sum,t)=>sum+t.official.length,0),17);
+
 module.exports=lot;
 console.log('AUD02_135_NODE_OK: 10 publicáveis, 7 legados preservados e histórico compatível');
