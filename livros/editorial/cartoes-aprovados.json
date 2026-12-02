@@ -864,6 +864,1302 @@
           }
         }
       ]
+    },
+    {
+      "card": {
+        "schema": "agu-card-candidate-v1",
+        "id": "metodo-con-v1-fecha011-cand-01",
+        "chapterId": "con-v1",
+        "sectionId": "con-v1-s02",
+        "curricularIds": [
+          "CON-01"
+        ],
+        "front": "Qual era a forma de governo prevista na Carta de 1824?",
+        "back": "Monarquia hereditária, constitucional e representativa.",
+        "sources": [
+          {
+            "id": "fecha012-src-01",
+            "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao24.htm",
+            "locator": "art. 3º",
+            "consultedAt": "2026-11-29",
+            "status": "confirmado_pontualmente",
+            "scope": "histórico",
+            "revision": "1"
+          }
+        ],
+        "chapterEdition": "0.9.7",
+        "cardVersion": "1.0",
+        "status": "aprovado",
+        "nature": "autoral",
+        "cognitiveType": "recuperacao_normativa",
+        "category": "direito_positivo",
+        "semanticKey": "metodo-con-v1-fecha011-cand-01",
+        "relation": "complemento_normativo_da_atividade",
+        "dependencies": {
+          "sections": {
+            "con-v1-s02": "b4f3869ca470aec82c85ce7e1b64552185f6c23a00c0577bf91ed7a2c32dc012"
+          },
+          "sources": {
+            "fecha012-src-01": "0df1b0c087b7b04fe4e846fa92252e2b8a363c0103aaa4b6c3dd37fe9e017b91"
+          }
+        },
+        "approval": {
+          "reviewer": "revisão jurídico-editorial assistida por IA FECHA-012/013",
+          "at": "2026-11-29",
+          "scope": "Parecer individual FECHA-012; preflight real do compilador aprovado no job 141366829993; revisão pontual, não certificação integral. Art. 3º da Constituição de 1824; questão histórica atômica, seção 1.2.",
+          "evidenceSha256": "25c2dbc7b12be2f378c5edb8263026127a6346ae972d7589713076de1aaa0fc9"
+        }
+      },
+      "contentSha256": "d7c735162dcee0e89e74d37f6558f8b7525377ab1f47eabe9650e97a34391c1d",
+      "previousVersions": []
+    },
+    {
+      "card": {
+        "schema": "agu-card-candidate-v1",
+        "id": "metodo-con-v1-fecha011-cand-02",
+        "chapterId": "con-v1",
+        "sectionId": "con-v1-s02",
+        "curricularIds": [
+          "CON-01"
+        ],
+        "front": "O que a Constituição de 1891 estabeleceu quanto às antigas províncias?",
+        "back": "Transformou-as em Estados de uma República Federativa, com união indissolúvel.",
+        "sources": [
+          {
+            "id": "fecha012-src-02",
+            "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao91.htm",
+            "locator": "arts. 1º–2º",
+            "consultedAt": "2026-11-29",
+            "status": "confirmado_pontualmente",
+            "scope": "histórico",
+            "revision": "1"
+          }
+        ],
+        "chapterEdition": "0.9.7",
+        "cardVersion": "1.0",
+        "status": "aprovado",
+        "nature": "autoral",
+        "cognitiveType": "recuperacao_normativa",
+        "category": "direito_positivo",
+        "semanticKey": "metodo-con-v1-fecha011-cand-02",
+        "relation": "complemento_normativo_da_atividade",
+        "dependencies": {
+          "sections": {
+            "con-v1-s02": "b4f3869ca470aec82c85ce7e1b64552185f6c23a00c0577bf91ed7a2c32dc012"
+          },
+          "sources": {
+            "fecha012-src-02": "b749bba6c109ddeefb3913f765ffd14be9a4878ed6757e890bf50bc8c83b95c5"
+          }
+        },
+        "approval": {
+          "reviewer": "revisão jurídico-editorial assistida por IA FECHA-012/013",
+          "at": "2026-11-29",
+          "scope": "Parecer individual FECHA-012; preflight real do compilador aprovado no job 141366829993; revisão pontual, não certificação integral. Arts. 1º e 2º da Constituição de 1891; transformação das antigas províncias e federação.",
+          "evidenceSha256": "25c2dbc7b12be2f378c5edb8263026127a6346ae972d7589713076de1aaa0fc9"
+        }
+      },
+      "contentSha256": "03fb4a4cbd3bd62525e89257d2bf91bba518729fb489ceb19c4b749340d79710",
+      "previousVersions": []
+    },
+    {
+      "card": {
+        "schema": "agu-card-candidate-v1",
+        "id": "metodo-con-v1-fecha011-cand-03",
+        "chapterId": "con-v1",
+        "sectionId": "con-v1-s02",
+        "curricularIds": [
+          "CON-03"
+        ],
+        "front": "A separação de poderes na CF significa que os poderes não se relacionam?",
+        "back": "Não. O art. 2º combina independência e harmonia; é exemplo de contenção constitucional do poder, não isolamento institucional.",
+        "sources": [
+          {
+            "id": "fecha012-src-03",
+            "url": "https://www2.camara.leg.br/legin/fed/consti/1988/constituicao-1988-5-outubro-1988-322142-normaatualizada-pl.html",
+            "locator": "art. 2º",
+            "consultedAt": "2026-11-29",
+            "status": "confirmado_pontualmente",
+            "scope": "aplicação do constitucionalismo",
+            "revision": "1"
+          }
+        ],
+        "chapterEdition": "0.9.7",
+        "cardVersion": "1.0",
+        "status": "aprovado",
+        "nature": "autoral",
+        "cognitiveType": "recuperacao_normativa",
+        "category": "direito_positivo",
+        "semanticKey": "metodo-con-v1-fecha011-cand-03",
+        "relation": "complemento_normativo_da_atividade",
+        "dependencies": {
+          "sections": {
+            "con-v1-s02": "b4f3869ca470aec82c85ce7e1b64552185f6c23a00c0577bf91ed7a2c32dc012"
+          },
+          "sources": {
+            "fecha012-src-03": "6d18dfe103f1319b518c59a7048cb41be079ca5f009ca5434adabf15ada737ec"
+          }
+        },
+        "approval": {
+          "reviewer": "revisão jurídico-editorial assistida por IA FECHA-012/013",
+          "at": "2026-11-29",
+          "scope": "Parecer individual FECHA-012; preflight real do compilador aprovado no job 141366829993; revisão pontual, não certificação integral. Exemplo constitucional de contenção do poder; não confundir com definição integral de constitucionalismo nem com cobertura CON-34.",
+          "evidenceSha256": "25c2dbc7b12be2f378c5edb8263026127a6346ae972d7589713076de1aaa0fc9"
+        }
+      },
+      "contentSha256": "b96e1d0870a2d7a2a77b3c3a34c23fbabe128963a02777ba6f47e880237eb44c",
+      "previousVersions": []
+    },
+    {
+      "card": {
+        "schema": "agu-card-candidate-v1",
+        "id": "metodo-con-v1-fecha011-cand-04",
+        "chapterId": "con-v1",
+        "sectionId": "con-v1-s02",
+        "curricularIds": [
+          "CON-03"
+        ],
+        "front": "Qual mecanismo convencional exemplifica interação entre ordens nacionais e internacionais sem criar um tribunal mundial?",
+        "back": "Petição de pessoa, grupo de pessoas ou entidade não governamental legalmente reconhecida em um ou mais Estados membros da OEA, à Comissão Interamericana, por violação da CADH por Estado-parte. A admissibilidade tem requisitos próprios.",
+        "sources": [
+          {
+            "id": "fecha012-src-04",
+            "url": "https://www.planalto.gov.br/ccivil_03/decreto/d0678.htm",
+            "locator": "arts. 44 e 46",
+            "consultedAt": "2026-11-29",
+            "status": "confirmado_pontualmente",
+            "scope": "exemplo institucional, não definição doutrinária de transconstitucionalismo",
+            "revision": "1"
+          }
+        ],
+        "chapterEdition": "0.9.7",
+        "cardVersion": "1.0",
+        "status": "aprovado",
+        "nature": "autoral",
+        "cognitiveType": "recuperacao_normativa",
+        "category": "direito_positivo",
+        "semanticKey": "metodo-con-v1-fecha011-cand-04",
+        "relation": "complemento_normativo_da_atividade",
+        "dependencies": {
+          "sections": {
+            "con-v1-s02": "b4f3869ca470aec82c85ce7e1b64552185f6c23a00c0577bf91ed7a2c32dc012"
+          },
+          "sources": {
+            "fecha012-src-04": "b3479435398a2164ca64ca8cc28f0e2aca2b82f68e8fa93ed7916c8f521208e9"
+          }
+        },
+        "approval": {
+          "reviewer": "revisão jurídico-editorial assistida por IA FECHA-012/013",
+          "at": "2026-11-29",
+          "scope": "Parecer individual FECHA-012; preflight real do compilador aprovado no job 141366829993; revisão pontual, não certificação integral. CADH art. 44: explicitar reconhecimento legal em Estado membro da OEA; exemplo complementar de pluralidade de ordens, não definição de transconstitucionalismo.",
+          "evidenceSha256": "25c2dbc7b12be2f378c5edb8263026127a6346ae972d7589713076de1aaa0fc9"
+        }
+      },
+      "contentSha256": "395d4adf83749f5315ce3f9830819c6fbba2b3dcbe624761eb30c56170480f38",
+      "previousVersions": []
+    },
+    {
+      "card": {
+        "schema": "agu-card-candidate-v1",
+        "id": "metodo-con-v1-fecha011-cand-06",
+        "chapterId": "con-v1",
+        "sectionId": "con-v1-s03",
+        "curricularIds": [
+          "CON-04"
+        ],
+        "front": "Qual é a regra constitucional sobre aplicação das normas definidoras de direitos e garantias fundamentais?",
+        "back": "Aplicação imediata. Isso não dispensa, em toda hipótese, regulamentação necessária à concretização de uma prestação.",
+        "sources": [
+          {
+            "id": "fecha012-src-06",
+            "url": "https://www2.camara.leg.br/legin/fed/consti/1988/constituicao-1988-5-outubro-1988-322142-normaatualizada-pl.html",
+            "locator": "art. 5º, §1º; art. 5º, LXXI",
+            "consultedAt": "2026-11-29",
+            "status": "confirmado_pontualmente",
+            "scope": "direito positivo e distinção pedagógica",
+            "revision": "1"
+          }
+        ],
+        "chapterEdition": "0.9.7",
+        "cardVersion": "1.0",
+        "status": "aprovado",
+        "nature": "autoral",
+        "cognitiveType": "recuperacao_normativa",
+        "category": "direito_positivo",
+        "semanticKey": "metodo-con-v1-fecha011-cand-06",
+        "relation": "complemento_normativo_da_atividade",
+        "dependencies": {
+          "sections": {
+            "con-v1-s03": "26296b999810046aa52f4a4820528a4fb7d6caf5129f4313a7e1d8c72b33799f"
+          },
+          "sources": {
+            "fecha012-src-06": "87bf763a53565cf5f370a395d92caff2ecf9061222c720bfb8a147d1882ffbfb"
+          }
+        },
+        "approval": {
+          "reviewer": "revisão jurídico-editorial assistida por IA FECHA-012/013",
+          "at": "2026-11-29",
+          "scope": "Parecer individual FECHA-012; preflight real do compilador aprovado no job 141366829993; revisão pontual, não certificação integral. CF art. 5º §1º e LXXI: aplicabilidade imediata não é autoexecutoriedade integral.",
+          "evidenceSha256": "25c2dbc7b12be2f378c5edb8263026127a6346ae972d7589713076de1aaa0fc9"
+        }
+      },
+      "contentSha256": "0f41e2db8250bc89ddacdfbaf82bf9cf1182a4d5c2e58fcf84091643bd7e9bdc",
+      "previousVersions": []
+    },
+    {
+      "card": {
+        "schema": "agu-card-candidate-v1",
+        "id": "metodo-con-v1-fecha011-cand-07",
+        "chapterId": "con-v1",
+        "sectionId": "con-v1-s03",
+        "curricularIds": [
+          "CON-05"
+        ],
+        "front": "A invocação de Deus no preâmbulo federal é de reprodução obrigatória nas Constituições estaduais?",
+        "back": "Não, segundo a ADI 2076: não possui força normativa autônoma nem constitui norma de reprodução obrigatória.",
+        "sources": [
+          {
+            "id": "fecha012-src-07",
+            "url": "https://noticias.stf.jus.br/postsnoticias/pleno-mantem-supressao-da-frase-sob-a-protecao-de-deus-na-constituicao-do-acre/",
+            "locator": "ADI 2076, notícia institucional de 15/08/2002, resultado do Plenário e fundamento do relator",
+            "consultedAt": "2026-11-29",
+            "status": "confirmado_pontualmente",
+            "scope": "resultado oficial e fundamento pontual, não inteiro teor",
+            "revision": "1"
+          }
+        ],
+        "chapterEdition": "0.9.7",
+        "cardVersion": "1.0",
+        "status": "aprovado",
+        "nature": "autoral",
+        "cognitiveType": "recuperacao_normativa",
+        "category": "direito_positivo",
+        "semanticKey": "metodo-con-v1-fecha011-cand-07",
+        "relation": "complemento_normativo_da_atividade",
+        "dependencies": {
+          "sections": {
+            "con-v1-s03": "26296b999810046aa52f4a4820528a4fb7d6caf5129f4313a7e1d8c72b33799f"
+          },
+          "sources": {
+            "fecha012-src-07": "3c89841fc6709be9c91fdf94c645d076e05dcf43b2f55c2e7297f4c0faee9399"
+          }
+        },
+        "approval": {
+          "reviewer": "revisão jurídico-editorial assistida por IA FECHA-012/013",
+          "at": "2026-11-29",
+          "scope": "Parecer individual FECHA-012; preflight real do compilador aprovado no job 141366829993; revisão pontual, não certificação integral. STF notícia institucional aberta de 15/08/2002 confirma resultado unânime e natureza não normativa do preâmbulo; verificação pontual, não inteiro teor.",
+          "evidenceSha256": "25c2dbc7b12be2f378c5edb8263026127a6346ae972d7589713076de1aaa0fc9"
+        }
+      },
+      "contentSha256": "dfbe64264a7bf55400165089d4d9a3ec5edc46e120b54980bb24995ce8a87acd",
+      "previousVersions": []
+    },
+    {
+      "card": {
+        "schema": "agu-card-candidate-v1",
+        "id": "metodo-con-v1-fecha011-cand-08",
+        "chapterId": "con-v1",
+        "sectionId": "con-v1-s03",
+        "curricularIds": [
+          "CON-05"
+        ],
+        "front": "Que objetivo constitucional orienta políticas de redução de desigualdades?",
+        "back": "Erradicar pobreza e marginalização e reduzir desigualdades sociais e regionais. O art. 3º, III, é objetivo constitucional, não promessa de resultado imediato.",
+        "sources": [
+          {
+            "id": "fecha012-src-08",
+            "url": "https://www2.camara.leg.br/legin/fed/consti/1988/constituicao-1988-5-outubro-1988-322142-normaatualizada-pl.html",
+            "locator": "art. 3º, III",
+            "consultedAt": "2026-11-29",
+            "status": "confirmado_pontualmente",
+            "scope": "exemplo de norma programática",
+            "revision": "1"
+          }
+        ],
+        "chapterEdition": "0.9.7",
+        "cardVersion": "1.0",
+        "status": "aprovado",
+        "nature": "autoral",
+        "cognitiveType": "recuperacao_normativa",
+        "category": "direito_positivo",
+        "semanticKey": "metodo-con-v1-fecha011-cand-08",
+        "relation": "complemento_normativo_da_atividade",
+        "dependencies": {
+          "sections": {
+            "con-v1-s03": "26296b999810046aa52f4a4820528a4fb7d6caf5129f4313a7e1d8c72b33799f"
+          },
+          "sources": {
+            "fecha012-src-08": "3309848c7819eb7aa79f545e69a55ce78e85357c0e1eb948234fae86ff0454e9"
+          }
+        },
+        "approval": {
+          "reviewer": "revisão jurídico-editorial assistida por IA FECHA-012/013",
+          "at": "2026-11-29",
+          "scope": "Parecer individual FECHA-012; preflight real do compilador aprovado no job 141366829993; revisão pontual, não certificação integral. CF art. 3º III; objetivo normativo e não promessa de resultado imediato.",
+          "evidenceSha256": "25c2dbc7b12be2f378c5edb8263026127a6346ae972d7589713076de1aaa0fc9"
+        }
+      },
+      "contentSha256": "e8eb821e569bfe9b4244cafafc9af8883fa6025f7ab34df0fc84bb895fd10c64",
+      "previousVersions": []
+    },
+    {
+      "card": {
+        "schema": "agu-card-candidate-v1",
+        "id": "metodo-con-v1-fecha011-cand-09",
+        "chapterId": "con-v1",
+        "sectionId": "con-v1-s04",
+        "curricularIds": [
+          "CON-07"
+        ],
+        "front": "Que efeito tem a interpretação conforme declarada em controle abstrato nos termos da Lei 9.868?",
+        "back": "Eficácia geral e efeito vinculante para os órgãos judiciais e a Administração Pública nos âmbitos federal, estadual e municipal.",
+        "sources": [
+          {
+            "id": "fecha012-src-09",
+            "url": "https://www.planalto.gov.br/ccivil_03/leis/l9868.htm",
+            "locator": "art. 28, parágrafo único",
+            "consultedAt": "2026-11-29",
+            "status": "confirmado_pontualmente",
+            "scope": "direito positivo",
+            "revision": "1"
+          }
+        ],
+        "chapterEdition": "0.9.7",
+        "cardVersion": "1.0",
+        "status": "aprovado",
+        "nature": "autoral",
+        "cognitiveType": "recuperacao_normativa",
+        "category": "direito_positivo",
+        "semanticKey": "metodo-con-v1-fecha011-cand-09",
+        "relation": "complemento_normativo_da_atividade",
+        "dependencies": {
+          "sections": {
+            "con-v1-s04": "0a31c914e423b35f6fd840cd1bcdd85c9315dfd0fc70c399408672dad98ba1c3"
+          },
+          "sources": {
+            "fecha012-src-09": "d3f94d908b1935e2934a83893af546b7a0c2947bc038d20c186e2ac7d299f46a"
+          }
+        },
+        "approval": {
+          "reviewer": "revisão jurídico-editorial assistida por IA FECHA-012/013",
+          "at": "2026-11-29",
+          "scope": "Parecer individual FECHA-012; preflight real do compilador aprovado no job 141366829993; revisão pontual, não certificação integral. Lei 9.868 art. 28 parágrafo único: eficácia geral e efeito vinculante ao Judiciário e Administração nas três esferas enumeradas.",
+          "evidenceSha256": "25c2dbc7b12be2f378c5edb8263026127a6346ae972d7589713076de1aaa0fc9"
+        }
+      },
+      "contentSha256": "a0d2e691cca324effc7e3cd083f2b172a1ef7aacf7540437a5e2637782dd820a",
+      "previousVersions": []
+    },
+    {
+      "card": {
+        "schema": "agu-card-candidate-v1",
+        "id": "metodo-con-v1-fecha011-cand-10",
+        "chapterId": "con-v1",
+        "sectionId": "con-v1-s04",
+        "curricularIds": [
+          "CON-07"
+        ],
+        "front": "A unidade da Constituição autoriza ignorar distinções estabelecidas pelo próprio texto constitucional?",
+        "back": "Não. A regra de igualdade entre brasileiros natos e naturalizados convive com as distinções constitucionais expressas; deve-se interpretá-las sistematicamente.",
+        "sources": [
+          {
+            "id": "fecha012-src-10",
+            "url": "https://www2.camara.leg.br/legin/fed/consti/1988/constituicao-1988-5-outubro-1988-322142-normaatualizada-pl.html",
+            "locator": "art. 12, §§2º–3º",
+            "consultedAt": "2026-11-29",
+            "status": "confirmado_pontualmente",
+            "scope": "exemplo de unidade",
+            "revision": "1"
+          }
+        ],
+        "chapterEdition": "0.9.7",
+        "cardVersion": "1.0",
+        "status": "aprovado",
+        "nature": "autoral",
+        "cognitiveType": "recuperacao_normativa",
+        "category": "direito_positivo",
+        "semanticKey": "metodo-con-v1-fecha011-cand-10",
+        "relation": "complemento_normativo_da_atividade",
+        "dependencies": {
+          "sections": {
+            "con-v1-s04": "0a31c914e423b35f6fd840cd1bcdd85c9315dfd0fc70c399408672dad98ba1c3"
+          },
+          "sources": {
+            "fecha012-src-10": "fd857b7baf3e63759bd00ac4635cfebd852c0acdd10938cfdeaedec134c38c7b"
+          }
+        },
+        "approval": {
+          "reviewer": "revisão jurídico-editorial assistida por IA FECHA-012/013",
+          "at": "2026-11-29",
+          "scope": "Parecer individual FECHA-012; preflight real do compilador aprovado no job 141366829993; revisão pontual, não certificação integral. Exemplo de interpretação sistemática por CF art. 12 §§2º–3º; não afirma hierarquia de normas originárias.",
+          "evidenceSha256": "25c2dbc7b12be2f378c5edb8263026127a6346ae972d7589713076de1aaa0fc9"
+        }
+      },
+      "contentSha256": "784b5cacceeb48bf688abaea78b7857a909032cfbacf8ccad622aee676e1e607",
+      "previousVersions": []
+    },
+    {
+      "card": {
+        "schema": "agu-card-candidate-v1",
+        "id": "metodo-con-v1-fecha011-cand-11",
+        "chapterId": "con-v1",
+        "sectionId": "con-v1-s04",
+        "curricularIds": [
+          "CON-08"
+        ],
+        "front": "O que o art. 20 da LINDB exige ao decidir com base em valores jurídicos abstratos nas esferas administrativa, controladora e judicial?",
+        "back": "Consideração das consequências práticas da decisão.",
+        "sources": [
+          {
+            "id": "fecha012-src-11",
+            "url": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del4657compilado.htm",
+            "locator": "art. 20, caput",
+            "consultedAt": "2026-11-29",
+            "status": "confirmado_pontualmente",
+            "scope": "controle da justificação",
+            "revision": "1"
+          }
+        ],
+        "chapterEdition": "0.9.7",
+        "cardVersion": "1.0",
+        "status": "aprovado",
+        "nature": "autoral",
+        "cognitiveType": "recuperacao_normativa",
+        "category": "direito_positivo",
+        "semanticKey": "metodo-con-v1-fecha011-cand-11",
+        "relation": "complemento_normativo_da_atividade",
+        "dependencies": {
+          "sections": {
+            "con-v1-s04": "0a31c914e423b35f6fd840cd1bcdd85c9315dfd0fc70c399408672dad98ba1c3"
+          },
+          "sources": {
+            "fecha012-src-11": "c46d83a27224af1c87a5293f80b2a376545d0ad51bf51aa2eed8f804d37e7c97"
+          }
+        },
+        "approval": {
+          "reviewer": "revisão jurídico-editorial assistida por IA FECHA-012/013",
+          "at": "2026-11-29",
+          "scope": "Parecer individual FECHA-012; preflight real do compilador aprovado no job 141366829993; revisão pontual, não certificação integral. LINDB art. 20 caput: delimitar esferas administrativa, controladora e judicial.",
+          "evidenceSha256": "25c2dbc7b12be2f378c5edb8263026127a6346ae972d7589713076de1aaa0fc9"
+        }
+      },
+      "contentSha256": "03ddf7a5d0ce960caaca7075fe222237f196bd4b021c799ccebdc827752bee37",
+      "previousVersions": []
+    },
+    {
+      "card": {
+        "schema": "agu-card-candidate-v1",
+        "id": "metodo-con-v1-fecha011-cand-12",
+        "chapterId": "con-v1",
+        "sectionId": "con-v1-s04",
+        "curricularIds": [
+          "CON-08"
+        ],
+        "front": "Como a LINDB exige justificar a medida ou invalidação de ato administrativo?",
+        "back": "Demonstrar necessidade e adequação, inclusive em comparação com alternativas possíveis.",
+        "sources": [
+          {
+            "id": "fecha012-src-12",
+            "url": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del4657compilado.htm",
+            "locator": "art. 20, parágrafo único",
+            "consultedAt": "2026-11-29",
+            "status": "confirmado_pontualmente",
+            "scope": "proporcionalidade e alternativas",
+            "revision": "1"
+          }
+        ],
+        "chapterEdition": "0.9.7",
+        "cardVersion": "1.0",
+        "status": "aprovado",
+        "nature": "autoral",
+        "cognitiveType": "recuperacao_normativa",
+        "category": "direito_positivo",
+        "semanticKey": "metodo-con-v1-fecha011-cand-12",
+        "relation": "complemento_normativo_da_atividade",
+        "dependencies": {
+          "sections": {
+            "con-v1-s04": "0a31c914e423b35f6fd840cd1bcdd85c9315dfd0fc70c399408672dad98ba1c3"
+          },
+          "sources": {
+            "fecha012-src-12": "dfee2d9c9c39cb235f524d11736e63c68e07ed5dd6daf685db570f7d4d44d3b4"
+          }
+        },
+        "approval": {
+          "reviewer": "revisão jurídico-editorial assistida por IA FECHA-012/013",
+          "at": "2026-11-29",
+          "scope": "Parecer individual FECHA-012; preflight real do compilador aprovado no job 141366829993; revisão pontual, não certificação integral. LINDB art. 20 parágrafo único: necessidade, adequação e alternativas; distinta do cartão 11.",
+          "evidenceSha256": "25c2dbc7b12be2f378c5edb8263026127a6346ae972d7589713076de1aaa0fc9"
+        }
+      },
+      "contentSha256": "173dba272c924e3808bd177da0f34a052165940b25f188f77c474fdd3a00d165",
+      "previousVersions": []
+    },
+    {
+      "card": {
+        "schema": "agu-card-candidate-v1",
+        "id": "metodo-con-v1-fecha011-cand-13",
+        "chapterId": "con-v1",
+        "sectionId": "con-v1-s05",
+        "curricularIds": [
+          "CON-09"
+        ],
+        "front": "Quais situações impedem a reforma constitucional enquanto perdurarem?",
+        "back": "Intervenção federal, estado de defesa ou estado de sítio.",
+        "sources": [
+          {
+            "id": "fecha012-src-13",
+            "url": "https://www2.camara.leg.br/legin/fed/consti/1988/constituicao-1988-5-outubro-1988-322142-normaatualizada-pl.html",
+            "locator": "art. 60, §1º",
+            "consultedAt": "2026-11-29",
+            "status": "confirmado_pontualmente",
+            "scope": "limite circunstancial",
+            "revision": "1"
+          }
+        ],
+        "chapterEdition": "0.9.7",
+        "cardVersion": "1.0",
+        "status": "aprovado",
+        "nature": "autoral",
+        "cognitiveType": "recuperacao_normativa",
+        "category": "direito_positivo",
+        "semanticKey": "metodo-con-v1-fecha011-cand-13",
+        "relation": "complemento_normativo_da_atividade",
+        "dependencies": {
+          "sections": {
+            "con-v1-s05": "f801ab198f5772077d829f4dc8d44af630a061b63cbcde6844ca8557730c195e"
+          },
+          "sources": {
+            "fecha012-src-13": "ff81fd257b903fb850c2df6c85eb3a9c1b6b9b7582aabede4a54eedd3fd919b1"
+          }
+        },
+        "approval": {
+          "reviewer": "revisão jurídico-editorial assistida por IA FECHA-012/013",
+          "at": "2026-11-29",
+          "scope": "Parecer individual FECHA-012; preflight real do compilador aprovado no job 141366829993; revisão pontual, não certificação integral. CF art. 60 §1º: limites circunstanciais, distintos do quórum.",
+          "evidenceSha256": "25c2dbc7b12be2f378c5edb8263026127a6346ae972d7589713076de1aaa0fc9"
+        }
+      },
+      "contentSha256": "8a1a3d12cb2dbdf71fdf7f3efe2e5366f0b21de6e9b4c3e8ceeb6739682b1918",
+      "previousVersions": []
+    },
+    {
+      "card": {
+        "schema": "agu-card-candidate-v1",
+        "id": "metodo-con-v1-fecha011-cand-14",
+        "chapterId": "con-v1",
+        "sectionId": "con-v1-s05",
+        "curricularIds": [
+          "CON-09"
+        ],
+        "front": "Qual é o quórum de aprovação de proposta de emenda à Constituição?",
+        "back": "Três quintos dos membros de cada Casa, em dois turnos em cada uma.",
+        "sources": [
+          {
+            "id": "fecha012-src-14",
+            "url": "https://www2.camara.leg.br/legin/fed/consti/1988/constituicao-1988-5-outubro-1988-322142-normaatualizada-pl.html",
+            "locator": "art. 60, §2º",
+            "consultedAt": "2026-11-29",
+            "status": "confirmado_pontualmente",
+            "scope": "limite formal",
+            "revision": "1"
+          }
+        ],
+        "chapterEdition": "0.9.7",
+        "cardVersion": "1.0",
+        "status": "aprovado",
+        "nature": "autoral",
+        "cognitiveType": "recuperacao_normativa",
+        "category": "direito_positivo",
+        "semanticKey": "metodo-con-v1-fecha011-cand-14",
+        "relation": "complemento_normativo_da_atividade",
+        "dependencies": {
+          "sections": {
+            "con-v1-s05": "f801ab198f5772077d829f4dc8d44af630a061b63cbcde6844ca8557730c195e"
+          },
+          "sources": {
+            "fecha012-src-14": "8473e83d2bdafa9c33bebfde782deb8267a1bbc8e86bcd7647482b8f1a463b0b"
+          }
+        },
+        "approval": {
+          "reviewer": "revisão jurídico-editorial assistida por IA FECHA-012/013",
+          "at": "2026-11-29",
+          "scope": "Parecer individual FECHA-012; preflight real do compilador aprovado no job 141366829993; revisão pontual, não certificação integral. CF art. 60 §2º: dois turnos em cada Casa, três quintos dos membros em ambos.",
+          "evidenceSha256": "25c2dbc7b12be2f378c5edb8263026127a6346ae972d7589713076de1aaa0fc9"
+        }
+      },
+      "contentSha256": "bb35b08de47cbc4e3d26fb8ac7dd5794e0496a284944da6267991aa1df4a5ada",
+      "previousVersions": []
+    },
+    {
+      "card": {
+        "schema": "agu-card-candidate-v1",
+        "id": "metodo-con-v1-fecha011-cand-15",
+        "chapterId": "con-v1",
+        "sectionId": "con-v1-s05",
+        "curricularIds": [
+          "CON-09"
+        ],
+        "front": "Qual é o limite material relativo ao voto na reforma constitucional?",
+        "back": "Não deliberar proposta tendente a abolir o voto direto, secreto, universal e periódico.",
+        "sources": [
+          {
+            "id": "fecha012-src-15",
+            "url": "https://www2.camara.leg.br/legin/fed/consti/1988/constituicao-1988-5-outubro-1988-322142-normaatualizada-pl.html",
+            "locator": "art. 60, §4º, II",
+            "consultedAt": "2026-11-29",
+            "status": "confirmado_pontualmente",
+            "scope": "limite material",
+            "revision": "1"
+          }
+        ],
+        "chapterEdition": "0.9.7",
+        "cardVersion": "1.0",
+        "status": "aprovado",
+        "nature": "autoral",
+        "cognitiveType": "recuperacao_normativa",
+        "category": "direito_positivo",
+        "semanticKey": "metodo-con-v1-fecha011-cand-15",
+        "relation": "complemento_normativo_da_atividade",
+        "dependencies": {
+          "sections": {
+            "con-v1-s05": "f801ab198f5772077d829f4dc8d44af630a061b63cbcde6844ca8557730c195e"
+          },
+          "sources": {
+            "fecha012-src-15": "3e2c14079aa8fb90230f171c3c4687ddbaf040434ee66050feb7d96e34908196"
+          }
+        },
+        "approval": {
+          "reviewer": "revisão jurídico-editorial assistida por IA FECHA-012/013",
+          "at": "2026-11-29",
+          "scope": "Parecer individual FECHA-012; preflight real do compilador aprovado no job 141366829993; revisão pontual, não certificação integral. CF art. 60 §4º II: vedação de deliberação da proposta tendente a abolir, não proibição absoluta de toda alteração.",
+          "evidenceSha256": "25c2dbc7b12be2f378c5edb8263026127a6346ae972d7589713076de1aaa0fc9"
+        }
+      },
+      "contentSha256": "89c43bb5957e3b96fda6b7fe3fafc768be9b4be194ef26b620f2f0ff6074b71b",
+      "previousVersions": []
+    },
+    {
+      "card": {
+        "schema": "agu-card-candidate-v1",
+        "id": "metodo-con-v1-fecha011-cand-16",
+        "chapterId": "con-v1",
+        "sectionId": "con-v1-s06",
+        "curricularIds": [
+          "CON-18"
+        ],
+        "front": "O catálogo de direitos expressos da CF é fechado?",
+        "back": "Não. Abrange também direitos decorrentes do regime e princípios constitucionais e de tratados internacionais dos quais o Brasil seja parte.",
+        "sources": [
+          {
+            "id": "fecha012-src-16",
+            "url": "https://www2.camara.leg.br/legin/fed/consti/1988/constituicao-1988-5-outubro-1988-322142-normaatualizada-pl.html",
+            "locator": "art. 5º, §2º",
+            "consultedAt": "2026-11-29",
+            "status": "confirmado_pontualmente",
+            "scope": "abertura material",
+            "revision": "1"
+          }
+        ],
+        "chapterEdition": "0.9.7",
+        "cardVersion": "1.0",
+        "status": "aprovado",
+        "nature": "autoral",
+        "cognitiveType": "recuperacao_normativa",
+        "category": "direito_positivo",
+        "semanticKey": "metodo-con-v1-fecha011-cand-16",
+        "relation": "complemento_normativo_da_atividade",
+        "dependencies": {
+          "sections": {
+            "con-v1-s06": "bee424220284a0a5fbabf8745d3e8457cef32cbc89c6e2ac8518f8d47c7e1967"
+          },
+          "sources": {
+            "fecha012-src-16": "c834656ef52ebb09f0850ebfc7ba3f9f128d9cf5461af6448e1de72bb0a26a23"
+          }
+        },
+        "approval": {
+          "reviewer": "revisão jurídico-editorial assistida por IA FECHA-012/013",
+          "at": "2026-11-29",
+          "scope": "Parecer individual FECHA-012; preflight real do compilador aprovado no job 141366829993; revisão pontual, não certificação integral. CF art. 5º §2º: abertura do catálogo, sem afirmar equivalência hierárquica automática.",
+          "evidenceSha256": "25c2dbc7b12be2f378c5edb8263026127a6346ae972d7589713076de1aaa0fc9"
+        }
+      },
+      "contentSha256": "838efc1aa3ec9ac765516c4d74de5d79c8595e5985db1eafcff833680f76d5e7",
+      "previousVersions": []
+    },
+    {
+      "card": {
+        "schema": "agu-card-candidate-v1",
+        "id": "metodo-con-v1-fecha011-cand-17",
+        "chapterId": "con-v1",
+        "sectionId": "con-v1-s06",
+        "curricularIds": [
+          "CON-18"
+        ],
+        "front": "Qual rito dá equivalência às emendas constitucionais a tratado de direitos humanos?",
+        "back": "Aprovação em cada Casa do Congresso, em dois turnos, por três quintos dos membros.",
+        "sources": [
+          {
+            "id": "fecha012-src-17",
+            "url": "https://www2.camara.leg.br/legin/fed/consti/1988/constituicao-1988-5-outubro-1988-322142-normaatualizada-pl.html",
+            "locator": "art. 5º, §3º",
+            "consultedAt": "2026-11-29",
+            "status": "confirmado_pontualmente",
+            "scope": "incorporação qualificada",
+            "revision": "1"
+          }
+        ],
+        "chapterEdition": "0.9.7",
+        "cardVersion": "1.0",
+        "status": "aprovado",
+        "nature": "autoral",
+        "cognitiveType": "recuperacao_normativa",
+        "category": "direito_positivo",
+        "semanticKey": "metodo-con-v1-fecha011-cand-17",
+        "relation": "complemento_normativo_da_atividade",
+        "dependencies": {
+          "sections": {
+            "con-v1-s06": "bee424220284a0a5fbabf8745d3e8457cef32cbc89c6e2ac8518f8d47c7e1967"
+          },
+          "sources": {
+            "fecha012-src-17": "fe54e4f8301e166d59e49b04e34889eba739e67d665f072c4e4e4615a24f14a9"
+          }
+        },
+        "approval": {
+          "reviewer": "revisão jurídico-editorial assistida por IA FECHA-012/013",
+          "at": "2026-11-29",
+          "scope": "Parecer individual FECHA-012; preflight real do compilador aprovado no job 141366829993; revisão pontual, não certificação integral. CF art. 5º §3º: rito qualificado, distinto da abertura do §2º.",
+          "evidenceSha256": "25c2dbc7b12be2f378c5edb8263026127a6346ae972d7589713076de1aaa0fc9"
+        }
+      },
+      "contentSha256": "7074b8ab2a35818586f6f5c2938ad1835eed78eae071462c6888e1cbf54ecf4e",
+      "previousVersions": []
+    },
+    {
+      "card": {
+        "schema": "agu-card-candidate-v1",
+        "id": "metodo-con-v1-fecha011-cand-18",
+        "chapterId": "con-v1",
+        "sectionId": "con-v1-s10",
+        "curricularIds": [
+          "CON-19"
+        ],
+        "front": "Qual é o fundamento constitucional para outras hipóteses de inelegibilidade além das previstas diretamente na CF?",
+        "back": "Lei complementar (CF, art. 14, § 9º).",
+        "sources": [
+          {
+            "id": "fecha012-src-18",
+            "url": "https://www2.camara.leg.br/legin/fed/consti/1988/constituicao-1988-5-outubro-1988-322142-normaatualizada-pl.html",
+            "locator": "art. 14, §9º",
+            "consultedAt": "2026-11-29",
+            "status": "confirmado_pontualmente",
+            "scope": "reserva de lei complementar; não resolve ADI 7881",
+            "revision": "1"
+          }
+        ],
+        "chapterEdition": "0.9.7",
+        "cardVersion": "1.0",
+        "status": "aprovado",
+        "nature": "autoral",
+        "cognitiveType": "recuperacao_normativa",
+        "category": "direito_positivo",
+        "semanticKey": "metodo-con-v1-fecha011-cand-18",
+        "relation": "complemento_normativo_da_atividade",
+        "dependencies": {
+          "sections": {
+            "con-v1-s10": "d855654d15e28415db4559cf6e425b3be3f9f55b4ad60dbbbcb2a3f6ae41bb75"
+          },
+          "sources": {
+            "fecha012-src-18": "9f467cceb51813e152ebaa417440e99c693870b91606371a2ddce51f6ca71b0f"
+          }
+        },
+        "approval": {
+          "reviewer": "revisão jurídico-editorial assistida por IA FECHA-012/013",
+          "at": "2026-11-29",
+          "scope": "Parecer individual FECHA-012; preflight real do compilador aprovado no job 141366829993; revisão pontual, não certificação integral. CF art. 14 §9º: perguntar pela espécie normativa; retirar lista incompleta de finalidades da resposta e preservar ressalva de ADI 7881.",
+          "evidenceSha256": "25c2dbc7b12be2f378c5edb8263026127a6346ae972d7589713076de1aaa0fc9"
+        }
+      },
+      "contentSha256": "b985998bb3ccfe4a683d85cbde8a3fe9e0d3c5b8b2f812e702efcb894cda6240",
+      "previousVersions": []
+    },
+    {
+      "card": {
+        "schema": "agu-card-candidate-v1",
+        "id": "metodo-con-v1-fecha011-cand-19",
+        "chapterId": "con-v1",
+        "sectionId": "con-v1-s10",
+        "curricularIds": [
+          "CON-19"
+        ],
+        "front": "Qual é o prazo constitucional da ação de impugnação de mandato eletivo?",
+        "back": "Quinze dias contados da diplomação.",
+        "sources": [
+          {
+            "id": "fecha012-src-19",
+            "url": "https://www2.camara.leg.br/legin/fed/consti/1988/constituicao-1988-5-outubro-1988-322142-normaatualizada-pl.html",
+            "locator": "art. 14, §10",
+            "consultedAt": "2026-11-29",
+            "status": "confirmado_pontualmente",
+            "scope": "prazo e pressupostos",
+            "revision": "1"
+          }
+        ],
+        "chapterEdition": "0.9.7",
+        "cardVersion": "1.0",
+        "status": "aprovado",
+        "nature": "autoral",
+        "cognitiveType": "recuperacao_normativa",
+        "category": "direito_positivo",
+        "semanticKey": "metodo-con-v1-fecha011-cand-19",
+        "relation": "complemento_normativo_da_atividade",
+        "dependencies": {
+          "sections": {
+            "con-v1-s10": "d855654d15e28415db4559cf6e425b3be3f9f55b4ad60dbbbcb2a3f6ae41bb75"
+          },
+          "sources": {
+            "fecha012-src-19": "9172cb16316b24d31d18ae5a74a93f989ea9a5736a342fa7f0d771d4ac99d355"
+          }
+        },
+        "approval": {
+          "reviewer": "revisão jurídico-editorial assistida por IA FECHA-012/013",
+          "at": "2026-11-29",
+          "scope": "Parecer individual FECHA-012; preflight real do compilador aprovado no job 141366829993; revisão pontual, não certificação integral. CF art. 14 §10: isolar prazo e termo inicial, não misturar pressupostos materiais.",
+          "evidenceSha256": "25c2dbc7b12be2f378c5edb8263026127a6346ae972d7589713076de1aaa0fc9"
+        }
+      },
+      "contentSha256": "40b18b4cc8b4266500147aca58194ae818b9104aa6c8e6b1c59c48696a128076",
+      "previousVersions": []
+    },
+    {
+      "card": {
+        "schema": "agu-card-candidate-v1",
+        "id": "metodo-con-v1-fecha011-cand-20",
+        "chapterId": "con-v1",
+        "sectionId": "con-v1-s10",
+        "curricularIds": [
+          "CON-19"
+        ],
+        "front": "Como tramita a AIME quanto à publicidade?",
+        "back": "Em segredo de justiça.",
+        "sources": [
+          {
+            "id": "fecha012-src-20",
+            "url": "https://www2.camara.leg.br/legin/fed/consti/1988/constituicao-1988-5-outubro-1988-322142-normaatualizada-pl.html",
+            "locator": "art. 14, §11",
+            "consultedAt": "2026-11-29",
+            "status": "confirmado_pontualmente",
+            "scope": "regime processual",
+            "revision": "1"
+          }
+        ],
+        "chapterEdition": "0.9.7",
+        "cardVersion": "1.0",
+        "status": "aprovado",
+        "nature": "autoral",
+        "cognitiveType": "recuperacao_normativa",
+        "category": "direito_positivo",
+        "semanticKey": "metodo-con-v1-fecha011-cand-20",
+        "relation": "complemento_normativo_da_atividade",
+        "dependencies": {
+          "sections": {
+            "con-v1-s10": "d855654d15e28415db4559cf6e425b3be3f9f55b4ad60dbbbcb2a3f6ae41bb75"
+          },
+          "sources": {
+            "fecha012-src-20": "ecaba212948d5ad56581873e930a94768ecd69558a8364484b5aaaf0f970e783"
+          }
+        },
+        "approval": {
+          "reviewer": "revisão jurídico-editorial assistida por IA FECHA-012/013",
+          "at": "2026-11-29",
+          "scope": "Parecer individual FECHA-012; preflight real do compilador aprovado no job 141366829993; revisão pontual, não certificação integral. CF art. 14 §11: isolar regime de publicidade; responsabilidade por má-fé é proposição separada.",
+          "evidenceSha256": "25c2dbc7b12be2f378c5edb8263026127a6346ae972d7589713076de1aaa0fc9"
+        }
+      },
+      "contentSha256": "56a2e9e4e782a6608050c9c25836164d1911d57440a70f11dd311ae19cf1e24b",
+      "previousVersions": []
+    },
+    {
+      "card": {
+        "schema": "agu-card-candidate-v1",
+        "id": "metodo-con-v1-fecha011-cand-22",
+        "chapterId": "con-v1",
+        "sectionId": "con-v1-s06",
+        "curricularIds": [
+          "CON-20"
+        ],
+        "front": "Em que âmbitos incidem contraditório e ampla defesa segundo o art. 5º, LV?",
+        "back": "Em processos judiciais e administrativos para litigantes e para acusados em geral.",
+        "sources": [
+          {
+            "id": "fecha012-src-22",
+            "url": "https://www2.camara.leg.br/legin/fed/consti/1988/constituicao-1988-5-outubro-1988-322142-normaatualizada-pl.html",
+            "locator": "art. 5º, LV",
+            "consultedAt": "2026-11-29",
+            "status": "confirmado_pontualmente",
+            "scope": "garantia processual",
+            "revision": "1"
+          }
+        ],
+        "chapterEdition": "0.9.7",
+        "cardVersion": "1.0",
+        "status": "aprovado",
+        "nature": "autoral",
+        "cognitiveType": "recuperacao_normativa",
+        "category": "direito_positivo",
+        "semanticKey": "metodo-con-v1-fecha011-cand-22",
+        "relation": "complemento_normativo_da_atividade",
+        "dependencies": {
+          "sections": {
+            "con-v1-s06": "bee424220284a0a5fbabf8745d3e8457cef32cbc89c6e2ac8518f8d47c7e1967"
+          },
+          "sources": {
+            "fecha012-src-22": "a29237a4acc5781ccd6ce7abb0983bb65efcab7983a69444e5ffddd941af14db"
+          }
+        },
+        "approval": {
+          "reviewer": "revisão jurídico-editorial assistida por IA FECHA-012/013",
+          "at": "2026-11-29",
+          "scope": "Parecer individual FECHA-012; preflight real do compilador aprovado no job 141366829993; revisão pontual, não certificação integral. CF art. 5º LV: incidência em processos judiciais e administrativos.",
+          "evidenceSha256": "25c2dbc7b12be2f378c5edb8263026127a6346ae972d7589713076de1aaa0fc9"
+        }
+      },
+      "contentSha256": "aaa547fb5f8441c9a55425283aae3bbee900a831eb3726f181c1c09ad1ac33d8",
+      "previousVersions": []
+    },
+    {
+      "card": {
+        "schema": "agu-card-candidate-v1",
+        "id": "metodo-con-v1-fecha011-cand-23",
+        "chapterId": "con-v1",
+        "sectionId": "con-v1-s06",
+        "curricularIds": [
+          "CON-20"
+        ],
+        "front": "Qual garantia condiciona a privação de liberdade ou bens?",
+        "back": "Devido processo legal.",
+        "sources": [
+          {
+            "id": "fecha012-src-23",
+            "url": "https://www2.camara.leg.br/legin/fed/consti/1988/constituicao-1988-5-outubro-1988-322142-normaatualizada-pl.html",
+            "locator": "art. 5º, LIV",
+            "consultedAt": "2026-11-29",
+            "status": "confirmado_pontualmente",
+            "scope": "garantia processual",
+            "revision": "1"
+          }
+        ],
+        "chapterEdition": "0.9.7",
+        "cardVersion": "1.0",
+        "status": "aprovado",
+        "nature": "autoral",
+        "cognitiveType": "recuperacao_normativa",
+        "category": "direito_positivo",
+        "semanticKey": "metodo-con-v1-fecha011-cand-23",
+        "relation": "complemento_normativo_da_atividade",
+        "dependencies": {
+          "sections": {
+            "con-v1-s06": "bee424220284a0a5fbabf8745d3e8457cef32cbc89c6e2ac8518f8d47c7e1967"
+          },
+          "sources": {
+            "fecha012-src-23": "005e96ef107bfa0e21673e61442041646b0ba4c4f3fff24f1ed3b1cf39c4c37c"
+          }
+        },
+        "approval": {
+          "reviewer": "revisão jurídico-editorial assistida por IA FECHA-012/013",
+          "at": "2026-11-29",
+          "scope": "Parecer individual FECHA-012; preflight real do compilador aprovado no job 141366829993; revisão pontual, não certificação integral. CF art. 5º LIV: garantia contra privação de liberdade e bens.",
+          "evidenceSha256": "25c2dbc7b12be2f378c5edb8263026127a6346ae972d7589713076de1aaa0fc9"
+        }
+      },
+      "contentSha256": "f5604fb9e012c74db3d3950dea86285de24e579bdd0537d345833d27b0ad91e0",
+      "previousVersions": []
+    },
+    {
+      "card": {
+        "schema": "agu-card-candidate-v1",
+        "id": "metodo-con-v1-fecha011-cand-24",
+        "chapterId": "con-v1",
+        "sectionId": "con-v1-s06",
+        "curricularIds": [
+          "CON-20"
+        ],
+        "front": "Qual a regra constitucional de admissibilidade de prova ilícita?",
+        "back": "É inadmissível no processo. Questões específicas de prova derivada ou exceções demandam análise própria.",
+        "sources": [
+          {
+            "id": "fecha012-src-24",
+            "url": "https://www2.camara.leg.br/legin/fed/consti/1988/constituicao-1988-5-outubro-1988-322142-normaatualizada-pl.html",
+            "locator": "art. 5º, LVI",
+            "consultedAt": "2026-11-29",
+            "status": "confirmado_pontualmente",
+            "scope": "garantia probatória",
+            "revision": "1"
+          }
+        ],
+        "chapterEdition": "0.9.7",
+        "cardVersion": "1.0",
+        "status": "aprovado",
+        "nature": "autoral",
+        "cognitiveType": "recuperacao_normativa",
+        "category": "direito_positivo",
+        "semanticKey": "metodo-con-v1-fecha011-cand-24",
+        "relation": "complemento_normativo_da_atividade",
+        "dependencies": {
+          "sections": {
+            "con-v1-s06": "bee424220284a0a5fbabf8745d3e8457cef32cbc89c6e2ac8518f8d47c7e1967"
+          },
+          "sources": {
+            "fecha012-src-24": "5efc528d7b86d54847521ccf32f2271f868d4708a7078961dda2ae1129c34bd7"
+          }
+        },
+        "approval": {
+          "reviewer": "revisão jurídico-editorial assistida por IA FECHA-012/013",
+          "at": "2026-11-29",
+          "scope": "Parecer individual FECHA-012; preflight real do compilador aprovado no job 141366829993; revisão pontual, não certificação integral. CF art. 5º LVI: regra geral; não afirmar que todas as questões de prova derivada são resolvidas por esse enunciado.",
+          "evidenceSha256": "25c2dbc7b12be2f378c5edb8263026127a6346ae972d7589713076de1aaa0fc9"
+        }
+      },
+      "contentSha256": "c64167e7b4b773425e58dd0575bc1527e5d0c584c47e8abf5c610890d26d0e2d",
+      "previousVersions": []
+    },
+    {
+      "card": {
+        "schema": "agu-card-candidate-v1",
+        "id": "metodo-con-v1-fecha011-cand-25",
+        "chapterId": "con-v1",
+        "sectionId": "con-v1-s06",
+        "curricularIds": [
+          "CON-21"
+        ],
+        "front": "Qual a proteção geral da legalidade para o particular?",
+        "back": "Não pode ser obrigado a agir ou deixar de agir senão em virtude de lei.",
+        "sources": [
+          {
+            "id": "fecha012-src-25",
+            "url": "https://www2.camara.leg.br/legin/fed/consti/1988/constituicao-1988-5-outubro-1988-322142-normaatualizada-pl.html",
+            "locator": "art. 5º, II",
+            "consultedAt": "2026-11-29",
+            "status": "confirmado_pontualmente",
+            "scope": "legalidade geral",
+            "revision": "1"
+          }
+        ],
+        "chapterEdition": "0.9.7",
+        "cardVersion": "1.0",
+        "status": "aprovado",
+        "nature": "autoral",
+        "cognitiveType": "recuperacao_normativa",
+        "category": "direito_positivo",
+        "semanticKey": "metodo-con-v1-fecha011-cand-25",
+        "relation": "complemento_normativo_da_atividade",
+        "dependencies": {
+          "sections": {
+            "con-v1-s06": "bee424220284a0a5fbabf8745d3e8457cef32cbc89c6e2ac8518f8d47c7e1967"
+          },
+          "sources": {
+            "fecha012-src-25": "f789b51113775afce067c713d72d8388f8a0bc6703cf8d5177ac69d242003dd3"
+          }
+        },
+        "approval": {
+          "reviewer": "revisão jurídico-editorial assistida por IA FECHA-012/013",
+          "at": "2026-11-29",
+          "scope": "Parecer individual FECHA-012; preflight real do compilador aprovado no job 141366829993; revisão pontual, não certificação integral. CF art. 5º II: legalidade geral.",
+          "evidenceSha256": "25c2dbc7b12be2f378c5edb8263026127a6346ae972d7589713076de1aaa0fc9"
+        }
+      },
+      "contentSha256": "31372d337b856d7f4006041f35b12578a3c4c45f881a0b2b5f895f3bec03e5de",
+      "previousVersions": []
+    },
+    {
+      "card": {
+        "schema": "agu-card-candidate-v1",
+        "id": "metodo-con-v1-fecha011-cand-26",
+        "chapterId": "con-v1",
+        "sectionId": "con-v1-s06",
+        "curricularIds": [
+          "CON-21"
+        ],
+        "front": "Por que a Administração não pode tratar a ausência de proibição como autorização irrestrita?",
+        "back": "A Administração está vinculada ao ordenamento, inclusive ao princípio da legalidade do art. 37; a competência e os requisitos legais precisam ser demonstrados.",
+        "sources": [
+          {
+            "id": "fecha012-src-26",
+            "url": "https://www2.camara.leg.br/legin/fed/consti/1988/constituicao-1988-5-outubro-1988-322142-normaatualizada-pl.html",
+            "locator": "art. 37, caput; art. 5º, II",
+            "consultedAt": "2026-11-29",
+            "status": "confirmado_pontualmente",
+            "scope": "distinção da legalidade administrativa",
+            "revision": "1"
+          }
+        ],
+        "chapterEdition": "0.9.7",
+        "cardVersion": "1.0",
+        "status": "aprovado",
+        "nature": "autoral",
+        "cognitiveType": "recuperacao_normativa",
+        "category": "direito_positivo",
+        "semanticKey": "metodo-con-v1-fecha011-cand-26",
+        "relation": "complemento_normativo_da_atividade",
+        "dependencies": {
+          "sections": {
+            "con-v1-s06": "bee424220284a0a5fbabf8745d3e8457cef32cbc89c6e2ac8518f8d47c7e1967"
+          },
+          "sources": {
+            "fecha012-src-26": "72a4fabf77661e88cd1d4d86fd9963a38d05dcf4536c5ec708253430488c14f1"
+          }
+        },
+        "approval": {
+          "reviewer": "revisão jurídico-editorial assistida por IA FECHA-012/013",
+          "at": "2026-11-29",
+          "scope": "Parecer individual FECHA-012; preflight real do compilador aprovado no job 141366829993; revisão pontual, não certificação integral. CF arts. 37 e 5º II: legalidade administrativa; distinguir do cartão anterior, sem reduzir juridicidade a literalidade.",
+          "evidenceSha256": "25c2dbc7b12be2f378c5edb8263026127a6346ae972d7589713076de1aaa0fc9"
+        }
+      },
+      "contentSha256": "978d99d66ada4b071b9bab8819c26efd2f71629c1e77136812dffe437f45e499",
+      "previousVersions": []
+    },
+    {
+      "card": {
+        "schema": "agu-card-candidate-v1",
+        "id": "metodo-con-v1-fecha011-cand-27",
+        "chapterId": "con-v1",
+        "sectionId": "con-v1-s07",
+        "curricularIds": [
+          "CON-25"
+        ],
+        "front": "A laicidade impede toda cooperação estatal com instituições religiosas?",
+        "back": "Não. O art. 19, I, ressalva colaboração de interesse público na forma da lei, sem dependência ou aliança religiosa.",
+        "sources": [
+          {
+            "id": "fecha012-src-27",
+            "url": "https://www2.camara.leg.br/legin/fed/consti/1988/constituicao-1988-5-outubro-1988-322142-normaatualizada-pl.html",
+            "locator": "art. 19, I",
+            "consultedAt": "2026-11-29",
+            "status": "confirmado_pontualmente",
+            "scope": "exceção constitucional",
+            "revision": "1"
+          }
+        ],
+        "chapterEdition": "0.9.7",
+        "cardVersion": "1.0",
+        "status": "aprovado",
+        "nature": "autoral",
+        "cognitiveType": "recuperacao_normativa",
+        "category": "direito_positivo",
+        "semanticKey": "metodo-con-v1-fecha011-cand-27",
+        "relation": "complemento_normativo_da_atividade",
+        "dependencies": {
+          "sections": {
+            "con-v1-s07": "7e1c7f82aca8db38f88fdb1ee0d84463d987c0af67288f6fb7021c9c784b9a19"
+          },
+          "sources": {
+            "fecha012-src-27": "9b36966d27056f14951a2d464bb392d29bffa0b85bd07fe1e5cc0ec89cbc88f3"
+          }
+        },
+        "approval": {
+          "reviewer": "revisão jurídico-editorial assistida por IA FECHA-012/013",
+          "at": "2026-11-29",
+          "scope": "Parecer individual FECHA-012; preflight real do compilador aprovado no job 141366829993; revisão pontual, não certificação integral. CF art. 19 I: colaboração de interesse público na forma da lei; coincide tematicamente com questão autoral c06-q02, mas é modalidade de recuperação distinta, não cópia de cartão.",
+          "evidenceSha256": "25c2dbc7b12be2f378c5edb8263026127a6346ae972d7589713076de1aaa0fc9"
+        }
+      },
+      "contentSha256": "642512a3183db64c611ede789e0a594c827717d74a1ac6cef59eb6e796914e8b",
+      "previousVersions": []
+    },
+    {
+      "card": {
+        "schema": "agu-card-candidate-v1",
+        "id": "metodo-con-v1-fecha011-cand-28",
+        "chapterId": "con-v1",
+        "sectionId": "con-v1-s07",
+        "curricularIds": [
+          "CON-25"
+        ],
+        "front": "Qual a condição constitucional para privação de direitos em razão de escusa de consciência?",
+        "back": "Invocação da crença ou convicção para eximir-se de obrigação legal geral, cumulada com recusa de prestação alternativa fixada em lei.",
+        "sources": [
+          {
+            "id": "fecha012-src-28",
+            "url": "https://www2.camara.leg.br/legin/fed/consti/1988/constituicao-1988-5-outubro-1988-322142-normaatualizada-pl.html",
+            "locator": "art. 5º, VIII",
+            "consultedAt": "2026-11-29",
+            "status": "confirmado_pontualmente",
+            "scope": "requisitos cumulativos",
+            "revision": "1"
+          }
+        ],
+        "chapterEdition": "0.9.7",
+        "cardVersion": "1.0",
+        "status": "aprovado",
+        "nature": "autoral",
+        "cognitiveType": "recuperacao_normativa",
+        "category": "direito_positivo",
+        "semanticKey": "metodo-con-v1-fecha011-cand-28",
+        "relation": "complemento_normativo_da_atividade",
+        "dependencies": {
+          "sections": {
+            "con-v1-s07": "7e1c7f82aca8db38f88fdb1ee0d84463d987c0af67288f6fb7021c9c784b9a19"
+          },
+          "sources": {
+            "fecha012-src-28": "1f063830c7e64433aad61cbc0a0b1625ac344cd221517a3dba48353eca32312a"
+          }
+        },
+        "approval": {
+          "reviewer": "revisão jurídico-editorial assistida por IA FECHA-012/013",
+          "at": "2026-11-29",
+          "scope": "Parecer individual FECHA-012; preflight real do compilador aprovado no job 141366829993; revisão pontual, não certificação integral. CF art. 5º VIII: cumulatividade de invocação para eximir-se e recusa de prestação alternativa legal.",
+          "evidenceSha256": "25c2dbc7b12be2f378c5edb8263026127a6346ae972d7589713076de1aaa0fc9"
+        }
+      },
+      "contentSha256": "99ad883f4d015f05e9aca6b319710b81e8ef9dcf49f0d07a95a35548f3f352fc",
+      "previousVersions": []
+    },
+    {
+      "card": {
+        "schema": "agu-card-candidate-v1",
+        "id": "metodo-con-v1-fecha011-cand-29",
+        "chapterId": "con-v1",
+        "sectionId": "con-v1-s07",
+        "curricularIds": [
+          "CON-25"
+        ],
+        "front": "A liberdade de manifestação de pensamento admite anonimato como regra constitucional?",
+        "back": "Não. O anonimato é vedado; isso não exclui o sigilo da fonte, quando necessário ao exercício profissional.",
+        "sources": [
+          {
+            "id": "fecha012-src-29",
+            "url": "https://www2.camara.leg.br/legin/fed/consti/1988/constituicao-1988-5-outubro-1988-322142-normaatualizada-pl.html",
+            "locator": "art. 5º, IV e XIV",
+            "consultedAt": "2026-11-29",
+            "status": "confirmado_pontualmente",
+            "scope": "distinção constitucional",
+            "revision": "1"
+          }
+        ],
+        "chapterEdition": "0.9.7",
+        "cardVersion": "1.0",
+        "status": "aprovado",
+        "nature": "autoral",
+        "cognitiveType": "recuperacao_normativa",
+        "category": "direito_positivo",
+        "semanticKey": "metodo-con-v1-fecha011-cand-29",
+        "relation": "complemento_normativo_da_atividade",
+        "dependencies": {
+          "sections": {
+            "con-v1-s07": "7e1c7f82aca8db38f88fdb1ee0d84463d987c0af67288f6fb7021c9c784b9a19"
+          },
+          "sources": {
+            "fecha012-src-29": "72845e959f99e087d86df7efc9ccaa52ff5dc051e57bf0d0dc2f617854df38e2"
+          }
+        },
+        "approval": {
+          "reviewer": "revisão jurídico-editorial assistida por IA FECHA-012/013",
+          "at": "2026-11-29",
+          "scope": "Parecer individual FECHA-012; preflight real do compilador aprovado no job 141366829993; revisão pontual, não certificação integral. CF art. 5º IV e XIV: distinguir anonimato e sigilo da fonte quando necessário ao exercício profissional.",
+          "evidenceSha256": "25c2dbc7b12be2f378c5edb8263026127a6346ae972d7589713076de1aaa0fc9"
+        }
+      },
+      "contentSha256": "84c44c2aad6662c266ddca51ceb8a9b7c770b424c47573bb2b2b13ecd52b6322",
+      "previousVersions": []
     }
   ]
 }

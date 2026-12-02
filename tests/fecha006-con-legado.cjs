@@ -3,6 +3,7 @@ const A=require('node:assert/strict'),crypto=require('node:crypto'),expected=req
 const hash=s=>crypto.createHash('sha256').update(s).digest('hex');
 // Restituição exata do acervo anterior: os hashes históricos não são substituídos.
 module.exports=(s,file)=>{
+ s=require('./fecha013-con-legado.cjs')(s,file);
  const e=expected[file];A.ok(e,'delta constitucional não declarado '+file);A.equal(hash(s),e.after,'bytes da publicação CON '+file);
  let prior;
  if(file==='dados/metodo-agu-referencias.js')prior=require('./fecha010-con-referencias-legado.cjs')(s);

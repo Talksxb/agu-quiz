@@ -7,7 +7,8 @@ const get=p=>JSON.parse(fs.readFileSync(path.join(ROOT,p),'utf8'));
 const cp=x=>JSON.parse(JSON.stringify(x));
 const plan=get('docs/FECHA-012-CON-001-pareceres.json');
 const prior=get('docs/FECHA-011-CON-001-candidatos-revisao.json');
-const m=get('livros/editorial/con-v1.json'),md=fs.readFileSync(path.join(ROOT,m.canonical),'utf8');
+const historical=p=>JSON.parse(require('./fecha013-con-legado.cjs')(fs.readFileSync(path.join(ROOT,p),'utf8'),p));
+const m=historical('livros/editorial/con-v1.json'),md=fs.readFileSync(path.join(ROOT,m.canonical),'utf8');
 assert.equal(P.hash(md),plan.sourceSha256);
 assert.equal(m.edition,'0.9.7');
 assert.equal(plan.cards.length,29);
@@ -39,7 +40,7 @@ const dedup=P.deduplicate([...other,...staged.candidates],legacy);
 const candidates=dedup.filter(c=>accepted.some(x=>x.id===c.id));
 assert.equal(candidates.length,27);
 for(const c of candidates){P.validateCandidate(c);assert.equal(c.status,'candidato');assert.equal(c.duplicateOf,null,c.id+' duplicado');assert.equal(c.dependencies.sections[c.sectionId],base.data.sections.find(s=>s.id===c.sectionId).sha256);}
-const originalRecords=get('livros/editorial/cartoes-aprovados.json').records;
+const originalRecords=historical('livros/editorial/cartoes-aprovados.json').records;
 assert.equal(originalRecords.length,9);
 const trials=candidates.map(c=>{const card={...cp(c),status:'aprovado',approval:{reviewer:'ENSAIO técnico FECHA-012, não autorização de publicação',at:'2026-11-29',scope:'Simulação do portão em memória sobre pareceres favoráveis documentados',evidenceSha256:P.hash(plan)}};return {card,contentSha256:P.hash({front:card.front,back:card.back,sources:card.sources,chapterEdition:card.chapterEdition,cardVersion:card.cardVersion}),previousVersions:[]}});
 const output=P.approvedEditorial([...originalRecords,...trials],[{m:next,data:staged.data}],dedup,legacy);
@@ -50,9 +51,13 @@ const dirty=cp(staged.data);dirty.sections.find(s=>s.id===candidates[0].sectionI
 assert.equal(P.approvedEditorial([trials[0]],[{m:next,data:dirty}],dedup,legacy)[0].editorialStatus,'suspenso');
 const bad=cp(trials[0]);bad.card.sources[0].status='parcial';
 assert.throws(()=>P.approvedEditorial([bad],[{m:next,data:staged.data}],dedup,legacy),/fontes pontualmente conferidas/);
-assert.equal(get('livros/editorial/cartoes-aprovados.json').records.length,9);
-assert.equal(get('livros/editorial/con-v1.json').propositions.length,9);
+assert.equal(get('livros/editorial/cartoes-aprovados.json').records.length,36);
+assert.equal(get('livros/editorial/con-v1.json').propositions.length,36);
 assert.equal(get('livros/metodo/con-v1.json').activities.length,85);
+assert.equal(get('livros/metodo/con-v1.json').reviewCards.length,36);
+assert.deepEqual(get('livros/editorial/cartoes-aprovados.json').records.slice(0,9),originalRecords);
+assert.deepEqual(get('livros/editorial/cartoes-aprovados.json').records.slice(9).map(r=>r.card.id),accepted.map(c=>c.id));
+for(const r of get('livros/editorial/cartoes-aprovados.json').records.slice(9)){assert.equal(r.card.approval.evidenceSha256,P.hash(plan));assert.equal(r.card.approval.reviewer,'revisão jurídico-editorial assistida por IA FECHA-012/013');}
 assert.equal(plan.official.au.length+plan.official.pf.length,17);
 assert.ok([...plan.official.au,...plan.official.pf].every(q=>q.currentTraining===false));
 console.log('FECHA012_CON_PREFLIGHT_OK',JSON.stringify({candidates:27,held:2,oldApproved:9,simulatedApproved:36,sourceUnchanged:true,noRuntimeWrites:true}));

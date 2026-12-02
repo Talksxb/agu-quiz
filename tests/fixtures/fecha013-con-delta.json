@@ -1,0 +1,69 @@
+{
+  "schema": "fecha013-con-delta-v1",
+  "base": "8819915fe0e3596d9a2a9027e6b6a2a78f82d9a0",
+  "sourceSha256": "419af5e84f064f0861372868f5990cf7a46088f7fdb9724cd3325fe4928246a7",
+  "oldMeta": {
+    "metadataVersion": "1.4",
+    "approval": {
+      "status": "aprovado",
+      "inputSha256": "bab4fd32dac4a1117295e38b6eb02a78e3c7e36c3b14ba9fa40f5cdbaefd26a6",
+      "record": "28/11/2026, FECHA-006: revisão independente da autoria anterior, assistida por IA, dos 17 IDs no escopo editorial delimitado. R01–R08 confrontados; 85 atividades e 170 seletores preservados; fundamentos pontuais herdados e verificações diferenciais explícitas. Sem homologação humana ou certificação integral. Aprovação vinculada ao inputHash; publicação condicionada aos gates técnicos. Evidência SHA256 d732d30e740ffe5021fd81c2360555b6df767e13c31395e93bfbdfd7943b1282"
+    }
+  },
+  "newInputSha256": "b7c8e0e24bbdf635a9bf33cd6dee9d29d0bb57d01ec1a4c2cfdb8e9749b19a26",
+  "addedIds": [
+    "metodo-con-v1-fecha011-cand-01",
+    "metodo-con-v1-fecha011-cand-02",
+    "metodo-con-v1-fecha011-cand-03",
+    "metodo-con-v1-fecha011-cand-04",
+    "metodo-con-v1-fecha011-cand-06",
+    "metodo-con-v1-fecha011-cand-07",
+    "metodo-con-v1-fecha011-cand-08",
+    "metodo-con-v1-fecha011-cand-09",
+    "metodo-con-v1-fecha011-cand-10",
+    "metodo-con-v1-fecha011-cand-11",
+    "metodo-con-v1-fecha011-cand-12",
+    "metodo-con-v1-fecha011-cand-13",
+    "metodo-con-v1-fecha011-cand-14",
+    "metodo-con-v1-fecha011-cand-15",
+    "metodo-con-v1-fecha011-cand-16",
+    "metodo-con-v1-fecha011-cand-17",
+    "metodo-con-v1-fecha011-cand-18",
+    "metodo-con-v1-fecha011-cand-19",
+    "metodo-con-v1-fecha011-cand-20",
+    "metodo-con-v1-fecha011-cand-22",
+    "metodo-con-v1-fecha011-cand-23",
+    "metodo-con-v1-fecha011-cand-24",
+    "metodo-con-v1-fecha011-cand-25",
+    "metodo-con-v1-fecha011-cand-26",
+    "metodo-con-v1-fecha011-cand-27",
+    "metodo-con-v1-fecha011-cand-28",
+    "metodo-con-v1-fecha011-cand-29"
+  ],
+  "files": {
+    "livros/editorial/con-v1.json": {
+      "before": "56497815f43d5ab6278ed8bbb77e27e6ad0ff9ef642586e6a575c8daa0985c08",
+      "after": "85a9712ff66a6a07e738edbd178aa43b6801bd2e2bf53287ddb27722a8bb9348"
+    },
+    "livros/editorial/cartoes-aprovados.json": {
+      "before": "557fb058f5af59412a1bfc1f19476ce203da1212d3a5a41fd0f39d794cd7b947",
+      "after": "6e66cc06c0dd17a6c9dd29d8cea256be13d7692291361fb1827bde4bb2b288f1"
+    },
+    "livros/candidatos/cartoes.json": {
+      "before": "02ee84a2e302d52dc6679c2f3067b0fab63a92c7702618348edba4ac020da445",
+      "after": "887f045e7c170d3d68b606200a5d17bdfcc8908767e7ebf0e170b24665e63866"
+    },
+    "dados/flashcards-editoriais.js": {
+      "before": "ffdfbc61cc4cfe6c363d04f7b8c426812454096fdb8a7ad9160f74e4c0b6293b",
+      "after": "006a8452a88d862c74422af872c1bf68b4388801c1b75d79132696d7d7733fbf"
+    },
+    "livros/metodo/con-v1.json": {
+      "before": "bb13d6fabc852c9949db672112d866a147a213400e12e5b6fd88354e6911ac13",
+      "after": "8589fcf3e18f4338d10a913591f58adcb842051f6950a7fd0b5c0501b4de444b"
+    },
+    "livros/relatorios/con-v1.json": {
+      "before": "18eb301b31ba29bb8fd765059de65b844e983a6a64a6fae569d441b233cd7844",
+      "after": "ea95b1bbca323fb222381a48e1272b48c79685f28919a0c422347dbc3c65fae7"
+    }
+  }
+}
