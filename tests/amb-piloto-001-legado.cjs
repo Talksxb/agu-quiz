@@ -29,7 +29,7 @@ if(require.main===module){
    if(item==='node_modules'){fs.symlinkSync(from,to,'dir');continue;}
    fs.cpSync(from,to,{recursive:true,filter:n=>!n.split(path.sep).some(x=>x.startsWith('artifacts-'))});
   }
-  const env={...process.env};
+  const env={...process.env,AGU_AMB_HISTORICAL_PROJECTION:'1'};
   // LEG10 usa git show HEAD para conferir o mesmo dataset GOV001; consulta
   // o Git original somente para esse teste, sem modificar índice ou HEAD.
   if(test==='tests/leg10-validacao.js')env.GIT_DIR=cp.execFileSync('git',['rev-parse','--absolute-git-dir'],{cwd:source,encoding:'utf8'}).trim();

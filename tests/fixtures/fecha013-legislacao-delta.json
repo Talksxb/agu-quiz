@@ -1,0 +1,54 @@
+{
+  "index.html": {
+    "beforeBlob": "16d7fc159ce7a21cf6672a5884a951a6f6e21e4d",
+    "afterBlob": "0fc5d21499ce24ae1115f2714e99e6254e0bf87e",
+    "changes": [
+      {
+        "before": "<script src=\"dados/relacoes-juridicas-s14.js?v=20261112-s14a\"></script>",
+        "after": "<script src=\"dados/relacoes-juridicas-s14.js?v=20261112-s14a\"></script>\n<script src=\"dados/legislacao-con-v1.js\"></script>"
+      }
+    ]
+  },
+  "caderno-contextual.js": {
+    "beforeBlob": "fedee578b3ec54d217b5e6338c016adf287db774",
+    "afterBlob": "1ac1578e2e3bc8a9a7591eaf26e86a1bbe4dff9d",
+    "changes": [
+      {
+        "before": "const normId=id=>/^(CF88:art(?:37|49|131|132)|L9784:art(?:11|12|13|14|15|50)):(?:caput|p[123]|pu|I|II|III|V|X)$/.test(id);",
+        "after": "const normId=id=>typeof id===\"string\"&&(/^(CF88:art(?:37|49|131|132)|L9784:art(?:11|12|13|14|15|50)):(?:caput|p[123]|pu|I|II|III|V|X)$/.test(id)||root.AGU_CON_V1_LEGAL?.deviceIds.includes(id)===true);"
+      }
+    ]
+  },
+  "recursos-curriculares.js": {
+    "beforeBlob": "69be59080f0759aa59cb502d833538414be3057a",
+    "afterBlob": "848c66760ec73920d2ed80a5c6ba97831ee7c5a2",
+    "changes": [
+      {
+        "before": " const contract=env.AGUVigenteContract;",
+        "after": " for(const [code,refs]of Object.entries(env.AGU_CON_V1_LEGAL?.references||{})){const t=get(code);if(t)t.conSources=refs;}\n const contract=env.AGUVigenteContract;"
+      },
+      {
+        "before": " '<h4>Questões autorais · '+t.authored.length",
+        "after": " (t.conSources?.length?'<h4>Fontes constitucionais do Livro I</h4><p class=\"small muted\">Seleção pontual, não certificação integral. Exemplos normativos não substituem teoria; os vínculos complementares preservam o tópico primário do Caderno.</p>'+items(t.conSources,r=>'<a href=\"'+esc(r.url)+'\" target=\"_blank\" rel=\"noopener noreferrer\">'+esc(r.locator)+' (fonte oficial)</a><p class=\"small muted\">'+esc(r.relation)+'</p>'+(r.unit&&r.primaryCode!==t.id?'<a href=\"index.html?abrir=lei&amp;norma=CF88&amp;dispositivo='+encodeURIComponent(r.unit)+'\">Ler dispositivo · sessão primária '+esc(r.primaryCode)+'</a>':'')): '')+\n '<h4>Questões autorais · '+t.authored.length"
+      }
+    ]
+  },
+  "tests/leg01-browser.cjs": {
+    "beforeBlob": "e33068c847da20572e16f1aa75c7f4780d711130",
+    "afterBlob": "fc776b825b6b74de0f6d79c3497d4c6260e689cc",
+    "changes": [
+      {
+        "before": "{laws:8,articles:3448,units:4332,relations:18}",
+        "after": "{laws:8,articles:3459,units:4375,relations:61}"
+      },
+      {
+        "before": "{oldLaws:6,oldArticles:292}",
+        "after": "{oldLaws:6,oldArticles:303}"
+      },
+      {
+        "before": "  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));",
+        "after": "  // FECHA-013: perfil descartável, ID exato e retorno à sessão real; nenhuma escrita em dados pessoais.\n  if(width===390||width===1280){\n   await p.evaluate(()=>setView('curriculum'));await p.locator('#agu-curricular-discipline').selectOption('CON');await p.locator('#agu-curricular-topic').selectOption('CON-09');\n   const link=p.locator('#agu-curricular-resources a[href*=\"dispositivo=CF88%3Aart60%3Ap1\"]');assert.equal(await link.count(),1);await link.press('Enter');await p.locator('#agu-reader').waitFor();\n   assert.equal(await p.evaluate(()=>AGULegal.peek().unit),'CF88:art60:p1');\n   const session=await p.evaluate(()=>{const note=AGUCaderno.create({deviceId:'CF88:art60:p1',title:'Ensaio constitucional',content:'Limites circunstanciais à reforma.',type:'distincao',stage:'sistematizacao',sources:[AGU_CON_V1_LEGAL.data.source]});if(note.topic!=='CON-09'||!AGUCaderno.valid(note))throw Error('Caderno constitucional');const s=AGUStudy.start(note.deviceId);if(!s||AGUStudy.syncNotes()!==1||!AGUStudy.stage('caderno'))throw Error('Sessão constitucional');return {id:s.id,note:note.id};});\n   await p.evaluate(()=>{AGULegal.tab('estudo');setView('planner')});assert.equal(await p.evaluate(()=>AGUHome.next().sessionId),session.id);await p.reload();await p.evaluate(()=>AGUHome.continueStudy());\n   assert.equal(await p.evaluate(()=>AGUStudy.active().id),session.id);assert.equal(await p.evaluate(()=>AGULegal.peek().unit),'CF88:art60:p1');assert.equal(await p.evaluate(()=>AGUStudy.active().stage),'caderno');\n   const backup=await p.evaluate(()=>AGUBackup20.capture());const fresh=await browser.newContext({viewport:{width,height:850}});const q=await fresh.newPage();await q.goto(origin);await q.evaluate(b=>AGUBackup20.importMissing(b),backup);await q.reload();assert.equal(await q.evaluate(()=>AGUStudy.peek().sessions[0].id),session.id);assert.equal(await q.evaluate(id=>AGUCaderno.peek().records.find(n=>n.id===id)?.topic,session.note),'CON-09');await fresh.close();results.push({width,constitutionalSession:true,notebook:true,resume:true,backup:true});\n  }\n  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));"
+      }
+    ]
+  }
+}

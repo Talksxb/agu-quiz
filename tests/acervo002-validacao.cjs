@@ -15,7 +15,7 @@ function boot(root,active=false,initial){
 const projected=preview();
 try{
  A.equal(projected.mode,'activated-source');A.equal(projected.root,SOURCE);
- const ROOT=IS003?SOURCE:projected.predecessorRoot,priorRoot=IS003?projected.predecessorRoot:projected.baselineRoot,oldQ=IS003?72:60,oldC=IS003?74:66,newQ=oldQ+12,newC=oldC+8,newD=IS003?19:18;
+ const ROOT=IS003?projected.activatedRoot:projected.predecessorRoot,priorRoot=IS003?projected.predecessorRoot:projected.baselineRoot,oldQ=IS003?72:60,oldC=IS003?74:66,newQ=oldQ+12,newC=oldC+8,newD=IS003?19:18;
  const before=boot(priorRoot,IS003),after=boot(ROOT,true),oldCards=copy(before.z.AGUReview.deckList()).flatMap(x=>x.cards),newCards=copy(after.z.AGUReview.deckList()).flatMap(x=>x.cards),oldIds=new Set(oldCards.map(x=>x.id)),all=after.questions;
  A.equal(before.questions.length,oldQ);A.equal(all.length,newQ);A.deepEqual(all.slice(0,oldQ),before.questions);A.equal(new Set(all.map(x=>x.id)).size,newQ);
  A.equal(oldCards.length,oldC);A.equal(newCards.length,newC);A.deepEqual(newCards.filter(x=>oldIds.has(x.id)),oldCards,'objetos legados de revisão preservados integralmente');

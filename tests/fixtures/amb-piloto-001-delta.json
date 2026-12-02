@@ -1,7 +1,7 @@
 {
   "index.html": {
-    "before": "b6675fb181584a9f29b9af3af24c30e60922909b9f21c13187736fee62f3f2db",
-    "after": "0b76293a1eb216a59582009b8d0ef4159768d805dad8c6b6203c155372aa65a0",
+    "before": "884675214734335bad2c2f4b156f622b31905a7dd73f33a9c2760b128531638b",
+    "after": "8b9c486a977c14c38bcab72a95b299fe183300ef9ea3c2641a445e330253825e",
     "changes": [
       {
         "before": "",
@@ -18,8 +18,8 @@
     ]
   },
   "revisao-inteligente.js": {
-    "before": "0ffd96b70b100aeb21746840667621ba2e32203067c8a5b937de3124feed1133",
-    "after": "eaddc117b998c3ecb2ed08f0ccb3a56b0a672dd818d85434a19d537fb291ff69",
+    "before": "6cfed222f14f3845a734169d10661a91dd0db38c986fcc533c24172e5a2731ac",
+    "after": "29d05fdde52083e984994e6fac7b946d1b2569a1c160becd4dc46adcbc001ccc",
     "changes": [
       {
         "before": "",

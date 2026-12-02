@@ -47,6 +47,8 @@ jobs:
         run: node scripts/gerar-simulados.cjs --check && node tests/simulados-agu-001.cjs
       - name: LEIT-META-001 — fluxo sintético, integridade e persistência segregada
         run: node tests/leitura-meta-001-validacao.js
+      - name: PUB-LIVROS-AMB-001 — cinco capítulos, 11 IDs e hashes legados
+        run: node tests/pub-livros-amb-001-validacao.cjs
       - name: LIVROS-LEIT-001 — integridade do acervo, capítulo completo e hashes legados
         run: node tests/amb-piloto-001-legado.cjs tests/livros-leit-001-validacao.js
       - name: MÉTODO-AGU-001 — ingestão, segurança editorial e idempotência
@@ -194,6 +196,8 @@ jobs:
         run: node tests/interface-agu-002-browser.cjs
       - name: LEIT-META-002 — leitor real em Chromium, acessibilidade e viewports móveis
         run: node tests/leitura-meta-002-browser.cjs
+      - name: PUB-LIVROS-AMB-001 — novos livros em quatro viewports
+        run: node tests/pub-livros-amb-001-browser.cjs
       - name: MÉTODO-AGU-001 — quatro capítulos, atividades, legado e acessibilidade móvel
         run: node tests/metodo-agu-001-browser.cjs
       - name: MÉTODO-AGU-003 — arquivo real, perfis independentes, conflitos e quota sintética
@@ -290,6 +294,7 @@ jobs:
         with:
           name: agu-s20-chromium-viewports
           path: |
+            tests/artifacts-aud-ux-011/
             tests/artifacts-backlog-trab-002/
             tests/artifacts-backlog-trab-001/
             tests/artifacts-backlog-seg-001/
@@ -587,6 +592,7 @@ jobs:
         with:
           name: agu-work01-publicado
           path: |
+            tests/artifacts-aud-ux-011/
             tests/artifacts-acervo002/
             tests/artifacts-acervo003/
             tests/artifacts-backlog-trab-002/

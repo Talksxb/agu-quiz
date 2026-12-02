@@ -1,0 +1,374 @@
+{
+  "schema": "agu-chapter-v1",
+  "id": "amb-04",
+  "editorialId": "LIVRO-AMB-002",
+  "title": "Poder de polícia e licenciamento ambiental",
+  "discipline": {
+    "id": "AMB",
+    "name": "Direito Ambiental"
+  },
+  "edition": "1.0.1",
+  "metadataVersion": "1.0",
+  "canonical": "livros/fontes/amb-04.md",
+  "readerPath": "livros/amb-04.json",
+  "curricularIds": [
+    "AMB-04"
+  ],
+  "verification": {
+    "status": "parcial",
+    "consultedAt": "2026-11-29",
+    "note": "Não é certificação integral; legalidade e conteúdo sujeitos a revisão formal da PR."
+  },
+  "sections": [
+    {
+      "id": "amb-04-s01",
+      "marker": "01",
+      "title": "Apresentação e escopo",
+      "page": 0,
+      "headings": [
+        {
+          "id": "amb-04-s01-h1",
+          "level": 1,
+          "title": "LIVRO-AMB-002 — Poder de Polícia e Licenciamento Ambiental"
+        }
+      ]
+    },
+    {
+      "id": "amb-04-s02",
+      "marker": "02",
+      "title": "1. Problema gerador: quando a licença federal não encerra a controvérsia",
+      "page": 1,
+      "headings": [
+        {
+          "id": "amb-04-s02-h1",
+          "level": 2,
+          "title": "1. Problema gerador: quando a licença federal não encerra a controvérsia"
+        }
+      ]
+    },
+    {
+      "id": "amb-04-s03",
+      "marker": "03",
+      "title": "2. Fundamento constitucional e natureza do poder de polícia ambiental",
+      "page": 2,
+      "headings": [
+        {
+          "id": "amb-04-s03-h1",
+          "level": 2,
+          "title": "2. Fundamento constitucional e natureza do poder de polícia ambiental"
+        }
+      ]
+    },
+    {
+      "id": "amb-04-s04",
+      "marker": "04",
+      "title": "3. Competências: licenciar, autorizar, fiscalizar, sancionar e reparar não são verbos idênticos",
+      "page": 3,
+      "headings": [
+        {
+          "id": "amb-04-s04-h1",
+          "level": 2,
+          "title": "3. Competências: licenciar, autorizar, fiscalizar, sancionar e reparar não são verbos idênticos"
+        },
+        {
+          "id": "amb-04-s04-h2",
+          "level": 3,
+          "title": "Fluxograma editável 1 — distribuição das atribuições"
+        }
+      ]
+    },
+    {
+      "id": "amb-04-s05",
+      "marker": "05",
+      "title": "4. O licenciamento ambiental: procedimento, licença e natureza jurídica",
+      "page": 4,
+      "headings": [
+        {
+          "id": "amb-04-s05-h1",
+          "level": 2,
+          "title": "4. O licenciamento ambiental: procedimento, licença e natureza jurídica"
+        }
+      ]
+    },
+    {
+      "id": "amb-04-s06",
+      "marker": "06",
+      "title": "5. Regimes e modalidades da Lei nº 15.190/2025",
+      "page": 5,
+      "headings": [
+        {
+          "id": "amb-04-s06-h1",
+          "level": 2,
+          "title": "5. Regimes e modalidades da Lei nº 15.190/2025"
+        },
+        {
+          "id": "amb-04-s06-h2",
+          "level": 3,
+          "title": "Quadro de leitura — o que a modalidade NÃO significa"
+        }
+      ]
+    },
+    {
+      "id": "amb-04-s07",
+      "marker": "07",
+      "title": "6. Estudos ambientais, participação social e condicionantes",
+      "page": 6,
+      "headings": [
+        {
+          "id": "amb-04-s07-h1",
+          "level": 2,
+          "title": "6. Estudos ambientais, participação social e condicionantes"
+        }
+      ]
+    },
+    {
+      "id": "amb-04-s08",
+      "marker": "08",
+      "title": "7. Alteração de condicionantes, renovação, suspensão, cancelamento e transição",
+      "page": 7,
+      "headings": [
+        {
+          "id": "amb-04-s08-h1",
+          "level": 2,
+          "title": "7. Alteração de condicionantes, renovação, suspensão, cancelamento e transição"
+        },
+        {
+          "id": "amb-04-s08-h2",
+          "level": 3,
+          "title": "Fluxograma editável 2 — licença, renovação e urgência"
+        }
+      ]
+    },
+    {
+      "id": "amb-04-s09",
+      "marker": "09",
+      "title": "8. LC nº 140, Lei nº 15.190, Lei nº 15.300 e PNMA: unidade, diferenças e colisões aparentes",
+      "page": 8,
+      "headings": [
+        {
+          "id": "amb-04-s09-h1",
+          "level": 2,
+          "title": "8. LC nº 140, Lei nº 15.190, Lei nº 15.300 e PNMA: unidade, diferenças e colisões aparentes"
+        }
+      ]
+    },
+    {
+      "id": "amb-04-s10",
+      "marker": "10",
+      "title": "9. Compensação ambiental: SNUC, condições de incidência e cálculo",
+      "page": 9,
+      "headings": [
+        {
+          "id": "amb-04-s10-h1",
+          "level": 2,
+          "title": "9. Compensação ambiental: SNUC, condições de incidência e cálculo"
+        },
+        {
+          "id": "amb-04-s10-h2",
+          "level": 3,
+          "title": "Fluxograma editável 3 — compensação SNUC"
+        }
+      ]
+    },
+    {
+      "id": "amb-04-s11",
+      "marker": "11",
+      "title": "10. Biossegurança: escolhas técnicas, controle e deveres de prevenção",
+      "page": 10,
+      "headings": [
+        {
+          "id": "amb-04-s11-h1",
+          "level": 2,
+          "title": "10. Biossegurança: escolhas técnicas, controle e deveres de prevenção"
+        }
+      ]
+    },
+    {
+      "id": "amb-04-s12",
+      "marker": "12",
+      "title": "11. Infrações administrativas ambientais: tipo, sujeito e responsabilidade",
+      "page": 11,
+      "headings": [
+        {
+          "id": "amb-04-s12-h1",
+          "level": 2,
+          "title": "11. Infrações administrativas ambientais: tipo, sujeito e responsabilidade"
+        }
+      ]
+    },
+    {
+      "id": "amb-04-s13",
+      "marker": "13",
+      "title": "12. Sanções, medidas cautelares e proporcionalidade concreta",
+      "page": 12,
+      "headings": [
+        {
+          "id": "amb-04-s13-h1",
+          "level": 2,
+          "title": "12. Sanções, medidas cautelares e proporcionalidade concreta"
+        }
+      ]
+    },
+    {
+      "id": "amb-04-s14",
+      "marker": "14",
+      "title": "13. Processo administrativo sancionador ambiental: da constatação ao controle",
+      "page": 13,
+      "headings": [
+        {
+          "id": "amb-04-s14-h1",
+          "level": 2,
+          "title": "13. Processo administrativo sancionador ambiental: da constatação ao controle"
+        },
+        {
+          "id": "amb-04-s14-h2",
+          "level": 3,
+          "title": "Fluxograma editável 4 — ciclo da infração administrativa"
+        }
+      ]
+    },
+    {
+      "id": "amb-04-s15",
+      "marker": "15",
+      "title": "14. Fiscalização concorrente e nova legislação: problemas de aplicação",
+      "page": 14,
+      "headings": [
+        {
+          "id": "amb-04-s15-h1",
+          "level": 2,
+          "title": "14. Fiscalização concorrente e nova legislação: problemas de aplicação"
+        }
+      ]
+    },
+    {
+      "id": "amb-04-s16",
+      "marker": "16",
+      "title": "15. Precedentes fundamentais e sua aplicação responsável",
+      "page": 15,
+      "headings": [
+        {
+          "id": "amb-04-s16-h1",
+          "level": 2,
+          "title": "15. Precedentes fundamentais e sua aplicação responsável"
+        }
+      ]
+    },
+    {
+      "id": "amb-04-s17",
+      "marker": "17",
+      "title": "16. Caso AGU integralmente resolvido — Parecer consultivo nº AMB-04/2026 (fictício)",
+      "page": 16,
+      "headings": [
+        {
+          "id": "amb-04-s17-h1",
+          "level": 2,
+          "title": "16. Caso AGU integralmente resolvido — Parecer consultivo nº AMB-04/2026 (fictício)"
+        },
+        {
+          "id": "amb-04-s17-h2",
+          "level": 3,
+          "title": "16.1. Relatório dos fatos e documentos a requisitar"
+        },
+        {
+          "id": "amb-04-s17-h3",
+          "level": 3,
+          "title": "16.2. Questões submetidas"
+        },
+        {
+          "id": "amb-04-s17-h4",
+          "level": 3,
+          "title": "16.3. Fundamentação e alternativas"
+        },
+        {
+          "id": "amb-04-s17-h5",
+          "level": 3,
+          "title": "16.4. Objeção jurídica forte"
+        },
+        {
+          "id": "amb-04-s17-h6",
+          "level": 3,
+          "title": "16.5. Conclusão consultiva"
+        },
+        {
+          "id": "amb-04-s17-h7",
+          "level": 3,
+          "title": "16.6. Providências administrativas objetivas"
+        }
+      ]
+    },
+    {
+      "id": "amb-04-s18",
+      "marker": "18",
+      "title": "17. Questões autorais comentadas — aplicação sem disfarce de prova oficial",
+      "page": 17,
+      "headings": [
+        {
+          "id": "amb-04-s18-h1",
+          "level": 2,
+          "title": "17. Questões autorais comentadas — aplicação sem disfarce de prova oficial"
+        }
+      ]
+    },
+    {
+      "id": "amb-04-s19",
+      "marker": "19",
+      "title": "18. Síntese final: mapa decisório para a Advocacia da União",
+      "page": 18,
+      "headings": [
+        {
+          "id": "amb-04-s19-h1",
+          "level": 2,
+          "title": "18. Síntese final: mapa decisório para a Advocacia da União"
+        }
+      ]
+    },
+    {
+      "id": "amb-04-s20",
+      "marker": "20",
+      "title": "19. Recuperação ativa — perguntas sem respostas nesta seção",
+      "page": 19,
+      "headings": [
+        {
+          "id": "amb-04-s20-h1",
+          "level": 2,
+          "title": "19. Recuperação ativa — perguntas sem respostas nesta seção"
+        }
+      ]
+    },
+    {
+      "id": "amb-04-s21",
+      "marker": "21",
+      "title": "20. Respostas separadas da recuperação ativa",
+      "page": 20,
+      "headings": [
+        {
+          "id": "amb-04-s21-h1",
+          "level": 2,
+          "title": "20. Respostas separadas da recuperação ativa"
+        }
+      ]
+    },
+    {
+      "id": "amb-04-s22",
+      "marker": "22",
+      "title": "21. Fontes oficiais, remissões verificáveis e limites da edição",
+      "page": 21,
+      "headings": [
+        {
+          "id": "amb-04-s22-h1",
+          "level": 2,
+          "title": "21. Fontes oficiais, remissões verificáveis e limites da edição"
+        }
+      ]
+    }
+  ],
+  "activities": [],
+  "reviewCards": [],
+  "resources": [],
+  "publicationGate": {
+    "status": "pr_rascunho_aguardando_revisao",
+    "sourceType": "extracao_textual_de_obra_autoral",
+    "approvalByEditionAndHash": "pendente",
+    "legalUpdate": "decisao_STF_pos_sessao_pendente"
+  }
+}

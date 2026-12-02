@@ -1,0 +1,9 @@
+# AUD02-135 | Candidata de publicação didática AU2015
+
+Apenas Q54, Q55, Q56, Q57, Q58, Q60, Q69, Q101, Q102 e Q135 da variante 187AGU_001_07. Os sete itens vigentes já servidos mantêm os bytes históricos, IDs e pontuação. Os 10 novos itens têm gabarito definitivo igual ao atual, com comentários separados para a época e o direito vigente. Q58 e Q102 têm fundamento atualizado sem mudança de resposta. As questões anuladas, bloqueadas e ainda a corrigir permanecem fora do lote público, inclusive Q59.
+
+[Caderno oficial, capa e permissão de reprodução didática](https://cdn.cebraspe.org.br/concursos/AGU_15_ADV/arquivos/187AGU_001_07.pdf#page=1). A condição da capa foi confirmada visualmente na variante exata: finalidade didática e indicação da fonte. O PDF recuperado coincide por SHA-256 com a fonte da revisão independente. Transcrição conferida por página; somente espaços de diagramação foram normalizados. Cada questão mantém comando e enunciado, com REP preservado em Q56. Não se redistribui o PDF ou os pareceres internos.
+
+[Grade definitiva oficial](https://cdn.cebraspe.org.br/concursos/AGU_15_ADV/arquivos/Gab_Definitivo_187AGU_001_07_SUPER-A4.pdf). O candidato reutiliza as conclusões da revisão independente AUD02-134 vinculada ao SHA jurídico 7312679bf4a3dd8d1de2e3302da31e7ff8b1d28d e ao SHA de documentação 4794f2a932bca7e9c0a27a34e9f12e2e6f60dc89 (8/8 registros recuperados e SHA-256 conferidos antes do uso). Não se certificam os 200 itens ou as disciplinas por estas dez verificações.
+
+Gate executado localmente: Node do módulo vigente, novo lote, regressões SEG-01 e TRAB-01/02, contrato do backup atual e 10 jornadas Chromium (390px). Asserções históricas preservadas por projeção byte a byte. Usar os workflows existentes; conferir HEAD exato, merge e bytes do Pages antes de anunciar produção. Sem modificação de motor, matriz ou dados pessoais.

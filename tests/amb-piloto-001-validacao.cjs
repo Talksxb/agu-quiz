@@ -14,4 +14,12 @@ C.forEach((x,i)=>same(x,J('flashcards.json')[i],['id','code','front','back','sou
 Q.forEach((x,i)=>same(x,J('questoes.json')[i],['id','curricularIds','stem','opts','right','gabarito','why','evidence','cartoes_relacionados','evidence_ids']));
 A.deepEqual(Q.map(q=>q.right),[0,1,1,0,0,1]);
 for(const q of Q){A.match(q.topic,/^AMB\//);A.doesNotMatch(q.title,/Lei|LC|art\.\s*[0-9]/);A.ok(q.cartoes_relacionados.every(id=>C.find(c=>c.id===id&&c.questoes_relacionadas.includes(q.id))));}
+const delta=require('./fixtures/amb-piloto-001-delta.json'),project=require('./amb-piloto-001-legado.cjs');
+A.deepEqual(Object.keys(delta).sort(),['index.html','revisao-inteligente.js']);
+for(const file of Object.keys(delta)){
+ const raw=read(file).toString('utf8'),prior=project(file,raw);
+ A.equal(crypto.createHash('sha256').update(prior).digest('hex'),delta[file].before);
+ A.doesNotMatch(prior,/AMB_PILOTO_001|AMB_PILOTO_CARDS|amb-piloto-001/);
+ A.throws(()=>project(file,raw+'\n'),'a projeção deve rejeitar diferença não auditada '+file);
+}
 console.log('AMB-PILOTO-001-VALIDACAO_OK: revisão congelada, E07 contextual, conteúdo jurídico intacto, 14 IDs.');

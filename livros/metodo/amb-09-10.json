@@ -1,0 +1,382 @@
+{
+  "schema": "agu-chapter-v1",
+  "id": "amb-09-10",
+  "editorialId": "LIVRO-AMB-007",
+  "title": "Proteção às florestas, APPs e unidades de conservação",
+  "discipline": {
+    "id": "AMB",
+    "name": "Direito Ambiental"
+  },
+  "edition": "1.0.1",
+  "metadataVersion": "1.0",
+  "canonical": "livros/fontes/amb-09-10.md",
+  "readerPath": "livros/amb-09-10.json",
+  "curricularIds": [
+    "AMB-09",
+    "AMB-10"
+  ],
+  "verification": {
+    "status": "parcial",
+    "consultedAt": "2026-11-29",
+    "note": "Não é certificação integral; legalidade e conteúdo sujeitos a revisão formal da PR."
+  },
+  "sections": [
+    {
+      "id": "amb-09-10-s01",
+      "marker": "01",
+      "title": "Apresentação e escopo",
+      "page": 0,
+      "headings": [
+        {
+          "id": "amb-09-10-s01-h1",
+          "level": 1,
+          "title": "LIVRO-AMB-007 — Proteção às florestas, áreas de preservação permanente e unidades de conservação"
+        }
+      ]
+    },
+    {
+      "id": "amb-09-10-s02",
+      "marker": "02",
+      "title": "Mapa de cobertura do edital",
+      "page": 1,
+      "headings": [
+        {
+          "id": "amb-09-10-s02-h1",
+          "level": 2,
+          "title": "Mapa de cobertura do edital"
+        }
+      ]
+    },
+    {
+      "id": "amb-09-10-s03",
+      "marker": "03",
+      "title": "O problema gerador: a linha reta no mapa e os limites do território",
+      "page": 2,
+      "headings": [
+        {
+          "id": "amb-09-10-s03-h1",
+          "level": 2,
+          "title": "O problema gerador: a linha reta no mapa e os limites do território"
+        }
+      ]
+    },
+    {
+      "id": "amb-09-10-s04",
+      "marker": "04",
+      "title": "1. A Constituição como ponto de partida: proteger atributos, não apenas árvores",
+      "page": 3,
+      "headings": [
+        {
+          "id": "amb-09-10-s04-h1",
+          "level": 2,
+          "title": "1. A Constituição como ponto de partida: proteger atributos, não apenas árvores"
+        }
+      ]
+    },
+    {
+      "id": "amb-09-10-s05",
+      "marker": "05",
+      "title": "2. Quatro figuras que coexistem sem identidade",
+      "page": 4,
+      "headings": [
+        {
+          "id": "amb-09-10-s05-h1",
+          "level": 2,
+          "title": "2. Quatro figuras que coexistem sem identidade"
+        }
+      ]
+    },
+    {
+      "id": "amb-09-10-s06",
+      "marker": "06",
+      "title": "3. A Lei 12.651/2012 como sistema de vegetação nativa",
+      "page": 5,
+      "headings": [
+        {
+          "id": "amb-09-10-s06-h1",
+          "level": 2,
+          "title": "3. A Lei 12.651/2012 como sistema de vegetação nativa"
+        },
+        {
+          "id": "amb-09-10-s06-h2",
+          "level": 3,
+          "title": "3.1. Cobertura vegetal, supressão e o que não decorre do CAR"
+        },
+        {
+          "id": "amb-09-10-s06-h3",
+          "level": 3,
+          "title": "3.2. Manejo sustentável e fiscalização por cadeia de custódia"
+        }
+      ]
+    },
+    {
+      "id": "amb-09-10-s07",
+      "marker": "07",
+      "title": "4. As APPs: localização, métrica e consequência jurídica",
+      "page": 6,
+      "headings": [
+        {
+          "id": "amb-09-10-s07-h1",
+          "level": 2,
+          "title": "4. As APPs: localização, métrica e consequência jurídica"
+        },
+        {
+          "id": "amb-09-10-s07-h2",
+          "level": 3,
+          "title": "4.1. Faixas marginais de cursos de água naturais — art. 4º, I"
+        },
+        {
+          "id": "amb-09-10-s07-h3",
+          "level": 3,
+          "title": "4.2. Outros corpos de água e feições especialmente protegidas"
+        },
+        {
+          "id": "amb-09-10-s07-h4",
+          "level": 3,
+          "title": "4.3. Preservar, recuperar e intervir: três verbos distintos"
+        }
+      ]
+    },
+    {
+      "id": "amb-09-10-s08",
+      "marker": "08",
+      "title": "5. Reserva Legal: mínimo territorial e uso sustentável",
+      "page": 7,
+      "headings": [
+        {
+          "id": "amb-09-10-s08-h1",
+          "level": 2,
+          "title": "5. Reserva Legal: mínimo territorial e uso sustentável"
+        }
+      ]
+    },
+    {
+      "id": "amb-09-10-s09",
+      "marker": "09",
+      "title": "6. CAR, PRA, áreas consolidadas e recomposição ambiental",
+      "page": 8,
+      "headings": [
+        {
+          "id": "amb-09-10-s09-h1",
+          "level": 2,
+          "title": "6. CAR, PRA, áreas consolidadas e recomposição ambiental"
+        }
+      ]
+    },
+    {
+      "id": "amb-09-10-s10",
+      "marker": "10",
+      "title": "7. Biomas, desmatamento, fogo e estratégias de recuperação",
+      "page": 9,
+      "headings": [
+        {
+          "id": "amb-09-10-s10-h1",
+          "level": 2,
+          "title": "7. Biomas, desmatamento, fogo e estratégias de recuperação"
+        }
+      ]
+    },
+    {
+      "id": "amb-09-10-s11",
+      "marker": "11",
+      "title": "8. O Sistema Nacional de Unidades de Conservação: por que há categorias diferentes",
+      "page": 10,
+      "headings": [
+        {
+          "id": "amb-09-10-s11-h1",
+          "level": 2,
+          "title": "8. O Sistema Nacional de Unidades de Conservação: por que há categorias diferentes"
+        },
+        {
+          "id": "amb-09-10-s11-h2",
+          "level": 3,
+          "title": "8.1. As cinco categorias de proteção integral"
+        },
+        {
+          "id": "amb-09-10-s11-h3",
+          "level": 3,
+          "title": "8.2. As sete categorias de uso sustentável"
+        }
+      ]
+    },
+    {
+      "id": "amb-09-10-s12",
+      "marker": "12",
+      "title": "9. Criação, limites, gestão, plano de manejo e zona de amortecimento",
+      "page": 11,
+      "headings": [
+        {
+          "id": "amb-09-10-s12-h1",
+          "level": 2,
+          "title": "9. Criação, limites, gestão, plano de manejo e zona de amortecimento"
+        }
+      ]
+    },
+    {
+      "id": "amb-09-10-s13",
+      "marker": "13",
+      "title": "10. Federalismo, titularidade e as autoridades: nem duplicação nem silêncio",
+      "page": 12,
+      "headings": [
+        {
+          "id": "amb-09-10-s13-h1",
+          "level": 2,
+          "title": "10. Federalismo, titularidade e as autoridades: nem duplicação nem silêncio"
+        }
+      ]
+    },
+    {
+      "id": "amb-09-10-s14",
+      "marker": "14",
+      "title": "11. Compensação, regularização fundiária e desapropriação",
+      "page": 13,
+      "headings": [
+        {
+          "id": "amb-09-10-s14-h1",
+          "level": 2,
+          "title": "11. Compensação, regularização fundiária e desapropriação"
+        }
+      ]
+    },
+    {
+      "id": "amb-09-10-s15",
+      "marker": "15",
+      "title": "12. Jurisprudência constitucional e superior: proposições verificadas e limites",
+      "page": 14,
+      "headings": [
+        {
+          "id": "amb-09-10-s15-h1",
+          "level": 2,
+          "title": "12. Jurisprudência constitucional e superior: proposições verificadas e limites"
+        }
+      ]
+    },
+    {
+      "id": "amb-09-10-s16",
+      "marker": "16",
+      "title": "13. Caso AGU — parecer jurídico integral",
+      "page": 15,
+      "headings": [
+        {
+          "id": "amb-09-10-s16-h1",
+          "level": 2,
+          "title": "13. Caso AGU — parecer jurídico integral"
+        },
+        {
+          "id": "amb-09-10-s16-h2",
+          "level": 3,
+          "title": "I — Ementa"
+        },
+        {
+          "id": "amb-09-10-s16-h3",
+          "level": 3,
+          "title": "II — Relatório e fatos assumidos"
+        },
+        {
+          "id": "amb-09-10-s16-h4",
+          "level": 3,
+          "title": "III — Questões jurídicas submetidas"
+        },
+        {
+          "id": "amb-09-10-s16-h5",
+          "level": 3,
+          "title": "IV — Fundamentação"
+        },
+        {
+          "id": "amb-09-10-s16-h6",
+          "level": 3,
+          "title": "V — Objeções enfrentadas"
+        },
+        {
+          "id": "amb-09-10-s16-h7",
+          "level": 3,
+          "title": "VI — Conclusão e encaminhamentos operativos"
+        }
+      ]
+    },
+    {
+      "id": "amb-09-10-s17",
+      "marker": "17",
+      "title": "14. Questões autorais comentadas — estilo certo/errado e aplicação",
+      "page": 16,
+      "headings": [
+        {
+          "id": "amb-09-10-s17-h1",
+          "level": 2,
+          "title": "14. Questões autorais comentadas — estilo certo/errado e aplicação"
+        },
+        {
+          "id": "amb-09-10-s17-h2",
+          "level": 3,
+          "title": "Caso de transferência — resposta-modelo"
+        }
+      ]
+    },
+    {
+      "id": "amb-09-10-s18",
+      "marker": "18",
+      "title": "15. Síntese sistematizadora para retorno à prática",
+      "page": 17,
+      "headings": [
+        {
+          "id": "amb-09-10-s18-h1",
+          "level": 2,
+          "title": "15. Síntese sistematizadora para retorno à prática"
+        }
+      ]
+    },
+    {
+      "id": "amb-09-10-s19",
+      "marker": "19",
+      "title": "16. Recuperação ativa — responder depois de fechar o capítulo",
+      "page": 18,
+      "headings": [
+        {
+          "id": "amb-09-10-s19-h1",
+          "level": 2,
+          "title": "16. Recuperação ativa — responder depois de fechar o capítulo"
+        }
+      ]
+    },
+    {
+      "id": "amb-09-10-s20",
+      "marker": "20",
+      "title": "17. Gabarito apartado da recuperação ativa",
+      "page": 19,
+      "headings": [
+        {
+          "id": "amb-09-10-s20-h1",
+          "level": 2,
+          "title": "17. Gabarito apartado da recuperação ativa"
+        }
+      ]
+    },
+    {
+      "id": "amb-09-10-s21",
+      "marker": "21",
+      "title": "18. Fontes oficiais, localizadores e grau de verificação",
+      "page": 20,
+      "headings": [
+        {
+          "id": "amb-09-10-s21-h1",
+          "level": 2,
+          "title": "18. Fontes oficiais, localizadores e grau de verificação"
+        },
+        {
+          "id": "amb-09-10-s21-h2",
+          "level": 3,
+          "title": "Pendências jurídicas expressamente preservadas"
+        }
+      ]
+    }
+  ],
+  "activities": [],
+  "reviewCards": [],
+  "resources": [],
+  "publicationGate": {
+    "status": "pr_rascunho_aguardando_revisao",
+    "sourceType": "extracao_textual_de_obra_autoral",
+    "approvalByEditionAndHash": "pendente",
+    "legalUpdate": "decisao_STF_pos_sessao_pendente"
+  }
+}

@@ -11,9 +11,11 @@ const changes=[
     "after": "   contextQuestionHTML(x),\n   chapterCardHTML(x),"
   }
 ];
+function priorLinks(s){return require('./acervo002-legado.cjs')(require('./fecha016-con-legado.cjs')(s,'revisao-inteligente.js'),'revisao-inteligente.js');}
 module.exports=s=>{
- s=require('./acervo002-legado.cjs')(s,'revisao-inteligente.js');
+ s=priorLinks(s);
  assert.equal(gitBlob(s),'c6320b53427e95df14cd3ccc455f20504f921846','AUD-UX-011: somente o delta explícito; entrada exata');
  for(const c of [...changes].reverse()){assert.equal(s.split(c.after).length,2,'AUD-UX-011 trecho único');s=s.replace(c.after,()=>c.before)}
  assert.equal(gitBlob(s),'f0d22f6ef1eb597b1784610c67966e23fdc7f51d','AUD-UX-011 restituição literal');return s;
 };
+module.exports.priorLinks=priorLinks;

@@ -1,4 +1,5 @@
 'use strict';
+const {baseline,active}=require('./amb-piloto-001-counts.cjs');
 const A=require('node:assert/strict'),{chromium}=require('playwright'),u=require('./aud-ux-browser-utils.cjs');
 const fs=require('node:fs'),crypto=require('node:crypto');
 const P=require('node:path'),ROOT=P.resolve(__dirname,'..'),Q=require('../docs/AMB-PILOTO-001/questoes.json');
@@ -16,10 +17,10 @@ if(url){
 const server=url?{base:url,close(){}}:await u.server(ROOT), browser=await chromium.launch({headless:true,args:['--no-sandbox'],executablePath:process.env.AGU_CHROMIUM_BIN||undefined});
 try{
 const old=await browser.newPage();await old.route('**/dados/*amb-piloto-001.js',r=>r.fulfill({status:200,contentType:'application/javascript',body:''}));await old.goto(server.base);
-const oldCards=await old.evaluate(()=>AGUReview.searchCards()), oldDecks=await old.evaluate(()=>AGUReview.deckList());A.equal(oldCards.length,82);A.equal(oldDecks.length,19);await old.close();
+const oldCards=await old.evaluate(()=>AGUReview.searchCards()), oldDecks=await old.evaluate(()=>AGUReview.deckList());A.equal(oldCards.length,baseline.cards);A.equal(oldDecks.length,baseline.decks);await old.close();
 for(const width of [320,390,1280]){const p=await browser.newPage({viewport:{width,height:880},acceptDownloads:true});
 const errors=[];p.on('pageerror',e=>errors.push(e.message));await p.goto(server.base);
-A.deepEqual(await p.evaluate(()=>[AGUAuthoredQuestions.count(),AGUReview.deck().flashcards,AGUReview.deckList().length]),[90,90,23]);
+A.deepEqual(await p.evaluate(()=>[AGUAuthoredQuestions.count(),AGUReview.deck().flashcards,AGUReview.deckList().length]),[active.questions,active.cards,active.decks]);
 A.deepEqual(await p.evaluate(()=>['AMB-03','AMB-06','AMB-08','AMB-11'].map(x=>AGUReview.exactDeck(x).count)),[2,2,2,2]);
 A.equal(await p.evaluate(()=>AGUReview.exactDeck('PEN-04').count),8);
 A.deepEqual(await p.evaluate(()=>AGUReview.searchCards().filter(x=>!x.id.startsWith('amb-piloto-'))),oldCards);
