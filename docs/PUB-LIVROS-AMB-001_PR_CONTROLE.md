@@ -6,7 +6,7 @@ Este commit incorpora **cinco edições públicas candidatas 1.0.1** de capítul
 
 ## Gate jurídico
 
-- STF ADIs 7913, 7916, 7919 e ADC 102: sessão virtual indicada de 27/11 a 04/12/2026, sem tese final de mérito comprovada nesta data. Fonte: https://portal.stf.jus.br/processos/listarProcessos.asp?classe=ADI&numeroProcesso=7913
+- STF ADIs 7913, 7916, 7919 e ADC 102: os andamentos oficiais da ADI 7913 e da ADC 102 registram a retirada da pauta virtual antes prevista para 27/11 a 04/12/2026. Em 02/12/2026, não foi comprovada tese final de mérito. Fonte: https://portal.stf.jus.br/processos/listarProcessos.asp?classe=ADI&numeroProcesso=7913
 - Em AMB-04: nota adicional sobre ADI 3378 ED, modulação estrita de atos de apuração do valor da compensação (19/07/2000–15/04/2008). Fonte: https://portal.stf.jus.br/processos/detalhe.asp?incidente=2262000
 - LC 140/2011 e ADI 4757: não presumir competência fiscalizatória exclusiva a partir da atribuição de licenciar. Fonte: https://portal.stf.jus.br/processos/listarProcessos.asp?classe=ADI&numeroProcesso=4757
 - Aprovação editorial individual por edição, conteúdo e hash: **pendente**. Correções jurídicas decorrentes da sessão do STF deverão integrar uma edição posterior ou revisão versionada antes do merge.
@@ -36,6 +36,6 @@ Para preservar os contratos históricos de outras disciplinas e versões, `livro
 
 - PR #134 HEAD anterior 0a8a277d8b24b3370426ffb4f152ac8b369bac06: workflows de integridade, acessibilidade Chromium e questões concluídos com sucesso. Revalidação obrigatória no novo HEAD após correções puramente editoriais.
 - No texto público derivado de AMB-05 e AMB-07, estados antigos de não publicação foram atualizados **somente no front matter das cópias candidatas**, sem modificar o corpo jurídico ou os originais da Biblioteca. Teste específico acrescentado.
-- Fontes oficiais confirmadas pontualmente: STF ADI 4757 (arts. 14, §4º, e 17, §3º, LC 140/2011), STF ADI 3378 ED (modulação 19/07/2000–15/04/2008), STF ADIs 7913/7916/7919 + ADC 102 (sessão 27/11–04/12/2026; sem tese final confirmada), STJ Tema 1377, Leis 15.190/2025, 15.300/2025 e 15.512/2026. **Revisão pontual**, não auditoria de todo o texto nem certificação integral.
+- Fontes oficiais confirmadas pontualmente: STF ADI 4757 (arts. 14, §4º, e 17, §3º, LC 140/2011), STF ADI 3378 ED (modulação 19/07/2000–15/04/2008), STF ADIs 7913/7916/7919 + ADC 102 (registro de pauta virtual então consultado; ver correção acima), STJ Tema 1377, Leis 15.190/2025, 15.300/2025 e 15.512/2026. **Revisão pontual**, não auditoria de todo o texto nem certificação integral.
 - **Aprovação editorial individual assinada e vinculada ao SHA-256 de entrada:** ainda não identificada; não converter autorização geral de execução em atestado fictício de revisor.
 - **Gate de merge:** BLOQUEADO até assinatura editorial rastreável por edição, exame das alterações consideradas juridicamente decisivas e CI do HEAD final. O capítulo pode ser preparado e revisado sem certificação curricular global, mas não pode receber aprovação fictícia.
