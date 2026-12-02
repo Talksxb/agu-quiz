@@ -73,9 +73,15 @@ textarea{width:100%;min-height:110px;border:1px solid #bed1d5;border-radius:9px;
 <button type="button" class="book" data-book="lgpd-adm64b"><strong>LGPD na Administração Pública</strong><span>LIVRO-DIG-001 · ADM-64b · edição 2.0 · 24 páginas</span><span>Direito Digital</span></button>
 <button type="button" class="book" data-book="adm-53"><strong>Responsabilidade patrimonial do Estado</strong><span>LIVRO-PIL-001 · ADM-53 · edição 1.0 · 20 páginas</span><span>Direito Administrativo</span></button>
 <button type="button" class="book" data-book="adm-54"><strong>Agentes públicos</strong><span>LIVRO-ADM-002 · ADM-54 · edição 1.0 · 17 seções</span><span>Direito Administrativo</span></button>
-<button type="button" class="book" data-book="amb-03"><strong>Competências e Cooperação Ambiental</strong><span>LIVRO-AMB-001 · AMB-03 · edição de 20/11/2026 · 17 seções</span><span>Direito Ambiental · capítulo autônomo</span></button>
-<button type="button" class="book" data-book="amb-06"><strong>SISNAMA, PNMA, Política Energética e Saneamento</strong><span>LIVRO-AMB-004-AMB06 · AMB-06 · edição pública 1.1 · 16 seções</span><span>Direito Ambiental · fontes verificadas pontualmente; sem certificação integral nem domínio aferido</span></button>
-<button type="button" class="book" data-book="amb-11"><strong>Crimes contra o meio ambiente</strong><span>LIVRO-AMB-008 · AMB-11 · edição pública 1.1 · 23 seções</span><span>Direito Ambiental · leitura autoral; fontes pontuais, sem certificação curricular</span></button>
+<button type="button" class="book" data-book="amb-001"><strong>Fundamentos do Direito Ambiental: princípios, Constituição e competências federativas</strong><span>LIVRO-AMB-001 · AMB-01, AMB-02, AMB-03 · edição pública candidata 1.0.1</span><span>Direito Ambiental · leitura não certifica domínio</span></button>
+<button type="button" class="book" data-book="amb-04"><strong>Poder de polícia e licenciamento ambiental</strong><span>LIVRO-AMB-002 · AMB-04 · edição pública candidata 1.0.1</span><span>Direito Ambiental · leitura não certifica domínio</span></button>
+<button type="button" class="book" data-book="amb-05"><strong>Responsabilidade e reparação ambiental</strong><span>LIVRO-AMB-003 · AMB-05 · edição pública candidata 1.0.1</span><span>Direito Ambiental · leitura não certifica domínio</span></button>
+<button type="button" class="book" data-book="amb-06"><strong>SISNAMA, PNMA, Política Energética e Saneamento</strong><span>LIVRO-AMB-004 · AMB-06 · edição pública 1.1 preservada</span><span>Direito Ambiental · leitura não certifica domínio</span></button>
+<button type="button" class="book" data-book="amb-07"><strong>Estudo de Impacto Ambiental e Avaliação de Impactos</strong><span>LIVRO-AMB-005 · AMB-07 · edição pública candidata 1.0.1</span><span>Direito Ambiental · leitura não certifica domínio</span></button>
+<button type="button" class="book" data-book="amb-08"><strong>Biodiversidade, acesso e conhecimento tradicional</strong><span>LIVRO-AMB-006 · AMB-08 · edição pública 1.1 preservada</span><span>Direito Ambiental · leitura não certifica domínio</span></button>
+<button type="button" class="book" data-book="amb-09-10"><strong>Proteção às florestas, APPs e unidades de conservação</strong><span>LIVRO-AMB-007 · AMB-09, AMB-10 · edição pública candidata 1.0.1</span><span>Direito Ambiental · leitura não certifica domínio</span></button>
+<button type="button" class="book" data-book="amb-11"><strong>Crimes contra o meio ambiente</strong><span>LIVRO-AMB-008 · AMB-11 · edição pública 1.1 preservada</span><span>Direito Ambiental · leitura não certifica domínio</span></button>
+<button type="button" class="book" data-book="amb-03"><strong>Competências e Cooperação Ambiental (edição histórica)</strong><span>LIVRO-AMB-001 histórico · AMB-03 · legado preservado</span><span>Direito Ambiental · leitura não certifica domínio</span></button>
 </div>
 <details class="method-secondary"><summary>Coleções de leitura</summary><p>Sequência de leitura sugerida. Obras planejadas ou produzidas aguardam revisão e publicação; você pode escolher livremente entre as publicadas.</p><ol id="collection-list"></ol></details>
 <details class="method-secondary"><summary>Recursos de leitura já disponíveis</summary><p><a href="laboratorio-leitura.html">Laboratório de Leitura Jurídica</a>: treino opcional de fluência e compreensão.</p><p><a href="https://leitura-agu-caderno-2026.aleixo-taw.chatgpt.site/" rel="noopener noreferrer" target="_blank">Apostila · Leitura AGU no GPT Sites</a>: edição externa, sem sincronização automática. A edição de referência deste percurso é a identificada no capítulo do Quiz.</p></details>
@@ -147,12 +153,18 @@ Fontes: arquivos editoriais originais LIVRO-DIG-001 v2.0, LIVRO-PIL-001 v1.0 e L
 (function(){
 'use strict';
 const manifest={
- "lgpd-adm64b":"livros/lgpd-adm64b.json",
- "adm-53":"livros/adm-53.json",
- "adm-54":"livros/adm-54.json",
- "amb-03":"livros/amb-03.json",
- "amb-06":"livros/amb-06.json",
-  "amb-11":"livros/amb-11.json"
+  "lgpd-adm64b":"livros/lgpd-adm64b.json",
+  "adm-53":"livros/adm-53.json",
+  "adm-54":"livros/adm-54.json",
+  "amb-03":"livros/amb-03.json",
+  "amb-06":"livros/amb-06.json",
+  "amb-11":"livros/amb-11.json",
+  "amb-001":"livros/amb-001.json",
+  "amb-04":"livros/amb-04.json",
+  "amb-05":"livros/amb-05.json",
+  "amb-07":"livros/amb-07.json",
+  "amb-08":"livros/amb-08.json",
+  "amb-09-10":"livros/amb-09-10.json"
 };
 const KEY="agu_livros_reader_v1";
 const $=id=>document.getElementById(id);
