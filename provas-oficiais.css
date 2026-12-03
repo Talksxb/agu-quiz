@@ -1,0 +1,10 @@
+#historico-app select,#historico-app input[type=number]{max-width:100%}
+#historico-app .h-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
+#historico-app .h-controls>*{min-width:0}
+#historico-app .h-reader img,#historico-app canvas{display:block;max-width:100%;height:auto}
+#historico-app .h-reader{margin:.6rem 0;overflow:auto}
+#historico-app .h-notice{border-left:3px solid #713f69;padding-left:.65rem}
+#historico-app .options{border:0;padding:0;min-width:0}
+#historico-app .options label{margin:.25rem 0}
+#historico-app h2:focus{outline:2px solid #713f69;outline-offset:.25rem}
+@media(max-width:440px){#historico-app .h-controls{grid-template-columns:1fr}}

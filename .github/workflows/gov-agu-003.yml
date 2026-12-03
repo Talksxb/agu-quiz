@@ -2,10 +2,10 @@ name: GOV-AGU-003 · treino vigente
 on:
   pull_request:
     branches: [main, 'work/aud-ux-*']
-    paths: ['questoes-vigentes*','dados/questoes-vigentes*','questoes-agu-bank.js','tests/gov-agu-003*','tests/gov-agu-006*','tests/au2015-q151-153*','.github/workflows/gov-agu-003.yml']
+    paths: ['questoes-vigentes*','provas-oficiais*','dados/au300-*','fontes/au2015/**','tests/au300-*','tests/fixtures/au300-*','dados/questoes-vigentes*','questoes-agu-bank.js','tests/gov-agu-003*','tests/gov-agu-006*','tests/au2015-q151-153*','.github/workflows/gov-agu-003.yml']
   push:
     branches: [main]
-    paths: ['questoes-vigentes*','dados/questoes-vigentes*','questoes-agu-bank.js','tests/gov-agu-003*','tests/gov-agu-006*','tests/au2015-q151-153*','.github/workflows/gov-agu-003.yml']
+    paths: ['questoes-vigentes*','provas-oficiais*','dados/au300-*','fontes/au2015/**','tests/au300-*','tests/fixtures/au300-*','dados/questoes-vigentes*','questoes-agu-bank.js','tests/gov-agu-003*','tests/gov-agu-006*','tests/au2015-q151-153*','.github/workflows/gov-agu-003.yml']
 permissions:
   contents: read
 jobs:
@@ -17,7 +17,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node tests/gov-agu-003.cjs && node tests/questoes-agu-003.cjs && node tests/au2015-q151-153.cjs
+      - run: node tests/gov-agu-003.cjs && node tests/questoes-agu-003.cjs && node tests/au2015-q151-153.cjs && node tests/au300-validacao.cjs
       - run: npm install --no-save --ignore-scripts playwright
       - run: npx playwright install --with-deps chromium
       - run: |
@@ -28,3 +28,4 @@ jobs:
           node tests/gov-agu-006-browser.cjs
           node tests/aud02-135-quiz-browser.cjs
           node tests/au2015-q151-153-browser.cjs
+          node tests/au300-browser.cjs
