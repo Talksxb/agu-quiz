@@ -23,6 +23,7 @@ const rows=[
 ];
 // ACERVO-002: identidade pública do único grupo penal preparado.
 if(root.AGU_ACERVO002_CARDS?.length)rows.splice(rows.length-1,0,['PEN','Direito Penal','#753c59','#f7edf2','#e9bdd3','#412c37']);
+if(root.AGU_ELE001_CARDS?.length)rows.splice(rows.length-1,0,['ELE','Direito Eleitoral','#42636a','#e7f1f3','#bfd9df','#213e44']);
 const catalogue=Object.freeze(rows.map(([code,name,light,lightBg,dark,darkBg])=>Object.freeze({code,name,light,lightBg,dark,darkBg})));
 const byCode=new Map(catalogue.map(x=>[x.code,x]));
 const fallback=Object.freeze({code:'—',name:'Disciplina não identificada',light:'#455a64',lightBg:'#edf2f4',dark:'#d7e3e8',darkBg:'#273b47'});

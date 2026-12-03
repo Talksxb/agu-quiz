@@ -1,0 +1,55 @@
+'use strict';
+const A=require('node:assert/strict'),{chromium}=require('playwright'),u=require('./aud-ux-browser-utils.cjs'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path'),project=require('./ele001-legado.cjs'),fixtures=require('./fixtures/ele001-projection.json');
+const root=path.resolve(__dirname,'..'),zip={AGU_AUTHORED_BACKLOG:[]};zip.window=zip;
+for(const f of Object.keys(require('./fixtures/ele001-release.json')))vm.runInNewContext(fs.readFileSync(path.join(root,f),'utf8'),zip);
+const q=zip.AGU_AUTHORED_BACKLOG,f=zip.AGU_ELE001_CARDS;
+const snapshot=()=>({q:Array.from(Q),c:AGUReview.searchCards(),d:AGUReview.deckList().map(x=>x.code)});
+(async()=>{
+ const s=await u.server(root),browser=await chromium.launch({headless:true,args:['--no-sandbox'],executablePath:process.env.AGU_CHROMIUM_BIN||undefined});
+ try{
+  const previous=await browser.newPage();
+  for(const file of Object.keys(fixtures))await previous.route(url=>((url.pathname==='/'&&file==='index.html')||url.pathname==='/'+file)&&url.origin===new URL(s.base).origin,r=>r.fulfill({status:200,contentType:file.endsWith('html')?'text/html; charset=utf-8':'text/javascript; charset=utf-8',body:project(file,fs.readFileSync(path.join(root,file),'utf8'))}));
+  await previous.goto(s.base);const base=await previous.evaluate(snapshot);await previous.close();
+  for(const width of [390,1280]){
+   const p=await browser.newPage({viewport:{width,height:900},hasTouch:width===390}),errors=[];p.on('pageerror',e=>errors.push(e.message));
+   A.equal((await p.goto(s.base)).status(),200);
+   const now=await p.evaluate(snapshot);
+   A.deepEqual(now.q.filter(x=>!x.id.startsWith('ELE-LIV-')),base.q);
+   A.deepEqual(now.c.filter(x=>!x.id.startsWith('ELE-LIV-')),base.c);
+   A.deepEqual(now.d.filter(x=>!/^ELE-0[1-6]$/.test(x)),base.d);
+   A.equal(now.q.length-base.q.length,12);A.equal(now.c.length-base.c.length,12);A.equal(now.d.length-base.d.length,6);
+   for(const item of q){
+    await p.evaluate(()=>setView('curriculum'));
+    await p.locator('#agu-curricular-discipline').selectOption('ELE');
+    await p.locator('#agu-curricular-topic').selectOption(item.reviewCode);
+    const view=p.locator('#agu-curricular-resources');
+    A.match(await view.innerText(),/Flashcards · 2/);A.match(await view.innerText(),/Questões autorais · 2/);
+    await view.getByRole('button',{name:item.title,exact:true}).press('Enter');
+    await p.getByText(item.stem,{exact:true}).waitFor();
+    A.equal(await p.locator('.options button').count(),item.opts.length);
+    const feedback=p.getByRole('button',{name:'Conferir resposta',exact:true});
+    A.equal(await feedback.isEnabled(),false);
+    A.equal(await p.getByText(item.why,{exact:true}).count(),0);
+    const option=p.locator('.options button').nth(item.right);
+    if(width===390)await option.tap();else await option.press('Space');
+    A.equal(await p.getByText(item.why,{exact:true}).count(),0);
+    await feedback.press('Enter');await p.locator('.feedback').getByText(item.why,{exact:true}).first().waitFor();
+    A.equal(await p.locator('.feedback a').first().getAttribute('href'),item.source.url);
+   }
+   for(const code of [...new Set(f.map(x=>x.code))]){
+    await p.evaluate(code=>{setView('review');AGUReview.deckStart(code)},code);
+    for(let i=0;i<2;i++){
+     const id=await p.evaluate(()=>{const d=AGUReview.deckSession();return d.order[d.index]});
+     const card=f.find(x=>x.id===id);A.ok(card);
+     await p.getByText(card.front,{exact:true}).waitFor();
+     A.equal(await p.getByText(card.back,{exact:true}).count(),0);
+     const face=p.locator('#agu-deck-face');if(width===390)await face.tap();else await face.press('Space');
+     await p.getByText(card.back,{exact:true}).waitFor();
+     await p.locator('#agu-deck-rating-lembrei').press('Enter');
+    }
+   }
+   A.deepEqual(errors,[]);await p.close();
+  }
+  console.log('ELE001_BROWSER_OK (390 e 1280; 24 recursos, legenda, gabarito, fonte, catálogo antigo idêntico)');
+ }finally{await browser.close();s.close();}
+})().catch(e=>{console.error(e);process.exitCode=1});
