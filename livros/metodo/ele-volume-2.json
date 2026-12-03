@@ -1,0 +1,393 @@
+{
+  "schema": "agu-chapter-v1",
+  "id": "ele-volume-2",
+  "editorialId": "LIVRO-ELE-VOLUME-II",
+  "title": "Volume II · Estado, poder e integridade eleitoral",
+  "discipline": {
+    "id": "ELE",
+    "name": "Direito Eleitoral"
+  },
+  "edition": "1.0",
+  "metadataVersion": "1.0",
+  "canonical": "livros/fontes/ele-volume-2.md",
+  "readerPath": "livros/ele-volume-2.json",
+  "reader": {
+    "id": "ele-volume-2",
+    "category": "Direito Eleitoral",
+    "curricular_id": "ELE-03",
+    "title": "Volume II · Estado, poder e integridade eleitoral",
+    "edition": "Volume II · v1.0",
+    "source": "Edição revista de estudo",
+    "source_format": "markdown",
+    "verification": "Cotejo pontual, sem certificação integral",
+    "transcription_note": "Caderno de respostas disponível separadamente."
+  },
+  "curricularIds": [
+    "ELE-03",
+    "ELE-05",
+    "ELE-06"
+  ],
+  "dates": {
+    "edition": "2026-12-02",
+    "legalConsultation": "Conferência declarada em cada capítulo",
+    "auditCutoff": "2026-11-04"
+  },
+  "sections": [
+    {
+      "id": "ele-volume-2-abertura",
+      "marker": "01",
+      "title": "Abertura e sumário",
+      "page": 0,
+      "sha256": "cd5e6a5f3c511e74bb9fd60ccb42bb4d0837b6dd1850a99217ba26e0ac6c4bb9",
+      "headings": [
+        {
+          "id": "ele-volume-2-abertura-h1",
+          "level": 1,
+          "title": "Direito Eleitoral · Volume II"
+        },
+        {
+          "id": "ele-volume-2-abertura-h2",
+          "level": 2,
+          "title": "Estado, poder e integridade eleitoral"
+        },
+        {
+          "id": "ele-volume-2-abertura-h3",
+          "level": 3,
+          "title": "Sumário"
+        }
+      ]
+    },
+    {
+      "id": "ele-volume-2-cap-1",
+      "marker": "02",
+      "title": "Agentes públicos e igualdade eleitoral",
+      "page": 1,
+      "sha256": "7d5f1519523788e9d60df2fbe5cd87b026768b8d2799b80e69569ca98651bb1d",
+      "headings": [
+        {
+          "id": "ele-volume-2-cap-1-h1",
+          "level": 2,
+          "title": "1. Agentes públicos e igualdade eleitoral"
+        },
+        {
+          "id": "ele-volume-2-cap-1-h2",
+          "level": 3,
+          "title": "1. Um pedido aparentemente simples"
+        },
+        {
+          "id": "ele-volume-2-cap-1-h3",
+          "level": 3,
+          "title": "2. O que a lei procura impedir"
+        },
+        {
+          "id": "ele-volume-2-cap-1-h4",
+          "level": 3,
+          "title": "3. Do fato à classificação"
+        },
+        {
+          "id": "ele-volume-2-cap-1-h5",
+          "level": 3,
+          "title": "4. O que os precedentes acrescentam"
+        },
+        {
+          "id": "ele-volume-2-cap-1-h6",
+          "level": 3,
+          "title": "5. Uma infração provada não determina, sozinha, a pena mais grave"
+        },
+        {
+          "id": "ele-volume-2-cap-1-h7",
+          "level": 3,
+          "title": "6. Volta à consultoria jurídica"
+        },
+        {
+          "id": "ele-volume-2-cap-1-h8",
+          "level": 3,
+          "title": "7. Recuperação ativa — pare antes das respostas"
+        }
+      ]
+    },
+    {
+      "id": "ele-volume-2-cap-2",
+      "marker": "03",
+      "title": "Bens, servidores e recursos públicos",
+      "page": 2,
+      "sha256": "fc9cac29a37e3999124696245e035984fd906a9ef4a6629432de33c7a688f2b4",
+      "headings": [
+        {
+          "id": "ele-volume-2-cap-2-h1",
+          "level": 2,
+          "title": "2. Bens, servidores e recursos públicos"
+        },
+        {
+          "id": "ele-volume-2-cap-2-h2",
+          "level": 3,
+          "title": "1. Um lugar aberto, três recursos diferentes"
+        },
+        {
+          "id": "ele-volume-2-cap-2-h3",
+          "level": 3,
+          "title": "2. Regra: o que mudou de mãos?"
+        },
+        {
+          "id": "ele-volume-2-cap-2-h4",
+          "level": 3,
+          "title": "3. Ressalvas: o que elas permitem, e o que não permitem"
+        },
+        {
+          "id": "ele-volume-2-cap-2-h5",
+          "level": 3,
+          "title": "4. Jurisprudência: como reconhecer a vantagem no fato"
+        },
+        {
+          "id": "ele-volume-2-cap-2-h6",
+          "level": 3,
+          "title": "5. Volta à consultoria jurídica"
+        },
+        {
+          "id": "ele-volume-2-cap-2-h7",
+          "level": 3,
+          "title": "6. Recuperação ativa — responda antes de virar a página"
+        }
+      ]
+    },
+    {
+      "id": "ele-volume-2-cap-3",
+      "marker": "04",
+      "title": "Publicidade institucional e restrições de despesas",
+      "page": 3,
+      "sha256": "131d60df0a82f29eb4830b179e6693638b6ff4be9711ef814e48a86e1421e0c1",
+      "headings": [
+        {
+          "id": "ele-volume-2-cap-3-h1",
+          "level": 2,
+          "title": "3. Publicidade institucional e restrições de despesas"
+        },
+        {
+          "id": "ele-volume-2-cap-3-h2",
+          "level": 3,
+          "title": "1. Um portal, uma campanha e duas decisões"
+        },
+        {
+          "id": "ele-volume-2-cap-3-h3",
+          "level": 3,
+          "title": "2. Primeiro exame: o que permanece acessível no período vedado?"
+        },
+        {
+          "id": "ele-volume-2-cap-3-h4",
+          "level": 3,
+          "title": "3. Segundo exame: qual é a margem para empenhar?"
+        },
+        {
+          "id": "ele-volume-2-cap-3-h5",
+          "level": 3,
+          "title": "4. Do precedente ao parecer"
+        },
+        {
+          "id": "ele-volume-2-cap-3-h6",
+          "level": 3,
+          "title": "5. Teste de aplicação"
+        }
+      ]
+    },
+    {
+      "id": "ele-volume-2-cap-4",
+      "marker": "05",
+      "title": "Transferências, pessoal e programas sociais",
+      "page": 4,
+      "sha256": "75b3d843eb03504afdc1c34690a4c8d96e61e5d48ee9bfcc58ddc71e9eaca08e",
+      "headings": [
+        {
+          "id": "ele-volume-2-cap-4-h1",
+          "level": 2,
+          "title": "4. Transferências, pessoal e programas sociais"
+        },
+        {
+          "id": "ele-volume-2-cap-4-h2",
+          "level": 3,
+          "title": "1. Três pedidos chegam à consultoria"
+        },
+        {
+          "id": "ele-volume-2-cap-4-h3",
+          "level": 3,
+          "title": "2. Transferência voluntária: classifique o repasse antes de invocar exceções"
+        },
+        {
+          "id": "ele-volume-2-cap-4-h4",
+          "level": 3,
+          "title": "3. Pessoal: nomear, remover e revisar remuneração não são o mesmo ato"
+        },
+        {
+          "id": "ele-volume-2-cap-4-h5",
+          "level": 3,
+          "title": "4. Programas: examine a entrega, o executor e a promoção"
+        },
+        {
+          "id": "ele-volume-2-cap-4-h6",
+          "level": 3,
+          "title": "5. Conclusão consultiva"
+        },
+        {
+          "id": "ele-volume-2-cap-4-h7",
+          "level": 3,
+          "title": "6. Recuperação ativa"
+        }
+      ]
+    },
+    {
+      "id": "ele-volume-2-cap-5",
+      "marker": "06",
+      "title": "Abuso de poder e corrupção eleitoral",
+      "page": 5,
+      "sha256": "de1403944a80b7ef1292965b5dd799905889537b40ffec64e0fde3ff1f23219b",
+      "headings": [
+        {
+          "id": "ele-volume-2-cap-5-h1",
+          "level": 2,
+          "title": "5. Abuso de poder e corrupção eleitoral"
+        },
+        {
+          "id": "ele-volume-2-cap-5-h2",
+          "level": 3,
+          "title": "1. O mesmo dossiê, três trilhas de análise"
+        },
+        {
+          "id": "ele-volume-2-cap-5-h3",
+          "level": 3,
+          "title": "2. AIJE: qual poder foi usado e por que o fato é grave?"
+        },
+        {
+          "id": "ele-volume-2-cap-5-h4",
+          "level": 3,
+          "title": "3. Captação ilícita e crime: a troca exige finalidade específica"
+        },
+        {
+          "id": "ele-volume-2-cap-5-h5",
+          "level": 3,
+          "title": "4. AIME: depois da diplomação, o que ameaça a legitimidade do mandato?"
+        },
+        {
+          "id": "ele-volume-2-cap-5-h6",
+          "level": 3,
+          "title": "5. Volta à consultoria jurídica"
+        },
+        {
+          "id": "ele-volume-2-cap-5-h7",
+          "level": 3,
+          "title": "6. Recuperação ativa"
+        }
+      ]
+    },
+    {
+      "id": "ele-volume-2-cap-6",
+      "marker": "07",
+      "title": "Responsabilização eleitoral e atuação da Advocacia Pública",
+      "page": 6,
+      "sha256": "f1fec069de52e19f26839db9e164e482f6d9294736fbb1bd6253a90c20ce6e8c",
+      "headings": [
+        {
+          "id": "ele-volume-2-cap-6-h1",
+          "level": 2,
+          "title": "6. Responsabilização eleitoral e atuação da Advocacia Pública"
+        },
+        {
+          "id": "ele-volume-2-cap-6-h2",
+          "level": 3,
+          "title": "1. Uma notícia de ilícito não é uma conclusão"
+        },
+        {
+          "id": "ele-volume-2-cap-6-h3",
+          "level": 3,
+          "title": "2. O trabalho da Advocacia Pública"
+        },
+        {
+          "id": "ele-volume-2-cap-6-h4",
+          "level": 3,
+          "title": "3. Quatro vias, quatro perguntas"
+        },
+        {
+          "id": "ele-volume-2-cap-6-h5",
+          "level": 3,
+          "title": "4. Quem ajuíza, quem julga e como se instrui"
+        },
+        {
+          "id": "ele-volume-2-cap-6-h6",
+          "level": 3,
+          "title": "5. Parecer para o caso: o que preservar e o que encaminhar"
+        },
+        {
+          "id": "ele-volume-2-cap-6-h7",
+          "level": 3,
+          "title": "Exercícios"
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "curricularId": "ELE-03",
+      "subitem": "Recorte explicitado em cada capítulo",
+      "sections": [
+        "ele-volume-2-cap-1",
+        "ele-volume-2-cap-2",
+        "ele-volume-2-cap-3",
+        "ele-volume-2-cap-4",
+        "ele-volume-2-cap-6"
+      ],
+      "status": "delimitado"
+    },
+    {
+      "curricularId": "ELE-05",
+      "subitem": "Recorte explicitado em cada capítulo",
+      "sections": [
+        "ele-volume-2-cap-5",
+        "ele-volume-2-cap-6"
+      ],
+      "status": "delimitado"
+    },
+    {
+      "curricularId": "ELE-06",
+      "subitem": "Recorte explicitado em cada capítulo",
+      "sections": [
+        "ele-volume-2-cap-1",
+        "ele-volume-2-cap-2",
+        "ele-volume-2-cap-3",
+        "ele-volume-2-cap-4",
+        "ele-volume-2-cap-5",
+        "ele-volume-2-cap-6"
+      ],
+      "status": "delimitado"
+    }
+  ],
+  "sources": [
+    {
+      "id": "edital",
+      "url": "https://cdn.cebraspe.org.br/concursos/agu_22_advogado/arquivos/ED_1_2022_AGU_ADVOGADO_ABERTURA.PDF#page=47",
+      "locator": "Edital histórico, p. 47",
+      "consultedAt": "2026-12-02",
+      "status": "confirmado_pontualmente",
+      "scope": "Programa histórico de referência."
+    }
+  ],
+  "activities": [],
+  "resources": [],
+  "propositions": [],
+  "verification": {
+    "status": "revisado_pontualmente",
+    "gaps": [
+      "Sem certificação curricular integral."
+    ]
+  },
+  "visualDifferences": [
+    "Caderno separado; retirados apenas invólucros, marcadores de estado privado, e adaptados links do sumário."
+  ],
+  "approval": {
+    "status": "aprovado",
+    "inputSha256": "9309375decced4f8c26de3cb5c5416128ab87625af8e80c55f7cde54798f36ae",
+    "record": "Textos finais com autorização de publicação no AGU Quiz e revisão editorial pontual.",
+    "sourceSha256": "c43ec311abb331f17af60a43c28d2b91917c058389d8e1ad8f768273ffe9326e",
+    "editorialManifestSha256": "2f61a96b5eced4146503e1c50fc87db49374aea61c51f160a41b1ee20f9d40dd"
+  },
+  "inputSha256": "9309375decced4f8c26de3cb5c5416128ab87625af8e80c55f7cde54798f36ae",
+  "sourceSha256": "101182be267d42beb5a6bbdf31d5066534b185a10a0482e56122894b86fba0ae",
+  "reviewCards": []
+}

@@ -1,0 +1,48 @@
+{
+  "id": "ele-volume-2",
+  "edition": "1.0",
+  "sourceSha256": "101182be267d42beb5a6bbdf31d5066534b185a10a0482e56122894b86fba0ae",
+  "inputSha256": "9309375decced4f8c26de3cb5c5416128ab87625af8e80c55f7cde54798f36ae",
+  "sections": [
+    {
+      "id": "ele-volume-2-abertura",
+      "sha256": "cd5e6a5f3c511e74bb9fd60ccb42bb4d0837b6dd1850a99217ba26e0ac6c4bb9",
+      "characters": 966
+    },
+    {
+      "id": "ele-volume-2-cap-1",
+      "sha256": "7d5f1519523788e9d60df2fbe5cd87b026768b8d2799b80e69569ca98651bb1d",
+      "characters": 11242
+    },
+    {
+      "id": "ele-volume-2-cap-2",
+      "sha256": "fc9cac29a37e3999124696245e035984fd906a9ef4a6629432de33c7a688f2b4",
+      "characters": 12016
+    },
+    {
+      "id": "ele-volume-2-cap-3",
+      "sha256": "131d60df0a82f29eb4830b179e6693638b6ff4be9711ef814e48a86e1421e0c1",
+      "characters": 10514
+    },
+    {
+      "id": "ele-volume-2-cap-4",
+      "sha256": "75b3d843eb03504afdc1c34690a4c8d96e61e5d48ee9bfcc58ddc71e9eaca08e",
+      "characters": 12440
+    },
+    {
+      "id": "ele-volume-2-cap-5",
+      "sha256": "de1403944a80b7ef1292965b5dd799905889537b40ffec64e0fde3ff1f23219b",
+      "characters": 11025
+    },
+    {
+      "id": "ele-volume-2-cap-6",
+      "sha256": "f1fec069de52e19f26839db9e164e482f6d9294736fbb1bd6253a90c20ce6e8c",
+      "characters": 12572
+    }
+  ],
+  "textualLosses": [],
+  "visualDifferences": [
+    "Caderno separado; retirados apenas invólucros, marcadores de estado privado, e adaptados links do sumário."
+  ],
+  "resources": []
+}

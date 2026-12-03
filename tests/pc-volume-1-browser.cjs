@@ -14,7 +14,7 @@ const S=http.createServer((q,s)=>{const f=path.resolve(R,'.'+new URL(q.url,'http
    await p.goto(base+'livros-agu.html');
    const card=p.locator('[data-book="pc-volume-1"]');await card.waitFor();
    assert.deepEqual(await p.locator('#discipline-PC + div button').evaluateAll(xs=>xs.map(x=>x.dataset.book)),['pc-volume-1','pc-volume-3']);
-   assert.equal(await p.locator('#cards button[data-book]').count(),15);
+   assert.equal(await p.locator('#cards button[data-book]:not([data-book^="ele-volume-"])').count(),15);
    assert.equal(await p.locator('#discipline-AMB + div button').count(),9);
    if(width<768) await card.tap();else await card.press('Enter');
    const w=()=>p.waitForFunction(()=>document.getElementById('book')?.dataset.chapterId==='pc-volume-1'&&document.querySelectorAll('#read-full [data-source-section]').length===18);
