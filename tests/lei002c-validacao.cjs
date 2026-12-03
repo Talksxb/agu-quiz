@@ -29,5 +29,5 @@ A(item('29-A').clauses.length>10);
 A(!item(36).clauses.some(c=>c.id==='CF88:art36:IV'));A.match(item(36).sourceNotices[0].text,/revogado/);
 A.equal(law.structure.length-prior.structure.length,6);
 A.equal(block.articles.length,13);
-A.throws(()=>require('./lei002c-historico.cjs')(read('index.html')+' ','index.html'),/LEI-002C/);
+A.throws(()=>require('./lei002c-historico.cjs')(require('./lei003-historico.cjs')(read('index.html'),'index.html')+' ','index.html'),/LEI-002C/);
 console.log('LEI002C_OK',a);
