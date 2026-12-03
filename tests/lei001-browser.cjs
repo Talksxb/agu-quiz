@@ -18,7 +18,7 @@ const server=http.createServer((req,res)=>{
    await p.goto('http://127.0.0.1:'+server.address().port+'/?abrir=lei');
    assert.deepEqual(await p.evaluate(()=>AGULegal.stats()),{laws:12,articles:3493,units:4504,relations:61});
    assert.equal(await p.evaluate(()=>AGULegal.peek().unit),legacy.unit);
-   for(const [matter,id,n] of [['Direito Tributário','L5172','108'],['Direito Administrativo','L8112','116'],['Direito Processual Civil','L9469','4-A'],['Direito Penal e Processual Penal','DL2848','25']]){
+   for(const [matter,id,n,label] of [['Direito Tributário','L5172','108','Art. 108.'],['Direito Administrativo','L8112','116','Art. 116.'],['Direito Processual Civil','L9469','4-A','Art. 4º-A'],['Direito Penal e Processual Penal','DL2848','25','Art. 25']]){
     if(width<1100)await p.locator('#agu-reader .agu-mobile button').first().click();
     const details=p.locator('#agu-law-picker');if(!await details.evaluate(e=>e.open))await details.locator('summary').press('Enter');
     await p.getByRole('button',{name:matter,exact:true}).click();
@@ -27,9 +27,9 @@ const server=http.createServer((req,res)=>{
     if(!await articleFilter.isVisible())await p.locator('#agu-reader .agu-article-list:visible').first().click();
     await articleFilter.fill('nunca-encontrar-lei001');
     assert.equal(await p.locator('.agu-index-entry:visible').count(),0);
-    await articleFilter.fill(n);
-    const row=p.locator('.agu-index-entry:visible').filter({hasText:new RegExp('^Art\\. '+n.replace('-', '[º°]?-')+'[º°]?\\.?\\s·')});
-    assert.equal(await row.count(),1);
+    await articleFilter.fill(label);
+    const row=p.locator('.agu-index-entry[data-search^='+JSON.stringify(label.toLowerCase()+' ')+']:visible');
+    assert.equal(await row.count(),1,JSON.stringify({width,id,n,label,visible:await p.locator('.agu-index-entry:visible').allTextContents()}));
     await row.click();
     assert.equal(await p.evaluate(()=>AGULegal.peek().article),id+':art'+n);
     assert.equal(await p.locator('#agu-reader').getAttribute('data-law'),id);
