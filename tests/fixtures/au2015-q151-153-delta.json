@@ -1,0 +1,12 @@
+{
+  "file": "dados/questoes-vigentes-gov003.js",
+  "oldSha256": "35163c2a09ccadd00082237f632dd42811c2140e09b56d85849410f851f18fd3",
+  "oldBytes": 45066,
+  "newSha256": "d972084b7bfc7f4f855db481ac0ad57b9db5896a8b64802930bd4f240caa2baf",
+  "deltaSha256": "b08bb67d52c132bc835f37c380816a41e09f35e24804a13bc7a2a992437cb910",
+  "q": [
+    151,
+    152,
+    153
+  ]
+}
