@@ -176,6 +176,8 @@ jobs:
         run: node tests/aud-ux-011-browser.cjs
       - name: PC-16 — jornada real de treino e backup em Chromium
         run: node tests/pc16-browser.cjs
+      - name: PC-16 — Estudar por tema, jornada e retomada em celular e desktop
+        run: node tests/pc16-tema-browser.cjs
       - name: BACKLOG-TRAB-002 — responsabilidade estatal, sessão, foco e backup
         run: node tests/amb-piloto-001-legado.cjs tests/backlog-trab-002-browser.cjs
       - name: BACKLOG-TRAB-001 — Trabalho, teclado, sessão, erro e backup nas cinco larguras

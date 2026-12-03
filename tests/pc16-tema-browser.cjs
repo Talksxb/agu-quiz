@@ -1,0 +1,74 @@
+'use strict';
+const A=require('node:assert/strict'),{chromium}=require('playwright'),u=require('./aud-ux-browser-utils.cjs'),P=require('node:path'),fs=require('node:fs'),vm=require('node:vm');
+const ROOT=P.resolve(__dirname,'..'),CODE='PC-16',CORE='agu_quiz_mvp1_2026',SRS='agu_quiz_revisao_inteligente_v1';
+const z={AGU_AUTHORED_BACKLOG:[]};z.window=z;
+for(const f of ['questoes-autorais','flashcards'])vm.runInNewContext(fs.readFileSync(P.join(ROOT,'dados/'+f+'-pc16.js'),'utf8'),z);
+const rec=(p,k)=>p.evaluate(k=>JSON.parse(localStorage.getItem(k)),k);
+(async()=>{
+ const s=await u.server(ROOT),browser=await chromium.launch({headless:true,args:['--no-sandbox'],executablePath:process.env.AGU_CHROMIUM_BIN||undefined});
+ try{
+ for(const width of [390,1280]){
+  const ctx=await browser.newContext({viewport:{width,height:900},hasTouch:width<430,reducedMotion:'reduce'}),p=await ctx.newPage(),errors=[];
+  p.on('pageerror',e=>errors.push(e.message));
+  const act=async loc=>width===390?loc.tap():loc.press('Enter');
+  await p.goto(s.base);
+  // A sessão anterior de outro tema não pode ser alterada pelo piloto.
+  await p.evaluate(()=>{setView('review');AGUReview.deckStart('CON-02');AGUReview.reveal();AGUReview.rate('lembrei')});
+  const previous=await rec(p,SRS);
+  await act(p.getByRole('button',{name:'Biblioteca Inteligente',exact:true}));
+  await act(p.getByRole('button',{name:/Estudar por tema/}));
+  const theme=p.getByRole('heading',{name:'PC-16 — Tutela provisória e Fazenda Pública',exact:true});
+  await theme.waitFor();
+  A.equal(await p.getByRole('button',{name:'Começar',exact:true}).count(),1);
+  A.equal(await p.getByText(/Capítulo exato de PC-16 ainda não publicado/).count(),1);
+  A.equal(await p.getByRole('heading',{name:'Autorais · 8',exact:true}).count(),1);
+  A.equal(await p.getByRole('heading',{name:'Oficiais · treino vigente: 0',exact:true}).count(),1);
+  A.equal(await p.getByRole('heading',{name:'4. Flashcards · 10',exact:true}).count(),1);
+  A.equal(await p.getByRole('link',{name:/AGU 2015 · Q107/}).count(),1);
+  await act(p.getByRole('button',{name:'Começar',exact:true}));
+  await act(p.getByRole('button',{name:'CPC · Art. 300.',exact:true}));
+  A.equal(await p.evaluate(()=>AGULegal.peek().article),'L13105:art300');
+  A.equal(await p.locator('#agu-reader').count(),1);
+  await act(p.getByRole('button',{name:'Voltar ao tema PC-16',exact:true}));
+  await theme.waitFor();
+  const q=z.AGU_AUTHORED_BACKLOG[0];
+  await act(p.getByRole('button',{name:q.title,exact:true}));
+  A.equal(await p.getByText(q.why,{exact:true}).count(),0);
+  const grade=p.getByRole('button',{name:'Conferir resposta',exact:true});
+  A.equal(await grade.isEnabled(),false);
+  await act(p.getByRole('button',{name:q.opts[q.right],exact:true}));
+  A.equal(await p.getByText(q.why,{exact:true}).count(),0);
+  await act(grade);
+  A.equal((await rec(p,CORE)).answers.at(-1).question,q.id);
+  await act(p.getByRole('button',{name:'Voltar ao tema PC-16',exact:true}));
+  await theme.waitFor();
+  const c=z.AGU_PC16_CARDS[0];
+  await act(p.getByRole('button',{name:c.front,exact:true}));
+  A.equal(await p.getByText(c.back,{exact:true}).count(),0);
+  await act(p.getByRole('button',{name:'Mostrar resposta',exact:true}));
+  await p.getByText(c.back,{exact:true}).waitFor();
+  await act(p.locator('#pc16-active-card').getByRole('button',{name:'Lembrei',exact:true}));
+  const after=await rec(p,SRS);
+  A.deepEqual(after.attempts.slice(0,previous.attempts.length),previous.attempts);
+  A.deepEqual(after.librarySession,previous.librarySession);
+  A.equal(after.attempts.at(-1).itemId,c.id);
+  A.match(await p.locator('#pc16-progress').innerText(),/1\/8.*1\/10/);
+  await p.reload();await theme.waitFor();
+  await act(p.getByRole('button',{name:'Continuar de onde parei',exact:true}));
+  const next=z.AGU_PC16_CARDS[1];
+  await p.locator('#pc16-active-card').getByRole('heading',{name:next.front,exact:true}).waitFor();
+  A.equal(await p.getByText(next.back,{exact:true}).count(),0);
+  A.deepEqual(await rec(p,SRS),after);
+  A.equal((await rec(p,CORE)).answers.at(-1).question,q.id);
+  await act(p.getByRole('button',{name:'Voltar aos cartões do tema',exact:true}));
+  await act(p.getByRole('button',{name:'Voltar à Biblioteca',exact:true}));
+  await p.getByRole('heading',{name:'Biblioteca Inteligente',exact:true}).waitFor();
+  await act(p.getByRole('button',{name:/Estudar por tema/}));
+  A.equal(await p.getByRole('button',{name:'Continuar de onde parei',exact:true}).count(),1);
+  A.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),true);
+  A.deepEqual(errors,[]);
+  console.log('PC16_TEMA_OK '+width+': Biblioteca, capítulo ausente, artigo, questão, cartão, histórico e retomada');
+  await ctx.close();
+ }
+ }finally{await browser.close();s.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});
