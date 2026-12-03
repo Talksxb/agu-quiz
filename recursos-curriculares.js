@@ -49,3 +49,166 @@ function historical(year,n,keyboard=false){
 const api={collect,valid,panel,select,discipline:filter,cards,historical};
 if(typeof module==='object'&&module.exports){module.exports=api;return}root.AGUCurriculum=api;
 })(typeof window==='undefined'?globalThis:window);
+
+
+/* Piloto PC-16 — composição da Biblioteca existente; sem banco ou motor de treino novo. */
+(function(root){
+'use strict';
+if(typeof window==='undefined'||!root.document)return;
+const CODE='PC-16',TITLE='Tutela provisória e Fazenda Pública',VIEW='themePC16';
+const CURSOR_KEY='agu_theme_pc16_cursor_v1';
+const STAGES=['leitura','lei','questoes','flashcards'];
+const CPC_ARTS=['294','300','304','308','311','1015','1059'];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let inTheme=false,cardOpen=false,storageWarning=false,cursor=null;
+try{
+ const saved=JSON.parse(root.localStorage.getItem(CURSOR_KEY)||'null');
+ if(saved?.schema===1&&STAGES.includes(saved.stage)&&typeof saved.id==='string'&&saved.id.length<120)cursor=saved;
+}catch(_){storageWarning=true}
+function save(stage,id=''){
+ if(root.AGUHomeContext?.().demo)return false;
+ cursor={schema:1,stage,id};
+ try{root.localStorage.setItem(CURSOR_KEY,JSON.stringify(cursor));return true}
+ catch(_){storageWarning=true;return false}
+}
+function resources(){
+ const indexed=root.AGUCurriculum.collect(root).topics.find(t=>t.id===CODE);
+ const questions=root.AGUAuthoredQuestions.forCode(CODE);
+ const cards=root.AGUReview.availableForTopic(CODE);
+ const cpc=root.AGU_LEGAL_CORPUS?.laws?.find(l=>l.id==='L13105');
+ const articles=CPC_ARTS.map(n=>cpc?.articles?.find(a=>a.id==='L13105:art'+n)).filter(Boolean);
+ const authored=(root.AGU_AUTHORED_BACKLOG||[]).filter(q=>q.curricularIds?.includes(CODE));
+ const rawCards=(root.AGU_PC16_CARDS||[]).filter(c=>cards.some(x=>x.id===c.id));
+ // Reutiliza somente URLs normativas já presentes nos recursos revisados, sem fabricar destinos.
+ const other=new Map();
+ for(const s of [...authored.flatMap(q=>[q.source,...(q.evidence?.additionalSources||[])]),...rawCards.flatMap(c=>[{label:c.source,url:c.link},...(c.additionalSources||[])])]){
+  if(s?.url&&/^https:\/\/www\.planalto\.gov\.br\/ccivil_03\/(?!_ato2015-2018\/2015\/lei\/l13105compilada\.htm)/i.test(s.url)&&s.label&&!other.has(s.url))other.set(s.url,s.label);
+ }
+ return {books:indexed?.books||[],official:indexed?.official||[],historical:indexed?.historical||[],questions,cards,articles,other:[...other]};
+}
+function progress(r){
+ const answers=root.AGUPlannerContext?.().answers||[],attempts=root.AGUReview.attemptsInfo();
+ return {questions:new Set(answers.filter(a=>r.questions.some(q=>q.id===a.question)&&typeof a.correct==='boolean').map(a=>a.question)),
+ cards:new Set(attempts.filter(a=>a.kind==='flashcard'&&a.code===CODE&&r.cards.some(c=>c.id===a.itemId)).map(a=>a.itemId))};
+}
+function url(stage='',push=false){
+ const u=new URL(root.location.href);
+ if(inTheme){u.searchParams.set('tema',CODE);if(stage)u.searchParams.set('etapa',stage);else u.searchParams.delete('etapa')}
+ else if(u.searchParams.get('tema')===CODE){u.searchParams.delete('tema');u.searchParams.delete('etapa')}
+ else return;
+ if(u.href!==root.location.href)root.history[push?'pushState':'replaceState'](null,'',u);
+}
+const focus=id=>{const el=root.document.getElementById(id);if(el){el.focus();el.scrollIntoView({block:'nearest'})}};
+let nativeSetView;
+function show(push=false){
+ if(root.AGUHomeContext?.().demo)return false;
+ inTheme=true;cardOpen=false;url('',push);nativeSetView(VIEW);focus('pc16-theme-title');return true;
+}
+function leave(){inTheme=false;cardOpen=false;url()}
+function openArticle(id){
+ if(!resources().articles.some(a=>a.id===id))return false;
+ save('lei',id);inTheme=true;cardOpen=false;url('lei',true);
+ nativeSetView('legal');root.AGULegal.article(id,true);return true;
+}
+function openQuestion(id){
+ if(!resources().questions.some(q=>q.id===id))return false;
+ save('questoes',id);inTheme=true;cardOpen=false;url('questoes',true);
+ return root.AGUAuthoredQuestions.open(id,true);
+}
+function openCard(id){
+ if(!resources().cards.some(c=>c.id===id)||!root.AGUReview.focusCard(id))return false;
+ save('flashcards',id);inTheme=true;cardOpen=true;url('flashcards',true);
+ if(view!==VIEW)nativeSetView(VIEW);else root.render();
+ focus('pc16-card-title');return true;
+}
+function nextQuestion(){
+ const r=resources(),p=progress(r),next=r.questions.find(q=>!p.questions.has(q.id));
+ if(next)return openQuestion(next.id);
+ save('flashcards');return show();
+}
+function nextCard(){
+ const r=resources(),p=progress(r),next=r.cards.find(c=>!p.cards.has(c.id));
+ if(next)return openCard(next.id);
+ return show();
+}
+function resume(){
+ const r=resources(),p=progress(r);
+ if(!cursor){save('leitura');root.render();focus('pc16-leitura-title');return}
+ if(cursor.stage==='leitura'){focus('pc16-leitura-title');return}
+ if(cursor.stage==='lei'){
+  const a=r.articles.find(x=>x.id===cursor.id)||r.articles[0];if(a)return openArticle(a.id);
+  focus('pc16-lei-title');return;
+ }
+ if(cursor.stage==='questoes'){
+  if(r.questions.some(q=>q.id===cursor.id)&&!p.questions.has(cursor.id))return openQuestion(cursor.id);
+  return nextQuestion();
+ }
+ if(cursor.stage==='flashcards'){
+  if(r.cards.some(c=>c.id===cursor.id)&&!p.cards.has(cursor.id))return openCard(cursor.id);
+  return nextCard();
+ }
+}
+function section(id,title,body){return '<section class="card" aria-labelledby="pc16-'+id+'-title"><h2 id="pc16-'+id+'-title" tabindex="-1">'+title+'</h2>'+body+'</section>'}
+function button(label,call){return '<button type="button" class="secondary" onclick="'+call+'">'+esc(label)+'</button>'}
+function bookLink(b){return '<a href="livros-agu.html?livro='+encodeURIComponent(b.id)+'" target="_blank" rel="noopener noreferrer">'+esc(b.title)+'</a>'}
+function external(label,href){return '<a href="'+esc(href)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+' (nova aba)</a>'}
+function list(items,fn){return items.length?'<div style="display:grid;gap:8px;min-width:0">'+items.map(fn).join('')+'</div>':'<p class="muted">Nenhum recurso disponível.</p>'}
+function panel(){
+ const r=resources(),p=progress(r);
+ let html='<div class="top"><div><div class="eyebrow">BIBLIOTECA / ESTUDAR POR TEMA</div><h1 id="pc16-theme-title" tabindex="-1">'+CODE+' — '+TITLE+'</h1><p class="muted">Leitura → Lei seca → Questões → Flashcards</p></div></div>'+
+ '<div class="card"><div class="btnrow"><button type="button" class="primary" onclick="AGUThemePC16.resume()">'+(cursor?'Continuar de onde parei':'Começar')+'</button>'+button('Voltar à Biblioteca',"setView('library')")+'</div>'+
+ '<p id="pc16-progress" class="small muted">'+p.questions.size+'/'+r.questions.length+' questões autorais respondidas · '+p.cards.size+'/'+r.cards.length+' cartões avaliados neste navegador. Não mede domínio.</p>'+
+ (storageWarning?'<p role="status">Não foi possível salvar ou ler a posição local. Os motores de treino continuam separados.</p>':'')+'</div>';
+ html+=section('leitura','1. Leitura',r.books.length?list(r.books,b=>bookLink(b)):'<p class="note">Capítulo exato de PC-16 ainda não publicado. Você pode continuar pela lei seca, pelas questões e pelos cartões.</p>');
+ html+=section('lei','2. Lei seca','<p class="small muted">CPC: artigos do leitor existente, espelho referencial não cotejado. Confira a fonte oficial indicada no próprio leitor.</p>'+list(r.articles,a=>button('CPC · '+a.label,"AGUThemePC16.openArticle('"+esc(a.id)+"')"))+(r.other.length?'<h3>Outras normas nas fontes publicadas</h3>'+list(r.other,([href,label])=>external(label,href)):''));
+ html+=section('questoes','3. Questões','<h3>Autorais · '+r.questions.length+'</h3>'+list(r.questions,q=>button(q.title+(p.questions.has(q.id)?' · respondida':''),"AGUThemePC16.openQuestion('"+esc(q.id)+"')"))+
+ '<h3>Oficiais · treino vigente: '+r.official.length+'</h3>'+(r.official.length?list(r.official,q=>external('Questão '+q.n,'questoes-vigentes.html?questao='+encodeURIComponent(q.id))):'<p class="muted">Nenhuma questão oficial vigente com vínculo exato disponível neste acervo.</p>')+
+ '<h3>Referências oficiais históricas · '+r.historical.length+'</h3><p class="small muted">Vínculo referencial; sem pontuação vigente ou gabarito antecipado.</p>'+
+ (r.historical.some(q=>q.year===2015&&q.n===107)?'<p>'+external('AGU 2015 · Q107 — caderno oficial','https://cdn.cebraspe.org.br/concursos/AGU_15_ADV/arquivos/187AGU_001_07.pdf')+'</p>':''));
+ const active=cardOpen?root.AGUReview.focusedHTML():'';
+ if(cardOpen&&!active)cardOpen=false;
+ html+=section('flashcards','4. Flashcards · '+r.cards.length,(active?'<div id="pc16-active-card" class="card"><h3 id="pc16-card-title" tabindex="-1">Cartão em revisão</h3>'+active+button('Voltar aos cartões do tema','AGUThemePC16.back()')+'</div>':'')+
+ list(r.cards,c=>button(c.front+(p.cards.has(c.id)?' · avaliado':''),"AGUThemePC16.openCard('"+esc(c.id)+"')")));
+ return html;
+}
+function install(){
+ if(!root.render||!root.setView||!root.AGUAuthoredQuestions||!root.AGUReview)return;
+ const nativeRender=root.render;nativeSetView=root.setView;
+ // Registro de uma única rota interna; os módulos originais continuam os donos dos seus dados.
+ NAV_GROUPS[VIEW]='library';
+ root.AGUThemePC16={open:()=>show(true),back:()=>show(),resume,openArticle,openQuestion,openCard,nextQuestion,nextCard};
+ root.setView=function(v){
+  if(v!==VIEW&&NAV_GROUPS[v])leave();
+  return nativeSetView(v);
+ };
+ root.render=function(){
+  if(view===VIEW){
+   root.document.getElementById('main').innerHTML=navigationInside()+panel();
+   root.document.querySelectorAll('.nav').forEach(x=>{const active=x.dataset.view==='library';x.classList.toggle('active',active);if(active)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});
+   return;
+  }
+  nativeRender();
+  if(view==='library'&&!root.AGUHomeContext?.().demo){
+   const tiles=root.document.querySelector('#main .hub-tiles');
+   if(tiles)tiles.insertAdjacentHTML('afterbegin','<button type="button" class="hub-entry" onclick="AGUThemePC16.open()"><b>Estudar por tema</b><span>PC-16 — Tutela provisória e Fazenda Pública</span></button>');
+  }
+  if(!inTheme)return;
+  if(view==='quiz'&&!resources().questions.some(q=>q.id===current?.id)){leave();return}
+  if(view!=='quiz'&&view!=='legal'){leave();return}
+  const main=root.document.getElementById('main');
+  main.insertAdjacentHTML('afterbegin','<div class="card"><button type="button" class="secondary" onclick="AGUThemePC16.back()">Voltar ao tema PC-16</button><span class="small muted"> · '+TITLE+'</span></div>');
+  if(view==='quiz'){
+   for(const b of main.querySelectorAll('button[onclick="nextQuestion()"]'))b.onclick=nextQuestion;
+   for(const b of main.querySelectorAll('button[onclick="setView(\'dashboard\')"]'))b.onclick=()=>show();
+   for(const b of main.querySelectorAll('button'))if(b.textContent.trim()==='Revisar cartões de PC-16')b.onclick=nextCard;
+  }
+ };
+ root.addEventListener('popstate',()=>{
+  if(new URL(root.location.href).searchParams.get('tema')===CODE)show();
+  else if(inTheme){inTheme=false;cardOpen=false;nativeSetView('library')}
+ });
+ if(new URL(root.location.href).searchParams.get('tema')===CODE)show();else if(view==='library')root.render();
+}
+if(root.document.readyState==='loading')root.document.addEventListener('DOMContentLoaded',install,{once:true});
+else install();
+})(typeof window==='undefined'?globalThis:window);
