@@ -90,11 +90,14 @@ async function main(){
   await page.evaluate(()=>window.AGULegal.article('CF88:art37')); // valida retorno programático sem exigir foco
   if(narrow)await page.locator('#agu-reader .agu-mobile button').nth(1).click();
   const units=page.locator('#agu-reader .agu-unit');
-  assert.ok(await units.count()>=2,'artigo possui duas unidades '+width);
-  await units.first().focus();await page.keyboard.press('Tab');await page.keyboard.press('Space');
+  assert.ok(await units.count()>=2,'artigo possui múltiplas unidades '+width);
+  await units.first().focus();await page.keyboard.press('Tab');
+  assert.equal(await units.nth(1).evaluate(el=>el===document.activeElement),true,'Tab alcança a segunda unidade '+width);
+  await page.keyboard.press('Space');
   assert.equal(await page.evaluate(()=>document.activeElement?.matches('#agu-reader .agu-unit.selected')),true,'regressão S30 de Espaço '+width);
-  await page.keyboard.press('Tab');
-  assert.equal((await page.evaluate(focusState)).name,'Próximo artigo →','Tab após unidade '+width);
+  // O art. 37 agora é integral na redação vigente: o botão vem após a última unidade.
+  await units.last().focus();await page.keyboard.press('Space');await page.keyboard.press('Tab');
+  assert.equal((await page.evaluate(focusState)).name,'Próximo artigo →','Tab após última unidade '+width);
   const stored=await page.evaluate(()=>JSON.parse(localStorage.getItem('agu_leitor_juridico_s13_v1')));
   const oldAttempts=await page.evaluate(()=>window.AGUReview?.getStats?.()?.attempts??0);
   if(width===390){fs.mkdirSync(OUT,{recursive:true});await page.screenshot({path:path.join(OUT,'continuidade-foco-s31-390.png')})}

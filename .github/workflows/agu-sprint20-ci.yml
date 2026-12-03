@@ -33,6 +33,8 @@ jobs:
         run: node tests/lei001-validacao.cjs
       - name: LEI-002 — fidelidade e preservação dos dispositivos constitucionais
         run: node tests/lei002-validacao.cjs
+      - name: LEI-002B — recorte, versão e hierarquia constitucional
+        run: node tests/lei002b-validacao.cjs
       - name: ELE-001 — integridade de recursos autorais
         run: node tests/ele001-validacao.cjs
       - name: BACKLOG-TRAB-002 — TRAB-04, fontes, casos e acervo preservado
@@ -188,6 +190,8 @@ jobs:
         run: node tests/lei001-browser.cjs
       - name: LEI-002 — leitor constitucional em celular e desktop
         run: node tests/lei002-browser.cjs
+      - name: LEI-002B — dispositivos e transição em celular e desktop
+        run: node tests/lei002b-browser.cjs
       - name: ELE-001 — C/E, A–E e flashcards no navegador
         run: node tests/ele001-browser.cjs
       - name: BACKLOG-TRAB-002 — responsabilidade estatal, sessão, foco e backup

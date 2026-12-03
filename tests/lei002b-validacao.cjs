@@ -1,0 +1,34 @@
+'use strict';
+const A=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),{validate}=require('../lib/catalogo-legislativo');
+const read=p=>fs.readFileSync(require('node:path').join(__dirname,'..',p),'utf8');
+const e={};e.window=e;const run=p=>vm.runInNewContext(read('dados/'+p+'.js'),e,{filename:p});
+const json=x=>JSON.parse(JSON.stringify(x));
+for(const p of ['legislacao-s13','codigos-cc-cpc','legislacao-lei001','relacoes-juridicas-s14','legislacao-con-v1','legislacao-lei002'])run(p);
+const before=json(e.AGU_LEGAL_CORPUS),r=json(e.AGU_LEGAL_RELATIONS);
+run('legislacao-lei002b');const after=json(e.AGU_LEGAL_CORPUS);
+run('legislacao-lei002b');A.deepEqual(after,json(e.AGU_LEGAL_CORPUS));
+const b=validate(before),a=validate(after,before);
+A.deepEqual(a,{...b,articles:b.articles+8,units:b.units+185});
+A.deepEqual(r,json(e.AGU_LEGAL_RELATIONS));
+A.deepEqual(after.laws.slice(1),before.laws.slice(1));
+const law=after.laws[0],prior=before.laws[0];
+for(const k of Object.keys(prior))if(!['articles','structure'].includes(k))A.deepEqual(law[k],prior[k],k);
+A.deepEqual(law.articles.slice(0,prior.articles.length).map(x=>x.id),prior.articles.map(x=>x.id),'ordem e foco legados');
+const block=require('../dados/legislacao-lei002b').data,f=require('./fixtures/lei002b-cotejo.json');
+const ids=block.articles.map(x=>x.id);
+A.deepEqual(ids,[18,19,20,21,22,23,24,37,38,41].map(n=>'CF88:art'+n));
+for(const p of prior.articles.filter(x=>!ids.includes(x.id)))A.deepEqual(law.articles.find(x=>x.id===p.id),p);
+const sha=s=>require('node:crypto').createHash('sha256').update(s).digest('hex');
+for(const p of block.articles){
+ const q=law.articles.find(x=>x.id===p.id);A.equal(q.excerpt,false);A.equal(q.textVerification.checkedOn,'2026-12-03');
+ A.equal(sha(JSON.stringify(q.clauses.map(x=>[x.id,x.kind,x.parentId,x.text]))),f.hashes[q.id]);
+}
+const art37=law.articles.find(x=>x.id==='CF88:art37');
+A.equal(art37.topic,'ADM-27');A(!art37.clauses.some(x=>['CF88:art37:p17','CF88:art37:p18'].includes(x.id)));
+A.match(art37.sourceNotices.find(n=>n.url.endsWith('emc132.htm')).text,/2027/);
+A.equal(art37.clauses.find(x=>x.id==='CF88:art37:XVI:b').text,'a de um cargo de professor com outro de qualquer natureza;');
+A.equal(law.articles.find(x=>x.id==='CF88:art19').topic,'CON-25');
+const wrong=json(after);delete wrong.laws[0].articles.find(x=>x.id==='CF88:art37').textVersionId;
+A.throws(()=>validate(wrong,before),/CF88:art37:X/);
+A.throws(()=>require('./lei002b-historico.cjs')(read('index.html')+' ','index.html'),/LEI-002B/);
+console.log('LEI002B_OK',a);
