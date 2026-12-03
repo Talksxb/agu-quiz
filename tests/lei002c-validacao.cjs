@@ -1,0 +1,33 @@
+'use strict';
+const A=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),{validate}=require('../lib/catalogo-legislativo');
+const read=p=>fs.readFileSync(require('node:path').join(__dirname,'..',p),'utf8');
+const e={};e.window=e;const run=p=>vm.runInNewContext(read('dados/'+p+'.js'),e,{filename:p});
+const json=x=>JSON.parse(JSON.stringify(x));
+for(const p of ['legislacao-s13','codigos-cc-cpc','legislacao-lei001','relacoes-juridicas-s14','legislacao-con-v1','legislacao-lei002','legislacao-lei002b'])run(p);
+const before=json(e.AGU_LEGAL_CORPUS),r=json(e.AGU_LEGAL_RELATIONS);
+run('legislacao-lei002c');const after=json(e.AGU_LEGAL_CORPUS);run('legislacao-lei002c');
+A.deepEqual(after,json(e.AGU_LEGAL_CORPUS));
+const b=validate(before),a=validate(after,before);
+A.deepEqual(a,{...b,articles:b.articles+13,units:b.units+127});
+A.deepEqual(r,json(e.AGU_LEGAL_RELATIONS));
+A.deepEqual(after.laws.slice(1),before.laws.slice(1));
+const law=after.laws[0],prior=before.laws[0];
+for(const k of Object.keys(prior))if(!['articles','structure'].includes(k))A.deepEqual(law[k],prior[k],k);
+A.deepEqual(law.articles.slice(0,prior.articles.length),prior.articles);
+A.deepEqual(law.structure.slice(0,prior.structure.length),prior.structure);
+const appended=law.articles.slice(prior.articles.length),block=require('../dados/legislacao-lei002c.js').data;
+A.deepEqual(appended.map(x=>x.id),[25,26,27,28,29,'29-A',30,31,32,33,34,35,36].map(n=>'CF88:art'+n));
+const hash=x=>require('node:crypto').createHash('sha256').update(x).digest('hex'),f=require('./fixtures/lei002c-cotejo.json');
+for(const q of appended){
+ A.equal(q.textVerification.checkedOn,'2026-12-03');
+ A.equal(hash(JSON.stringify(q.clauses.map(x=>[x.id,x.kind,x.parentId,x.text]))),f.hashes[q.id]);
+}
+const item=n=>appended.find(q=>q.id==='CF88:art'+n);
+A.match(item(31).clauses.find(x=>x.id==='CF88:art31:p1').text,/vedada sua extinção, criação ou instalação/);
+A.match(item(28).sourceNotices[0].text,/6 de janeiro de 2027/);
+A(item('29-A').clauses.length>10);
+A(!item(36).clauses.some(c=>c.id==='CF88:art36:IV'));A.match(item(36).sourceNotices[0].text,/revogado/);
+A.equal(law.structure.length-prior.structure.length,6);
+A.equal(block.articles.length,13);
+A.throws(()=>require('./lei002c-historico.cjs')(read('index.html')+' ','index.html'),/LEI-002C/);
+console.log('LEI002C_OK',a);
