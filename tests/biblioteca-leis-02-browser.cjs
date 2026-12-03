@@ -35,7 +35,7 @@ async function run(){
    assert.match(await p.locator('.agu-selected-matters').innerText(),/Direito Civil/);
    await p.locator('.agu-change-law').click();
    await p.getByRole('button',{name:'Direito Processual Civil',exact:true}).click();
-   assert.deepEqual(await p.locator('#agu-law-select option').evaluateAll(xs=>xs.map(x=>x.value)),['','L13105','L9469']);
+   assert.deepEqual(await p.locator('#agu-law-select option').evaluateAll(xs=>xs.map(x=>x.value)),['','L13105','L9469','L13140'],'leis do filtro Processo Civil');
    await p.locator('#agu-law-select').selectOption('L13105');
    if(width<850)await p.locator('#agu-reader .agu-mobile button').first().click();
    await p.locator('#agu-law-jump').fill('489');await p.locator('#agu-law-jump').press('Enter');
