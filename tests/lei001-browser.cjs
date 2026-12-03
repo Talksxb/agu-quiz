@@ -1,0 +1,55 @@
+'use strict';
+const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),http=require('node:http');
+const root=path.resolve(__dirname,'..');
+const server=http.createServer((req,res)=>{
+ const name=new URL(req.url,'http://localhost').pathname.slice(1)||'index.html',file=path.resolve(root,name);
+ if(!file.startsWith(root+path.sep)){res.writeHead(403);return res.end()}
+ fs.readFile(file,(e,b)=>{res.writeHead(e?404:200,{'Content-Type':file.endsWith('.html')?'text/html; charset=UTF-8':file.endsWith('.css')?'text/css':'application/javascript'});res.end(e?'missing':b)})
+});
+(async()=>{
+ await new Promise(r=>server.listen(0,'127.0.0.1',r));
+ const b=await chromium.launch({args:['--no-sandbox'],executablePath:process.env.AGU_CHROMIUM_BIN||undefined});
+ try{
+  for(const width of [320,390,768,1024,1280]){
+   const p=await b.newPage({viewport:{width,height:900},hasTouch:width<1100}),errors=[];p.on('pageerror',e=>errors.push(e.message));
+   const key='agu_leitor_juridico_s13_v1';
+   const legacy={article:'L9784:art13',unit:'L9784:art13:II',notes:{'L9784:art13:II':'Nota de teste legado'},mobile:'text',tab:'juris'};
+   await p.addInitScript(({key,legacy})=>{if(!localStorage.getItem(key))localStorage.setItem(key,JSON.stringify(legacy))},{key,legacy});
+   await p.goto('http://127.0.0.1:'+server.address().port+'/?abrir=lei');
+   assert.deepEqual(await p.evaluate(()=>AGULegal.stats()),{laws:12,articles:3493,units:4504,relations:61});
+   assert.equal(await p.evaluate(()=>AGULegal.peek().unit),legacy.unit);
+   for(const [matter,id,n,label] of [['Direito Tributário','L5172','108','Art. 108.'],['Direito Administrativo','L8112','116','Art. 116.'],['Direito Processual Civil','L9469','4-A','Art. 4º-A'],['Direito Penal e Processual Penal','DL2848','25','Art. 25']]){
+    if(width<1100)await p.locator('#agu-reader .agu-mobile button').first().click();
+    const details=p.locator('#agu-law-picker');if(!await details.evaluate(e=>e.open))await details.locator('summary').press('Enter');
+    await p.getByRole('button',{name:matter,exact:true}).click();
+    await p.locator('#agu-law-select').selectOption(id);
+    const articleFilter=p.getByRole('textbox',{name:'Filtrar artigos deste trecho'});
+    if(!await articleFilter.isVisible())await p.locator('#agu-reader .agu-article-list:visible').first().click();
+    await articleFilter.fill('nunca-encontrar-lei001');
+    assert.equal(await p.locator('.agu-index-entry:visible').count(),0);
+    if(n==='4-A'){
+     await articleFilter.fill('4-Z');
+     assert.equal(await p.locator('.agu-index-entry:visible').count(),0);
+     for(const query of ['4-A','4º-A','Art. 4-A']){
+      await articleFilter.fill(query);
+      assert.equal(await p.locator('.agu-index-entry:visible').count(),1,query);
+      assert.match(await p.locator('.agu-index-entry:visible').textContent(),/^Art\. 4º-A/);
+     }
+    }
+    await articleFilter.fill(label);
+    const row=p.locator('.agu-index-entry[data-search^='+JSON.stringify(label.toLowerCase()+' ')+']:visible');
+    assert.equal(await row.count(),1,JSON.stringify({width,id,n,label,visible:await p.locator('.agu-index-entry:visible').allTextContents()}));
+    await row.click();
+    assert.equal(await p.evaluate(()=>AGULegal.peek().article),id+':art'+n);
+    assert.equal(await p.locator('#agu-reader').getAttribute('data-law'),id);
+    const source=await p.evaluate(id=>AGU_LEGAL_CORPUS.laws.find(x=>x.id===id).source,id);
+    assert.match(source,/^https:\/\/www2\.camara\.leg\.br\//);
+    assert.ok(await p.locator('.agu-document a[href="'+source+'"]').count()>=1);
+    assert.equal(await p.getByText('Norma parcialmente incorporada:',{exact:false}).count(),1);
+    assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),true);
+   }
+   const pkg=await p.evaluate(()=>AGUBackup20.capture());assert.match(pkg.items[key],/Nota de teste legado/);assert.deepEqual(errors,[]);
+   await p.close(); console.log('LEI001_BROWSER_OK',width);
+  }
+ }finally{await b.close();server.close()}
+})().catch(e=>{console.error(e);server.close();process.exitCode=1});

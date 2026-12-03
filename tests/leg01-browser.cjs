@@ -5,7 +5,7 @@ const ROOT=path.resolve(__dirname,'..'),OUT=path.join(ROOT,'tests','artifacts-le
 const server=http.createServer((req,res)=>{const f=path.resolve(ROOT,decodeURIComponent((req.url||'/').split('?')[0]).replace(/^[/\\]+/,'')||'index.html');if(!f.startsWith(ROOT+path.sep)){res.writeHead(403);return res.end()}fs.readFile(f,(e,b)=>{res.writeHead(e?404:200,{'content-type':f.endsWith('.css')?'text/css;charset=utf-8':f.endsWith('.html')?'text/html;charset=utf-8':'application/javascript;charset=utf-8'});res.end(e?'missing':b)})});
 let browser;
 async function main(){
- await new Promise(ok=>server.listen(0,'127.0.0.1',ok));browser=await chromium.launch({headless:true,args:['--no-sandbox']});const origin='http://127.0.0.1:'+server.address().port+'/',results=[];
+ await new Promise(ok=>server.listen(0,'127.0.0.1',ok));browser=await chromium.launch({headless:true,args:['--no-sandbox'],executablePath:process.env.AGU_CHROMIUM_BIN||undefined});const origin='http://127.0.0.1:'+server.address().port+'/',results=[];
  for(const width of [320,360,390,430,1280]){
   const ctx=await browser.newContext({viewport:{width,height:850}}),p=await ctx.newPage(),errors=[];p.on('pageerror',e=>errors.push(e.message));await p.goto(origin);
   await p.evaluate(()=>{setView('legal');AGULegal.unit('L9784:art13:II');AGULegal.tab('comentarios')});
@@ -17,7 +17,7 @@ async function main(){
   if(width<=850)await p.getByRole('button',{name:'Texto legal',exact:true}).click();
   assert.ok((await p.locator('.agu-document').innerText()).includes('Texto integral incorporado'));
   assert.equal(await p.getByRole('link',{name:'Abrir texto oficial completo da norma',exact:true}).count(),1);
-  assert.deepEqual(await p.evaluate(()=>AGULegal.stats()),{laws:8,articles:3459,units:4375,relations:61});
+  assert.deepEqual(await p.evaluate(()=>AGULegal.stats()),{laws:12,articles:3493,units:4504,relations:61});
   assert.deepEqual(await p.evaluate(()=>({oldLaws:AGU_LEGAL_CORPUS.laws.slice(0,6).length,oldArticles:AGU_LEGAL_CORPUS.laws.slice(0,6).reduce((n,l)=>n+l.articles.length,0)})),{oldLaws:6,oldArticles:303});
   // FECHA-013: perfil descartável, ID exato e retorno à sessão real; nenhuma escrita em dados pessoais.
   if(width===390||width===1280){

@@ -11,5 +11,5 @@ for(const c of C){A.equal(c.code,'PC-16');A.equal(c.notOfficial,true);A.equal(c.
 for(const q of Q){A.deepEqual(q.curricularIds,['PC-16']);A.equal(q.reviewCode,'PC-16');A.equal(q.origin,'autoral');A.equal(q.notOfficial,true);for(const s of q.evidence.additionalSources)A.match(s.url,/^https:\/\//);}
 A.equal(Q[5].evidence.additionalSources[0].url,'https://www.stf.jus.br/arquivo/informativo/documento/informativo1021.htm');
 const d=require('./fixtures/pc16-delta.json');
-for(const f of Object.keys(d)){const actual=fs.readFileSync(f,'utf8'),prior=project(f,actual);A.equal(hash(prior),d[f].before);A.throws(()=>project(f,actual+'\n'),/produto exato/);A.doesNotMatch(prior,/AGU_PC16_CARDS|questoes-autorais-pc16\.js/);}
+for(const f of Object.keys(d)){const actual=require('./lei001-historico.cjs').ifActive(fs.readFileSync(f,'utf8'),f),prior=project(f,actual);A.equal(hash(prior),d[f].before);A.throws(()=>project(f,actual+'\n'),/produto exato/);A.doesNotMatch(prior,/AGU_PC16_CARDS|questoes-autorais-pc16\.js/);}
 console.log('PC16_NODE_OK: 18 objetos revisados, 6 C/E, 2 A–E; invariantes e projeção por hash.');
