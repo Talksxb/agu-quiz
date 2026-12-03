@@ -2106,8 +2106,8 @@
         ],
         "sourceNotices": [
           {
-            "text": "A fonte oficial remete à ADPF 779. O texto do código não substitui o exame do alcance do julgamento; revisão material específica pendente.",
-            "url": "https://www2.camara.leg.br/legin/fed/declei/1940-1949/decreto-lei-2848-7-dezembro-1940-412868-normaatualizada-pe.html"
+            "text": "ADPF 779 (STF, 1º/08/2023): a interpretação conforme do art. 23, II, e do art. 25, caput e parágrafo único, do Código Penal exclui a chamada legítima defesa da honra. A nota registra o julgamento; o texto legal selecionado permanece literal.",
+            "url": "https://www.stf.jus.br/arquivo/informativo/documento/informativo1105.htm"
           }
         ],
         "sourceLocator": "Art. 23"
@@ -2159,8 +2159,8 @@
         ],
         "sourceNotices": [
           {
-            "text": "A fonte oficial remete à ADPF 779. O texto do código não substitui o exame do alcance do julgamento; revisão material específica pendente.",
-            "url": "https://www2.camara.leg.br/legin/fed/declei/1940-1949/decreto-lei-2848-7-dezembro-1940-412868-normaatualizada-pe.html"
+            "text": "ADPF 779 (STF, 1º/08/2023): a interpretação conforme do art. 23, II, e do art. 25, caput e parágrafo único, do Código Penal exclui a chamada legítima defesa da honra. A nota registra o julgamento; o texto legal selecionado permanece literal.",
+            "url": "https://www.stf.jus.br/arquivo/informativo/documento/informativo1105.htm"
           }
         ],
         "sourceLocator": "Art. 25"

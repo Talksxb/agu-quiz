@@ -24,7 +24,7 @@ const server=http.createServer((req,res)=>{
     await p.getByRole('button',{name:matter,exact:true}).click();
     await p.locator('#agu-law-select').selectOption(id);
     const articleFilter=p.getByRole('textbox',{name:'Filtrar artigos deste trecho'});
-    if(!await articleFilter.isVisible())await p.locator('#agu-reader .agu-article-list').click();
+    if(!await articleFilter.isVisible())await p.locator('#agu-reader .agu-article-list:visible').first().click();
     await articleFilter.fill('nunca-encontrar-lei001');
     assert.equal(await p.locator('.agu-index-entry:visible').count(),0);
     await articleFilter.fill(n);
