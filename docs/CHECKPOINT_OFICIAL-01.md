@@ -1,0 +1,4 @@
+# OFICIAL-01 · Importação de legislação em bloco
+Fonte: textos atualizados da Câmara dos Deputados, capturados em 3/12/2026. Foram incorporadas três normas sem presença anterior no catálogo: Lei 13.709/2018 (81 entradas), Lei 8.429/1992 (35) e Lei 14.133/2021 (196).
+São 312 entradas numeradas, inclusive marcadores de veto e de revogação da fonte. Os arts. 4º a 6º da Lei 8.429/1992 são as três âncoras do mesmo aviso oficial de revogação. Dispositivos de outras leis transcritos em comandos de alteração foram mantidos dentro do artigo que os altera. Não são artigos novos destas normas.
+O leitor mostra a fonte e a data. A carga preserva o texto, normaliza espaços e separa parágrafos para leitura; não certifica vigência, não inclui interpretação doutrinária ou jurisprudencial e não atribui vínculos curriculares individuais. Não altera o corpus anterior, os cortes documentais dos concursos nem o histórico de estudo.
