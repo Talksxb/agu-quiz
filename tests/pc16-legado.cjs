@@ -9,5 +9,5 @@ function project(f,s){
  A.equal(hash(s),d.before,'PC-16 predecessor literal '+f);
  return s;
 }
-project.ifActive=(file,s)=>{s=require('./ele001-legado.cjs').ifActive(file,s);return delta[file]?.after===hash(s)?project(file,s):s;};
+project.ifActive=(file,s)=>{s=require('./lei001-historico.cjs').ifActive(s,file);s=require('./ele001-legado.cjs').ifActive(file,s);return delta[file]?.after===hash(s)?project(file,s):s;};
 module.exports=project;

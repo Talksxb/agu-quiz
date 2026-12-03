@@ -1,0 +1,837 @@
+[
+  {
+    "id": "L5172",
+    "articles": [
+      {
+        "id": "L5172:art3",
+        "clauses": [
+          {
+            "id": "L5172:art3:caput",
+            "parentId": "L5172:art3",
+            "kind": "caput"
+          }
+        ]
+      },
+      {
+        "id": "L5172:art4",
+        "clauses": [
+          {
+            "id": "L5172:art4:caput",
+            "parentId": "L5172:art4",
+            "kind": "caput"
+          },
+          {
+            "id": "L5172:art4:I",
+            "parentId": "L5172:art4",
+            "kind": "item"
+          },
+          {
+            "id": "L5172:art4:II",
+            "parentId": "L5172:art4",
+            "kind": "item"
+          }
+        ]
+      },
+      {
+        "id": "L5172:art5",
+        "clauses": [
+          {
+            "id": "L5172:art5:caput",
+            "parentId": "L5172:art5",
+            "kind": "caput"
+          }
+        ]
+      },
+      {
+        "id": "L5172:art108",
+        "clauses": [
+          {
+            "id": "L5172:art108:caput",
+            "parentId": "L5172:art108",
+            "kind": "caput"
+          },
+          {
+            "id": "L5172:art108:I",
+            "parentId": "L5172:art108",
+            "kind": "item"
+          },
+          {
+            "id": "L5172:art108:II",
+            "parentId": "L5172:art108",
+            "kind": "item"
+          },
+          {
+            "id": "L5172:art108:III",
+            "parentId": "L5172:art108",
+            "kind": "item"
+          },
+          {
+            "id": "L5172:art108:IV",
+            "parentId": "L5172:art108",
+            "kind": "item"
+          },
+          {
+            "id": "L5172:art108:p1",
+            "parentId": "L5172:art108",
+            "kind": "paragraph"
+          },
+          {
+            "id": "L5172:art108:p2",
+            "parentId": "L5172:art108",
+            "kind": "paragraph"
+          }
+        ]
+      },
+      {
+        "id": "L5172:art109",
+        "clauses": [
+          {
+            "id": "L5172:art109:caput",
+            "parentId": "L5172:art109",
+            "kind": "caput"
+          }
+        ]
+      },
+      {
+        "id": "L5172:art110",
+        "clauses": [
+          {
+            "id": "L5172:art110:caput",
+            "parentId": "L5172:art110",
+            "kind": "caput"
+          }
+        ]
+      },
+      {
+        "id": "L5172:art111",
+        "clauses": [
+          {
+            "id": "L5172:art111:caput",
+            "parentId": "L5172:art111",
+            "kind": "caput"
+          },
+          {
+            "id": "L5172:art111:I",
+            "parentId": "L5172:art111",
+            "kind": "item"
+          },
+          {
+            "id": "L5172:art111:II",
+            "parentId": "L5172:art111",
+            "kind": "item"
+          },
+          {
+            "id": "L5172:art111:III",
+            "parentId": "L5172:art111",
+            "kind": "item"
+          }
+        ]
+      },
+      {
+        "id": "L5172:art112",
+        "clauses": [
+          {
+            "id": "L5172:art112:caput",
+            "parentId": "L5172:art112",
+            "kind": "caput"
+          },
+          {
+            "id": "L5172:art112:I",
+            "parentId": "L5172:art112",
+            "kind": "item"
+          },
+          {
+            "id": "L5172:art112:II",
+            "parentId": "L5172:art112",
+            "kind": "item"
+          },
+          {
+            "id": "L5172:art112:III",
+            "parentId": "L5172:art112",
+            "kind": "item"
+          },
+          {
+            "id": "L5172:art112:IV",
+            "parentId": "L5172:art112",
+            "kind": "item"
+          }
+        ]
+      },
+      {
+        "id": "L5172:art113",
+        "clauses": [
+          {
+            "id": "L5172:art113:caput",
+            "parentId": "L5172:art113",
+            "kind": "caput"
+          },
+          {
+            "id": "L5172:art113:p1",
+            "parentId": "L5172:art113",
+            "kind": "paragraph"
+          },
+          {
+            "id": "L5172:art113:p2",
+            "parentId": "L5172:art113",
+            "kind": "paragraph"
+          },
+          {
+            "id": "L5172:art113:p3",
+            "parentId": "L5172:art113",
+            "kind": "paragraph"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "L8112",
+    "articles": [
+      {
+        "id": "L8112:art116",
+        "clauses": [
+          {
+            "id": "L8112:art116:caput",
+            "parentId": "L8112:art116",
+            "kind": "caput"
+          },
+          {
+            "id": "L8112:art116:I",
+            "parentId": "L8112:art116",
+            "kind": "item"
+          },
+          {
+            "id": "L8112:art116:II",
+            "parentId": "L8112:art116",
+            "kind": "item"
+          },
+          {
+            "id": "L8112:art116:III",
+            "parentId": "L8112:art116",
+            "kind": "item"
+          },
+          {
+            "id": "L8112:art116:IV",
+            "parentId": "L8112:art116",
+            "kind": "item"
+          },
+          {
+            "id": "L8112:art116:V",
+            "parentId": "L8112:art116",
+            "kind": "item"
+          },
+          {
+            "id": "L8112:art116:V:a",
+            "parentId": "L8112:art116:V",
+            "kind": "subitem"
+          },
+          {
+            "id": "L8112:art116:V:b",
+            "parentId": "L8112:art116:V",
+            "kind": "subitem"
+          },
+          {
+            "id": "L8112:art116:V:c",
+            "parentId": "L8112:art116:V",
+            "kind": "subitem"
+          },
+          {
+            "id": "L8112:art116:VI",
+            "parentId": "L8112:art116",
+            "kind": "item"
+          },
+          {
+            "id": "L8112:art116:VII",
+            "parentId": "L8112:art116",
+            "kind": "item"
+          },
+          {
+            "id": "L8112:art116:VIII",
+            "parentId": "L8112:art116",
+            "kind": "item"
+          },
+          {
+            "id": "L8112:art116:IX",
+            "parentId": "L8112:art116",
+            "kind": "item"
+          },
+          {
+            "id": "L8112:art116:X",
+            "parentId": "L8112:art116",
+            "kind": "item"
+          },
+          {
+            "id": "L8112:art116:XI",
+            "parentId": "L8112:art116",
+            "kind": "item"
+          },
+          {
+            "id": "L8112:art116:XII",
+            "parentId": "L8112:art116",
+            "kind": "item"
+          },
+          {
+            "id": "L8112:art116:pu",
+            "parentId": "L8112:art116",
+            "kind": "paragraph"
+          }
+        ]
+      },
+      {
+        "id": "L8112:art117",
+        "clauses": [
+          {
+            "id": "L8112:art117:caput",
+            "parentId": "L8112:art117",
+            "kind": "caput"
+          },
+          {
+            "id": "L8112:art117:I",
+            "parentId": "L8112:art117",
+            "kind": "item"
+          },
+          {
+            "id": "L8112:art117:II",
+            "parentId": "L8112:art117",
+            "kind": "item"
+          },
+          {
+            "id": "L8112:art117:III",
+            "parentId": "L8112:art117",
+            "kind": "item"
+          },
+          {
+            "id": "L8112:art117:IV",
+            "parentId": "L8112:art117",
+            "kind": "item"
+          },
+          {
+            "id": "L8112:art117:V",
+            "parentId": "L8112:art117",
+            "kind": "item"
+          },
+          {
+            "id": "L8112:art117:VI",
+            "parentId": "L8112:art117",
+            "kind": "item"
+          },
+          {
+            "id": "L8112:art117:VII",
+            "parentId": "L8112:art117",
+            "kind": "item"
+          },
+          {
+            "id": "L8112:art117:VIII",
+            "parentId": "L8112:art117",
+            "kind": "item"
+          },
+          {
+            "id": "L8112:art117:IX",
+            "parentId": "L8112:art117",
+            "kind": "item"
+          },
+          {
+            "id": "L8112:art117:X",
+            "parentId": "L8112:art117",
+            "kind": "item"
+          },
+          {
+            "id": "L8112:art117:XI",
+            "parentId": "L8112:art117",
+            "kind": "item"
+          },
+          {
+            "id": "L8112:art117:XII",
+            "parentId": "L8112:art117",
+            "kind": "item"
+          },
+          {
+            "id": "L8112:art117:XIII",
+            "parentId": "L8112:art117",
+            "kind": "item"
+          },
+          {
+            "id": "L8112:art117:XIV",
+            "parentId": "L8112:art117",
+            "kind": "item"
+          },
+          {
+            "id": "L8112:art117:XV",
+            "parentId": "L8112:art117",
+            "kind": "item"
+          },
+          {
+            "id": "L8112:art117:XVI",
+            "parentId": "L8112:art117",
+            "kind": "item"
+          },
+          {
+            "id": "L8112:art117:XVII",
+            "parentId": "L8112:art117",
+            "kind": "item"
+          },
+          {
+            "id": "L8112:art117:XVIII",
+            "parentId": "L8112:art117",
+            "kind": "item"
+          },
+          {
+            "id": "L8112:art117:XIX",
+            "parentId": "L8112:art117",
+            "kind": "item"
+          },
+          {
+            "id": "L8112:art117:pu",
+            "parentId": "L8112:art117",
+            "kind": "paragraph"
+          },
+          {
+            "id": "L8112:art117:pu:I",
+            "parentId": "L8112:art117:pu",
+            "kind": "item"
+          },
+          {
+            "id": "L8112:art117:pu:II",
+            "parentId": "L8112:art117:pu",
+            "kind": "item"
+          }
+        ]
+      },
+      {
+        "id": "L8112:art122",
+        "clauses": [
+          {
+            "id": "L8112:art122:caput",
+            "parentId": "L8112:art122",
+            "kind": "caput"
+          },
+          {
+            "id": "L8112:art122:p1",
+            "parentId": "L8112:art122",
+            "kind": "paragraph"
+          },
+          {
+            "id": "L8112:art122:p2",
+            "parentId": "L8112:art122",
+            "kind": "paragraph"
+          },
+          {
+            "id": "L8112:art122:p3",
+            "parentId": "L8112:art122",
+            "kind": "paragraph"
+          }
+        ]
+      },
+      {
+        "id": "L8112:art123",
+        "clauses": [
+          {
+            "id": "L8112:art123:caput",
+            "parentId": "L8112:art123",
+            "kind": "caput"
+          }
+        ]
+      },
+      {
+        "id": "L8112:art124",
+        "clauses": [
+          {
+            "id": "L8112:art124:caput",
+            "parentId": "L8112:art124",
+            "kind": "caput"
+          }
+        ]
+      },
+      {
+        "id": "L8112:art125",
+        "clauses": [
+          {
+            "id": "L8112:art125:caput",
+            "parentId": "L8112:art125",
+            "kind": "caput"
+          }
+        ]
+      },
+      {
+        "id": "L8112:art126",
+        "clauses": [
+          {
+            "id": "L8112:art126:caput",
+            "parentId": "L8112:art126",
+            "kind": "caput"
+          }
+        ]
+      },
+      {
+        "id": "L8112:art126-A",
+        "clauses": [
+          {
+            "id": "L8112:art126-A:caput",
+            "parentId": "L8112:art126-A",
+            "kind": "caput"
+          }
+        ]
+      },
+      {
+        "id": "L8112:art127",
+        "clauses": [
+          {
+            "id": "L8112:art127:caput",
+            "parentId": "L8112:art127",
+            "kind": "caput"
+          },
+          {
+            "id": "L8112:art127:I",
+            "parentId": "L8112:art127",
+            "kind": "item"
+          },
+          {
+            "id": "L8112:art127:II",
+            "parentId": "L8112:art127",
+            "kind": "item"
+          },
+          {
+            "id": "L8112:art127:III",
+            "parentId": "L8112:art127",
+            "kind": "item"
+          },
+          {
+            "id": "L8112:art127:IV",
+            "parentId": "L8112:art127",
+            "kind": "item"
+          },
+          {
+            "id": "L8112:art127:V",
+            "parentId": "L8112:art127",
+            "kind": "item"
+          },
+          {
+            "id": "L8112:art127:VI",
+            "parentId": "L8112:art127",
+            "kind": "item"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "L9469",
+    "articles": [
+      {
+        "id": "L9469:art1",
+        "clauses": [
+          {
+            "id": "L9469:art1:caput",
+            "parentId": "L9469:art1",
+            "kind": "caput"
+          },
+          {
+            "id": "L9469:art1:p1",
+            "parentId": "L9469:art1",
+            "kind": "paragraph"
+          },
+          {
+            "id": "L9469:art1:p2",
+            "parentId": "L9469:art1",
+            "kind": "paragraph"
+          },
+          {
+            "id": "L9469:art1:p3",
+            "parentId": "L9469:art1",
+            "kind": "paragraph"
+          },
+          {
+            "id": "L9469:art1:p4",
+            "parentId": "L9469:art1",
+            "kind": "paragraph"
+          },
+          {
+            "id": "L9469:art1:p5",
+            "parentId": "L9469:art1",
+            "kind": "paragraph"
+          }
+        ]
+      },
+      {
+        "id": "L9469:art1-A",
+        "clauses": [
+          {
+            "id": "L9469:art1-A:caput",
+            "parentId": "L9469:art1-A",
+            "kind": "caput"
+          },
+          {
+            "id": "L9469:art1-A:pu",
+            "parentId": "L9469:art1-A",
+            "kind": "paragraph"
+          }
+        ]
+      },
+      {
+        "id": "L9469:art1-C",
+        "clauses": [
+          {
+            "id": "L9469:art1-C:caput",
+            "parentId": "L9469:art1-C",
+            "kind": "caput"
+          }
+        ]
+      },
+      {
+        "id": "L9469:art4-A",
+        "clauses": [
+          {
+            "id": "L9469:art4-A:caput",
+            "parentId": "L9469:art4-A",
+            "kind": "caput"
+          },
+          {
+            "id": "L9469:art4-A:I",
+            "parentId": "L9469:art4-A",
+            "kind": "item"
+          },
+          {
+            "id": "L9469:art4-A:II",
+            "parentId": "L9469:art4-A",
+            "kind": "item"
+          },
+          {
+            "id": "L9469:art4-A:III",
+            "parentId": "L9469:art4-A",
+            "kind": "item"
+          },
+          {
+            "id": "L9469:art4-A:IV",
+            "parentId": "L9469:art4-A",
+            "kind": "item"
+          },
+          {
+            "id": "L9469:art4-A:V",
+            "parentId": "L9469:art4-A",
+            "kind": "item"
+          },
+          {
+            "id": "L9469:art4-A:pu",
+            "parentId": "L9469:art4-A",
+            "kind": "paragraph"
+          }
+        ]
+      },
+      {
+        "id": "L9469:art5",
+        "clauses": [
+          {
+            "id": "L9469:art5:caput",
+            "parentId": "L9469:art5",
+            "kind": "caput"
+          },
+          {
+            "id": "L9469:art5:pu",
+            "parentId": "L9469:art5",
+            "kind": "paragraph"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "DL2848",
+    "articles": [
+      {
+        "id": "DL2848:art1",
+        "clauses": [
+          {
+            "id": "DL2848:art1:caput",
+            "parentId": "DL2848:art1",
+            "kind": "caput"
+          }
+        ]
+      },
+      {
+        "id": "DL2848:art2",
+        "clauses": [
+          {
+            "id": "DL2848:art2:caput",
+            "parentId": "DL2848:art2",
+            "kind": "caput"
+          },
+          {
+            "id": "DL2848:art2:pu",
+            "parentId": "DL2848:art2",
+            "kind": "paragraph"
+          }
+        ]
+      },
+      {
+        "id": "DL2848:art4",
+        "clauses": [
+          {
+            "id": "DL2848:art4:caput",
+            "parentId": "DL2848:art4",
+            "kind": "caput"
+          }
+        ]
+      },
+      {
+        "id": "DL2848:art13",
+        "clauses": [
+          {
+            "id": "DL2848:art13:caput",
+            "parentId": "DL2848:art13",
+            "kind": "caput"
+          },
+          {
+            "id": "DL2848:art13:p1",
+            "parentId": "DL2848:art13",
+            "kind": "paragraph"
+          },
+          {
+            "id": "DL2848:art13:p2",
+            "parentId": "DL2848:art13",
+            "kind": "paragraph"
+          },
+          {
+            "id": "DL2848:art13:p2:a",
+            "parentId": "DL2848:art13:p2",
+            "kind": "subitem"
+          },
+          {
+            "id": "DL2848:art13:p2:b",
+            "parentId": "DL2848:art13:p2",
+            "kind": "subitem"
+          },
+          {
+            "id": "DL2848:art13:p2:c",
+            "parentId": "DL2848:art13:p2",
+            "kind": "subitem"
+          }
+        ]
+      },
+      {
+        "id": "DL2848:art14",
+        "clauses": [
+          {
+            "id": "DL2848:art14:caput",
+            "parentId": "DL2848:art14",
+            "kind": "caput"
+          },
+          {
+            "id": "DL2848:art14:I",
+            "parentId": "DL2848:art14",
+            "kind": "item"
+          },
+          {
+            "id": "DL2848:art14:II",
+            "parentId": "DL2848:art14",
+            "kind": "item"
+          },
+          {
+            "id": "DL2848:art14:pu",
+            "parentId": "DL2848:art14",
+            "kind": "paragraph"
+          }
+        ]
+      },
+      {
+        "id": "DL2848:art17",
+        "clauses": [
+          {
+            "id": "DL2848:art17:caput",
+            "parentId": "DL2848:art17",
+            "kind": "caput"
+          }
+        ]
+      },
+      {
+        "id": "DL2848:art18",
+        "clauses": [
+          {
+            "id": "DL2848:art18:caput",
+            "parentId": "DL2848:art18",
+            "kind": "caput"
+          },
+          {
+            "id": "DL2848:art18:I",
+            "parentId": "DL2848:art18",
+            "kind": "item"
+          },
+          {
+            "id": "DL2848:art18:II",
+            "parentId": "DL2848:art18",
+            "kind": "item"
+          },
+          {
+            "id": "DL2848:art18:pu",
+            "parentId": "DL2848:art18",
+            "kind": "paragraph"
+          }
+        ]
+      },
+      {
+        "id": "DL2848:art19",
+        "clauses": [
+          {
+            "id": "DL2848:art19:caput",
+            "parentId": "DL2848:art19",
+            "kind": "caput"
+          }
+        ]
+      },
+      {
+        "id": "DL2848:art22",
+        "clauses": [
+          {
+            "id": "DL2848:art22:caput",
+            "parentId": "DL2848:art22",
+            "kind": "caput"
+          }
+        ]
+      },
+      {
+        "id": "DL2848:art23",
+        "clauses": [
+          {
+            "id": "DL2848:art23:caput",
+            "parentId": "DL2848:art23",
+            "kind": "caput"
+          },
+          {
+            "id": "DL2848:art23:I",
+            "parentId": "DL2848:art23",
+            "kind": "item"
+          },
+          {
+            "id": "DL2848:art23:II",
+            "parentId": "DL2848:art23",
+            "kind": "item"
+          },
+          {
+            "id": "DL2848:art23:III",
+            "parentId": "DL2848:art23",
+            "kind": "item"
+          },
+          {
+            "id": "DL2848:art23:pu",
+            "parentId": "DL2848:art23",
+            "kind": "paragraph"
+          }
+        ]
+      },
+      {
+        "id": "DL2848:art25",
+        "clauses": [
+          {
+            "id": "DL2848:art25:caput",
+            "parentId": "DL2848:art25",
+            "kind": "caput"
+          },
+          {
+            "id": "DL2848:art25:pu",
+            "parentId": "DL2848:art25",
+            "kind": "paragraph"
+          }
+        ]
+      }
+    ]
+  }
+]

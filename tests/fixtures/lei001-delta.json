@@ -1,0 +1,34 @@
+{
+  "index.html": {
+    "before": "b556bffbab0d5e25b874e08c98ae4858399ff865aadd447e0cbe22a13e7dc2d8",
+    "after": "af638aa1ab2fe51da77e756e54b9b996c4b3b0fbd96729b2d041d74121f134a0",
+    "changes": [
+      {
+        "before": "<script src=\"dados/codigos-cc-cpc.js?v=20261115-codigos01\"></script>",
+        "after": "<script src=\"dados/codigos-cc-cpc.js?v=20261115-codigos01\"></script>\n<script src=\"dados/legislacao-lei001.js?v=20261203-lei001\"></script>"
+      },
+      {
+        "before": "leitor-juridico.js?v=20261116-bib02",
+        "after": "leitor-juridico.js?v=20261203-lei001"
+      }
+    ]
+  },
+  "leitor-juridico.js": {
+    "before": "1f3b62f089434d9f2473ef636f7aec59a16b9c4acf94aa1ceaec03d670459831",
+    "after": "75af373230f99c8137cafb8071ecbfd8e8d89017a0d9abd9b9fd45e21b7d6ef8",
+    "changes": [
+      {
+        "before": " L10406:['Direito Civil'],L13105:['Direito Processual Civil']",
+        "after": " L10406:['Direito Civil'],L13105:['Direito Processual Civil'],\n L5172:['Direito Tributário'],L8112:['Direito Administrativo'],\n L9469:['Direito Administrativo','Direito Processual Civil'],DL2848:['Direito Penal e Processual Penal']"
+      },
+      {
+        "before": "'Direito Processual Civil','Transversal']",
+        "after": "'Direito Processual Civil','Direito Tributário','Direito Penal e Processual Penal','Transversal']"
+      },
+      {
+        "before": "function filter(v){const term=String(v).toLowerCase().trim();document.querySelectorAll('#agu-reader .agu-index-entry').forEach(el=>el.hidden=!el.dataset.search.includes(term))}",
+        "after": "// Aceita a convenção de artigos alfanuméricos com ou sem ordinal, sem alterar a grafia exibida.\nfunction filter(v){\n const term=String(v).toLowerCase().trim();\n const alias=term.match(/^(?:(?:art\\.?|artigo)\\s*)?(\\d+)[º°]?\\s*[-–—]\\s*([a-z])\\.?$/);\n document.querySelectorAll('#agu-reader .agu-index-entry').forEach(el=>{\n  const literal=el.dataset.search;\n  const article=alias&&literal.match(/^art\\.\\s*(\\d+)[º°]?\\s*-\\s*([a-z])(?:\\.|\\s)/);\n  el.hidden=alias?!(article&&article[1]===alias[1]&&article[2]===alias[2]):!literal.includes(term);\n });\n}"
+      }
+    ]
+  }
+}

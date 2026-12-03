@@ -42,3 +42,22 @@ check('artigo sem vínculo admite leitura e comentários, sem sessão inválida'
 check('mesmo backup restaura notas antigas e novas sem sobrescrever',()=>{const raw=records.get(KEY),bundle=JSON.stringify({schema:'agu-portable-local-s20-v1',version:1,items:{[KEY]:raw}}),target=boot(enlarged,new Map());assert.equal(target.env.AGUBackup20.importMissing(bundle).added,1);assert.equal(target.records.get(KEY),raw);assert.equal(target.env.AGUBackup20.importMissing(bundle).added,0)});
 check('índice de versões legado continua referenciando unidades presentes',()=>{const z={};z.window=z;vm.runInNewContext(read('dados/versoes-normativas-s17.js'),z);const ids=new Set(identity.units.map(u=>u.id));assert.ok(z.AGU_LEGAL_VERSIONS.entries.every(v=>ids.has(v.deviceId)));assert.equal(z.AGU_LEGAL_VERSIONS.entries.length,18)});
 console.log('LEG01_VALIDACAO_OK',JSON.stringify({checks:n,...counts,syntheticExtraUnits:1}));
+
+// LEI-001: seleção parcial carregada pelo leitor. Exercita o contrato existente sem alterar baselines.
+{
+ const w={};w.window=w;
+ vm.runInNewContext(read('dados/legislacao-s13.js'),w);
+ vm.runInNewContext(read('dados/codigos-cc-cpc.js'),w);
+ const before=copy(w.AGU_LEGAL_CORPUS);
+ assert.deepEqual(validate(before),{"laws":8,"articles":3448,"units":4332,"integral":5});
+ vm.runInNewContext(read('dados/legislacao-lei001.js'),w);
+ const after=copy(w.AGU_LEGAL_CORPUS);
+ assert.deepEqual(validate(after,before),{"laws":12,"articles":3482,"units":4461,"integral":5});
+ assert.deepEqual(after.laws.slice(0,before.laws.length),before.laws);
+ const added=after.laws.slice(before.laws.length);
+ assert.deepEqual(added.map(l=>({id:l.id,articles:l.articles.length,units:l.articles.reduce((n,a)=>n+a.clauses.length,0)})),[{"id":"L5172","articles":9,"units":27},{"id":"L8112","articles":9,"units":56},{"id":"L9469","articles":5,"units":18},{"id":"DL2848","articles":11,"units":28}]);
+ assert.ok(added.every(l=>l.contentCoverage==='partial'&&l.contentImport==='primary_selected'&&l.articles.every(a=>a.topic===null)));
+ vm.runInNewContext(read('dados/legislacao-lei001.js'),w);
+ assert.deepEqual(copy(w.AGU_LEGAL_CORPUS),after);
+ console.log('LEI001_CONTRATO_OK (não certifica texto jurídico nem publicação)');
+}

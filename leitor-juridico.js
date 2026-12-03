@@ -14,9 +14,11 @@ const lawMatters={
  CF88:['Direito Constitucional'],L9784:['Direito Administrativo'],
  LC101:['Direito Financeiro'],LC73:['Direito Administrativo'],
  DL4657:['Direito Civil','Transversal'],L4717:['Direito Administrativo','Direito Constitucional'],
- L10406:['Direito Civil'],L13105:['Direito Processual Civil']
+ L10406:['Direito Civil'],L13105:['Direito Processual Civil'],
+ L5172:['Direito Tributário'],L8112:['Direito Administrativo'],
+ L9469:['Direito Administrativo','Direito Processual Civil'],DL2848:['Direito Penal e Processual Penal']
 };
-const matterNames=['Todas','Direito Constitucional','Direito Administrativo','Direito Financeiro','Direito Civil','Direito Processual Civil','Transversal'];
+const matterNames=['Todas','Direito Constitucional','Direito Administrativo','Direito Financeiro','Direito Civil','Direito Processual Civil','Direito Tributário','Direito Penal e Processual Penal','Transversal'];
 let lawMatter='Todas',lawPickerOpen=false;
 const defaults=()=>({article:articles[0]?.id||'',unit:articles[0]?.clauses[0]?.id||'',tab:'juris',mobile:'text',notes:{}});
 let state=defaults();
@@ -204,7 +206,16 @@ function mobile(t,restoreKeyboardFocus=false){
 function step(n,restoreKeyboardFocus=false){const law=current()?.law,list=law?.articles||[];const i=list.findIndex(a=>a.id===state.article);if(i<0||i+n<0||i+n>=list.length)return false;article(list[i+n].id);if(restoreKeyboardFocus&&typeof document!=='undefined'){const btn=document.querySelector?.('#agu-reader .agu-document .agu-step-'+(n<0?'prev':'next'))||document.querySelectorAll?.('#agu-reader .agu-document button.agu-light')?.[n<0?0:1];if(btn&&!btn.disabled)btn.focus?.({preventScroll:false});else focusAfter('#agu-reader .agu-document h2',true)}return true}
 function note(restoreKeyboardFocus=false){const e=document.getElementById('agu-legal-note');if(!e)return;state.notes[state.unit]=e.value.slice(0,14000);save();root.render?.();if(restoreKeyboardFocus)focusAfter('#agu-save-note',true)}
 function exportData(){const b=new Blob([JSON.stringify({schema:'agu-reader-backup-v1',data:state},null,2)],{type:'application/json'});const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='AGU_Leitor_Comentarios.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),2000)}
-function filter(v){const term=String(v).toLowerCase().trim();document.querySelectorAll('#agu-reader .agu-index-entry').forEach(el=>el.hidden=!el.dataset.search.includes(term))}
+// Aceita a convenção de artigos alfanuméricos com ou sem ordinal, sem alterar a grafia exibida.
+function filter(v){
+ const term=String(v).toLowerCase().trim();
+ const alias=term.match(/^(?:(?:art\.?|artigo)\s*)?(\d+)[º°]?\s*[-–—]\s*([a-z])\.?$/);
+ document.querySelectorAll('#agu-reader .agu-index-entry').forEach(el=>{
+  const literal=el.dataset.search;
+  const article=alias&&literal.match(/^art\.\s*(\d+)[º°]?\s*-\s*([a-z])(?:\.|\s)/);
+  el.hidden=alias?!(article&&article[1]===alias[1]&&article[2]===alias[2]):!literal.includes(term);
+ });
+}
 function getRelations(){
  const raw=root.AGU_LEGAL_RELATIONS?.entries||[];
  const valid=new Set(byUnit.keys());

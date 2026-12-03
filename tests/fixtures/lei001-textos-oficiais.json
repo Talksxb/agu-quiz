@@ -1,0 +1,22 @@
+{
+  "L5172": {
+    "articles": 9,
+    "units": 27,
+    "sha256": "a98a18d93c65d80e2fc5b1274f0573e9a38e197fea9e923f0861f20651ed136c"
+  },
+  "L8112": {
+    "articles": 9,
+    "units": 56,
+    "sha256": "009afbda1c39ca1543bfd0df1578daf30d92a72aa5cae296c3ee5282c1155b72"
+  },
+  "L9469": {
+    "articles": 5,
+    "units": 18,
+    "sha256": "bdb7704588776b4da25d0f0017768f2322fc227d6156fd9e6032cb60dfc251ab"
+  },
+  "DL2848": {
+    "articles": 11,
+    "units": 28,
+    "sha256": "0a943bb509b280717d9a0388f856b5c90d531c66365961d2a184ce23157663b3"
+  }
+}
