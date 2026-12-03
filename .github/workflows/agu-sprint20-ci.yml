@@ -31,6 +31,8 @@ jobs:
         run: node tests/pc16-validacao.cjs
       - name: LEI-001 — integridade da seleção e restituição literal
         run: node tests/lei001-validacao.cjs
+      - name: LEI-002 — fidelidade e preservação dos dispositivos constitucionais
+        run: node tests/lei002-validacao.cjs
       - name: ELE-001 — integridade de recursos autorais
         run: node tests/ele001-validacao.cjs
       - name: BACKLOG-TRAB-002 — TRAB-04, fontes, casos e acervo preservado
@@ -184,6 +186,8 @@ jobs:
         run: node tests/pc16-browser.cjs
       - name: LEI-001 — busca, filtro, navegação e backup em cinco larguras
         run: node tests/lei001-browser.cjs
+      - name: LEI-002 — leitor constitucional em celular e desktop
+        run: node tests/lei002-browser.cjs
       - name: ELE-001 — C/E, A–E e flashcards no navegador
         run: node tests/ele001-browser.cjs
       - name: BACKLOG-TRAB-002 — responsabilidade estatal, sessão, foco e backup

@@ -1,0 +1,43 @@
+{
+  "source": "https://www2.camara.leg.br/legin/fed/consti/1988/constituicao-1988-5-outubro-1988-322142-normaatualizada-pl.html",
+  "checkedOn": "2026-12-03",
+  "sourceSha256": "9af575a08bc74fce65c884bb1e4d53d2ec6aa967cdea3d4a34de545207b09fdc",
+  "counts": {
+    "CF88:art1": 7,
+    "CF88:art2": 1,
+    "CF88:art3": 5,
+    "CF88:art4": 12,
+    "CF88:art5": 108,
+    "CF88:art6": 2,
+    "CF88:art70": 2,
+    "CF88:art71": 16,
+    "CF88:art72": 3,
+    "CF88:art73": 11,
+    "CF88:art74": 7,
+    "CF88:art75": 2,
+    "CF88:art131": 4,
+    "CF88:art132": 2,
+    "CF88:art133": 1,
+    "CF88:art134": 5,
+    "CF88:art135": 1
+  },
+  "hashes": {
+    "CF88:art1": "76d3553b83158301a044c27a762347cad46ec1a9428ee9c044fff00ec8c51592",
+    "CF88:art2": "0500b97d00019e0fba32b114aaaae3ff012a29c70bdf3d4a8b3d550487b444b7",
+    "CF88:art3": "f757c644ee72b5c9688695a9d3bc3fbb7e66b33995f603929b4bf72665465c76",
+    "CF88:art4": "54ca96740eea851ab688c60f08855a4531bab4eec6c98fe2f0935af22bf08042",
+    "CF88:art5": "bcda798c2df529b7c79cf742b213770433597e20b9eb5603179c654c18435a82",
+    "CF88:art6": "986fd6906f18fd6024fc32eb776a9d17f8dd508e45079c878fde16e939d20676",
+    "CF88:art70": "c20c1ed71acaf22378861550fb1eebbc467cd6791c9e7259db3229b8fff9c755",
+    "CF88:art71": "904fcd0ed068e674cd266689f8d33c68b5112645631fd8da114cbc23ebc59e2a",
+    "CF88:art72": "a012f4ff27a45a1078dbc21280004a169d5e018ab84ed54c159481ea432905fe",
+    "CF88:art73": "f4f2e9d3f2cca6a9d441ef720175d3c1ae3e37fb2aa9d342982aa126aee65b61",
+    "CF88:art74": "a2d9a6780e7c4f9990dee541f543399f6cced8d80777602837965ed2827ba97b",
+    "CF88:art75": "42e0e4d0bc2609e21ed54c2c7517d46e6524a3127478a50061427ed23c369291",
+    "CF88:art131": "e9218dd963cac230d2222fba5fbb08cad509b7f892432c25a86b1f38818eb294",
+    "CF88:art132": "edfbe54ccf1d2fed296336c7417d42d16c49c4ec87bba8210ce33b9da230a1ec",
+    "CF88:art133": "d60986c949c4cc801c64d27d183dbf20ee0c1f9073a47c2a21f66be6d852fe45",
+    "CF88:art134": "7742d97386a11c7f2cf268139b7edbd8422a09b08bf65a05732aebd144b922d0",
+    "CF88:art135": "306088a0674407c371a6b22a1fd95a08d28f3f340089aedcc7f6badbbaf91c40"
+  }
+}
