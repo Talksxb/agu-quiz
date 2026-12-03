@@ -1940,7 +1940,13 @@ const data=
           ]
         }
       ],
-      "sourceLocator": "Art. 135"
+      "sourceLocator": "Art. 135",
+      "sourceNotices": [
+        {
+          "text": "A compilação oficial apresenta o art. 135 após o art. 134, sob a Seção IV. A posição no índice não altera a remissão literal do dispositivo às Seções II e III.",
+          "url": "https://www2.camara.leg.br/legin/fed/consti/1988/constituicao-1988-5-outubro-1988-322142-normaatualizada-pl.html"
+        }
+      ]
     }
   ]
 }

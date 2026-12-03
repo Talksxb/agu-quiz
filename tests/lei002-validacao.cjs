@@ -43,6 +43,7 @@ A.equal(clause('CF88:art5:LXXIX').kind,'item');
 A.equal(clause('CF88:art73:p1:I').parentId,'CF88:art73:p1');
 A.match(clause('CF88:art75:caput').text,/instituições permanentes/);
 A.equal(cf.articles.find(x=>x.id==='CF88:art5').sourceNotices.length,1);
+A.match(cf.articles.find(x=>x.id==='CF88:art135').sourceNotices[0].text,/remissão literal do dispositivo às Seções II e III/);
 const index=read('index.html'),start=index.indexOf('dados/legislacao-lei002.js');
 A(start>index.indexOf('dados/legislacao-con-v1.js')&&start<index.indexOf('leitor-juridico.js'));
 A.notEqual(require('./lei002-historico.cjs')(index,'index.html'),index);

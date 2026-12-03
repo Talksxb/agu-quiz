@@ -20,7 +20,7 @@ const server=http.createServer((req,res)=>{
    assert.equal(await p.evaluate(()=>AGULegal.peek().unit),legacy.unit);
    assert.equal(await p.getByText('Inciso LXXIX',{exact:true}).count(),1);
    assert.equal(await p.getByText(/Súmula Vinculante 25 afasta/).count(),1);
-   for(const [n,label,body] of [[1,'Art. 1º','Estado democrático de direito'],[75,'Art. 75','instituições permanentes'],[131,'Art. 131','Advocacia-Geral da União'],[134,'Art. 134','Defensoria Pública é instituição permanente']]){
+   for(const [n,label,body] of [[1,'Art. 1º','Estado democrático de direito'],[75,'Art. 75','instituições permanentes'],[131,'Art. 131','Advocacia-Geral da União'],[134,'Art. 134','Defensoria Pública é instituição permanente'],[135,'Art. 135','remissão literal do dispositivo às Seções II e III']]){
     const filter=p.getByRole('textbox',{name:'Filtrar artigos deste trecho'});
     if(!await filter.isVisible())await p.locator('#agu-reader .agu-article-list:visible').first().click();
     await filter.fill(label);
