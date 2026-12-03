@@ -1,0 +1,3 @@
+# OFICIAL-02 · Lei seca em bloco
+Captura do texto atualizado da Câmara dos Deputados em 03/12/2026: Lei 13.874/2019 (21 entradas), Lei 13.140/2015 (48), Lei 9.028/1995 (37) e Lei 12.527/2011 (49). São 155 posições numeradas, incluindo marcadores de veto ou revogação. Os artigos de outras normas citados dentro de comandos de alteração permanecem no mesmo artigo.
+Os anexos I a V da Lei 9.028, incluindo suas tabelas, são acessíveis pelo link oficial, com aviso no art. 26. O catálogo guarda proveniência e o registro da captura; a importação preserva o acervo precedente e não equivale a conferência de vigência individual, corte de edital ou certificação curricular.

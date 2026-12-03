@@ -1,0 +1,22 @@
+{
+  "index.html": {
+    "before": "c48c2069cd9e0553db09ba91b642126623122fed09accf82015e7f305bc065ce",
+    "after": "937d9bcd7398649c33e22c149beb50cd651671b8bb2e67cf686582edd6098b5b",
+    "changes": [
+      {
+        "before": "<script src=\"leitor-juridico.js?v=20261203-oficial01\"></script>",
+        "after": "<script src=\"dados/legislacao-oficial-bloco02.js?v=20261203-oficial02\"></script>\n<script src=\"leitor-juridico.js?v=20261203-oficial02\"></script>"
+      }
+    ]
+  },
+  "leitor-juridico.js": {
+    "before": "196bfb113dce3bd86f3eccebebdb211ce40f79e5cb78fb41f9de213a3e817e44",
+    "after": "df8daf11e84ad917240d4d9c872a5c61eb2e614ddf0ef1517e11a9b676d29042",
+    "changes": [
+      {
+        "before": "L14133:['Direito Administrativo']",
+        "after": "L14133:['Direito Administrativo'],\n L13874:['Direito Civil','Direito Administrativo','Direito Financeiro'],L13140:['Direito Civil','Direito Processual Civil','Direito Administrativo'],\n L9028:['Direito Administrativo'],L12527:['Direito Administrativo','Direito Constitucional']"
+      }
+    ]
+  }
+}

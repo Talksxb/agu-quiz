@@ -16,5 +16,5 @@ A.ok(laws[1].articles.filter(x=>[4,5,6].some(n=>x.id==='L8429:art'+n)).every(x=>
 A.ok(laws[2].articles.find(x=>x.id==='L14133:art178').clauses[0].text.includes('Art. 337-E.'));
 A.ok(!laws[2].articles.some(x=>x.id==='L14133:art337-E'));
 const history=require('./oficial01-historico.cjs');
-for(const f of ['index.html','leitor-juridico.js']){const s=read(f);A.notEqual(history(s,f),s);A.throws(()=>history(s+' ',f),/OFICIAL01/);}
+for(const f of ['index.html','leitor-juridico.js']){const s=read(f);A.notEqual(history(s,f),s);A.throws(()=>history(require('./oficial02-historico.cjs')(s,f)+' ',f),/OFICIAL01/);}
 console.log('OFICIAL01_VALIDACAO_OK',a);
