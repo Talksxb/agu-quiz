@@ -19,7 +19,7 @@ async function run(){
    const p=await context.newPage(),errors=[];p.on('pageerror',err=>errors.push(err.message));
    await p.goto(base,{waitUntil:'load'});
    await p.evaluate(()=>setView('legal'));
-   const stats=await p.evaluate(()=>AGULegal.stats());assert.equal(stats.laws,12);
+   const stats=await p.evaluate(()=>AGULegal.stats());assert.equal(stats.laws,15);
    if(width<=430)await p.locator('#agu-reader .agu-mobile button').first().click();
    assert.equal(await p.locator('#agu-law-picker').evaluate(e=>e.open),false);
    await p.locator('#agu-law-picker summary').click();
