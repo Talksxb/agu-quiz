@@ -207,7 +207,7 @@ function install(){
   if(new URL(root.location.href).searchParams.get('tema')===CODE)show();
   else if(inTheme){inTheme=false;cardOpen=false;nativeSetView('library')}
  });
- if(new URL(root.location.href).searchParams.get('tema')===CODE)show();else root.render();
+ if(new URL(root.location.href).searchParams.get('tema')===CODE)show();else if(view==='library')root.render();
 }
 if(root.document.readyState==='loading')root.document.addEventListener('DOMContentLoaded',install,{once:true});
 else install();
