@@ -30,5 +30,5 @@ A.equal(art37.clauses.find(x=>x.id==='CF88:art37:XVI:b').text,'a de um cargo de 
 A.equal(law.articles.find(x=>x.id==='CF88:art19').topic,'CON-25');
 const wrong=json(after);delete wrong.laws[0].articles.find(x=>x.id==='CF88:art37').textVersionId;
 A.throws(()=>validate(wrong,before),/CF88:art37:X/);
-A.throws(()=>require('./lei002b-historico.cjs')(require('./lei002c-historico.cjs')(read('index.html'),'index.html')+' ','index.html'),/LEI-002B/);
+A.throws(()=>require('./lei002b-historico.cjs')(require('./lei002c-historico.cjs')(require('./lei003-historico.cjs')(read('index.html'),'index.html'),'index.html')+' ','index.html'),/LEI-002B/);
 console.log('LEI002B_OK',a);

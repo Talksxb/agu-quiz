@@ -37,6 +37,8 @@ jobs:
         run: node tests/lei002b-validacao.cjs
       - name: LEI-002C — federação, Municípios e intervenção
         run: node tests/lei002c-validacao.cjs
+      - name: LEI-003 — cotejo seletivo CC e CPC sem duplicação
+        run: node tests/lei003-validacao.cjs
       - name: ELE-001 — integridade de recursos autorais
         run: node tests/ele001-validacao.cjs
       - name: BACKLOG-TRAB-002 — TRAB-04, fontes, casos e acervo preservado
@@ -196,6 +198,8 @@ jobs:
         run: node tests/lei002b-browser.cjs
       - name: LEI-002C — leitura e remissões em celular e desktop
         run: node tests/lei002c-browser.cjs
+      - name: LEI-003 — versões e escopo dos artigos cotejados
+        run: node tests/lei003-browser.cjs
       - name: ELE-001 — C/E, A–E e flashcards no navegador
         run: node tests/ele001-browser.cjs
       - name: BACKLOG-TRAB-002 — responsabilidade estatal, sessão, foco e backup

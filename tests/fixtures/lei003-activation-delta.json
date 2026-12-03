@@ -1,0 +1,72 @@
+{
+  "leitor-juridico.js": {
+    "before": "75af373230f99c8137cafb8071ecbfd8e8d89017a0d9abd9b9fd45e21b7d6ef8",
+    "after": "85ab920a5385de74bddb134d0dee49ed4998b98f74855edcac9c22d859c6a351",
+    "changes": [
+      {
+        "before": "let mid='<section class=",
+        "after": "const articleSource=a.textVerification?.status==='compared'&&a.textVerification?.scope==='selected_article'&&a.textVerification?.source?a.textVerification:null;\nlet mid='<section class="
+      },
+      {
+        "before": "esc(a.law.sourceVersion)+' · referência de '+esc(a.law.checkedOn)",
+        "after": "esc(articleSource?.sourceVersion||a.law.sourceVersion)+' · referência de '+esc(articleSource?.checkedOn||a.law.checkedOn)"
+      },
+      {
+        "before": "esc(a.law.source)+'\" target=\"_blank\" rel=\"noopener noreferrer\">Abrir texto oficial completo da norma",
+        "after": "esc(articleSource?.source||a.law.source)+'\" target=\"_blank\" rel=\"noopener noreferrer\">Abrir texto oficial completo da norma"
+      },
+      {
+        "before": "if(a.law.contentImport==='mirror_unverified')mid+=",
+        "after": "if(a.law.contentImport==='mirror_unverified'&&articleSource)mid+='<p class=\"agu-notice\" data-article-cotejo=\"selected\"><b>Artigo cotejado na fonte oficial.</b> O selo não se estende aos artigos fora do recorte. Não há certificação integral nem vínculo curricular automático.</p>';\nelse if(a.law.contentImport==='mirror_unverified')mid+="
+      }
+    ]
+  },
+  "leitor-consolidacao.js": {
+    "before": "e6d030e22c96d9b1dc39430bf13e34a832bef835f1be93fa3f42b6fe39851ba4",
+    "after": "0bf901d42935b08d0dbabc7386c305da171e29cfb89e07723fef0276e98b9e04",
+    "changes": [
+      {
+        "before": "source:x.law.source,verification:textStatus",
+        "after": "source:x.article.textVerification?.source||x.law.source,verification:textStatus"
+      },
+      {
+        "before": " const x=allClauses().find(x=>x.unit.id===unitId);if(!x)return '';const v=root.AGU_LEGAL_VERSIONS?.entries?.find(z=>z.deviceId===unitId),full=x.law.textVerification?.status==='compared'&&x.law.textVerification?.scope==='full_norm';",
+        "after": " const x=allClauses().find(x=>x.unit.id===unitId);if(!x)return '';const v=root.AGU_LEGAL_VERSIONS?.entries?.find(z=>z.deviceId===unitId),full=x.law.textVerification?.status==='compared'&&x.law.textVerification?.scope==='full_norm';\n const av=x.article.textVerification?.status==='compared'&&x.article.textVerification?.scope==='selected_article'&&x.article.textVerification?.source?x.article.textVerification:null;"
+      },
+      {
+        "before": "html((full?x.law.textVersionId:v?.versionId)||x.law.textVersionId||'não catalogada')",
+        "after": "html((av?x.article.textVersionId:null)||(full?x.law.textVersionId:v?.versionId)||x.law.textVersionId||'não catalogada')"
+      },
+      {
+        "before": "html(full?x.law.sourceVersion:(v?.sourceLabel||x.law.sourceVersion))",
+        "after": "html(av?.sourceVersion||(full?x.law.sourceVersion:(v?.sourceLabel||x.law.sourceVersion)))"
+      },
+      {
+        "before": "html(full?x.law.checkedOn:(v?.consultedAt||x.law.checkedOn))",
+        "after": "html(av?.checkedOn||(full?x.law.checkedOn:(v?.consultedAt||x.law.checkedOn)))"
+      },
+      {
+        "before": "html(x.law.source)+'\" target=\"_blank\" rel=\"noopener noreferrer\">Conferir texto oficial e alterações na origem",
+        "after": "html(av?.source||x.law.source)+'\" target=\"_blank\" rel=\"noopener noreferrer\">Conferir texto oficial e alterações na origem"
+      }
+    ]
+  },
+  "index.html": {
+    "before": "fb8243dc397d83985fe2d652aa8ff414436e29d207aca431c12f188476a6cad6",
+    "after": "d39cd506565a86afa221c386c9663092dc37827265612b2bc7fb65f83439e6b8",
+    "changes": [
+      {
+        "before": "<script src=\"dados/legislacao-lei002c.js?v=20261203-lei002c\"></script>\n",
+        "after": "<script src=\"dados/legislacao-lei002c.js?v=20261203-lei002c\"></script>\n<script src=\"dados/legislacao-lei003.js?v=20261203-lei003\"></script>\n"
+      },
+      {
+        "before": "leitor-juridico.js?v=20261203-lei001",
+        "after": "leitor-juridico.js?v=20261203-lei003"
+      },
+      {
+        "before": "leitor-consolidacao.js?v=20261113-leg02",
+        "after": "leitor-consolidacao.js?v=20261203-lei003"
+      }
+    ]
+  }
+}
