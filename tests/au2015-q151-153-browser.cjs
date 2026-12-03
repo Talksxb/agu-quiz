@@ -12,7 +12,7 @@ const {chromium}=require('playwright'),A=require('node:assert/strict'),fs=requir
    const origin=process.env.GOV_URL||'http://127.0.0.1:8765/questoes-vigentes.html';
    for(const q of lot){
     const u=new URL(origin);u.searchParams.set('questao',q.id);const response=await page.goto(u.toString());A.equal(response.status(),200);
-    await page.getByText('20 disponíveis',{exact:true}).waitFor();
+    await page.getByText('31 disponíveis',{exact:true}).waitFor();
     A.match(await page.locator('#vig-title').innerText(),new RegExp('Questão '+q.n+' ·'));
     A.equal(await page.locator('#vig-stem').innerText(),q.stem);A.equal(await page.locator('p.stem').first().innerText(),q.command);
     A.equal(await page.locator('#vig-feedback').count(),0);
