@@ -14,7 +14,7 @@ const project=(source,file)=>{
  return source;
 };
 project.ifActive=(source,file)=>{
- source=require('./lei002-historico.cjs')(source,file);
+ source=require('./lei002-historico.cjs').ifActive(source,file);
  return delta[file]?.after===sha(source)?project(source,file):source;
 };
 module.exports=project;
