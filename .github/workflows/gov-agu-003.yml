@@ -2,22 +2,22 @@ name: GOV-AGU-003 · treino vigente
 on:
   pull_request:
     branches: [main, 'work/aud-ux-*']
-    paths: ['questoes-vigentes*','provas-oficiais*','dados/au300-*','fontes/au2015/**','tests/au300-*','tests/fixtures/au300-*','dados/questoes-vigentes*','questoes-agu-bank.js','tests/gov-agu-003*','tests/gov-agu-006*','tests/au2015-q151-153*','.github/workflows/gov-agu-003.yml']
+    paths: ['questoes-vigentes*','provas-oficiais*','dados/au300-*','fontes/au2015/**','tests/au300-*','tests/fixtures/au300-*','dados/questoes-vigentes*','questoes-agu-bank.js','tests/gov-agu-003*','tests/gov-agu-006*','tests/au2015-q151-153*','tests/au2015-vigentes11*','.github/workflows/gov-agu-003.yml']
   push:
     branches: [main]
-    paths: ['questoes-vigentes*','provas-oficiais*','dados/au300-*','fontes/au2015/**','tests/au300-*','tests/fixtures/au300-*','dados/questoes-vigentes*','questoes-agu-bank.js','tests/gov-agu-003*','tests/gov-agu-006*','tests/au2015-q151-153*','.github/workflows/gov-agu-003.yml']
+    paths: ['questoes-vigentes*','provas-oficiais*','dados/au300-*','fontes/au2015/**','tests/au300-*','tests/fixtures/au300-*','dados/questoes-vigentes*','questoes-agu-bank.js','tests/gov-agu-003*','tests/gov-agu-006*','tests/au2015-q151-153*','tests/au2015-vigentes11*','.github/workflows/gov-agu-003.yml']
 permissions:
   contents: read
 jobs:
   validacao:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node tests/gov-agu-003.cjs && node tests/questoes-agu-003.cjs && node tests/au2015-q151-153.cjs && node tests/au300-validacao.cjs
+      - run: node tests/gov-agu-003.cjs && node tests/questoes-agu-003.cjs && node tests/au2015-q151-153.cjs && node tests/au300-validacao.cjs && node tests/au2015-vigentes11.cjs
       - run: npm install --no-save --ignore-scripts playwright
       - run: npx playwright install --with-deps chromium
       - run: |
@@ -29,3 +29,4 @@ jobs:
           node tests/aud02-135-quiz-browser.cjs
           node tests/au2015-q151-153-browser.cjs
           node tests/au300-browser.cjs
+          node tests/au2015-vigentes11-browser.cjs
