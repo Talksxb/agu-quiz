@@ -1955,7 +1955,7 @@ function install(corpus) {
   const old=corpus?.laws?.find(l=>l.id==='CF88');
   if(!old) throw Error('LEI-002: Constituição ausente');
   const version='CF88@2026-12-03-lei002-camara';
-  if(old.textVersionId===version) return false;
+  if(old.lei002Edition===version) return false;
   if(old.textVersionId!=='CF88@2026-11-12-selected') throw Error('LEI-002: versão divergente');
   const byId=new Map(old.articles.map(a=>[a.id,a]));
   const updated=new Map();
@@ -1968,7 +1968,12 @@ function install(corpus) {
       return {...u,...p};
     });
     if(prior.size) throw Error('LEI-002: dispositivo legado sem correspondência');
-    updated.set(a.id,{...prev,...a,topic:prev?.topic??null,clauses});
+    updated.set(a.id,{...prev,...a,topic:prev?.topic??null,clauses,
+      textVerification:{status:'compared',checkedOn:'2026-12-03',scope:'selected_article'},
+      sourceNotices:[...(prev?.sourceNotices||[]),...(a.sourceNotices||[]),{
+        text:'Artigo cotejado no texto oficial da Câmara dos Deputados em 03/12/2026.',
+        url:old.source
+      }]});
   }
   const structure=[...old.structure,...data.structure];
   if(new Set(structure.map(x=>x.id)).size!==structure.length) throw Error('LEI-002: estrutura duplicada');
@@ -1977,12 +1982,7 @@ function install(corpus) {
   const number=a=>Number(a.id.match(/:art(\d+)$/)?.[1]||Infinity);
   // Keep the existing default entry and sort the rest of the constitutional index.
   articles.splice(1,articles.length-1,...articles.slice(1).sort((a,b)=>number(a)-number(b)));
-  Object.assign(old,{articles,structure,textVersionId:version,contentCoverage:'partial',
-    section:'Seleção parcial da Constituição Federal',
-    sourceVersion:'Texto atualizado oficial da Câmara dos Deputados',
-    checkedOn:'2026-12-03',
-    textVerification:{status:'compared',checkedOn:'2026-12-03',scope:'selected_articles',
-      note:'Cotejo textual dos arts. 1º a 6º, 70 a 75 e 131 a 135 nesta edição; demais recortes legados preservados.'}});
+  Object.assign(old,{articles,structure,lei002Edition:version});
   return true;
 }
 if(typeof module==='object'&&module.exports)module.exports={data,install};

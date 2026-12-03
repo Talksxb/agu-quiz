@@ -6,3 +6,5 @@ A edição complementa o mesmo diploma CF88. Arts. 1º a 6º, 70 a 75 e 131 a 13
 O manifesto de fontes fixa a captura oficial e os hashes por artigo. A regressão cobre o índice, consulta ao texto, persistência de nota legada, referências oficiais, e o LEI-001 continua ativo. Nenhuma questão, regra de pontuação ou gabarito foi alterado.
 
 Próximo recorte proposto: organização do Estado e Administração Pública, incluindo atualização e transição da EC 140/2026 nos dispositivos afetados. Conferir as emendas aplicáveis e não substituir recortes vigentes sem cotejo.
+
+**Escopo da data e navegação.** A data de 03/12 aparece apenas nos artigos efetivamente cotejados; os metadados do diploma e os nove artigos não cotejados continuam legados. O art. 37 continua na primeira posição como entrada histórica. Os demais aparecem em ordem numérica; a navegação estritamente numérica desde o primeiro artigo fica para uma etapa de UX.
