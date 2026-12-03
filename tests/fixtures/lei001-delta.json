@@ -1,0 +1,30 @@
+{
+  "index.html": {
+    "before": "b556bffbab0d5e25b874e08c98ae4858399ff865aadd447e0cbe22a13e7dc2d8",
+    "after": "af638aa1ab2fe51da77e756e54b9b996c4b3b0fbd96729b2d041d74121f134a0",
+    "changes": [
+      {
+        "before": "<script src=\"dados/codigos-cc-cpc.js?v=20261115-codigos01\"></script>",
+        "after": "<script src=\"dados/codigos-cc-cpc.js?v=20261115-codigos01\"></script>\n<script src=\"dados/legislacao-lei001.js?v=20261203-lei001\"></script>"
+      },
+      {
+        "before": "leitor-juridico.js?v=20261116-bib02",
+        "after": "leitor-juridico.js?v=20261203-lei001"
+      }
+    ]
+  },
+  "leitor-juridico.js": {
+    "before": "1f3b62f089434d9f2473ef636f7aec59a16b9c4acf94aa1ceaec03d670459831",
+    "after": "f6c767584858ec11373af8e5ac420b2b716a4863d6b8e22bc6dfa761d54e1195",
+    "changes": [
+      {
+        "before": " L10406:['Direito Civil'],L13105:['Direito Processual Civil']",
+        "after": " L10406:['Direito Civil'],L13105:['Direito Processual Civil'],\n L5172:['Direito Tributário'],L8112:['Direito Administrativo'],\n L9469:['Direito Administrativo','Direito Processual Civil'],DL2848:['Direito Penal e Processual Penal']"
+      },
+      {
+        "before": "'Direito Processual Civil','Transversal']",
+        "after": "'Direito Processual Civil','Direito Tributário','Direito Penal e Processual Penal','Transversal']"
+      }
+    ]
+  }
+}

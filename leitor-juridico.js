@@ -14,9 +14,11 @@ const lawMatters={
  CF88:['Direito Constitucional'],L9784:['Direito Administrativo'],
  LC101:['Direito Financeiro'],LC73:['Direito Administrativo'],
  DL4657:['Direito Civil','Transversal'],L4717:['Direito Administrativo','Direito Constitucional'],
- L10406:['Direito Civil'],L13105:['Direito Processual Civil']
+ L10406:['Direito Civil'],L13105:['Direito Processual Civil'],
+ L5172:['Direito Tributário'],L8112:['Direito Administrativo'],
+ L9469:['Direito Administrativo','Direito Processual Civil'],DL2848:['Direito Penal e Processual Penal']
 };
-const matterNames=['Todas','Direito Constitucional','Direito Administrativo','Direito Financeiro','Direito Civil','Direito Processual Civil','Transversal'];
+const matterNames=['Todas','Direito Constitucional','Direito Administrativo','Direito Financeiro','Direito Civil','Direito Processual Civil','Direito Tributário','Direito Penal e Processual Penal','Transversal'];
 let lawMatter='Todas',lawPickerOpen=false;
 const defaults=()=>({article:articles[0]?.id||'',unit:articles[0]?.clauses[0]?.id||'',tab:'juris',mobile:'text',notes:{}});
 let state=defaults();
