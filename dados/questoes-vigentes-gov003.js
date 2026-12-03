@@ -698,3 +698,137 @@ if(typeof module==="object"){Object.defineProperty(module.exports,"aud02_135",{v
 const old=root.AGUCurrentQuestions;
 if(old&&Array.isArray(old.items))root.AGUCurrentQuestions={...old,items:[...old.items,...additional]};
 })(typeof window==="undefined"?globalThis:window);
+
+/* GOV-001 · AU2015 Q151–153: adição isolada após os 17 itens existentes. */
+(function(root){const additional=[
+  {
+    "id": "AGU-2015-187AGU-001-07-Q151",
+    "n": 151,
+    "discipline": "Direito Penal",
+    "code": "PEN-02",
+    "curricularStatus": "vinculo_referencial_nao_certificado",
+    "pages": [
+      76
+    ],
+    "command": "Acerca da aplicação da lei penal, do conceito analítico de crime, da exclusão de ilicitude e da imputabilidade penal, julgue os itens que se seguem.",
+    "stem": "Como a relação de causalidade constitui elemento do tipo penal no direito brasileiro, foi adotada como regra, no CP, a teoria da causalidade adequada, também conhecida como teoria da equivalência dos antecedentes causais.",
+    "abbreviations": "Grupo III · aplicação em 11/10/2015.",
+    "historicalKey": "E",
+    "currentKey": "E",
+    "status": "vigente_conferida",
+    "format": "ce",
+    "reproductionStatus": "admissivel_verificada",
+    "historical": "A regra do art. 13, caput, do Código Penal era a equivalência das condições: causa é a ação ou omissão sem a qual o resultado não teria ocorrido. Isso não equivale à teoria da causalidade adequada.",
+    "current": "O art. 13, caput, mantém a regra da equivalência dos antecedentes causais, não da causalidade adequada. O § 1º disciplina separadamente a causa relativamente independente superveniente que produz, por si só, o resultado.",
+    "application": "Separe o nexo causal dos demais requisitos da responsabilidade penal. Verifique se houve causa superveniente relativamente independente que produziu, sozinha, o resultado.",
+    "sources": [
+      {
+        "label": "Código Penal, art. 13, caput e § 1º",
+        "url": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm"
+      },
+      {
+        "label": "Lei 7.209/1984, art. 1º",
+        "url": "https://www.planalto.gov.br/ccivil_03/leis/1980-1988/l7209.htm"
+      }
+    ],
+    "source": {
+      "organizer": "CESPE/Cebraspe",
+      "contest": "Advogado da União de 2ª categoria",
+      "date": "2015-10-11",
+      "variant": "187AGU_001_07",
+      "examUrl": "https://cdn.cebraspe.org.br/concursos/AGU_15_ADV/arquivos/187AGU_001_07.pdf",
+      "keyUrl": "https://cdn.cebraspe.org.br/concursos/AGU_15_ADV/arquivos/Gab_Definitivo_187AGU_001_07_SUPER-A4.pdf#page=1",
+      "license": "Reprodução exclusivamente didática, com indicação da fonte; autorização na capa do caderno PDF, p. 1."
+    },
+    "scope": "A análise do nexo de causalidade não implica responsabilização por si só, nem afirma que todos os crimes exigem resultado naturalístico.",
+    "provenance": "AU2015 Q151–153; revisão independente GOV-001 v1.1 congelada em 02/12/2026; variante, página, licença e gabarito conferidos."
+  },
+  {
+    "id": "AGU-2015-187AGU-001-07-Q152",
+    "n": 152,
+    "discipline": "Direito Penal",
+    "code": "PEN-02",
+    "curricularStatus": "vinculo_referencial_nao_certificado",
+    "pages": [
+      76
+    ],
+    "command": "Acerca da aplicação da lei penal, do conceito analítico de crime, da exclusão de ilicitude e da imputabilidade penal, julgue os itens que se seguem.",
+    "stem": "O direito penal brasileiro não admite a punição de atos meramente preparatórios anteriores à fase executória de um crime, uma vez que a criminalização de atos anteriores à execução de delito é uma violação ao princípio da lesividade.",
+    "abbreviations": "Grupo III · aplicação em 11/10/2015.",
+    "historicalKey": "E",
+    "currentKey": "E",
+    "status": "atualizada_sem_mudanca_de_resposta",
+    "format": "ce",
+    "reproductionStatus": "admissivel_verificada",
+    "historical": "O art. 14, II, do Código Penal exigia começo de execução para a tentativa, mas o art. 291 já previa tipo autônomo relativo a petrechos de falsificação de moeda. A proibição absoluta afirmada no item é falsa.",
+    "current": "Permanece a distinção entre preparação não punível como tentativa e conduta que preenche tipo penal autônomo. O art. 291 do CP basta para refutar a tese geral. A Lei 13.260/2016, art. 5º, é exemplo posterior, com pressupostos próprios; não fundamenta o gabarito de 2015.",
+    "application": "Pergunte se houve início da execução do crime-fim ou se a própria conduta se enquadra em tipo autônomo. A primeira conclusão não decorre automaticamente da segunda.",
+    "sources": [
+      {
+        "label": "Código Penal, arts. 14, II, e 291",
+        "url": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm"
+      },
+      {
+        "label": "Lei 13.260/2016, art. 5º (referência posterior à prova)",
+        "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/lei/l13260.htm"
+      }
+    ],
+    "source": {
+      "organizer": "CESPE/Cebraspe",
+      "contest": "Advogado da União de 2ª categoria",
+      "date": "2015-10-11",
+      "variant": "187AGU_001_07",
+      "examUrl": "https://cdn.cebraspe.org.br/concursos/AGU_15_ADV/arquivos/187AGU_001_07.pdf",
+      "keyUrl": "https://cdn.cebraspe.org.br/concursos/AGU_15_ADV/arquivos/Gab_Definitivo_187AGU_001_07_SUPER-A4.pdf#page=1",
+      "license": "Reprodução exclusivamente didática, com indicação da fonte; autorização na capa do caderno PDF, p. 1."
+    },
+    "scope": "A exceção exige tipicidade própria e não autoriza punir, como tentativa, toda preparação.",
+    "provenance": "AU2015 Q151–153; revisão independente GOV-001 v1.1 congelada em 02/12/2026; variante, página, licença e gabarito conferidos."
+  },
+  {
+    "id": "AGU-2015-187AGU-001-07-Q153",
+    "n": 153,
+    "discipline": "Direito Penal",
+    "code": "PEN-03",
+    "curricularStatus": "vinculo_referencial_nao_certificado",
+    "pages": [
+      77
+    ],
+    "command": "Acerca da aplicação da lei penal, do conceito analítico de crime, da exclusão de ilicitude e da imputabilidade penal, julgue os itens que se seguem.",
+    "stem": "A legítima defesa é causa de exclusão da ilicitude da conduta, mas não é aplicável caso o agente tenha tido a possibilidade de fugir da agressão injusta e tenha optado livremente pelo seu enfrentamento.",
+    "abbreviations": "Grupo III · aplicação em 11/10/2015.",
+    "historicalKey": "E",
+    "currentKey": "E",
+    "status": "atualizada_sem_mudanca_de_resposta",
+    "format": "ce",
+    "reproductionStatus": "admissivel_verificada",
+    "historical": "O Código Penal exigia agressão injusta, atual ou iminente, a direito próprio ou alheio, e uso moderado dos meios necessários. A possibilidade de fuga não excluía automaticamente a legítima defesa.",
+    "current": "O art. 25, caput, não estabelece um dever autônomo de fuga. Permanecem as exigências de injustiça, atualidade ou iminência da agressão, necessidade e moderação na reação. A Lei 13.964/2019 acrescentou hipótese específica no parágrafo único, sem alterar o critério decisivo do caput.",
+    "application": "Não transfira a inevitabilidade exigida para o estado de necessidade (art. 24) para a legítima defesa. Examine a necessidade, a moderação e eventual excesso no caso concreto.",
+    "sources": [
+      {
+        "label": "Código Penal, arts. 23, II, 24 e 25",
+        "url": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm"
+      },
+      {
+        "label": "Lei 13.964/2019, art. 2º (referência posterior à prova)",
+        "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2019/lei/l13964.htm"
+      }
+    ],
+    "source": {
+      "organizer": "CESPE/Cebraspe",
+      "contest": "Advogado da União de 2ª categoria",
+      "date": "2015-10-11",
+      "variant": "187AGU_001_07",
+      "examUrl": "https://cdn.cebraspe.org.br/concursos/AGU_15_ADV/arquivos/187AGU_001_07.pdf",
+      "keyUrl": "https://cdn.cebraspe.org.br/concursos/AGU_15_ADV/arquivos/Gab_Definitivo_187AGU_001_07_SUPER-A4.pdf#page=1",
+      "license": "Reprodução exclusivamente didática, com indicação da fonte; autorização na capa do caderno PDF, p. 1."
+    },
+    "scope": "A ausência de dever autônomo de fuga não é autorização para reação desnecessária ou excessiva.",
+    "provenance": "AU2015 Q151–153; revisão independente GOV-001 v1.1 congelada em 02/12/2026; variante, página, licença e gabarito conferidos."
+  }
+];
+if(typeof module==="object"){Object.defineProperty(module.exports,"au2015_q151_153",{value:additional});return;}
+const old=root.AGUCurrentQuestions;
+if(old&&Array.isArray(old.items))root.AGUCurrentQuestions={...old,items:[...old.items,...additional]};
+})(typeof window==="undefined"?globalThis:window);

@@ -1,0 +1,56 @@
+{
+  "index.html": {
+    "before": "e5539c3fb8bbe88f64b18f645d8f5fe59c051f1dbf4e1b409741b0b4a688f953",
+    "after": "b556bffbab0d5e25b874e08c98ae4858399ff865aadd447e0cbe22a13e7dc2d8",
+    "changes": [
+      {
+        "before": "<script src=\"dados/flashcards-pc16.js\"></script>",
+        "after": "<script src=\"dados/flashcards-pc16.js\"></script>\n<script src=\"dados/flashcards-ele001.js\"></script>"
+      },
+      {
+        "before": "<script src=\"dados/questoes-autorais-pc16.js\"></script>",
+        "after": "<script src=\"dados/questoes-autorais-pc16.js\"></script>\n<script src=\"dados/questoes-autorais-ele001.js\"></script>"
+      },
+      {
+        "before": "<script src=\"revisao-inteligente.js?v=20261116-cards-aud03\"></script>",
+        "after": "<script src=\"revisao-inteligente.js?v=20261203-ele001\"></script>"
+      },
+      {
+        "before": "catalogo-disciplinas.js?v=20261115-ux01",
+        "after": "catalogo-disciplinas.js?v=20261203-ele001"
+      }
+    ]
+  },
+  "revisao-inteligente.js": {
+    "before": "be12452e58e23e4a6048bf9bcc97531ffe029b1a8252b61c15210af689078b27",
+    "after": "599ad085fb7df68893e448ee2225c26f30d6d1c3f82275e38309b021933ed9d7",
+    "changes": [
+      {
+        "before": "// Conserva ID e state",
+        "after": "const ELE001_CARDS=Array.isArray(global.AGU_ELE001_CARDS)?global.AGU_ELE001_CARDS.filter(x=>x?.kind==='flashcard'&&/^ELE-LIV-F0(?:0[1-9]|1[0-2])$/.test(x.id)&&/^ELE-0[1-6]$/.test(x.code)&&x.notOfficial===true&&x.publicavel===true&&x.link?.startsWith('https://')):[];\n// Conserva ID e state"
+      },
+      {
+        "before": "...PC16_CARDS,...OFFICIAL",
+        "after": "...PC16_CARDS,...ELE001_CARDS,...OFFICIAL"
+      },
+      {
+        "before": " 'PC-16':'Tutela provisória e Fazenda Pública',",
+        "after": " 'PC-16':'Tutela provisória e Fazenda Pública',\n 'ELE-01':'Propaganda eleitoral',\n 'ELE-02':'Mídia e propaganda eleitoral',\n 'ELE-03':'Condutas vedadas a agentes públicos',\n 'ELE-04':'Propaganda antecipada e irregular',\n 'ELE-05':'Abuso de poder e corrupção eleitoral',\n 'ELE-06':'Jurisprudência eleitoral',"
+      },
+      {
+        "before": "+PC16_CARDS.length,lotAud03:",
+        "after": "+PC16_CARDS.length+ELE001_CARDS.length,lotAud03:"
+      }
+    ]
+  },
+  "catalogo-disciplinas.js": {
+    "before": "41986a516a7d5d4a084a8f0bbc0c9324a1b1baddf53b4fca251a889a98c7a311",
+    "after": "387d794893dd56631f3696d0b6a2e799c5bc6b8889960462ef64600b14c5a630",
+    "changes": [
+      {
+        "before": "const catalogue=",
+        "after": "if(root.AGU_ELE001_CARDS?.length)rows.splice(rows.length-1,0,['ELE','Direito Eleitoral','#42636a','#e7f1f3','#bfd9df','#213e44']);\nconst catalogue="
+      }
+    ]
+  }
+}

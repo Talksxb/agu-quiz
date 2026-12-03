@@ -9,7 +9,8 @@ const rec=(p,k)=>p.evaluate(k=>JSON.parse(localStorage.getItem(k)),k);
 const all=()=>{const cs=AGUReview.searchCards();if(cs.length!==AGUReview.deck().flashcards)throw Error('Contador da Biblioteca diverge da lista');return [Q,cs,AGUReview.deckList()]};
 const heading='Tutela provisória e Fazenda Pública';
 const choice=(q,i)=>q.type==='mc'?String.fromCharCode(65+i)+'. '+q.opts[i]:q.opts[i];
-const rootCount=[108,134,37],priorCount=[100,124,36];
+const ele=fs.existsSync(P.join(ROOT,'dados/questoes-autorais-ele001.js'));
+const rootCount=ele?[120,146,43]:[108,134,37],priorCount=ele?[112,136,42]:[100,124,36];
 async function curriculum(p){
  await p.getByRole('button',{name:'Biblioteca Inteligente',exact:true}).press('Enter');
  await p.getByText('Organização por disciplina e currículo',{exact:true}).press('Enter');

@@ -23,7 +23,14 @@ const server=http.createServer((req,res)=>{
     const details=p.locator('#agu-law-picker');if(!await details.evaluate(e=>e.open))await details.locator('summary').press('Enter');
     await p.getByRole('button',{name:matter,exact:true}).click();
     await p.locator('#agu-law-select').selectOption(id);
-    await p.evaluate(n=>AGULegal.gotoArticle(n),n);
+    const articleFilter=p.getByRole('textbox',{name:'Filtrar artigos deste trecho'});
+    if(!await articleFilter.isVisible())await p.locator('#agu-reader .agu-article-list').click();
+    await articleFilter.fill('nunca-encontrar-lei001');
+    assert.equal(await p.locator('.agu-index-entry:visible').count(),0);
+    await articleFilter.fill(n);
+    const row=p.locator('.agu-index-entry:visible').filter({hasText:new RegExp('^Art\\. '+n.replace('-', '[º°]?-')+'[º°]?\\.?\\s·')});
+    assert.equal(await row.count(),1);
+    await row.click();
     assert.equal(await p.evaluate(()=>AGULegal.peek().article),id+':art'+n);
     assert.equal(await p.locator('#agu-reader').getAttribute('data-law'),id);
     const source=await p.evaluate(id=>AGU_LEGAL_CORPUS.laws.find(x=>x.id===id).source,id);

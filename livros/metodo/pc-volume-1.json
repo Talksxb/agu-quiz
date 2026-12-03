@@ -1,0 +1,678 @@
+{
+  "schema": "agu-chapter-v1",
+  "id": "pc-volume-1",
+  "editorialId": "LIVRO-PC-VOLUME-I",
+  "title": "Volume I · Estrutura do processo e Fazenda em juízo",
+  "discipline": {
+    "id": "PC",
+    "name": "Direito Processual Civil"
+  },
+  "edition": "0.2",
+  "metadataVersion": "1.0",
+  "canonical": "livros/fontes/pc-volume-1.md",
+  "readerPath": "livros/pc-volume-1.json",
+  "reader": {
+    "id": "pc-volume-1",
+    "category": "Direito Processual Civil",
+    "curricular_id": "PC-01",
+    "title": "Volume I · Estrutura do processo e Fazenda em juízo",
+    "edition": "Volume I · v0.2",
+    "source": "Edição revisada de leitura · v0.2",
+    "source_format": "markdown",
+    "verification": "Conferência pontual; não certifica cobertura integral ou domínio",
+    "transcription_note": "Caderno de respostas separado, para consulta voluntária."
+  },
+  "curricularIds": [
+    "PC-01",
+    "PC-02",
+    "PC-03",
+    "PC-04",
+    "PC-05",
+    "PC-06",
+    "PC-07",
+    "PC-08",
+    "PC-09",
+    "PC-10",
+    "PC-34"
+  ],
+  "dates": {
+    "edition": "2026-12-02",
+    "legalConsultation": "Cotejo declarado no manuscrito",
+    "auditCutoff": "2026-11-04"
+  },
+  "sections": [
+    {
+      "id": "pc-volume-1-abertura",
+      "marker": "01",
+      "title": "Abertura e mapa do edital",
+      "page": 0,
+      "sha256": "4756af6b891ea415ed309f310a1e22bf4a50fce02fa65e142b719260f5aab261",
+      "headings": [
+        {
+          "id": "pc-volume-1-abertura-h1",
+          "level": 1,
+          "title": "Processo Civil · Volume I"
+        },
+        {
+          "id": "pc-volume-1-abertura-h2",
+          "level": 2,
+          "title": "Estrutura do processo e Fazenda em juízo"
+        },
+        {
+          "id": "pc-volume-1-abertura-h3",
+          "level": 3,
+          "title": "Roteiro"
+        },
+        {
+          "id": "pc-volume-1-abertura-h4",
+          "level": 3,
+          "title": "Mapa do edital"
+        },
+        {
+          "id": "pc-volume-1-abertura-h5",
+          "level": 3,
+          "title": "Mapa de decisão: um exemplo resolvido"
+        },
+        {
+          "id": "pc-volume-1-abertura-h6",
+          "level": 3,
+          "title": "Síntese de estudo"
+        }
+      ]
+    },
+    {
+      "id": "pc-volume-1-cap-01",
+      "marker": "02",
+      "title": "Capítulo 1 · Justiça multiportas e teoria geral",
+      "page": 1,
+      "sha256": "cfc85b8407d4f01584d8fa6ee4e75f6c5c8819ba8578249a3f39587ebb613912",
+      "headings": [
+        {
+          "id": "pc-volume-1-cap-01-h1",
+          "level": 2,
+          "title": "Capítulo 1 · Justiça multiportas e teoria geral"
+        },
+        {
+          "id": "pc-volume-1-cap-01-h2",
+          "level": 3,
+          "title": "1. Uma cobrança com dois problemas diferentes"
+        },
+        {
+          "id": "pc-volume-1-cap-01-h3",
+          "level": 3,
+          "title": "2. Uma porta adequada, não uma porta compulsória"
+        },
+        {
+          "id": "pc-volume-1-cap-01-h4",
+          "level": 4,
+          "title": "2A. Teoria geral: o que muda quando se pede tutela ao juiz?"
+        },
+        {
+          "id": "pc-volume-1-cap-01-h5",
+          "level": 4,
+          "title": "2B. Desjudicialização e Fazenda: uma via diferente para uma providência delimitada"
+        },
+        {
+          "id": "pc-volume-1-cap-01-h6",
+          "level": 3,
+          "title": "3. O que a Fazenda pode discutir não é necessariamente o que pode conceder"
+        },
+        {
+          "id": "pc-volume-1-cap-01-h7",
+          "level": 3,
+          "title": "4. Audiência: recusar acordo não equivale a justificar ausência"
+        },
+        {
+          "id": "pc-volume-1-cap-01-h8",
+          "level": 3,
+          "title": "6. Julgamento autoral: julgue antes de abrir os comentários"
+        },
+        {
+          "id": "pc-volume-1-cap-01-h9",
+          "level": 4,
+          "title": "Recuperação ativa"
+        },
+        {
+          "id": "pc-volume-1-cap-01-h10",
+          "level": 4,
+          "title": "Fontes oficiais"
+        }
+      ]
+    },
+    {
+      "id": "pc-volume-1-cap-02",
+      "marker": "03",
+      "title": "Capítulo 2 · Fazenda Pública em juízo",
+      "page": 2,
+      "sha256": "0bfe3077a76eb5b9defaeec8a68acddc9c6029251c41339de1aad38b68e2bf81",
+      "headings": [
+        {
+          "id": "pc-volume-1-cap-02-h1",
+          "level": 2,
+          "title": "Capítulo 2 · Fazenda Pública em juízo"
+        },
+        {
+          "id": "pc-volume-1-cap-02-h2",
+          "level": 3,
+          "title": "1. O memorando que mistura quatro decisões"
+        },
+        {
+          "id": "pc-volume-1-cap-02-h3",
+          "level": 3,
+          "title": "2. Primeiro, encontre a pessoa jurídica e a representação correspondente"
+        },
+        {
+          "id": "pc-volume-1-cap-02-h4",
+          "level": 3,
+          "title": "3. Depois, abra o evento certo e leia a regra de prazo certa"
+        },
+        {
+          "id": "pc-volume-1-cap-02-h5",
+          "level": 3,
+          "title": "4. Sentença contra a Fazenda: exame obrigatório não é recurso"
+        },
+        {
+          "id": "pc-volume-1-cap-02-h6",
+          "level": 3,
+          "title": "5. Seis leis, seis perguntas de triagem"
+        },
+        {
+          "id": "pc-volume-1-cap-02-h7",
+          "level": 3,
+          "title": "6. Recuperação ativa"
+        },
+        {
+          "id": "pc-volume-1-cap-02-h8",
+          "level": 3,
+          "title": "Fontes oficiais"
+        }
+      ]
+    },
+    {
+      "id": "pc-volume-1-cap-03",
+      "marker": "04",
+      "title": "Capítulo 3 · Normas fundamentais, jurisdição, competência e cooperação",
+      "page": 3,
+      "sha256": "abe47e0532432a663ae082b2f406e333fa09801458e1cefc83acf32013db5bd0",
+      "headings": [
+        {
+          "id": "pc-volume-1-cap-03-h1",
+          "level": 2,
+          "title": "Capítulo 3 · Normas fundamentais, jurisdição, competência e cooperação"
+        },
+        {
+          "id": "pc-volume-1-cap-03-h2",
+          "level": 3,
+          "title": "1. O caso: contrato federal, foro sem vínculo, documento no exterior"
+        }
+      ]
+    },
+    {
+      "id": "pc-volume-1-cap-03-s2",
+      "marker": "05",
+      "title": "2. Normas fundamentais aplicadas, não só enunciadas",
+      "page": 4,
+      "sha256": "d949f64746fa24cf958cebcc9ecd5d39bf933b583a8619f9562ef033c29c3714",
+      "headings": [
+        {
+          "id": "pc-volume-1-cap-03-s2-h1",
+          "level": 3,
+          "title": "2. Normas fundamentais aplicadas, não só enunciadas"
+        }
+      ]
+    },
+    {
+      "id": "pc-volume-1-cap-03-s3",
+      "marker": "06",
+      "title": "3. Da jurisdição brasileira à vara competente",
+      "page": 5,
+      "sha256": "f4756b2bfaa06f743bd75983acd4915addb0ce1bf099212c3f805fbe4d279cf9",
+      "headings": [
+        {
+          "id": "pc-volume-1-cap-03-s3-h1",
+          "level": 3,
+          "title": "3. Da jurisdição brasileira à vara competente"
+        }
+      ]
+    },
+    {
+      "id": "pc-volume-1-cap-03-s4",
+      "marker": "07",
+      "title": "4. Cooperação: pedir um ato sem delegar a decisão da causa",
+      "page": 6,
+      "sha256": "7669f3de1415a8086fbd26cabc299ac39f28c0e202beef97e3b0c92cec1d896a",
+      "headings": [
+        {
+          "id": "pc-volume-1-cap-03-s4-h1",
+          "level": 3,
+          "title": "4. Cooperação: pedir um ato sem delegar a decisão da causa"
+        },
+        {
+          "id": "pc-volume-1-cap-03-s4-h2",
+          "level": 3,
+          "title": "5. Resolva antes de abrir a chave"
+        },
+        {
+          "id": "pc-volume-1-cap-03-s4-h3",
+          "level": 3,
+          "title": "PC-03 · Cinco perguntas de recuperação"
+        },
+        {
+          "id": "pc-volume-1-cap-03-s4-h4",
+          "level": 3,
+          "title": "PC-04 · Cinco perguntas de recuperação"
+        },
+        {
+          "id": "pc-volume-1-cap-03-s4-h5",
+          "level": 3,
+          "title": "Fontes oficiais · consultas de 02/12/2026"
+        }
+      ]
+    },
+    {
+      "id": "pc-volume-1-cap-04",
+      "marker": "08",
+      "title": "Capítulo 4 · Partes, intervenção e custo do processo",
+      "page": 7,
+      "sha256": "dae306976e4a1cbce067b770cd36a9be22ae6b63bbc50d1142840d0a5d010279",
+      "headings": [
+        {
+          "id": "pc-volume-1-cap-04-h1",
+          "level": 2,
+          "title": "Capítulo 4 · Partes, intervenção e custo do processo"
+        },
+        {
+          "id": "pc-volume-1-cap-04-h2",
+          "level": 3,
+          "title": "1. O caso da concessionária sem faturamento"
+        }
+      ]
+    },
+    {
+      "id": "pc-volume-1-cap-04-s2",
+      "marker": "09",
+      "title": "2. Parte, representante e procurador: não confunda os papéis",
+      "page": 8,
+      "sha256": "edbcdc4cf03daeabc1db1749d1ea796815d34660543d9c17be59008ae9a7c1e8",
+      "headings": [
+        {
+          "id": "pc-volume-1-cap-04-s2-h1",
+          "level": 3,
+          "title": "2. Parte, representante e procurador: não confunda os papéis"
+        }
+      ]
+    },
+    {
+      "id": "pc-volume-1-cap-04-s3",
+      "marker": "10",
+      "title": "3. Nem todo interessado passa a ser parte",
+      "page": 9,
+      "sha256": "2bc1e216528dc53ed4452ebad46adf19ed981d67717ba46b469fc006f3ad6e51",
+      "headings": [
+        {
+          "id": "pc-volume-1-cap-04-s3-h1",
+          "level": 3,
+          "title": "3. Nem todo interessado passa a ser parte"
+        }
+      ]
+    },
+    {
+      "id": "pc-volume-1-cap-04-s4",
+      "marker": "11",
+      "title": "4. A conta do processo tem três colunas",
+      "page": 10,
+      "sha256": "e1abe977f66a40abd5a9c8135170e64aa18938bdf1ea4969739d7decb0bfa3da",
+      "headings": [
+        {
+          "id": "pc-volume-1-cap-04-s4-h1",
+          "level": 3,
+          "title": "4. A conta do processo tem três colunas"
+        }
+      ]
+    },
+    {
+      "id": "pc-volume-1-cap-04-s5",
+      "marker": "12",
+      "title": "5. Gratuidade é acesso ao processo, não blindagem",
+      "page": 11,
+      "sha256": "685a07adf6dc1fb1da7f77d13f02ac285257800b1fd8e4a38c3be6a28142faa3",
+      "headings": [
+        {
+          "id": "pc-volume-1-cap-04-s5-h1",
+          "level": 3,
+          "title": "5. Gratuidade é acesso ao processo, não blindagem"
+        },
+        {
+          "id": "pc-volume-1-cap-04-s5-h2",
+          "level": 3,
+          "title": "6. Julgue e resolva antes de abrir as respostas"
+        },
+        {
+          "id": "pc-volume-1-cap-04-s5-h3",
+          "level": 3,
+          "title": "PC-05 · Cinco perguntas de recuperação"
+        },
+        {
+          "id": "pc-volume-1-cap-04-s5-h4",
+          "level": 3,
+          "title": "PC-06 · Cinco perguntas de recuperação"
+        },
+        {
+          "id": "pc-volume-1-cap-04-s5-h5",
+          "level": 3,
+          "title": "Fontes oficiais · 02/12/2026"
+        }
+      ]
+    },
+    {
+      "id": "pc-volume-1-cap-05",
+      "marker": "13",
+      "title": "Capítulo 5 · Juiz, auxiliares e funções essenciais à justiça",
+      "page": 12,
+      "sha256": "de0a00cfdc58ca3c85325cb1ed97a0b6553f5dd1ea325e5134abfb472b59b6cb",
+      "headings": [
+        {
+          "id": "pc-volume-1-cap-05-h1",
+          "level": 2,
+          "title": "Capítulo 5 · Juiz, auxiliares e funções essenciais à justiça"
+        },
+        {
+          "id": "pc-volume-1-cap-05-h2",
+          "level": 3,
+          "title": "1. Um processo com quatro funções independentes"
+        }
+      ]
+    },
+    {
+      "id": "pc-volume-1-cap-05-s2",
+      "marker": "14",
+      "title": "2. Juiz e auxiliares: conduzir não é tomar o lugar das partes",
+      "page": 13,
+      "sha256": "a25fd251afe5741a4354722767ebd57f7edd165fc572da6f67c2fb8b11df1153",
+      "headings": [
+        {
+          "id": "pc-volume-1-cap-05-s2-h1",
+          "level": 3,
+          "title": "2. Juiz e auxiliares: conduzir não é tomar o lugar das partes"
+        }
+      ]
+    },
+    {
+      "id": "pc-volume-1-cap-05-s3",
+      "marker": "15",
+      "title": "3. Ministério Público: atuar como parte é diferente de fiscalizar",
+      "page": 14,
+      "sha256": "2a64f1f85c06bc4aaed3f599f2123338def48bc4a058a7c8c393fc42bd587db8",
+      "headings": [
+        {
+          "id": "pc-volume-1-cap-05-s3-h1",
+          "level": 3,
+          "title": "3. Ministério Público: atuar como parte é diferente de fiscalizar"
+        }
+      ]
+    },
+    {
+      "id": "pc-volume-1-cap-05-s4",
+      "marker": "16",
+      "title": "4. Advocacia Pública: representar juridicamente o ente não é representar o gestor como pessoa",
+      "page": 15,
+      "sha256": "cbaa0331f487b7e5ee169a76c5e361c2c6d7558786e355519ca57bf7a45f0a5f",
+      "headings": [
+        {
+          "id": "pc-volume-1-cap-05-s4-h1",
+          "level": 3,
+          "title": "4. Advocacia Pública: representar juridicamente o ente não é representar o gestor como pessoa"
+        }
+      ]
+    },
+    {
+      "id": "pc-volume-1-cap-05-s5",
+      "marker": "17",
+      "title": "5. Defensoria: defesa do necessitado, inclusive contra o ente ao qual se vincula",
+      "page": 16,
+      "sha256": "68b6d04a3f5d7a0255e976fa47d5373d45bce901c895583d99d8b2aa90050c28",
+      "headings": [
+        {
+          "id": "pc-volume-1-cap-05-s5-h1",
+          "level": 3,
+          "title": "5. Defensoria: defesa do necessitado, inclusive contra o ente ao qual se vincula"
+        },
+        {
+          "id": "pc-volume-1-cap-05-s5-h2",
+          "level": 3,
+          "title": "6. Julgue antes de abrir as respostas"
+        },
+        {
+          "id": "pc-volume-1-cap-05-s5-h3",
+          "level": 3,
+          "title": "PC-07 · Cinco perguntas de recuperação"
+        },
+        {
+          "id": "pc-volume-1-cap-05-s5-h4",
+          "level": 3,
+          "title": "PC-08 · Cinco perguntas de recuperação"
+        },
+        {
+          "id": "pc-volume-1-cap-05-s5-h5",
+          "level": 3,
+          "title": "PC-09 · Cinco perguntas de recuperação"
+        },
+        {
+          "id": "pc-volume-1-cap-05-s5-h6",
+          "level": 3,
+          "title": "PC-10 · Cinco perguntas de recuperação"
+        },
+        {
+          "id": "pc-volume-1-cap-05-s5-h7",
+          "level": 3,
+          "title": "Fontes oficiais · consultas de 02/12/2026"
+        }
+      ]
+    },
+    {
+      "id": "pc-volume-1-cap-06",
+      "marker": "18",
+      "title": "Capítulo 6 · Ética da advocacia",
+      "page": 17,
+      "sha256": "b00cc425a0ae892437e36c33f56ada3ea3dc1fe3a3edd2c29e737c64bdd6e30d",
+      "headings": [
+        {
+          "id": "pc-volume-1-cap-06-h1",
+          "level": 2,
+          "title": "Capítulo 6 · Ética da advocacia"
+        },
+        {
+          "id": "pc-volume-1-cap-06-h2",
+          "level": 3,
+          "title": "1. Um convite para defender o lado oposto"
+        },
+        {
+          "id": "pc-volume-1-cap-06-h3",
+          "level": 3,
+          "title": "2. Primeiro filtro: a pessoa pode exercer aquela atividade?"
+        },
+        {
+          "id": "pc-volume-1-cap-06-h4",
+          "level": 3,
+          "title": "3. Segundo filtro: o vínculo exige lealdade, não obediência cega"
+        },
+        {
+          "id": "pc-volume-1-cap-06-h5",
+          "level": 3,
+          "title": "4. Terceiro filtro: qual regime pode apurar a conduta?"
+        },
+        {
+          "id": "pc-volume-1-cap-06-h6",
+          "level": 3,
+          "title": "5. Julgue antes de ler a solução"
+        },
+        {
+          "id": "pc-volume-1-cap-06-h7",
+          "level": 3,
+          "title": "Fontes oficiais · 02/12/2026"
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "curricularId": "PC-01",
+      "subitem": "Teoria Geral do Processo. Processo e Constituição. Fontes do Direito Processual. Sistema de Justiça multiportas e os meios adequados de solução dos conflitos. Desjudicialização e Fazenda Pública. Equivalentes jurisdicionais (Lei nº 13.140/2015 e Lei nº 9.307/96). Jurisdição. Jurisdição contenciosa e voluntária. Órgãos da jurisdição. Ação e Processo. Flexibilização processual.",
+      "sections": [
+        "pc-volume-1-cap-01"
+      ],
+      "status": "delimitado"
+    },
+    {
+      "curricularId": "PC-02",
+      "subitem": "Fazenda Pública em juízo. Conceito e características da Fazenda Pública. Capacidade postulatória. Prerrogativas processuais. Regras processuais diferenciadas da Fazenda Pública. Lei nº 8.437/92. Lei nº 9.469/97. Lei nº 9.492/97. Lei nº 9.494/97. Lei nº 9.703/98. Lei nº 10.522/2002.",
+      "sections": [
+        "pc-volume-1-cap-02"
+      ],
+      "status": "delimitado"
+    },
+    {
+      "curricularId": "PC-03",
+      "subitem": "Normas fundamentais do processo e aplicação das normas fundamentais.",
+      "sections": [
+        "pc-volume-1-cap-03",
+        "pc-volume-1-cap-03-s2",
+        "pc-volume-1-cap-03-s3",
+        "pc-volume-1-cap-03-s4"
+      ],
+      "status": "delimitado"
+    },
+    {
+      "curricularId": "PC-04",
+      "subitem": "Limites da jurisdição nacional e cooperação internacional. Competência interna. Cooperação nacional. Competências previstas na Constituição Federal. Competência internacional. Homologação de sentença estrangeira. Carta rogatória. Exequatur.",
+      "sections": [
+        "pc-volume-1-cap-03",
+        "pc-volume-1-cap-03-s2",
+        "pc-volume-1-cap-03-s3",
+        "pc-volume-1-cap-03-s4"
+      ],
+      "status": "delimitado"
+    },
+    {
+      "curricularId": "PC-05",
+      "subitem": "Das partes e dos procuradores. Do litisconsórcio. Da intervenção de terceiros. Lei nº 9.469/1997 (Intervenção anômala das pessoas jurídicas de direito público). Participação no processo civil.",
+      "sections": [
+        "pc-volume-1-cap-04",
+        "pc-volume-1-cap-04-s2",
+        "pc-volume-1-cap-04-s3",
+        "pc-volume-1-cap-04-s4",
+        "pc-volume-1-cap-04-s5"
+      ],
+      "status": "delimitado"
+    },
+    {
+      "curricularId": "PC-06",
+      "subitem": "Honorários advocatícios, despesas e multas. Gratuidade da Justiça.",
+      "sections": [
+        "pc-volume-1-cap-04",
+        "pc-volume-1-cap-04-s2",
+        "pc-volume-1-cap-04-s3",
+        "pc-volume-1-cap-04-s4",
+        "pc-volume-1-cap-04-s5"
+      ],
+      "status": "delimitado"
+    },
+    {
+      "curricularId": "PC-07",
+      "subitem": "Do Juiz e dos Auxiliares de Justiça.",
+      "sections": [
+        "pc-volume-1-cap-05",
+        "pc-volume-1-cap-05-s2",
+        "pc-volume-1-cap-05-s3",
+        "pc-volume-1-cap-05-s4",
+        "pc-volume-1-cap-05-s5"
+      ],
+      "status": "delimitado"
+    },
+    {
+      "curricularId": "PC-08",
+      "subitem": "Do Ministério Público.",
+      "sections": [
+        "pc-volume-1-cap-05",
+        "pc-volume-1-cap-05-s2",
+        "pc-volume-1-cap-05-s3",
+        "pc-volume-1-cap-05-s4",
+        "pc-volume-1-cap-05-s5"
+      ],
+      "status": "delimitado"
+    },
+    {
+      "curricularId": "PC-09",
+      "subitem": "Da Advocacia. Da Advocacia Pública.",
+      "sections": [
+        "pc-volume-1-cap-05",
+        "pc-volume-1-cap-05-s2",
+        "pc-volume-1-cap-05-s3",
+        "pc-volume-1-cap-05-s4",
+        "pc-volume-1-cap-05-s5"
+      ],
+      "status": "delimitado"
+    },
+    {
+      "curricularId": "PC-10",
+      "subitem": "Da Defensoria Pública.",
+      "sections": [
+        "pc-volume-1-cap-05",
+        "pc-volume-1-cap-05-s2",
+        "pc-volume-1-cap-05-s3",
+        "pc-volume-1-cap-05-s4",
+        "pc-volume-1-cap-05-s5"
+      ],
+      "status": "delimitado"
+    },
+    {
+      "curricularId": "PC-34",
+      "subitem": "Código de Ética Profissional dos Advogados e Estatuto da Ordem dos Advogados do Brasil.",
+      "sections": [
+        "pc-volume-1-cap-06"
+      ],
+      "status": "delimitado"
+    }
+  ],
+  "sources": [
+    {
+      "id": "edital-43",
+      "url": "https://cdn.cebraspe.org.br/concursos/AGU_22_ADVOGADO/arquivos/ED_1_2022_AGU_ADVOGADO_ABERTURA.PDF#page=43",
+      "locator": "Edital de abertura, item 17.2.1, p. 43",
+      "consultedAt": "2026-12-02",
+      "status": "confirmado_pontualmente",
+      "scope": "Identidade literal dos tópicos do programa histórico."
+    },
+    {
+      "id": "edital-44",
+      "url": "https://cdn.cebraspe.org.br/concursos/AGU_22_ADVOGADO/arquivos/ED_1_2022_AGU_ADVOGADO_ABERTURA.PDF#page=44",
+      "locator": "Edital de abertura, item 17.2.1, p. 44",
+      "consultedAt": "2026-12-02",
+      "status": "confirmado_pontualmente",
+      "scope": "Identidade literal dos tópicos do programa histórico."
+    }
+  ],
+  "activities": [],
+  "resources": [],
+  "propositions": [],
+  "verification": {
+    "status": "revisado_pontualmente",
+    "gaps": [
+      "Sem certificação curricular integral."
+    ]
+  },
+  "visualDifferences": [
+    "Caderno separado; navegação explícita."
+  ],
+  "approval": {
+    "status": "aprovado",
+    "inputSha256": "29a3152b7194eaef85be791a7bcd694351fa8bf3831a2506cb6b16e40628b122",
+    "record": "Aprovação editorial v0.2 para integração condicionada aos gates técnicos.",
+    "readerSha256": "3d8e8601ed7141480ef68c301ba573fb97b05f972cd76290084eb87693e1db43",
+    "answersSha256": "88d764856899472514984efa21f160121828b595fdafd8617336766a94949e59",
+    "editorialManifestSha256": "7b553a0d80ed4ec5751628e164fa5b493576f57a2ee1de1a89a7e906687b5508"
+  },
+  "inputSha256": "29a3152b7194eaef85be791a7bcd694351fa8bf3831a2506cb6b16e40628b122",
+  "sourceSha256": "a88e11f3306ceaf9c73ec559b85205142cd3bfac3fdc1f9b8ae7180999d274b3",
+  "reviewCards": []
+}

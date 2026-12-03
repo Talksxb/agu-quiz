@@ -217,8 +217,10 @@ function anchoredMarkdown(root,markdown){
  const anchorPattern=/^<a id="([a-z][a-z0-9-]{0,63})"><\/a>$/;
  const canonical=root.hasAttribute('data-source-section');
  function rich(parent,s){
-  const tokens=/(\*\*[^*]+\*\*|`[^`]+`|\[[^\]]+\]\((?:https?:\/\/[^)]+|#[a-z][a-z0-9-]{0,63})\))/g;let at=0,m;
+  const tokens=/(\*\*[^*]+\*\*|`[^`]+`|\[[^\]]+\]\((?:https?:\/\/[^)]+|#[a-z][a-z0-9-]{0,63}|livros\/respostas\/(?:pc-volume-3\.html#r-(?:21|22|23|28|transferencia)|pc-volume-1\.html(?:#r-(?:cap-0[1-6]|0[3-9]|10))?|ele-volume-[12]\.html(?:#r-cap-[1-6])?))\))/g;let at=0,m;
   while((m=tokens.exec(s))){appendText(parent,s.slice(at,m.index));const a=m[0].match(/^\[([^\]]+)\]\(#([a-z][a-z0-9-]{0,63})\)$/);
+   const safeAnswer=book?.id==='pc-volume-3'?m[0].match(/^\[([^\]]+)\]\((livros\/respostas\/pc-volume-3\.html#r-(?:21|22|23|28|transferencia))\)$/):book?.id==='pc-volume-1'?m[0].match(/^\[([^\]]+)\]\((livros\/respostas\/pc-volume-1\.html(?:#r-(?:cap-0[1-6]|0[3-9]|10))?)\)$/):m[0].match(/^\[([^\]]+)\]\((livros\/respostas\/(ele-volume-[12])\.html(?:#r-cap-[1-6])?)\)$/);
+   if(safeAnswer&&(!safeAnswer[3]||safeAnswer[3]===book?.id)){const link=document.createElement('a');link.textContent=safeAnswer[1];link.href=safeAnswer[2];parent.appendChild(link);at=m.index+m[0].length;continue;}
    if(a){const link=document.createElement('a');link.textContent=a[1];link.href='#agu-md-'+a[2];link.dataset.mdLink=a[2];parent.appendChild(link)}else inline(parent,m[0]);at=m.index+m[0].length}
   appendText(parent,s.slice(at));
  }

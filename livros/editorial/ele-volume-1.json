@@ -1,0 +1,145 @@
+{
+  "schema": "agu-chapter-v1",
+  "id": "ele-volume-1",
+  "editorialId": "LIVRO-ELE-VOLUME-I",
+  "title": "Volume I · Propaganda e comunicação eleitoral",
+  "discipline": {
+    "id": "ELE",
+    "name": "Direito Eleitoral"
+  },
+  "edition": "1.0",
+  "metadataVersion": "1.0",
+  "canonical": "livros/fontes/ele-volume-1.md",
+  "readerPath": "livros/ele-volume-1.json",
+  "reader": {
+    "id": "ele-volume-1",
+    "category": "Direito Eleitoral",
+    "curricular_id": "ELE-01",
+    "title": "Volume I · Propaganda e comunicação eleitoral",
+    "edition": "Volume I · v1.0",
+    "source": "Edição revista de estudo",
+    "source_format": "markdown",
+    "verification": "Cotejo pontual, sem certificação integral",
+    "transcription_note": "Caderno de respostas disponível separadamente."
+  },
+  "curricularIds": [
+    "ELE-01",
+    "ELE-02",
+    "ELE-04",
+    "ELE-06"
+  ],
+  "dates": {
+    "edition": "2026-12-02",
+    "legalConsultation": "Conferência declarada em cada capítulo",
+    "auditCutoff": "2026-11-04"
+  },
+  "sections": [
+    {
+      "id": "ele-volume-1-abertura",
+      "marker": "01",
+      "title": "Abertura e sumário"
+    },
+    {
+      "id": "ele-volume-1-cap-1",
+      "marker": "02",
+      "title": "Comunicação pública e propaganda"
+    },
+    {
+      "id": "ele-volume-1-cap-2",
+      "marker": "03",
+      "title": "Fundamentos constitucionais e Código Eleitoral"
+    },
+    {
+      "id": "ele-volume-1-cap-3",
+      "marker": "04",
+      "title": "Pré-campanha e propaganda antecipada"
+    },
+    {
+      "id": "ele-volume-1-cap-4",
+      "marker": "05",
+      "title": "Imprensa, rádio e televisão"
+    },
+    {
+      "id": "ele-volume-1-cap-5",
+      "marker": "06",
+      "title": "Internet, impulsionamento e inteligência artificial"
+    },
+    {
+      "id": "ele-volume-1-cap-6",
+      "marker": "07",
+      "title": "Propaganda irregular e direito de resposta"
+    }
+  ],
+  "coverage": [
+    {
+      "curricularId": "ELE-01",
+      "subitem": "Recorte explicitado em cada capítulo",
+      "sections": [
+        "ele-volume-1-cap-1",
+        "ele-volume-1-cap-2",
+        "ele-volume-1-cap-3"
+      ],
+      "status": "delimitado"
+    },
+    {
+      "curricularId": "ELE-02",
+      "subitem": "Recorte explicitado em cada capítulo",
+      "sections": [
+        "ele-volume-1-cap-4",
+        "ele-volume-1-cap-5"
+      ],
+      "status": "delimitado"
+    },
+    {
+      "curricularId": "ELE-04",
+      "subitem": "Recorte explicitado em cada capítulo",
+      "sections": [
+        "ele-volume-1-cap-3",
+        "ele-volume-1-cap-6"
+      ],
+      "status": "delimitado"
+    },
+    {
+      "curricularId": "ELE-06",
+      "subitem": "Recorte explicitado em cada capítulo",
+      "sections": [
+        "ele-volume-1-cap-1",
+        "ele-volume-1-cap-2",
+        "ele-volume-1-cap-3",
+        "ele-volume-1-cap-4",
+        "ele-volume-1-cap-5",
+        "ele-volume-1-cap-6"
+      ],
+      "status": "delimitado"
+    }
+  ],
+  "sources": [
+    {
+      "id": "edital",
+      "url": "https://cdn.cebraspe.org.br/concursos/agu_22_advogado/arquivos/ED_1_2022_AGU_ADVOGADO_ABERTURA.PDF#page=47",
+      "locator": "Edital histórico, p. 47",
+      "consultedAt": "2026-12-02",
+      "status": "confirmado_pontualmente",
+      "scope": "Programa histórico de referência."
+    }
+  ],
+  "activities": [],
+  "resources": [],
+  "propositions": [],
+  "verification": {
+    "status": "revisado_pontualmente",
+    "gaps": [
+      "Sem certificação curricular integral."
+    ]
+  },
+  "visualDifferences": [
+    "Caderno separado; retirados apenas invólucros, marcadores de estado privado, e adaptados links do sumário."
+  ],
+  "approval": {
+    "status": "aprovado",
+    "inputSha256": "a9e6d797fb720d207b0fb2829bd911161deba97313ed4922d62eaa63275e9003",
+    "record": "Textos finais com autorização de publicação no AGU Quiz e revisão editorial pontual.",
+    "sourceSha256": "1ea447a419a8dd56fd27ec5b4720c257e747486b290053ec08d7e9c1e2771946",
+    "editorialManifestSha256": "2f61a96b5eced4146503e1c50fc87db49374aea61c51f160a41b1ee20f9d40dd"
+  }
+}

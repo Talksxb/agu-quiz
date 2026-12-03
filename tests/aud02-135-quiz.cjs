@@ -3,7 +3,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('nod
 const model=require('../questoes-vigentes.js'),prior=require('../dados/questoes-agu-2015.js'),legacy=require('../dados/questoes-vigentes-gov003.js');
 const snapshot=require('./fixtures/aud02-135-delta.json'),restore=require('./aud02-135-legado.cjs');
 const abs=path.join(__dirname,'..',snapshot.file),bytes=fs.readFileSync(abs,'utf8');
-const env={};vm.createContext(env);vm.runInContext(bytes,env);
+const env={};vm.createContext(env);vm.runInContext(require('./au2015-q151-153-legado.cjs')(bytes,snapshot.file),env);
 const full=JSON.parse(JSON.stringify(env.AGUCurrentQuestions.items));
 assert.deepEqual(full.slice(0,7),legacy.items);
 assert.equal(full.length,17);

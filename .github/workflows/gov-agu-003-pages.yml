@@ -38,6 +38,8 @@ jobs:
         run: GOV_URL=https://talksxb.github.io/agu-quiz/questoes-vigentes.html node tests/gov-agu-006-browser.cjs
       - name: Conferir as dez questões do lote AUD02-135
         run: GOV_URL=https://talksxb.github.io/agu-quiz/questoes-vigentes.html node tests/aud02-135-quiz-browser.cjs
+      - name: Conferir Q151–153, fonte e histórico na URL publicada
+        run: GOV_URL=https://talksxb.github.io/agu-quiz/questoes-vigentes.html node tests/au2015-q151-153-browser.cjs
       - name: Conferir entrada pelo banco
         run: |
           node - <<'NODE'

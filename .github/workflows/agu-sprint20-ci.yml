@@ -29,6 +29,10 @@ jobs:
         run: node tests/amb-piloto-001-legado.cjs tests/aud-ux-011-validacao.cjs
       - name: PC-16 — integridade dos 18 recursos revisados
         run: node tests/pc16-validacao.cjs
+      - name: LEI-001 — integridade da seleção e restituição literal
+        run: node tests/lei001-validacao.cjs && python3 tests/lei001-cotejo.py
+      - name: ELE-001 — integridade de recursos autorais
+        run: node tests/ele001-validacao.cjs
       - name: BACKLOG-TRAB-002 — TRAB-04, fontes, casos e acervo preservado
         run: node tests/amb-piloto-001-legado.cjs tests/backlog-trab-002-validacao.cjs
       - name: BACKLOG-TRAB-001 — TRAB-05, quatro casos, dois cartões e preservação
@@ -49,6 +53,12 @@ jobs:
         run: node scripts/gerar-simulados.cjs --check && node tests/simulados-agu-001.cjs
       - name: LEIT-META-001 — fluxo sintético, integridade e persistência segregada
         run: node tests/leitura-meta-001-validacao.js
+      - name: Volume III — hashes, fidelidade e caderno separado
+        run: node tests/pc-volume-3-validacao.cjs
+      - name: Volume I — hashes, mapa das seções e caderno separado
+        run: node tests/pc-volume-1-validacao.cjs
+      - name: Volumes Eleitorais — integridade dos textos e cadernos
+        run: node tests/ele-volumes-validacao.cjs
       - name: PUB-LIVROS-AMB-001 — cinco capítulos, 11 IDs e hashes legados
         run: node tests/pub-livros-amb-001-validacao.cjs
       - name: LIVROS-LEIT-001 — integridade do acervo, capítulo completo e hashes legados
@@ -135,8 +145,6 @@ jobs:
         run: node tests/sprint35-validacao.js
       - name: Códigos CC/CPC — corpus aditivo, seleção e preservação S20
         run: node tests/codigos-cc-cpc-validacao.js
-      - name: LEI-001 — seleção parcial, preservação e restituição de bytes
-        run: node tests/lei001-validacao.cjs
       - name: Biblioteca 02 — matérias editoriais, filtros e preservação de dados
         run: node tests/biblioteca-leis-02-validacao.js
   exportacao-editorial:
@@ -174,6 +182,10 @@ jobs:
         run: node tests/aud-ux-011-browser.cjs
       - name: PC-16 — jornada real de treino e backup em Chromium
         run: node tests/pc16-browser.cjs
+      - name: LEI-001 — busca, filtro, navegação e backup em três larguras
+        run: node tests/lei001-browser.cjs
+      - name: ELE-001 — C/E, A–E e flashcards no navegador
+        run: node tests/ele001-browser.cjs
       - name: BACKLOG-TRAB-002 — responsabilidade estatal, sessão, foco e backup
         run: node tests/amb-piloto-001-legado.cjs tests/backlog-trab-002-browser.cjs
       - name: BACKLOG-TRAB-001 — Trabalho, teclado, sessão, erro e backup nas cinco larguras
@@ -202,6 +214,12 @@ jobs:
         run: node tests/interface-agu-002-browser.cjs
       - name: LEIT-META-002 — leitor real em Chromium, acessibilidade e viewports móveis
         run: node tests/leitura-meta-002-browser.cjs
+      - name: Volume III — leitura, toque, teclado, gabarito e backup
+        run: node tests/pc-volume-3-browser.cjs
+      - name: Volume I — leitor, gabarito voluntário, retorno e acervo
+        run: node tests/pc-volume-1-browser.cjs
+      - name: Volumes Eleitorais — jornada no leitor em quatro larguras
+        run: node tests/ele-volumes-browser.cjs
       - name: PUB-LIVROS-AMB-001 — novos livros em quatro viewports
         run: node tests/pub-livros-amb-001-browser.cjs
       - name: MÉTODO-AGU-001 — quatro capítulos, atividades, legado e acessibilidade móvel
@@ -214,8 +232,6 @@ jobs:
         run: node tests/livro-sites-001-browser.cjs
       - name: Códigos CC/CPC — uma norma por vez, cinco viewports e axe
         run: node tests/codigos-cc-cpc-browser.cjs
-      - name: LEI-001 — filtro, acesso direto e backup em três larguras
-        run: node tests/lei001-browser.cjs
       - name: Biblioteca 02 — filtros por matéria, teclado, toque e axe
         run: node tests/biblioteca-leis-02-browser.cjs
       - name: CARTOES-AUD-01 — novas cartas, referência histórica, teclado e axe
