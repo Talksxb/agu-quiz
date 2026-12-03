@@ -9,7 +9,7 @@ permissions:
 jobs:
   publicado:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -21,7 +21,7 @@ jobs:
           base=https://talksxb.github.io/agu-quiz
           for attempt in $(seq 1 30); do
             ok=1
-            for path in questoes-vigentes.html questoes-vigentes.js questoes-vigentes.css dados/questoes-vigentes-gov003.js questoes-agu-bank.js provas-oficiais.html provas-oficiais.css provas-oficiais.js dados/au300-localizadores.js fontes/au2015/187AGU_001_07.pdf; do
+            for path in questoes-vigentes.html questoes-vigentes.js questoes-vigentes.css dados/questoes-vigentes-gov003.js dados/questoes-vigentes-au2015-11.js questoes-agu-bank.js provas-oficiais.html provas-oficiais.css provas-oficiais.js dados/au300-localizadores.js fontes/au2015/187AGU_001_07.pdf; do
               if ! curl -fsSL --max-time 15 "$base/$path?gov=$GITHUB_SHA-$attempt" -o "$RUNNER_TEMP/gov-published" || ! cmp -s "$path" "$RUNNER_TEMP/gov-published"; then ok=0; break; fi
             done
             if [ "$ok" = 1 ]; then echo "GOV-AGU-003 PAGES_BYTES_OK $GITHUB_SHA"; exit 0; fi
@@ -48,3 +48,5 @@ jobs:
           NODE
       - name: Conferir provas históricas, fonte original e histórico separado
         run: AGU_AU300_URL=https://talksxb.github.io/agu-quiz/ node tests/au300-browser.cjs
+      - name: Conferir acréscimo AU 2015 e o filtro Advocacia Pública
+        run: GOV_URL=https://talksxb.github.io/agu-quiz/questoes-vigentes.html node tests/au2015-vigentes11-browser.cjs
