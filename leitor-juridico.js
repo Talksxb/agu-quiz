@@ -213,7 +213,7 @@ function filter(v){
  document.querySelectorAll('#agu-reader .agu-index-entry').forEach(el=>{
   const literal=el.dataset.search;
   const article=alias&&literal.match(/^art\.\s*(\d+)[º°]?\s*-\s*([a-z])(?:\.|\s)/);
-  el.hidden=!(literal.includes(term)||(article&&article[1]===alias[1]&&article[2]===alias[2]));
+  el.hidden=alias?!(article&&article[1]===alias[1]&&article[2]===alias[2]):!literal.includes(term);
  });
 }
 function getRelations(){

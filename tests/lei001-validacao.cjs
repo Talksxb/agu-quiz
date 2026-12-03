@@ -38,4 +38,11 @@ A(additions.flatMap(l=>l.articles).flatMap(a=>a.clauses).filter(a=>a.textStatus=
 const before=validate(baseline),after=validate(actual,baseline);
 A.equal(after.laws-before.laws,4);A.equal(after.integral,before.integral);A.equal(after.articles-before.articles,34);
 A(read('index.html').indexOf('dados/legislacao-lei001.js')<read('index.html').indexOf('leitor-juridico.js'));
+const reader=read('leitor-juridico.js');
+const mock=['Art. 4º-A null Lei 9.469','Art. 4º null Lei 9.469','Art. 14-A null lei maior','Art. 4º-B null lei maior','Art. 108. null Código Tributário Nacional'].map(s=>({dataset:{search:s.toLowerCase()}}));
+const start=reader.indexOf('function filter(v)'),end=reader.indexOf('\nfunction getRelations',start);
+const filter=vm.runInNewContext(reader.slice(start,end)+'\nfilter',{document:{querySelectorAll:()=>mock}});
+for(const [query, expected] of [['4-a',[0]],['4º-A',[0]],['ART. 4-A',[0]],['artigo 4 – A',[0]],['4-Z',[]],['Art. 108.',[4]],['tributário',[4]],['',[0,1,2,3,4]]]){
+ filter(query);A.deepEqual(mock.flatMap((row,i)=>row.hidden?[]:[i]),expected,'resultado de '+query);
+}
 console.log('LEI001_VALIDACAO_OK', JSON.stringify({before,after}));

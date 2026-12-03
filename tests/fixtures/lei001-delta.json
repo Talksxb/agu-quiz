@@ -15,7 +15,7 @@
   },
   "leitor-juridico.js": {
     "before": "1f3b62f089434d9f2473ef636f7aec59a16b9c4acf94aa1ceaec03d670459831",
-    "after": "febdb47b45c7a4770e9925e03526885fa2b4e2cfac9e9840b8a2455e0f2771f8",
+    "after": "75af373230f99c8137cafb8071ecbfd8e8d89017a0d9abd9b9fd45e21b7d6ef8",
     "changes": [
       {
         "before": " L10406:['Direito Civil'],L13105:['Direito Processual Civil']",
@@ -27,7 +27,7 @@
       },
       {
         "before": "function filter(v){const term=String(v).toLowerCase().trim();document.querySelectorAll('#agu-reader .agu-index-entry').forEach(el=>el.hidden=!el.dataset.search.includes(term))}",
-        "after": "// Aceita a convenção de artigos alfanuméricos com ou sem ordinal, sem alterar a grafia exibida.\nfunction filter(v){\n const term=String(v).toLowerCase().trim();\n const alias=term.match(/^(?:(?:art\\.?|artigo)\\s*)?(\\d+)[º°]?\\s*[-–—]\\s*([a-z])\\.?$/);\n document.querySelectorAll('#agu-reader .agu-index-entry').forEach(el=>{\n  const literal=el.dataset.search;\n  const article=alias&&literal.match(/^art\\.\\s*(\\d+)[º°]?\\s*-\\s*([a-z])(?:\\.|\\s)/);\n  el.hidden=!(literal.includes(term)||(article&&article[1]===alias[1]&&article[2]===alias[2]));\n });\n}"
+        "after": "// Aceita a convenção de artigos alfanuméricos com ou sem ordinal, sem alterar a grafia exibida.\nfunction filter(v){\n const term=String(v).toLowerCase().trim();\n const alias=term.match(/^(?:(?:art\\.?|artigo)\\s*)?(\\d+)[º°]?\\s*[-–—]\\s*([a-z])\\.?$/);\n document.querySelectorAll('#agu-reader .agu-index-entry').forEach(el=>{\n  const literal=el.dataset.search;\n  const article=alias&&literal.match(/^art\\.\\s*(\\d+)[º°]?\\s*-\\s*([a-z])(?:\\.|\\s)/);\n  el.hidden=alias?!(article&&article[1]===alias[1]&&article[2]===alias[2]):!literal.includes(term);\n });\n}"
       }
     ]
   }
