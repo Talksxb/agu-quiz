@@ -29,6 +29,8 @@ jobs:
         run: node tests/amb-piloto-001-legado.cjs tests/aud-ux-011-validacao.cjs
       - name: PC-16 — integridade dos 18 recursos revisados
         run: node tests/pc16-validacao.cjs
+      - name: ELE-001 — integridade de recursos autorais
+        run: node tests/ele001-validacao.cjs
       - name: BACKLOG-TRAB-002 — TRAB-04, fontes, casos e acervo preservado
         run: node tests/amb-piloto-001-legado.cjs tests/backlog-trab-002-validacao.cjs
       - name: BACKLOG-TRAB-001 — TRAB-05, quatro casos, dois cartões e preservação
@@ -178,6 +180,8 @@ jobs:
         run: node tests/aud-ux-011-browser.cjs
       - name: PC-16 — jornada real de treino e backup em Chromium
         run: node tests/pc16-browser.cjs
+      - name: ELE-001 — C/E, A–E e flashcards no navegador
+        run: node tests/ele001-browser.cjs
       - name: BACKLOG-TRAB-002 — responsabilidade estatal, sessão, foco e backup
         run: node tests/amb-piloto-001-legado.cjs tests/backlog-trab-002-browser.cjs
       - name: BACKLOG-TRAB-001 — Trabalho, teclado, sessão, erro e backup nas cinco larguras

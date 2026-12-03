@@ -10,6 +10,7 @@ function pen04(s,file){
  A.equal(hash(s),d.before,'ACERVO-003 restituição literal '+file);return s;
 }
 module.exports=(s,file)=>{
+ s=require('./ele001-legado.cjs').ifActive(file,s);
  s=pen04(s,file);
  const d=delta[file];if(!d)return s;
  if(hash(s)===d.before)return s;

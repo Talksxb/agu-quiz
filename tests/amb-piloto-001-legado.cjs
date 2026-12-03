@@ -4,7 +4,10 @@
 const A=require('node:assert/strict'), fs=require('node:fs'),path=require('node:path'),os=require('node:os'),crypto=require('node:crypto'),cp=require('node:child_process'),delta=require('./fixtures/amb-piloto-001-delta.json');
 const hash=s=>crypto.createHash('sha256').update(s).digest('hex');
 function project(file,s){
- const d=delta[file];A.ok(d,'projeção não autorizada para '+file);A.equal(hash(s),d.after,'AMB produto exato '+file);
+ const d=delta[file];A.ok(d,'projeção não autorizada para '+file);
+ const ele=require('./ele001-legado.cjs');const before=ele.ifActive(file,s);
+ if(before!==s)s=require('./acervo004-legado.cjs').history(file,before);
+ A.equal(hash(s),d.after,'AMB produto exato '+file);
  for(const c of [...d.changes].reverse()){A.equal(s.split(c.after).length,2,'AMB trecho único '+file);s=s.replace(c.after,()=>c.before);}
  A.equal(hash(s),d.before,'AMB restituição literal '+file);return s;
 }
