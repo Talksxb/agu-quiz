@@ -16,7 +16,7 @@ const server=http.createServer((req,res)=>{
    const legacy={article:'L9784:art13',unit:'L9784:art13:II',notes:{'L9784:art13:II':'Nota de teste legado'},mobile:'text',tab:'juris'};
    await p.addInitScript(({key,legacy})=>{if(!localStorage.getItem(key))localStorage.setItem(key,JSON.stringify(legacy))},{key,legacy});
    await p.goto('http://127.0.0.1:'+server.address().port+'/?abrir=lei');
-   assert.deepEqual(await p.evaluate(()=>AGULegal.stats()),{laws:12,articles:3504,units:4663,relations:61});
+   assert.deepEqual(await p.evaluate(()=>AGULegal.stats()),{laws:12,articles:3512,units:4848,relations:61});
    assert.equal(await p.evaluate(()=>AGULegal.peek().unit),legacy.unit);
    for(const [matter,id,n,label] of [['Direito Tributário','L5172','108','Art. 108.'],['Direito Administrativo','L8112','116','Art. 116.'],['Direito Processual Civil','L9469','4-A','Art. 4º-A'],['Direito Penal e Processual Penal','DL2848','25','Art. 25']]){
     if(width<1100)await p.locator('#agu-reader .agu-mobile button').first().click();

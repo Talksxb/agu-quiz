@@ -45,15 +45,20 @@ async function main(){
     assert.equal(after.focusedIndex,1,'foco permanece na segunda unidade '+width);
     assert.equal(after.focused,true,'foco permanece sobre elemento selecionado '+width);
     assert.ok(after.rect.bottom>0&&after.rect.top<after.viewport.height,'foco deve permanecer visível '+width);
-    await page.keyboard.press('Tab');
+    const last=(await units.count())-1;
+    if(last>1){
+      await page.keyboard.press('Tab');
+      assert.equal((await page.evaluate(focusState)).focusedIndex,2,'Tab prossegue à terceira unidade '+width);
+    }
+    await units.last().focus();await page.keyboard.press('Tab');
     assert.equal(await page.evaluate(()=>document.activeElement?.textContent?.trim()),'Próximo artigo →',
-      'Tab após a unidade segue para próximo artigo '+width);
+      'Tab após a última unidade segue para próximo artigo '+width);
     await page.keyboard.press('Shift+Tab');
-    assert.equal((await page.evaluate(focusState)).focusedIndex,1,'Shift+Tab volta à unidade '+width);
+    assert.equal((await page.evaluate(focusState)).focusedIndex,last,'Shift+Tab volta à última unidade '+width);
     await page.keyboard.press('Enter');
-    assert.equal((await page.evaluate(focusState)).focusedIndex,1,'Enter preserva foco '+width);
+    assert.equal((await page.evaluate(focusState)).focusedIndex,last,'Enter preserva foco '+width);
     await page.keyboard.press('x');
-    assert.equal((await page.evaluate(focusState)).selectedIndex,1,'tecla neutra não altera seleção '+width);
+    assert.equal((await page.evaluate(focusState)).selectedIndex,last,'tecla neutra não altera seleção '+width);
     const stored=await page.evaluate(()=>JSON.parse(localStorage.getItem('agu_leitor_juridico_s13_v1')).unit);
     assert.ok(stored,'seleção persistida no perfil isolado '+width);
     if(width===390){fs.mkdirSync(OUT,{recursive:true});await page.screenshot({path:path.join(OUT,'leitor-foco-restaurado-390.png')})}

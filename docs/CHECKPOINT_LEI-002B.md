@@ -1,0 +1,6 @@
+# Constituição Federal · LEI-002B
+Cotejo de 03/12/2026. Artigos 18–24, 37, 38 e 41: 10 conferidos, 189 unidades no recorte. Adição de 8 artigos e 185 unidades. Artigos 19 e 37 já existiam em recorte; foram completados sem duplicar IDs. A versão por artigo preserva metadados da Constituição, datas, histórico e navegação fora do recorte. Corrigiu-se a capitularização e o ponto e vírgula do art. 37, X, conforme a fonte; não houve mudança material da regra.
+
+O inciso XVI, b, do art. 37 usa a redação da EC 138/2025. A transição do § 11 aponta à EC 135/2024. Os §§ 17 e 18 estão apenas indicados como futuros: art. 3º da EC 132/2023, com entrada em vigor em 2027 pelo art. 23, I. A fonte principal é a compilação da Câmara com cotejo dos atos modificadores para as ressalvas.
+
+Não se afirma cobertura integral da CF. Art. 39 (EC 19 e ADI 2.135) e 40 (EC 140) aguardam bloco próprio; não se trata a redação antiga da Câmara como vigente nesses pontos. Próximos recortes podem seguir em paralelo: CF servidores, controle constitucional e Finanças; CC 389–407 e CPC 183, 496, 509–512, 534–535, 910, que já estão no leitor como espelho a cotejar (sem duplicar artigos). Data de consulta não altera a data de corte histórica ou o programa da prova.

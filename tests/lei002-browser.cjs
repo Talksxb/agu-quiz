@@ -20,7 +20,7 @@ const server=http.createServer((req,res)=>{
    assert.equal(await p.evaluate(()=>AGULegal.peek().unit),legacy.unit);
    assert.equal(await p.getByText('Inciso LXXIX',{exact:true}).count(),1);
    assert.equal(await p.getByText(/Súmula Vinculante 25 afasta/).count(),1);
-   await p.evaluate(()=>AGULegal.article('CF88:art37'));
+   await p.evaluate(()=>AGULegal.article('CF88:art49'));
    assert.match(await p.locator('.agu-document').textContent(),/referência de 2026-11-12/);
    assert.doesNotMatch(await p.locator('.agu-document').textContent(),/03\/12\/2026/);
    for(const [n,label,body] of [[1,'Art. 1º','Estado democrático de direito'],[75,'Art. 75','instituições permanentes'],[131,'Art. 131','Advocacia-Geral da União'],[134,'Art. 134','Defensoria Pública é instituição permanente'],[135,'Art. 135','remissão literal do dispositivo às Seções II e III']]){
