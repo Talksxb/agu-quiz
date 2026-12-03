@@ -1,0 +1,38 @@
+{
+  "schema": "agu-method-catalog-v1",
+  "disciplines": [
+    {
+      "id": "ELE",
+      "name": "Direito Eleitoral",
+      "chapters": [
+        {
+          "id": "ele-volume-1",
+          "title": "Volume I · Propaganda e comunicação eleitoral",
+          "edition": "1.0",
+          "curricularIds": [
+            "ELE-01",
+            "ELE-02",
+            "ELE-04",
+            "ELE-06"
+          ],
+          "reader": "livros/ele-volume-1.json",
+          "method": "livros/metodo/ele-volume-1.json",
+          "status": "publicado"
+        },
+        {
+          "id": "ele-volume-2",
+          "title": "Volume II · Estado, poder e integridade eleitoral",
+          "edition": "1.0",
+          "curricularIds": [
+            "ELE-03",
+            "ELE-05",
+            "ELE-06"
+          ],
+          "reader": "livros/ele-volume-2.json",
+          "method": "livros/metodo/ele-volume-2.json",
+          "status": "publicado"
+        }
+      ]
+    }
+  ]
+}

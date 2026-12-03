@@ -8,7 +8,7 @@ try{for(const width of [320,390,768,1280]){
  p.on('request',r=>requests.push(new URL(r.url()).pathname));p.on('pageerror',e=>errors.push(String(e)));
  await p.goto(base+'livros-agu.html');
  const card=p.locator('[data-book="pc-volume-3"]');await card.waitFor();
- assert.equal(await p.locator('#cards button[data-book]').count(),15);
+ assert.equal(await p.locator('#cards button[data-book]:not([data-book^="ele-volume-"])').count(),15);
  assert.equal(await p.locator('#discipline-AMB + div button').count(),9);
  if(width<768)await card.tap();else{await card.focus();await p.keyboard.press('Enter')}
  await p.waitForFunction(()=>document.getElementById('book')?.dataset.chapterId==='pc-volume-3'&&document.querySelectorAll('#read-full [data-source-section]').length===8);

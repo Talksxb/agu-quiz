@@ -1,0 +1,426 @@
+{
+  "schema": "agu-chapter-v1",
+  "id": "ele-volume-1",
+  "editorialId": "LIVRO-ELE-VOLUME-I",
+  "title": "Volume I · Propaganda e comunicação eleitoral",
+  "discipline": {
+    "id": "ELE",
+    "name": "Direito Eleitoral"
+  },
+  "edition": "1.0",
+  "metadataVersion": "1.0",
+  "canonical": "livros/fontes/ele-volume-1.md",
+  "readerPath": "livros/ele-volume-1.json",
+  "reader": {
+    "id": "ele-volume-1",
+    "category": "Direito Eleitoral",
+    "curricular_id": "ELE-01",
+    "title": "Volume I · Propaganda e comunicação eleitoral",
+    "edition": "Volume I · v1.0",
+    "source": "Edição revista de estudo",
+    "source_format": "markdown",
+    "verification": "Cotejo pontual, sem certificação integral",
+    "transcription_note": "Caderno de respostas disponível separadamente."
+  },
+  "curricularIds": [
+    "ELE-01",
+    "ELE-02",
+    "ELE-04",
+    "ELE-06"
+  ],
+  "dates": {
+    "edition": "2026-12-02",
+    "legalConsultation": "Conferência declarada em cada capítulo",
+    "auditCutoff": "2026-11-04"
+  },
+  "sections": [
+    {
+      "id": "ele-volume-1-abertura",
+      "marker": "01",
+      "title": "Abertura e sumário",
+      "page": 0,
+      "sha256": "cea12339e78d84f3daaab3278a30c266a39b3706ba254f430c2bda1423a7afb0",
+      "headings": [
+        {
+          "id": "ele-volume-1-abertura-h1",
+          "level": 1,
+          "title": "Direito Eleitoral · Volume I"
+        },
+        {
+          "id": "ele-volume-1-abertura-h2",
+          "level": 2,
+          "title": "Propaganda e comunicação eleitoral"
+        },
+        {
+          "id": "ele-volume-1-abertura-h3",
+          "level": 3,
+          "title": "Sumário"
+        }
+      ]
+    },
+    {
+      "id": "ele-volume-1-cap-1",
+      "marker": "02",
+      "title": "Comunicação pública e propaganda",
+      "page": 1,
+      "sha256": "26e5dd1a12e4e8f629add30d39ed06a07850f81c4da951789f2e9a649b92c164",
+      "headings": [
+        {
+          "id": "ele-volume-1-cap-1-h1",
+          "level": 2,
+          "title": "1. Comunicação pública e propaganda"
+        },
+        {
+          "id": "ele-volume-1-cap-1-h2",
+          "level": 2,
+          "title": "Capítulo 1 — Quando a informação pública se transforma em propaganda?"
+        },
+        {
+          "id": "ele-volume-1-cap-1-h3",
+          "level": 3,
+          "title": "1. O problema gerador"
+        },
+        {
+          "id": "ele-volume-1-cap-1-h4",
+          "level": 3,
+          "title": "2. Fundamentos constitucionais"
+        },
+        {
+          "id": "ele-volume-1-cap-1-h5",
+          "level": 3,
+          "title": "3. Regra geral da propaganda eleitoral"
+        },
+        {
+          "id": "ele-volume-1-cap-1-h6",
+          "level": 3,
+          "title": "4. A fronteira entre propaganda e comunicação institucional"
+        },
+        {
+          "id": "ele-volume-1-cap-1-h7",
+          "level": 3,
+          "title": "5. Interface com ELE-03: os três meses anteriores à eleição"
+        },
+        {
+          "id": "ele-volume-1-cap-1-h8",
+          "level": 3,
+          "title": "Dois marcos temporais distintos"
+        },
+        {
+          "id": "ele-volume-1-cap-1-h9",
+          "level": 3,
+          "title": "6. Jurisprudência oficial do TSE"
+        },
+        {
+          "id": "ele-volume-1-cap-1-h10",
+          "level": 3,
+          "title": "7. Distinções essenciais para a prova"
+        },
+        {
+          "id": "ele-volume-1-cap-1-h11",
+          "level": 3,
+          "title": "8. Retorno à prática: atuação consultiva da AGU"
+        },
+        {
+          "id": "ele-volume-1-cap-1-h12",
+          "level": 2,
+          "title": "Recuperação ativa"
+        }
+      ]
+    },
+    {
+      "id": "ele-volume-1-cap-2",
+      "marker": "03",
+      "title": "Fundamentos constitucionais e Código Eleitoral",
+      "page": 2,
+      "sha256": "17d1657f63889841a3bdbaa00ef2443db9f4e1b1ad336afe297a11252f6d329e",
+      "headings": [
+        {
+          "id": "ele-volume-1-cap-2-h1",
+          "level": 2,
+          "title": "2. Fundamentos constitucionais e Código Eleitoral"
+        },
+        {
+          "id": "ele-volume-1-cap-2-h2",
+          "level": 3,
+          "title": "1. O primeiro parecer: será preciso licenciar quem fala?"
+        },
+        {
+          "id": "ele-volume-1-cap-2-h3",
+          "level": 3,
+          "title": "2. Como ler o Código Eleitoral junto com as normas posteriores"
+        },
+        {
+          "id": "ele-volume-1-cap-2-h4",
+          "level": 3,
+          "title": "3. Reunião aberta, ordem pública e limites da autoridade"
+        },
+        {
+          "id": "ele-volume-1-cap-2-h5",
+          "level": 3,
+          "title": "4. Regra, exceção e precedente"
+        },
+        {
+          "id": "ele-volume-1-cap-2-h6",
+          "level": 3,
+          "title": "5. Caso AGU resolvido: mesma praça, critérios distintos"
+        },
+        {
+          "id": "ele-volume-1-cap-2-h7",
+          "level": 3,
+          "title": "6. Recuperação ativa"
+        }
+      ]
+    },
+    {
+      "id": "ele-volume-1-cap-3",
+      "marker": "04",
+      "title": "Pré-campanha e propaganda antecipada",
+      "page": 3,
+      "sha256": "12ea315e1b5f0558234ea4ab5c5ca3429b5dc12fd9ab85991f834c7adeb1a07d",
+      "headings": [
+        {
+          "id": "ele-volume-1-cap-3-h1",
+          "level": 2,
+          "title": "3. Pré-campanha e propaganda antecipada"
+        },
+        {
+          "id": "ele-volume-1-cap-3-h2",
+          "level": 3,
+          "title": "1. A data é o começo da análise"
+        },
+        {
+          "id": "ele-volume-1-cap-3-h3",
+          "level": 3,
+          "title": "2. Regra e exceção: exposição política não é campanha sem limite"
+        },
+        {
+          "id": "ele-volume-1-cap-3-h4",
+          "level": 3,
+          "title": "3. Duas rotas para a irregularidade"
+        },
+        {
+          "id": "ele-volume-1-cap-3-h5",
+          "level": 3,
+          "title": "4. Alcance espontâneo não é impulsionamento sem condições"
+        },
+        {
+          "id": "ele-volume-1-cap-3-h6",
+          "level": 3,
+          "title": "5. Caso AGU resolvido"
+        },
+        {
+          "id": "ele-volume-1-cap-3-h7",
+          "level": 3,
+          "title": "6. Recuperação ativa"
+        }
+      ]
+    },
+    {
+      "id": "ele-volume-1-cap-4",
+      "marker": "05",
+      "title": "Imprensa, rádio e televisão",
+      "page": 4,
+      "sha256": "9fc7fee73ccc1b657f41c99814243ab3f59b3d3d541ddb4da3964d33210771cd",
+      "headings": [
+        {
+          "id": "ele-volume-1-cap-4-h1",
+          "level": 2,
+          "title": "4. Imprensa, rádio e televisão"
+        },
+        {
+          "id": "ele-volume-1-cap-4-h2",
+          "level": 3,
+          "title": "1. A proposta de um pacote de mídia"
+        },
+        {
+          "id": "ele-volume-1-cap-4-h3",
+          "level": 3,
+          "title": "2. Imprensa escrita: notícia e opinião não são anúncio contratado"
+        },
+        {
+          "id": "ele-volume-1-cap-4-h4",
+          "level": 3,
+          "title": "3. Rádio e TV: espaço eleitoral gratuito não se compra, e reportagem não se proíbe em bloco"
+        },
+        {
+          "id": "ele-volume-1-cap-4-h5",
+          "level": 3,
+          "title": "4. Debate: facultativo para a emissora, com garantias se realizado"
+        },
+        {
+          "id": "ele-volume-1-cap-4-h6",
+          "level": 3,
+          "title": "5. Caso AGU resolvido"
+        },
+        {
+          "id": "ele-volume-1-cap-4-h7",
+          "level": 3,
+          "title": "6. Recuperação ativa"
+        }
+      ]
+    },
+    {
+      "id": "ele-volume-1-cap-5",
+      "marker": "06",
+      "title": "Internet, impulsionamento e inteligência artificial",
+      "page": 5,
+      "sha256": "3cb9bc438b99faac1e283a477b1c0089538527eb439bceeeeb0fc9ac130c39a6",
+      "headings": [
+        {
+          "id": "ele-volume-1-cap-5-h1",
+          "level": 2,
+          "title": "5. Internet, impulsionamento e inteligência artificial"
+        },
+        {
+          "id": "ele-volume-1-cap-5-h2",
+          "level": 3,
+          "title": "1. Quatro peças para uma mesma consulta"
+        },
+        {
+          "id": "ele-volume-1-cap-5-h3",
+          "level": 3,
+          "title": "2. Canal: quem publica, onde e com que alcance"
+        },
+        {
+          "id": "ele-volume-1-cap-5-h4",
+          "level": 3,
+          "title": "3. Impulsionamento: exceção à vedação de publicidade eleitoral paga"
+        },
+        {
+          "id": "ele-volume-1-cap-5-h5",
+          "level": 3,
+          "title": "4. IA: informar, não simular interlocução e não fabricar um apoio"
+        },
+        {
+          "id": "ele-volume-1-cap-5-h6",
+          "level": 3,
+          "title": "5. Caso AGU resolvido"
+        },
+        {
+          "id": "ele-volume-1-cap-5-h7",
+          "level": 3,
+          "title": "6. Recuperação ativa"
+        }
+      ]
+    },
+    {
+      "id": "ele-volume-1-cap-6",
+      "marker": "07",
+      "title": "Propaganda irregular e direito de resposta",
+      "page": 6,
+      "sha256": "ad4f24befc37bbe6ade387496addda02b6ec27411e87743c2189e8cd23f279fa",
+      "headings": [
+        {
+          "id": "ele-volume-1-cap-6-h1",
+          "level": 2,
+          "title": "6. Propaganda irregular e direito de resposta"
+        },
+        {
+          "id": "ele-volume-1-cap-6-h2",
+          "level": 3,
+          "title": "1. A mesma acusação em meios diferentes"
+        },
+        {
+          "id": "ele-volume-1-cap-6-h3",
+          "level": 3,
+          "title": "2. Escolher a via e o órgão competente"
+        },
+        {
+          "id": "ele-volume-1-cap-6-h4",
+          "level": 3,
+          "title": "3. Instrução: um fato, um endereço, um pedido"
+        },
+        {
+          "id": "ele-volume-1-cap-6-h5",
+          "level": 3,
+          "title": "4. Responder no meio certo, dentro do prazo certo"
+        },
+        {
+          "id": "ele-volume-1-cap-6-h6",
+          "level": 3,
+          "title": "5. Caso AGU resolvido"
+        },
+        {
+          "id": "ele-volume-1-cap-6-h7",
+          "level": 3,
+          "title": "6. Recuperação ativa"
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "curricularId": "ELE-01",
+      "subitem": "Recorte explicitado em cada capítulo",
+      "sections": [
+        "ele-volume-1-cap-1",
+        "ele-volume-1-cap-2",
+        "ele-volume-1-cap-3"
+      ],
+      "status": "delimitado"
+    },
+    {
+      "curricularId": "ELE-02",
+      "subitem": "Recorte explicitado em cada capítulo",
+      "sections": [
+        "ele-volume-1-cap-4",
+        "ele-volume-1-cap-5"
+      ],
+      "status": "delimitado"
+    },
+    {
+      "curricularId": "ELE-04",
+      "subitem": "Recorte explicitado em cada capítulo",
+      "sections": [
+        "ele-volume-1-cap-3",
+        "ele-volume-1-cap-6"
+      ],
+      "status": "delimitado"
+    },
+    {
+      "curricularId": "ELE-06",
+      "subitem": "Recorte explicitado em cada capítulo",
+      "sections": [
+        "ele-volume-1-cap-1",
+        "ele-volume-1-cap-2",
+        "ele-volume-1-cap-3",
+        "ele-volume-1-cap-4",
+        "ele-volume-1-cap-5",
+        "ele-volume-1-cap-6"
+      ],
+      "status": "delimitado"
+    }
+  ],
+  "sources": [
+    {
+      "id": "edital",
+      "url": "https://cdn.cebraspe.org.br/concursos/agu_22_advogado/arquivos/ED_1_2022_AGU_ADVOGADO_ABERTURA.PDF#page=47",
+      "locator": "Edital histórico, p. 47",
+      "consultedAt": "2026-12-02",
+      "status": "confirmado_pontualmente",
+      "scope": "Programa histórico de referência."
+    }
+  ],
+  "activities": [],
+  "resources": [],
+  "propositions": [],
+  "verification": {
+    "status": "revisado_pontualmente",
+    "gaps": [
+      "Sem certificação curricular integral."
+    ]
+  },
+  "visualDifferences": [
+    "Caderno separado; retirados apenas invólucros, marcadores de estado privado, e adaptados links do sumário."
+  ],
+  "approval": {
+    "status": "aprovado",
+    "inputSha256": "a9e6d797fb720d207b0fb2829bd911161deba97313ed4922d62eaa63275e9003",
+    "record": "Textos finais com autorização de publicação no AGU Quiz e revisão editorial pontual.",
+    "sourceSha256": "1ea447a419a8dd56fd27ec5b4720c257e747486b290053ec08d7e9c1e2771946",
+    "editorialManifestSha256": "2f61a96b5eced4146503e1c50fc87db49374aea61c51f160a41b1ee20f9d40dd"
+  },
+  "inputSha256": "a9e6d797fb720d207b0fb2829bd911161deba97313ed4922d62eaa63275e9003",
+  "sourceSha256": "e8583cca699b697dd3d69a4d8b4581577e163212170bdea4774721acc46f7151",
+  "reviewCards": []
+}
