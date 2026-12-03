@@ -1,0 +1,34 @@
+{
+  "index.html": {
+    "before": "fb8243dc397d83985fe2d652aa8ff414436e29d207aca431c12f188476a6cad6",
+    "after": "c48c2069cd9e0553db09ba91b642126623122fed09accf82015e7f305bc065ce",
+    "changes": [
+      {
+        "before": "<script src=\"leitor-juridico.js?v=20261203-lei001\"></script>",
+        "after": "<script src=\"dados/legislacao-oficial-bloco01.js?v=20261203-oficial01\"></script>\n<script src=\"leitor-juridico.js?v=20261203-oficial01\"></script>"
+      }
+    ]
+  },
+  "leitor-juridico.js": {
+    "before": "75af373230f99c8137cafb8071ecbfd8e8d89017a0d9abd9b9fd45e21b7d6ef8",
+    "after": "196bfb113dce3bd86f3eccebebdb211ce40f79e5cb78fb41f9de213a3e817e44",
+    "changes": [
+      {
+        "before": "DL2848:['Direito Penal e Processual Penal']",
+        "after": "DL2848:['Direito Penal e Processual Penal'],\n L13709:['Direito Civil','Direito Administrativo','Transversal'],L8429:['Direito Administrativo'],L14133:['Direito Administrativo']"
+      },
+      {
+        "before": "const statusLabel=l=>l.contentImport==='mirror_unverified'",
+        "after": "const statusLabel=l=>l.contentImport==='official_snapshot'?'texto da fonte oficial':l.contentImport==='mirror_unverified'"
+      },
+      {
+        "before": "else if(a.law.contentCoverage==='partial')",
+        "after": "else if(a.law.contentImport==='official_snapshot')mid+='<p class=\"agu-notice\"><b>Texto da fonte oficial importado em bloco.</b> A captura não certifica vigência ou aplicabilidade de cada dispositivo. Notas, vetos e revogações são apresentados como constam na fonte.</p>';\nelse if(a.law.contentCoverage==='partial')"
+      },
+      {
+        "before": "+'<p>'+esc(c.text)+'</p>'+",
+        "after": "+'<p>'+ (a.law.contentImport==='official_snapshot'?esc(c.text).replace(/\\n/g,'</p><p>'):esc(c.text))+'</p>'+"
+      }
+    ]
+  }
+}

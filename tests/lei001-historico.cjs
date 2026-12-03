@@ -2,6 +2,7 @@
 const A=require('node:assert/strict'),crypto=require('node:crypto'),delta=require('./fixtures/lei001-delta.json');
 const sha=s=>crypto.createHash('sha256').update(s).digest('hex');
 const project=(source,file)=>{
+ source=require('./oficial01-historico.cjs')(source,file);
  source=require('./lei002-historico.cjs')(source,file);
  const d=delta[file];A(d,'arquivo sem delta LEI-001');
  if(sha(source)===d.before)return source;
@@ -14,6 +15,7 @@ const project=(source,file)=>{
  return source;
 };
 project.ifActive=(source,file)=>{
+ source=require('./oficial01-historico.cjs').ifActive(source,file);
  source=require('./lei002-historico.cjs').ifActive(source,file);
  return delta[file]?.after===sha(source)?project(source,file):source;
 };
