@@ -17,7 +17,7 @@ async function main(){
   if(width<=850)await p.getByRole('button',{name:'Texto legal',exact:true}).click();
   assert.ok((await p.locator('.agu-document').innerText()).includes('Texto integral incorporado'));
   assert.equal(await p.getByRole('link',{name:'Abrir texto oficial completo da norma',exact:true}).count(),1);
-  assert.deepEqual(await p.evaluate(()=>AGULegal.stats()),{laws:12,articles:3493,units:4504,relations:61});
+  assert.deepEqual(await p.evaluate(()=>AGULegal.stats()),{laws:12,articles:3504,units:4663,relations:61});
   assert.deepEqual(await p.evaluate(()=>({oldLaws:AGU_LEGAL_CORPUS.laws.slice(0,6).length,oldArticles:AGU_LEGAL_CORPUS.laws.slice(0,6).reduce((n,l)=>n+l.articles.length,0)})),{oldLaws:6,oldArticles:303});
   // FECHA-013: perfil descartável, ID exato e retorno à sessão real; nenhuma escrita em dados pessoais.
   if(width===390||width===1280){
