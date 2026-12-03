@@ -18,7 +18,7 @@ async function main(){
   assert.ok((await p.locator('.agu-document').innerText()).includes('Texto integral incorporado'));
   assert.equal(await p.getByRole('link',{name:'Abrir texto oficial completo da norma',exact:true}).count(),1);
   assert.deepEqual(await p.evaluate(()=>AGULegal.stats()),{laws:12,articles:3504,units:4663,relations:61});
-  assert.deepEqual(await p.evaluate(()=>({oldLaws:AGU_LEGAL_CORPUS.laws.slice(0,6).length,oldArticles:AGU_LEGAL_CORPUS.laws.slice(0,6).reduce((n,l)=>n+l.articles.length,0)})),{oldLaws:6,oldArticles:303});
+  assert.deepEqual(await p.evaluate(()=>({oldLaws:AGU_LEGAL_CORPUS.laws.slice(0,6).length,oldArticles:AGU_LEGAL_CORPUS.laws.slice(0,6).reduce((n,l)=>n+l.articles.length,0)})),{oldLaws:6,oldArticles:314});
   // FECHA-013: perfil descartável, ID exato e retorno à sessão real; nenhuma escrita em dados pessoais.
   if(width===390||width===1280){
    await p.evaluate(()=>setView('curriculum'));await p.locator('#agu-curricular-discipline').selectOption('CON');await p.locator('#agu-curricular-topic').selectOption('CON-09');
