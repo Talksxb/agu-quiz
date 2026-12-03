@@ -24,7 +24,13 @@ const u=require('./aud-ux-browser-utils.cjs'),root=path.resolve(__dirname,'..'),
   await p.locator('#agu-curricular-topic').selectOption('ADM-06');assert.equal(await p.evaluate(()=>document.activeElement.id),'agu-curricular-topic');const scans={resources:await u.scan(p)};await p.screenshot({path:path.join(out,'recursos-'+width+'.png')});
   await p.getByRole('button',{name:'Estudar cartões de ADM-06',exact:true}).press('Enter');await p.locator('#agu-deck-choice').waitFor();assert.deepEqual(await p.evaluate(()=>AGUReview.deckSession()),previous,'não substituir sessão existente');
   await p.getByRole('button',{name:'Cancelar',exact:true}).press('Enter');assert.equal(await p.evaluate(()=>AGUReview.attemptsInfo().length),0);await p.getByRole('button',{name:'Retomar sessão',exact:true}).press('Enter');assert.deepEqual(await p.evaluate(()=>AGUReview.deckSession()),previous);
-  await p.getByRole('button',{name:'Pausar e voltar',exact:true}).press('Enter');await p.evaluate(()=>setView('curriculum'));await p.locator('#agu-curricular-topic').selectOption('ELE-03');assert.match(await p.locator('#agu-curricular-resources').innerText(),/Sem flashcards/);
+  await p.getByRole('button',{name:'Pausar e voltar',exact:true}).press('Enter');await p.evaluate(()=>setView('curriculum'));await p.locator('#agu-curricular-topic').selectOption('SEG-08');
+  const resources=p.locator('#agu-curricular-resources');
+  assert.match(await resources.innerText(),/Sem flashcards/);
+  await p.locator('#agu-curricular-topic').selectOption('ELE-03');
+  const electoral=await resources.innerText();
+  assert.match(electoral,/Flashcards · 2/);assert.match(electoral,/Questões autorais · 2/);
+  assert.match(electoral,/Questões do lote vigente · 0/);assert.match(electoral,/Referências históricas · 3/);
   await p.locator('#agu-curricular-resources details > summary').press('Enter');const hist=p.locator('#agu-curricular-resources details button').first();await hist.press('Enter');assert.equal(await p.locator('#aq-year').inputValue(),'2023');assert.equal(await p.locator('#aq-number').inputValue(),'96');assert.ok(await p.locator('#aq-submit').isDisabled());
   scans.historical=await u.scan(p);assert.equal(await p.evaluate(()=>AGUReview.attemptsInfo().length),0);
   await p.reload();await p.evaluate(()=>setView('curriculum'));assert.equal(await p.evaluate(()=>AGUReview.attemptsInfo().length),0);assert.equal(await p.evaluate(()=>localStorage.getItem('agu_quiz_curriculo_repo_v1')),null);
