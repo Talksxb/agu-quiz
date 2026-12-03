@@ -7,4 +7,4 @@ O manifesto de fontes fixa a captura oficial e os hashes por artigo. A regressã
 
 Próximo recorte proposto: organização do Estado e Administração Pública, incluindo atualização e transição da EC 140/2026 nos dispositivos afetados. Conferir as emendas aplicáveis e não substituir recortes vigentes sem cotejo.
 
-**Escopo da data e navegação.** A data de 03/12 aparece apenas nos artigos efetivamente cotejados; os metadados do diploma e os nove artigos não cotejados continuam legados. O art. 37 continua na primeira posição como entrada histórica. Os demais aparecem em ordem numérica; a navegação estritamente numérica desde o primeiro artigo fica para uma etapa de UX.
+**Escopo da data e navegação.** A data de 03/12 aparece apenas nos artigos efetivamente cotejados; os metadados do diploma e os nove artigos não cotejados continuam legados. O índice mantém a ordem de tabulação preexistente, começando pelos arts. 37, 49 e 131. Os artigos novos aparecem ao final, em ordem crescente, também acessíveis pela busca. A ordenação numérica de todo o índice fica para etapa própria de UX.

@@ -1979,9 +1979,7 @@ function install(corpus) {
   if(new Set(structure.map(x=>x.id)).size!==structure.length) throw Error('LEI-002: estrutura duplicada');
   const articles=old.articles.map(a=>updated.get(a.id)||a);
   for(const a of data.articles) if(!byId.has(a.id)) articles.push(updated.get(a.id));
-  const number=a=>Number(a.id.match(/:art(\d+)$/)?.[1]||Infinity);
-  // Keep the existing default entry and sort the rest of the constitutional index.
-  articles.splice(1,articles.length-1,...articles.slice(1).sort((a,b)=>number(a)-number(b)));
+  // Preserve the existing keyboard tab order; append newly imported articles in source order.
   Object.assign(old,{articles,structure,lei002Edition:version});
   return true;
 }

@@ -18,6 +18,7 @@ A.deepEqual(after.laws.filter(x=>x.id!=='CF88'),before.laws.filter(x=>x.id!=='CF
 A.equal(cf.contentCoverage,'partial');
 for(const [key,value] of Object.entries(previous))if(!['articles','structure'].includes(key))A.deepEqual(cf[key],value,key);
 A.equal(cf.articles.length,26);
+A.deepEqual(cf.articles.slice(0,previous.articles.length).map(x=>x.id),previous.articles.map(x=>x.id),'ordem de tabulação legada preservada');
 const data=require('../dados/legislacao-lei002').data;
 const audited=data.articles.map(x=>x.id);
 A.deepEqual(audited,[1,2,3,4,5,6,70,71,72,73,74,75,131,132,133,134,135].map(n=>'CF88:art'+n));
