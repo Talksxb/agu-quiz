@@ -1,0 +1,11 @@
+'use strict';
+const A=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),h=require('./ec142-historico.cjs'),crypto=require('node:crypto');
+const read=p=>fs.readFileSync(path.resolve(__dirname,'..',p),'utf8');
+const s=read('ec-142-2026.html');
+for(const x of ['5','15','22','23','24','40','49','84','103-b','130-a','144','144-a','144-b'])A.equal(s.split('id="cf-'+x+'"').length,2);
+for(const x of [76,139,140])A.equal(s.split('id="adct-'+x+'"').length,2);
+for(const x of [1,2,3,4,5,6])A.equal(s.split('id="ec-art'+x+'"').length,2);
+A.match(s,/coexistência, no âmbito do mesmo Município/);A.match(s,/2027, atingindo sua integralidade no exercício de 2029/);A.match(s,/Revogam-se o inciso III do caput/);
+A.equal(crypto.createHash('sha256').update(s).digest('hex'),'2bada408fdde9ba3f4915763de0a1ea2437d5999943f33cd72da34c75463978a');
+for(const f of ['index.html','leitor-juridico.js']){const x=read(f);A.notEqual(h(x,f),x);A.throws(()=>h(x+' ',f),/EC142/);}
+console.log('EC142_VALIDACAO_OK');

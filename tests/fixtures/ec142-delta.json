@@ -1,0 +1,30 @@
+{
+  "index.html": {
+    "before": "937d9bcd7398649c33e22c149beb50cd651671b8bb2e67cf686582edd6098b5b",
+    "after": "c8208d71cffd4bcbf73427b6c23bb1203db4b3d8d23185d98426f01e8d30c97a",
+    "changes": [
+      {
+        "before": "leitor-juridico.js?v=20261203-oficial02",
+        "after": "leitor-juridico.js?v=20261203-ec142"
+      }
+    ]
+  },
+  "leitor-juridico.js": {
+    "before": "df8daf11e84ad917240d4d9c872a5c61eb2e614ddf0ef1517e11a9b676d29042",
+    "after": "763bc62c865d105e90beb16c4a78ffa3e9175c8cbd49a0e0da6e8c5bebd5bbb6",
+    "changes": [
+      {
+        "before": "const matterNames=",
+        "after": "const ec142Links=Object.freeze({'CF88:art5':'5','CF88:art15':'15','CF88:art22':'22','CF88:art23':'23','CF88:art24':'24','CF88:art40':'40','CF88:art49':'49','CF88:art84':'84','CF88:art103-B':'103-b','CF88:art130-A':'130-a','CF88:art144':'144'});\nconst matterNames="
+      },
+      {
+        "before": "for(const note of a.sourceNotices",
+        "after": "if(ec142Links[a.id])mid+='<div class=\"agu-notice\"><b>Alteração pela EC 142/2026.</b><p>Este recorte foi publicado antes da emenda. '+(a.id==='CF88:art22'?'O inciso XXII abaixo é a redação anterior. ':'')+'<a href=\"ec-142-2026.html#cf-'+ec142Links[a.id]+'\">Ver a alteração neste artigo</a>.</p></div>';\nfor(const note of a.sourceNotices"
+      },
+      {
+        "before": "<div class=\"muted\">Uma norma por vez · fonte identificada · conferência transparente</div><p class=\"agu-reader-location\">",
+        "after": "<div class=\"muted\">Uma norma por vez · fonte identificada · conferência transparente</div><p><a href=\"ec-142-2026.html\">EC 142/2026: Segurança Pública</a></p><p class=\"agu-reader-location\">"
+      }
+    ]
+  }
+}
