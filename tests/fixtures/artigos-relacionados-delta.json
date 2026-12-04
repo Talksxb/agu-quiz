@@ -1,0 +1,34 @@
+{
+  "leitor-juridico.js": {
+    "before": "763bc62c865d105e90beb16c4a78ffa3e9175c8cbd49a0e0da6e8c5bebd5bbb6",
+    "after": "fdf269f56bc9e2b8c12cc08e74e1800dc9232c2ef1291442b7311d3135437565",
+    "changes": [
+      {
+        "before": "function related(a){",
+        "after": "// Vínculos editoriais entre artigos: os IDs apontam para dispositivos existentes no acervo.\nconst articleLinks=[\n ['CF88:art131:caput','LC73:art1:caput','A lei orgânica detalha a representação da União e a consultoria do Executivo.'],\n ['CF88:art131:caput','LC73:art4:caput','Compare as funções da instituição com as atribuições do Advogado-Geral da União.'],\n ['CF88:art131:caput','L9028:art21:texto','Atuação das carreiras na representação e no assessoramento jurídico.'],\n ['CF88:art131:caput','L9028:art22:texto','Compare a representação da União com a hipótese específica de defesa judicial de agentes públicos.'],\n ['LC73:art1:caput','L9028:art22:texto','A atribuição geral da AGU não se confunde com a defesa de agentes por atos funcionais de interesse público.'],\n ['L9028:art21:texto','L9028:art22:texto','O art. 21 trata da atuação das carreiras; o art. 22, da representação judicial em hipóteses específicas.']\n];\nconst articleXrefs=new Map();\nfunction addArticleXref(from,to,why){\n const src=byUnit.get(from),dst=byUnit.get(to);\n if(!src||!dst||src.article.id===dst.article.id)return;\n const items=articleXrefs.get(src.article.id)||[];\n if(items.some(x=>x.to===to))return;\n articleXrefs.set(src.article.id,[...items,{to,why,dst}]);\n}\nfor(const [a,b,why] of articleLinks){addArticleXref(a,b,why);addArticleXref(b,a,why);}\nfunction articleReferences(a){\n const items=articleXrefs.get(a.id);if(!items?.length)return '';\n const names={CF88:'Constituição Federal',LC73:'LC 73/1993',L9028:'Lei 9.028/1995'};\n return '<section class=\"agu-ctx-box agu-article-refs\" aria-labelledby=\"agu-article-refs-title\"><h4 id=\"agu-article-refs-title\">Artigos relacionados</h4><p class=\"agu-muted\">Leitura cruzada do artigo. Cada link abre o dispositivo indicado.</p><ul>'+items.map(({to,why,dst})=>{\n  const {law,label}=dst.article;\n  return '<li><a href=\"?abrir=lei&amp;norma='+encodeURIComponent(law.id)+'&amp;dispositivo='+encodeURIComponent(to)+'&amp;painel=texto\">'+esc((names[law.id]||law.title)+' · '+label)+'</a><p>'+esc(why)+'</p></li>';\n }).join('')+'</ul></section>';\n}\nfunction related(a){"
+      },
+      {
+        "before": "</h3><div class=\"agu-tabs\">'+tabs.map",
+        "after": "</h3>'+articleReferences(a)+'<div class=\"agu-tabs\">'+tabs.map"
+      },
+      {
+        "before": "const reflowCss=`",
+        "after": "const reflowCss=`\n.agu-article-refs ul{list-style:none;padding:0;margin:0}.agu-article-refs li{border-top:1px solid #d5e3e6;padding:5px 0 8px}.agu-article-refs a{display:flex;align-items:center;min-height:44px;font-weight:650;text-decoration:underline;overflow-wrap:anywhere}.agu-article-refs li p{margin:0;overflow-wrap:anywhere}.agu-article-refs a:focus-visible{outline:3px solid #633c69;outline-offset:2px}\n"
+      }
+    ]
+  },
+  "index.html": {
+    "before": "c8208d71cffd4bcbf73427b6c23bb1203db4b3d8d23185d98426f01e8d30c97a",
+    "after": "2d0cb344728427e762da49b6258deb5e4f5124454f8f19599d7f80a6e30d5e38",
+    "changes": [
+      {
+        "before": "leitor-juridico.js?v=20261203-ec142",
+        "after": "leitor-juridico.js?v=20261204-artigos-relacionados"
+      },
+      {
+        "before": "if(device&&device.startsWith(law+':'))AGULegal.unit(device);render()",
+        "after": "if(device&&device.startsWith(law+':'))AGULegal.unit(device);if(p.get('painel')==='texto')AGULegal.mobile('text',false);render()"
+      }
+    ]
+  }
+}
