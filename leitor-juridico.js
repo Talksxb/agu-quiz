@@ -298,10 +298,12 @@ const editalRefs=[
 ];
 function legalHref(id,origin=''){
  const x=byUnit.get(id);if(!x)return '';
- return '?'+new URLSearchParams({abrir:'lei',norma:x.article.law.id,dispositivo:id,painel:'texto',...(origin&&origin!==id?{origem:origin}:{})}).toString();
+ const encode=encodeURIComponent;
+ return '?abrir=lei&norma='+encode(x.article.law.id)+'&dispositivo='+encode(id)+'&painel=texto'+(origin&&origin!==id?'&origem='+encode(origin):'');
 }
 function originOfReading(){
- const q=new URLSearchParams(root.location?.search||'');
+ if(!root.location?.search||typeof URLSearchParams!=='function')return '';
+ const q=new URLSearchParams(root.location.search);
  const origin=q.get('origem'),current=q.get('dispositivo');
  return q.get('abrir')==='lei'&&byUnit.has(current)&&byUnit.get(current).article.law.id===q.get('norma')&&byUnit.has(origin)&&origin!==current?origin:'';
 }
