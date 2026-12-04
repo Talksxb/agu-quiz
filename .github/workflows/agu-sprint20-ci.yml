@@ -181,7 +181,7 @@ jobs:
           path: tests/artifacts-metodo-agu/revisao/
           retention-days: 7
   navegador-chromium:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
@@ -212,6 +212,8 @@ jobs:
         run: node tests/ec142-browser.cjs
       - name: Artigos relacionados · navegação exata em três larguras
         run: node tests/artigos-relacionados-browser.cjs
+      - name: Leitura prioritária · browser
+        run: node tests/leitor-foco-browser.cjs
       - name: ELE-001 — C/E, A–E e flashcards no navegador
         run: node tests/ele001-browser.cjs
       - name: BACKLOG-TRAB-002 — responsabilidade estatal, sessão, foco e backup
@@ -446,7 +448,7 @@ jobs:
 
   pages-revisao-compativel:
     if: github.event_name == 'pull_request'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
@@ -490,7 +492,7 @@ jobs:
 
   pages-publicado:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4

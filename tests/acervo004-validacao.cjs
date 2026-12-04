@@ -28,7 +28,9 @@ for(const f of ['index.html','revisao-inteligente.js']){
  A.equal(amb.history(f,actual),amb.history(f,prev),'os consumidores legados diretos autenticam PEN-05 antes de AMB');
  A.throws(()=>amb.history(f,actual+'\n'),/produto exato/);
  A.equal(amb.history(f,live),amb.history(f,prev),'PC-16 e PEN-05 autenticados antes de AMB');
- A.throws(()=>amb.history(f,live+'\n'),/produto exato/);
+ const focus=require('./leitor-foco-historico.cjs');
+ if(focus(live,f)!==live)A.throws(()=>amb.history(f,live+'\n'),/Leitor Foco/);
+ else A.throws(()=>amb.history(f,live+'\n'),/produto exato/);
 
  A.throws(()=>project.history(f,actual+'\n'),/produto exato/);
  A.throws(()=>project.history(f,prev+'\n'),/produto exato/);
