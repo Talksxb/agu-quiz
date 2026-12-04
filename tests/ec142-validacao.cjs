@@ -8,5 +8,5 @@ for(const x of [76,139,140])A.equal(s.split('id="adct-'+x+'"').length,2);
 for(const x of [1,2,3,4,5,6])A.equal(s.split('id="ec-art'+x+'"').length,2);
 A.match(s,/coexistência, no âmbito do mesmo Município/);A.match(s,/2027, atingindo sua integralidade no exercício de 2029/);A.match(s,/Revogam-se o inciso III do caput/);
 A.equal(crypto.createHash('sha256').update(s).digest('hex'),'a1182f91de88fb8d8540639a887741b6486174169198104a83e03a70c3bec3bf');
-for(const f of ['index.html','leitor-juridico.js']){const x=read(f);A.notEqual(h(x,f),x);const pre=refs(x,f);A.throws(()=>h(pre+' ',f),/EC142/);if(pre!==x)A.throws(()=>h(x+' ',f),/Artigos relacionados/);}
+for(const f of ['index.html','leitor-juridico.js']){const x=read(f);A.notEqual(h(x,f),x);const pre=refs(x,f);A.throws(()=>h(pre+' ',f),/EC142/);const first=require('./remissoes-historico.cjs')(x,f);if(pre!==first)A.throws(()=>h(first+' ',f),/Artigos relacionados/);if(first!==x)A.throws(()=>h(x+' ',f),/Remissões/);}
 console.log('EC142_VALIDACAO_OK');

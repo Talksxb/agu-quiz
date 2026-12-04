@@ -1,0 +1,38 @@
+{
+  "index.html": {
+    "before": "2d0cb344728427e762da49b6258deb5e4f5124454f8f19599d7f80a6e30d5e38",
+    "after": "199cf852d0d313cc06dc68decb6e235cf67c7dc6ae957c8303f4040780524407",
+    "changes": [
+      {
+        "before": "leitor-juridico.js?v=20261204-artigos-relacionados",
+        "after": "leitor-juridico.js?v=20261204-remissoes"
+      }
+    ]
+  },
+  "leitor-juridico.js": {
+    "before": "fdf269f56bc9e2b8c12cc08e74e1800dc9232c2ef1291442b7311d3135437565",
+    "after": "ca180018c7a224ca729f34377d1a6de691a3547609f6d798e8aa09fe02bc268e",
+    "changes": [
+      {
+        "before": "function articleReferences(a){",
+        "after": "const editalAU='https://cdn.cebraspe.org.br/concursos/AGU_22_ADVOGADO/arquivos/ED_1_2022_AGU_ADVOGADO_ABERTURA.PDF';\nconst l13327='https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/lei/l13327.htm#art37';\nconst editalRefs=[\n {units:['CF88:art131:caput','LC73:art1:caput','L9028:art21:texto'],page:2,scope:'Descrição do cargo',note:'Cita o art. 131 da Constituição, a LC 73/1993, o art. 21 da Lei 9.028/1995 e o art. 37 da Lei 13.327/2016. A descrição do cargo traz 2019 por lapso; a lei oficial é de 2016.',external:[['Lei 13.327/2016 · Art. 37 (Planalto)',l13327]]},\n {units:['LC73:art1:caput','LC73:art4:caput','CF88:art131:caput'],page:41,scope:'Programa · itens 1 a 3',note:'Organização, competências e atuação consultiva. O programa cita a LC 73/1993 como diploma; não individualiza aqui os arts. 1º e 4º.'},\n {units:['L9028:art22:texto'],page:41,scope:'Programa · item 4',note:'Menciona expressamente o art. 22 da Lei 9.028/1995 para representação de agentes públicos.'},\n {units:['L9469:art1:caput','L13140:art32:texto','DL4657:art26:caput'],page:41,scope:'Programa · item 5',note:'O programa cita Lei 9.469/1997, Lei 13.140/2015, CPC e LINDB como diplomas. Os artigos aqui são pontos de leitura, não números indicados pelo item.'},\n {units:['LC73:art40:caput','LC73:art41:caput','LC73:art42:caput'],page:42,scope:'Programa · item 8',note:'Cita os arts. 40 a 42 da LC 73/1993 e os arts. 20 e 21 do Decreto 9.830/2019 para o tema dos pareceres.'}\n\n];\nfunction legalHref(id,origin=''){\n const x=byUnit.get(id);if(!x)return '';\n const encode=encodeURIComponent;\n return '?abrir=lei&norma='+encode(x.article.law.id)+'&dispositivo='+encode(id)+'&painel=texto'+(origin&&origin!==id?'&origem='+encode(origin):'');\n}\nfunction originOfReading(){\n if(!root.location?.search||typeof URLSearchParams!=='function')return '';\n const q=new URLSearchParams(root.location.search);\n const origin=q.get('origem'),current=q.get('dispositivo');\n return q.get('abrir')==='lei'&&byUnit.has(current)&&byUnit.get(current).article.law.id===q.get('norma')&&byUnit.has(origin)&&origin!==current?origin:'';\n}\nconst shortLawNames={CF88:'Constituição Federal',LC73:'LC 73/1993',L9028:'Lei 9.028/1995'};\nfunction articleLabel(a){return (shortLawNames[a.law.id]||a.law.title)+' · '+a.label}\nfunction returnToOrigin(){\n const id=originOfReading(),ref=byUnit.get(id);\n return ref?'<p class=\"agu-reading-origin\"><a class=\"agu-light\" href=\"'+esc(legalHref(id))+'\">← Voltar à norma de origem</a> <span>'+esc(articleLabel(ref.article))+' · '+esc(ref.clause.label)+'</span></p>':'';\n}\nconst articleNo=String.raw`([0-9]+(?:\\.[0-9]{3})*)[º°]?(?:\\s*[-–]\\s*([a-z]{1,3})\\b)?`;\nconst internalCite=new RegExp(String.raw`\\bart(?:igo)?\\.?\\s+`+articleNo+String.raw`\\s+(?:dest[ae]\\s+(?:lei(?:\\s+complementar)?|constituição|código|decreto(?:-lei)?)|do\\s+presente\\s+código)\\b`,'gi');\nconst externalCite=new RegExp(String.raw`\\bart(?:igo)?\\.?\\s+`+articleNo+String.raw`\\s+d[ao]\\s+(?:(Constituição\\s+Federal)\\b|(Lei\\s+Complementar|Decreto-Lei|Lei)\\s+(?:n[.º°o]*\\s*)?(\\d+(?:\\.\\d{3})*))`,'gi');\nfunction textualReferences(a){\n if(a.law.contentImport==='mirror_unverified')return [];\n const found=new Map();\n for(const c of a.clauses){\n  if(c.textStatus&&c.textStatus!=='active_in_source')continue;\n  const t=c.text;if(typeof t!=='string')continue;\n  for(const [re,external] of [[internalCite,false],[externalCite,true]])for(const m of t.matchAll(re)){\n   const kind=m[4]?.toLowerCase(),law=!external?a.law.id:m[3]?'CF88':(kind==='lei complementar'?'LC':kind==='decreto-lei'?'DL':'L')+m[5].replace(/\\./g,'');\n   const dst=byId.get(law+':art'+m[1].replace(/\\./g,'')+(m[2]?'-'+m[2].toUpperCase():''));\n   if(!dst||dst.id===a.id)continue;\n   const to=(dst.clauses.find(x=>x.id.endsWith(':caput'))||dst.clauses[0])?.id;\n   if(!to)continue;\n   const known=found.get(to)||{to,dst,from:new Set()};known.from.add(c.label);found.set(to,known);\n  }\n }\n return [...found.values()];\n}\nfunction sourceReferences(a){\n const textual=textualReferences(a);\n const edital=editalRefs.filter(x=>x.units.some(u=>byUnit.get(u)?.article.id===a.id));\n if(!textual.length&&!edital.length)return '';\n const origin=originOfReading()||state.unit;\n return '<section class=\"agu-ctx-box agu-source-refs\" aria-label=\"Remissões e edital\">'+\n (textual.length?'<h4>Remissões no texto da norma</h4><p class=\"agu-muted\">Referências explícitas com destino disponível no leitor. A citação não confirma vigência ou aplicação.</p><ul>'+textual.map(x=>'<li><a href=\"'+esc(legalHref(x.to,origin))+'\">'+esc(articleLabel(x.dst))+'</a><p class=\"agu-muted\">Origem: '+esc([...x.from].join(', '))+'</p></li>').join('')+'</ul>':'')+\n (edital.length?'<h4>Edital histórico · Advogado da União 2022</h4>'+edital.map(x=>'<div class=\"agu-notice\"><strong>'+esc(x.scope)+'</strong><p>'+esc(x.note)+'</p><a href=\"'+editalAU+'#page='+x.page+'\" target=\"_blank\" rel=\"noopener noreferrer\">Abrir edital oficial · p. '+x.page+' ↗</a>'+\n x.units.map(u=>byUnit.get(u)?.article.id!==a.id&&byUnit.has(u)?'<p><a href=\"'+esc(legalHref(u,origin))+'\">'+esc(articleLabel(byUnit.get(u).article))+'</a></p>':'').join('')+\n (x.external||[]).map(([name,url])=>'<p><a href=\"'+esc(url)+'\" target=\"_blank\" rel=\"noopener noreferrer\">'+esc(name)+' ↗</a></p>').join('')+'</div>').join(''):'')+'</section>';\n}\nfunction articleReferences(a){"
+      },
+      {
+        "before": "href=\"?abrir=lei&amp;norma='+encodeURIComponent(law.id)+'&amp;dispositivo='+encodeURIComponent(to)+'&amp;painel=texto\">",
+        "after": "href=\"'+esc(legalHref(to,originOfReading()||state.unit))+'\">"
+      },
+      {
+        "before": "+articleReferences(a)+'<div",
+        "after": "+articleReferences(a)+sourceReferences(a)+'<div"
+      },
+      {
+        "before": "'+esc(a.law.title)+' · '+esc(a.label)+'</p></div></div><div class=\"agu-mobile\"",
+        "after": "'+esc(a.law.title)+' · '+esc(a.label)+'</p>'+returnToOrigin()+'</div></div><div class=\"agu-mobile\""
+      },
+      {
+        "before": "const reflowCss=`",
+        "after": "const reflowCss=`\n.agu-reading-origin a{display:inline-flex;align-items:center;min-height:44px;font-weight:650;white-space:normal}.agu-reading-origin span{display:block;margin-top:4px;overflow-wrap:anywhere}.agu-source-refs ul{padding-left:1.2em}.agu-source-refs li{padding:4px 0}.agu-source-refs a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;overflow-wrap:anywhere}\n"
+      }
+    ]
+  }
+}
