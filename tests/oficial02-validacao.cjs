@@ -17,5 +17,5 @@ A.equal(laws[3].articles.find(x=>x.id==='L12527:art19').clauses[0].textStatus,'v
 A.match(laws[2].articles.at(-1).sourceNotices[0].text,/Anexos I a V/);
 A.match(laws[0].articles.find(x=>x.id==='L13874:art7').clauses[0].text,/Art\. 50\./);
 const history=require('./oficial02-historico.cjs');
-for(const f of ['index.html','leitor-juridico.js']){const s=read(f);A.notEqual(history(s,f),s);A.throws(()=>history(s+' ',f),/OFICIAL02/);}
+for(const f of ['index.html','leitor-juridico.js']){const s=read(f);A.notEqual(history(s,f),s);A.throws(()=>history(require('./ec142-historico.cjs')(s,f)+' ',f),/OFICIAL02/);}
 console.log('OFICIAL02_VALIDACAO_OK',a);

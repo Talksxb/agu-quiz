@@ -41,6 +41,8 @@ jobs:
         run: node tests/oficial01-validacao.cjs
       - name: OFICIAL-02 · validacao
         run: node tests/oficial02-validacao.cjs
+      - name: EC 142 · texto, âncoras e preservação
+        run: node tests/ec142-validacao.cjs
       - name: ELE-001 — integridade de recursos autorais
         run: node tests/ele001-validacao.cjs
       - name: BACKLOG-TRAB-002 — TRAB-04, fontes, casos e acervo preservado
@@ -204,6 +206,8 @@ jobs:
         run: node tests/oficial01-browser.cjs
       - name: OFICIAL-02 · browser
         run: node tests/oficial02-browser.cjs
+      - name: EC 142 · leitura móvel e remissões constitucionais
+        run: node tests/ec142-browser.cjs
       - name: ELE-001 — C/E, A–E e flashcards no navegador
         run: node tests/ele001-browser.cjs
       - name: BACKLOG-TRAB-002 — responsabilidade estatal, sessão, foco e backup
