@@ -13,5 +13,5 @@ const project=(s,file)=>{
  A.equal(sha(s),f.before,'restauração EC142 '+file);
  return s;
 };
-project.ifActive=(s,file)=>d[file]?.after===sha(refs(s,file))?project(s,file):s;
+project.ifActive=(s,file)=>d[file]?.after===sha(refs.ifActive(s,file))?project(s,file):s;
 module.exports=project;
