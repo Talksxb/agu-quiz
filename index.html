@@ -84,6 +84,7 @@ select,input{max-width:100%}
 <script src="dados/legislacao-oficial-bloco01.js?v=20261203-oficial01"></script>
 <script src="dados/legislacao-oficial-bloco02.js?v=20261203-oficial02"></script>
 <script src="leitor-juridico.js?v=20261204-remissoes"></script>
+<script src="leitor-foco.js?v=20261204-foco"></script>
 <script src="dados/metodo-agu-referencias.js"></script>
 <script src="metodo-agu-progresso.js"></script>
 <script src="dados/questoes-vigentes-gov003.js"></script>
@@ -497,6 +498,6 @@ document.addEventListener('focusin',event=>{
  const r=el.getBoundingClientRect(),n=nav.getBoundingClientRect();
  if(r.left<n.left+3||r.right>n.right-3)el.scrollIntoView({block:'nearest',inline:'center'});
 });
-document.querySelectorAll('.nav').forEach(x=>x.onclick=()=>{setView(x.dataset.view);window.scrollTo({top:0,left:0,behavior:'auto'})});if(new URLSearchParams(window.location.search).get('abrir')==='backup'){view='settings';render();document.getElementById('agu-s20-backup-title')?.focus();document.getElementById('agu-s20-backup-title')?.scrollIntoView({block:'start'});}else if(new URLSearchParams(window.location.search).get('abrir')==='questao'){view='review';window.AGUReview.go('official')}else if(new URLSearchParams(window.location.search).get('abrir')==='lei'){const p=new URLSearchParams(window.location.search),law=p.get('norma')||'L9784',device=p.get('dispositivo');view='legal';AGULegal.openLaw(law,false);if(device&&device.startsWith(law+':'))AGULegal.unit(device);if(p.get('painel')==='texto')AGULegal.mobile('text',false);render()}else{render()}
+document.querySelectorAll('.nav').forEach(x=>x.onclick=()=>{setView(x.dataset.view);window.scrollTo({top:0,left:0,behavior:'auto'})});if(new URLSearchParams(window.location.search).get('abrir')==='backup'){view='settings';render();document.getElementById('agu-s20-backup-title')?.focus();document.getElementById('agu-s20-backup-title')?.scrollIntoView({block:'start'});}else if(new URLSearchParams(window.location.search).get('abrir')==='questao'){view='review';window.AGUReview.go('official')}else if(new URLSearchParams(window.location.search).get('abrir')==='lei'){const p=new URLSearchParams(window.location.search),law=p.get('norma')||'L9784',device=p.get('dispositivo');view='legal';AGULegal.openLaw(law,false);if(device&&device.startsWith(law+':'))AGULegal.unit(device);if(AGULegal.peek().mobile!=='text')AGULegal.mobile('text',false);render()}else{render()}
 </script></body></html>
 

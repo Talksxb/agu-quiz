@@ -21,7 +21,7 @@ async function main(){
    await p.locator('.agu-index-entry[onclick="AGULegal.article(\''+article+'\',true)"]').press('Enter');
    await p.locator('.agu-unit[onclick="AGULegal.unit(\''+device+'\')"]').press('Space');
    assert.equal(await p.evaluate(()=>AGULegal.peek().unit),device);
-   await p.locator('.agu-paper-context button').press('Enter');
+   await p.locator('.agu-reader-study > summary').press('Enter');await p.locator('.agu-paper-context button').press('Enter');
    await p.locator('#agu-caderno-brief').fill(prompt);await p.locator('#agu-caderno-save').press('Enter');
   }
   await add('L9784','L9784:art12','L9784:art12:caput','Quando a delegação exige hierarquia?');

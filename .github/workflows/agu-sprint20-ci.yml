@@ -212,6 +212,8 @@ jobs:
         run: node tests/ec142-browser.cjs
       - name: Artigos relacionados · navegação exata em três larguras
         run: node tests/artigos-relacionados-browser.cjs
+      - name: Leitura prioritária · browser
+        run: node tests/leitor-foco-browser.cjs
       - name: ELE-001 — C/E, A–E e flashcards no navegador
         run: node tests/ele001-browser.cjs
       - name: BACKLOG-TRAB-002 — responsabilidade estatal, sessão, foco e backup

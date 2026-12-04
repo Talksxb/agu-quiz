@@ -71,7 +71,7 @@ async function main(){
    }
    // MOB-01: usar o leitor real, inclusive modo imersivo; uma palavra nunca em duas linhas.
    await p.goto(new URL('?abrir=lei&norma=L9784&dispositivo=L9784:art50:p1',base).href);
-   const immersive=p.locator('#agu-ux-immersive');await immersive.waitFor();await act(immersive,true);
+   const immersive=p.locator('#agu-ux-immersive');await p.locator('.agu-reader-options > summary').press('Enter');await immersive.waitFor();await act(immersive,true);
    const related=p.locator('#agu-reader .agu-mobile button').filter({hasText:'Relacionados'});
    await related.waitFor({state:'visible'});
    const word=()=>related.evaluate(e=>{const r=document.createRange();r.selectNodeContents(e);const b=e.getBoundingClientRect();return {lines:r.getClientRects().length,w:b.width,h:b.height,word:getComputedStyle(e).overflowWrap}});

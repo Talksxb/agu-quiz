@@ -18,7 +18,7 @@ async function main(){
   await p.locator('.agu-unit[onclick="AGULegal.unit(\'L4717:art2:pu:e\')"]').press('Space');
   assert.equal(await p.evaluate(()=>document.activeElement===document.querySelector('.agu-unit.selected')),true);
   assert.equal(await p.evaluate(()=>AGULegal.peek().unit),'L4717:art2:pu:e');
-  await p.locator('.agu-paper-context button').press('Enter');assert.equal(await p.evaluate(()=>AGULegal.peek().tab),'para_caderno');
+  await p.locator('.agu-reader-study > summary').press('Enter');await p.locator('.agu-paper-context button').press('Enter');assert.equal(await p.evaluate(()=>AGULegal.peek().tab),'para_caderno');
   await p.locator('#agu-caderno-brief').fill('Distinguir motivo, motivação e finalidade do ato administrativo.');
   await p.locator('#agu-caderno-save').press('Enter');
   const first=await p.evaluate(()=>AGULegal.peek().forNotebook[0]);assert.equal(first.unitId,'L4717:art2:pu:e');assert.equal(first.topic,null);assert.equal(first.status,'pendente');assert.match(first.id,/^pc-/);
