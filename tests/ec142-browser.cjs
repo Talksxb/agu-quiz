@@ -11,7 +11,7 @@ const server=http.createServer((q,s)=>{
  await new Promise(r=>server.listen(0,'127.0.0.1',r));
  const base=process.env.AGU_EC142_URL||'http://127.0.0.1:'+server.address().port+'/';
  const b=await chromium.launch({executablePath:process.env.AGU_CHROMIUM_BIN||undefined,args:['--no-sandbox']});
- try{for(const width of [390,1280]){
+ try{for(const width of [320,390,1280]){
  const p=await b.newPage({viewport:{width,height:900}}),errors=[];
  p.on('pageerror',e=>errors.push(e.message));
  for(const n of [5,22,23,24,49]){
@@ -27,7 +27,8 @@ const server=http.createServer((q,s)=>{
  assert.match(await p.locator('#cf-144-a').textContent(),/Sistema Único de Segurança Pública/);
  assert.ok(await p.locator('#adct-140 ~ p').filter({hasText:/exercício de 2029/}).count());
  assert.equal(await p.locator('#ec-art6').textContent(),'Art. 6º Esta Emenda Constitucional entra em vigor na data de sua publicação.');
- assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ const dimensions=await p.evaluate(()=>({scroll:document.documentElement.scrollWidth,viewport:innerWidth}));
+ assert.ok(dimensions.scroll<=dimensions.viewport, JSON.stringify({width,...dimensions}));
  await p.getByRole('link',{name:/Voltar ao leitor/}).click();
  await p.locator('#agu-reader').waitFor();
  assert.deepEqual(errors,[]);
