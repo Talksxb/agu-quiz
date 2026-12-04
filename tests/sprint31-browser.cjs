@@ -48,8 +48,12 @@ async function main(){
   assert.equal(indexAfter.visible,true,'foco após índice visível '+width);
   await page.keyboard.press('Tab');
   const indexNext=await page.evaluate(focusState);
-  assert.ok(narrow?indexNext.name.startsWith('Trocar norma'):indexNext.name.startsWith('Art. 131'),
-   'Tab segue em ordem após artigo '+width);
+  if(narrow){
+   assert.equal(indexNext.name,'Ver a alteração neste artigo','Tab anuncia a ressalva de redação do art. 49 '+width);
+   await page.keyboard.press('Tab');
+   assert.equal(await page.locator('.agu-document .agu-unit').first().evaluate(e=>document.activeElement===e),true,
+    'Tab passa da ressalva ao primeiro dispositivo '+width);
+  }else assert.ok(indexNext.name.startsWith('Art. 131'),'Tab segue no índice após o art. 49 '+width);
 
   if(narrow){await page.locator('#agu-reader .agu-mobile button').nth(2).click();
    assert.equal((await page.evaluate(focusState)).name,'Relacionados','alternância touch emulada foca Related '+width)}

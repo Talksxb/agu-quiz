@@ -64,7 +64,8 @@ legal.page=function(){
  // The mobile panel already opens the index. Preserve article navigation and move duplicate actions past the wording.
  source.classList.add('agu-reader-wording');
  if(oldActions)source.append(oldActions);
- if(previous)source.append(previous);
+ // Keyboard reading proceeds straight from the wording to neighbouring articles.
+ if(previous)[...source.querySelectorAll('.agu-unit')].at(-1).after(previous);
  source.append(metadata,study);
  if(news)source.append(news);
  return template.innerHTML;
