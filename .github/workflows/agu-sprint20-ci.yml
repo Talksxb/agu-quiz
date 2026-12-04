@@ -43,6 +43,8 @@ jobs:
         run: node tests/oficial02-validacao.cjs
       - name: EC 142 · texto, âncoras e preservação
         run: node tests/ec142-validacao.cjs
+      - name: Remissões do leitor · inventário reproduzível
+        run: node scripts/mapear-remissoes-leitor.cjs --check
       - name: ELE-001 — integridade de recursos autorais
         run: node tests/ele001-validacao.cjs
       - name: BACKLOG-TRAB-002 — TRAB-04, fontes, casos e acervo preservado
