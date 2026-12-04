@@ -49,7 +49,8 @@ legal.page=function(){
  const metadata=make('details','agu-ux-metadata agu-reader-source');
  metadata.append(make('summary','','Fonte, versão e classificação'));
  for(const item of generic){
-  if(item.classList.contains('agu-ux-metadata'))metadata.append(...Array.from(item.children).slice(1));
+  if(item===generic[0]&&item.matches('p.agu-muted'))source.append(item);
+  else if(item.classList.contains('agu-ux-metadata'))metadata.append(...Array.from(item.children).slice(1));
   else if((!item.matches('details')&&(item.classList.contains('agu-notice')||item.querySelector('a[target="_blank"]')))||
    item.textContent.startsWith('Norma parcialmente incorporada:')||
    item.matches('details')&&item.firstElementChild?.textContent==='Ementa e preâmbulo')source.append(item);
@@ -65,7 +66,7 @@ legal.page=function(){
  if(oldActions)source.append(oldActions);
  if(previous)source.append(previous);
  source.append(metadata,study);
- if(news)metadata.append(news);
+ if(news)source.append(news);
  return template.innerHTML;
 };
 const openSource=root.AGUReaderUX.source;
