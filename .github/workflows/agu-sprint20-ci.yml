@@ -194,6 +194,8 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: AUD-UX-011 — vínculos editoriais, retomada e acessibilidade
         run: node tests/aud-ux-011-browser.cjs
+      - name: Praticar — matéria, formato, resposta e caso com retorno
+        run: node tests/praticar-agu-browser.cjs
       - name: PC-16 — jornada real de treino e backup em Chromium
         run: node tests/pc16-browser.cjs
       - name: LEI-001 — busca, filtro, navegação e backup em cinco larguras
