@@ -32,6 +32,7 @@ async function run(){
    await p.locator('#agu-law-select').selectOption('L10406');
    assert.equal(await p.locator('#agu-law-picker').evaluate(e=>e.open),false);
    assert.equal(await p.evaluate(()=>AGULegal.peek().article),'L10406:art1');
+   await p.locator('.agu-reader-source > summary').press('Enter');
    assert.match(await p.locator('.agu-selected-matters').innerText(),/Direito Civil/);
    await p.locator('.agu-change-law').click();
    await p.getByRole('button',{name:'Direito Processual Civil',exact:true}).click();

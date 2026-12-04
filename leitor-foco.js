@@ -2,7 +2,7 @@
 (function(root){
 'use strict';
 const legal=root.AGULegal,doc=root.document;
-if(!legal||!doc?.createElement)return;
+if(!legal||!doc?.createElement?.('template')?.content)return;
 const page=legal.page;
 let toolsOpen=false;
 const make=(tag,className,text)=>{
@@ -50,7 +50,9 @@ legal.page=function(){
  metadata.append(make('summary','','Fonte, versão e classificação'));
  for(const item of generic){
   if(item.classList.contains('agu-ux-metadata'))metadata.append(...Array.from(item.children).slice(1));
-  else if(item.classList.contains('agu-notice')&&!item.matches('details')||item.querySelector('a[target="_blank"]')&&!item.matches('details'))source.append(item);
+  else if((!item.matches('details')&&(item.classList.contains('agu-notice')||item.querySelector('a[target="_blank"]')))||
+   item.textContent.startsWith('Norma parcialmente incorporada:')||
+   item.matches('details')&&item.firstElementChild?.textContent==='Ementa e preâmbulo')source.append(item);
   else metadata.append(item);
  }
  if(generic.some(n=>n.textContent.startsWith('Texto de referência, ainda sem cotejo integral:'))){
