@@ -1,0 +1,16 @@
+{
+  "index.html": {
+    "before": "199cf852d0d313cc06dc68decb6e235cf67c7dc6ae957c8303f4040780524407",
+    "after": "f196a82f7f6a1174b226cdb11866062073112366415ee385b1583e5c492294b8",
+    "changes": [
+      {
+        "before": "<script src=\"leitor-juridico.js?v=20261204-remissoes\"></script>",
+        "after": "<script src=\"leitor-juridico.js?v=20261204-remissoes\"></script>\n<script src=\"leitor-foco.js?v=20261204-foco\"></script>"
+      },
+      {
+        "before": "if(p.get('painel')==='texto')AGULegal.mobile('text',false);render()",
+        "after": "if(AGULegal.peek().mobile!=='text')AGULegal.mobile('text',false);render()"
+      }
+    ]
+  }
+}
