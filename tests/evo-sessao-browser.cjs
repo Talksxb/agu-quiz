@@ -13,7 +13,7 @@ const graph=require('../dados/evo-piloto-adm53.json');
  const server=await u.server(path.resolve(__dirname,'..'));
  const b=await chromium.launch({executablePath:process.env.AGU_CHROMIUM_BIN||undefined,args:['--no-sandbox']});
  try{
-  for(const width of [320,390,1280]){
+  for(const width of [320,390,430,1280]){
    const page=await b.newPage({viewport:{width,height:740},isMobile:width<500,hasTouch:width<500});
    const errors=[];page.on('pageerror',e=>errors.push(e.message));
    const local=new URL('sessao-enap.html',server.base);
@@ -32,8 +32,9 @@ const graph=require('../dados/evo-piloto-adm53.json');
    assert.equal(new URL(page.url()).searchParams.get('secao'),'adm-53-s07');
    await page.goBack();
    await page.getByRole('link',{name:'Abrir o treino no Quiz'}).click();
-   await page.selectOption('#praticar-disc','ADM');
-   await page.selectOption('#qtopic','ADM/Responsabilidade civil do Estado');
+   assert.equal(await page.locator('#praticar-disc').inputValue(),'ADM');
+   assert.equal(await page.locator('#qtopic').inputValue(),'ADM/Responsabilidade civil do Estado');
+   assert.ok(await page.evaluate(()=>!JSON.parse(localStorage.getItem('agu_quiz_mvp1_2026')||'{}').answers?.length));
    await page.getByRole('button',{name:'Conferir resposta'}).waitFor();
    assert.equal(await page.locator('.feedback').count(),0);
    await page.goto(local.href);
@@ -48,10 +49,25 @@ const graph=require('../dados/evo-piloto-adm53.json');
    await page.waitForFunction(()=>window.AGUMethod?.indexForSectionId?.('pc-volume-1-cap-03-s2')===Number(document.getElementById('page')?.value));
    await page.goBack();
    await page.getByRole('link',{name:'Abrir o treino no Quiz'}).click();
-   await page.selectOption('#praticar-disc','PC');
-   await page.selectOption('#qtopic','PC/Tutela provisória');
+   assert.equal(await page.locator('#praticar-disc').inputValue(),'PC');
+   assert.equal(await page.locator('#qtopic').inputValue(),'PC/Tutela provisória');
+   assert.ok(await page.evaluate(()=>!JSON.parse(localStorage.getItem('agu_quiz_mvp1_2026')||'{}').answers?.length));
    await page.getByRole('button',{name:'Conferir resposta'}).waitFor();
    assert.equal(await page.locator('.feedback').count(),0);
+   await page.locator('.option').first().click();
+   await page.getByRole('button',{name:'Conferir resposta'}).click();
+   assert.equal(await page.locator('.feedback').count(),1);
+   await page.reload();
+   assert.equal(await page.locator('#praticar-disc').inputValue(),'PC');
+   assert.equal(await page.locator('#qtopic').inputValue(),'PC/Tutela provisória');
+   assert.equal(await page.locator('.feedback').count(),0);
+   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('agu_quiz_mvp1_2026')).answers.length),1);
+   for(const query of ['?abrir=praticar','?abrir=praticar&tema=__invalido__']){
+    await page.goto(new URL('index.html'+query,server.base).href);
+    assert.equal(await page.locator('#praticar-disc').inputValue(),'all');
+    assert.equal(await page.locator('#qtopic').inputValue(),'');
+    assert.equal(await page.locator('.question-title').count(),0);
+   }
    assert.deepEqual(errors,[]);
    console.log('SESSAO_ENAP_OK',width);
    await page.close();
