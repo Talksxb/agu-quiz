@@ -11,7 +11,8 @@ const heading='Tutela provisória e Fazenda Pública';
 const choice=(q,i)=>q.type==='mc'?String.fromCharCode(65+i)+'. '+q.opts[i]:q.opts[i];
 const ele=fs.existsSync(P.join(ROOT,'dados/questoes-autorais-ele001.js'));
 const enap=fs.readFileSync(P.join(ROOT,'index.html'),'utf8').includes('flashcards-enap-tgpfh01.js');
-const rootCount=ele?[120,146+(enap?8:0),43+(enap?1:0)]:[108,134,37],priorCount=ele?[112,136+(enap?8:0),42+(enap?1:0)]:[100,124,36];
+const enapQ=fs.readFileSync(P.join(ROOT,'index.html'),'utf8').includes('questoes-autorais-enap-tgpfh01.js')?10:0;
+const rootCount=ele?[120+enapQ,146+(enap?8:0),43+(enap?1:0)]:[108,134,37],priorCount=ele?[112+enapQ,136+(enap?8:0),42+(enap?1:0)]:[100,124,36];
 async function curriculum(p){
  await p.getByRole('button',{name:'Biblioteca Inteligente',exact:true}).press('Enter');
  await p.getByText('Organização por disciplina e currículo',{exact:true}).press('Enter');

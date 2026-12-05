@@ -1,0 +1,105 @@
+{
+  "id": "ENAP-TGPFH-01",
+  "review": "ENAP-ROADMAP-001-P0.2-REV",
+  "candidate": "0.1",
+  "candidate_zip_sha256": "c30f15238828475ca20e3e4670f1731a2b1741dea14967806526c00bb175ec32",
+  "review_zip_sha256_expected": "679c3ffe8b70470f659558f6880225244180b50b473df8b11b43e625953ca4f6",
+  "parecer_sha256": "4f1f89ab03a8267527bb91aaf120487513cbc26f1105385496a965f767afba6b",
+  "respostas_cegas_sha256": "c0dfe4849a9e4f80218804dd46986e827cb9cade738ed6e6c652841236b28515",
+  "date": "2026-12-05",
+  "scope": "18 objetos originais elegíveis no recorte consultado, hashes canônicos conferidos; 10 questões e 8 cartões. F01, F06 e capítulo excluídos da ativação; autorização do usuário registrada na conversa.",
+  "status": "candidato_gate_tecnico_sem_declaracao_de_publicacao",
+  "items": [
+    {
+      "id": "enap-tgpfh01-p02-q01",
+      "decision": "elegivel_no_recorte_consultado",
+      "candidate_item_sha256_canonical_json": "77eb11b98438adca65ef56cb1aea61690eb1f89c9c0e76ad7b812b83885ac55e"
+    },
+    {
+      "id": "enap-tgpfh01-p02-q02",
+      "decision": "elegivel_no_recorte_consultado",
+      "candidate_item_sha256_canonical_json": "4eb0e704ffa1aaa851076635e25990cc74a44a75e5f4c39f1f171e2bab3fa3b0"
+    },
+    {
+      "id": "enap-tgpfh01-p02-q03",
+      "decision": "elegivel_no_recorte_consultado",
+      "candidate_item_sha256_canonical_json": "f3c12638fddf2237512233e769cf6ede249615b90860e4652f3182fdb7f806c9"
+    },
+    {
+      "id": "enap-tgpfh01-p02-q04",
+      "decision": "elegivel_no_recorte_consultado",
+      "candidate_item_sha256_canonical_json": "8a1711ab6e734336417bb921e5d67a2ae10d74fa6563715e6b09e8d88c12bb4d"
+    },
+    {
+      "id": "enap-tgpfh01-p02-q05",
+      "decision": "elegivel_no_recorte_consultado",
+      "candidate_item_sha256_canonical_json": "f49ba56880caba448a92efe7306ec2e968309e0c353ac25f6bd2829e5ba00900"
+    },
+    {
+      "id": "enap-tgpfh01-p02-q06",
+      "decision": "elegivel_no_recorte_consultado",
+      "candidate_item_sha256_canonical_json": "e2b7caffd43e021ad5177e02014b80c0c3ee246dfc04c3e30cf47b2ab7811605"
+    },
+    {
+      "id": "enap-tgpfh01-p02-q07",
+      "decision": "elegivel_no_recorte_consultado",
+      "candidate_item_sha256_canonical_json": "f57a91fc58829e86ddb45c4d23d5175c6ad7d92a6ada4c723cb88fca797930ab"
+    },
+    {
+      "id": "enap-tgpfh01-p02-q08",
+      "decision": "elegivel_no_recorte_consultado",
+      "candidate_item_sha256_canonical_json": "3c8fe89fe15e60b35f6fb8d0a622f9def35253e22f0fac25a8e3a46a59d8b7a7"
+    },
+    {
+      "id": "enap-tgpfh01-p02-q09",
+      "decision": "elegivel_no_recorte_consultado",
+      "candidate_item_sha256_canonical_json": "bed0a53c50554b606836c11adf7054c11094f945a231b24e7b64e9d4933d7ad2"
+    },
+    {
+      "id": "enap-tgpfh01-p02-q10",
+      "decision": "elegivel_no_recorte_consultado",
+      "candidate_item_sha256_canonical_json": "f0212ff18c6fa72c88b562342e1e56fe3b92441f62b017d3f71fe6e89a4245e8"
+    },
+    {
+      "id": "enap-tgpfh01-p02-f02",
+      "decision": "elegivel_no_recorte_consultado",
+      "candidate_item_sha256_canonical_json": "4f2e173f94094ae1bf7ebb78fcbf0e532a7016c192a1f19ec4a562fc3831ae16"
+    },
+    {
+      "id": "enap-tgpfh01-p02-f03",
+      "decision": "elegivel_no_recorte_consultado",
+      "candidate_item_sha256_canonical_json": "cdb5bd903b17c843bc34815fa3a09ada2238bbbc5f752d022f8060874be5b23a"
+    },
+    {
+      "id": "enap-tgpfh01-p02-f04",
+      "decision": "elegivel_no_recorte_consultado",
+      "candidate_item_sha256_canonical_json": "eea2af7500b5377aefeb5f84d8c3200d8f1f4c7a2e37093cace2385641436a59"
+    },
+    {
+      "id": "enap-tgpfh01-p02-f05",
+      "decision": "elegivel_no_recorte_consultado",
+      "candidate_item_sha256_canonical_json": "095ca3c0038afc597ca35093eeada2f0fc0af3231f20f5dbb564cb8db16980a4"
+    },
+    {
+      "id": "enap-tgpfh01-p02-f07",
+      "decision": "elegivel_no_recorte_consultado",
+      "candidate_item_sha256_canonical_json": "16db4473b268e2476b154ce03568d91a327bc880c166359878f7fe761038838b"
+    },
+    {
+      "id": "enap-tgpfh01-p02-f08",
+      "decision": "elegivel_no_recorte_consultado",
+      "candidate_item_sha256_canonical_json": "3d21082a6165eca1cd5ee4a5e3538b5c9b3cf17f90d24dd4bdaa1a3309fc2ab2"
+    },
+    {
+      "id": "enap-tgpfh01-p02-f09",
+      "decision": "elegivel_no_recorte_consultado",
+      "candidate_item_sha256_canonical_json": "46131affde93848363c5e39f049f6d1f170a73fc87a278c01ef628a8dfaaadad"
+    },
+    {
+      "id": "enap-tgpfh01-p02-f10",
+      "decision": "elegivel_no_recorte_consultado",
+      "candidate_item_sha256_canonical_json": "b707bf5df50bdadd0da6c0c40b46df27b58c3ee2a20311166e0603fb4a12d479"
+    }
+  ],
+  "limit": "Parecer recuperado por componentes textuais e hash; não nova revisão independente, certificação curricular ou progresso. Projeção dos campos editoriais e links suplementares sem alteração de enunciado, gabarito, comentário ou verso."
+}
