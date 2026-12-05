@@ -15,6 +15,7 @@ const project=(source,file)=>{
  return source;
 };
 project.ifActive=(source,file)=>{
+ source=require("./enap-tgpfh-cards-historico.cjs")(source,file);
  source=require('./oficial01-historico.cjs').ifActive(source,file);
  source=require('./lei002-historico.cjs').ifActive(source,file);
  return delta[file]?.after===sha(source)?project(source,file):source;

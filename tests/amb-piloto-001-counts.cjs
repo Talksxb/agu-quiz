@@ -4,7 +4,8 @@
 const fs=require('node:fs'),path=require('node:path');
 const html=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8');
 const ele=html.includes('<script src="dados/questoes-autorais-ele001.js"></script>');
-const withEle=x=>ele?{questions:x.questions+12,cards:x.cards+12,decks:x.decks+6}:x;
+const enap=html.includes('<script src="dados/flashcards-enap-tgpfh01.js"></script>');
+const withEle=x=>ele?{questions:x.questions+12,cards:x.cards+12+(enap?8:0),decks:x.decks+6+(enap?1:0)}:x;
 const hasPC16=html.includes('<script src="dados/questoes-autorais-pc16.js"></script>');
 const pilot=process.env.AGU_AMB_HISTORICAL_PROJECTION!=='1';
 const baseline=Object.freeze({questions:84,cards:109,decks:31});

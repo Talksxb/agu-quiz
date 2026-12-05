@@ -2,6 +2,7 @@
 const assert=require('node:assert/strict'),crypto=require('node:crypto'),d=require('./fixtures/praticar-agu-delta.json');
 const sha=s=>crypto.createHash('sha256').update(s).digest('hex');
 module.exports=(s,file)=>{
+ s=require("./enap-tgpfh-cards-historico.cjs")(s,file);
  if(file==='index.html'){
   const ux=require('./fixtures/ux-core-praticar-delta.json');
   if(ux.changes.some(x=>s.includes(x.after))){
