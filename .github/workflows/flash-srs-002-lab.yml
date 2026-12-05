@@ -1,0 +1,55 @@
+name: FLASH-SRS-002 · laboratório isolado
+on:
+  pull_request:
+    branches: [main]
+    paths: ['lab/flash-srs-002/**', '.github/workflows/flash-srs-002-lab.yml']
+permissions:
+  contents: read
+jobs:
+  shadow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+      - name: Gate de escopo e HEAD
+        env:
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -eu
+          test "$(git rev-parse HEAD)" = "$HEAD_SHA"
+          git diff --name-only aad122e81db4790e2552842a3615a257c4ef97bf HEAD | while IFS= read -r p; do
+            case "$p" in lab/flash-srs-002/*|.github/workflows/flash-srs-002-lab.yml|docs/CHECKPOINT_FLASH-SRS-002.md) ;; *) echo "Escopo proibido: $p"; exit 1;; esac
+          done
+          test "$(git hash-object revisao-inteligente.js)" = b837a0437e54db60b57fb4b32a08def85926117f
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Instalar pacote fixado e medir tamanho
+        working-directory: lab/flash-srs-002
+        run: |
+          node --version
+          npm install --ignore-scripts --engine-strict --no-audit --no-fund
+          npm ls --all --json > dependency-tree.json
+          npm view ts-fsrs@6.0.1 dist --json > package-dist.json
+          npm pack ts-fsrs@6.0.1 --dry-run --json > package-size.json
+          npm pack @open-spaced-repetition/srs-kit@1.0.1 --dry-run --json > srs-kit-size.json
+          npm ci --ignore-scripts --engine-strict --no-audit --no-fund
+      - name: Testar contratos e scheduler real
+        working-directory: lab/flash-srs-002
+        run: npm test
+      - name: Simulação de carga
+        working-directory: lab/flash-srs-002
+        run: npm run simulate
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: flash-srs-002-${{ github.event.pull_request.head.sha }}
+          path: |
+            lab/flash-srs-002/package-lock.json
+            lab/flash-srs-002/dependency-tree.json
+            lab/flash-srs-002/package-dist.json
+            lab/flash-srs-002/*size.json
+            lab/flash-srs-002/results.*
