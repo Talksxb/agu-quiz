@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "pilot": "AGU-EVO-02-ADM53",
+  "primaryCurriculumId": "ADM-53",
+  "cutoff": "2026-12-05",
+  "nodes": [
+    {"id":"ADM-53","kind":"curriculo"},
+    {"id":"CF88:art37:p6","kind":"dispositivo","href":"index.html?abrir=lei&norma=CF88&dispositivo=CF88%3Aart37%3Ap6&painel=texto"},
+    {"id":"STF-RG-940","kind":"precedente","href":"https://portal.stf.jus.br/jurisprudenciaRepercussao/verAndamentoProcesso.asp?classeProcesso=RE&incidente=5136782&numeroProcesso=1027633&numeroTema=940"},
+    {"id":"adm-53","kind":"livro","href":"livros-agu.html?livro=adm-53&secao=adm-53-s07"},
+    {"id":"bkl-adm53-01","kind":"questao_autoral","href":"index.html?abrir=praticar","selection":"Administrativo → Responsabilidade civil do Estado"}
+  ],
+  "edges": [
+    {"from":"CF88:art37:p6","to":"ADM-53","type":"fundamenta","nature":"juridica"},
+    {"from":"STF-RG-940","to":"CF88:art37:p6","type":"interpreta","nature":"juridica","limit":"Legitimidade passiva e regresso em dano causado por agente nessa qualidade."},
+    {"from":"adm-53","to":"ADM-53","type":"explica","nature":"pedagogica"},
+    {"from":"bkl-adm53-01","to":"ADM-53","type":"avalia","nature":"pedagogica"}
+  ],
+  "progressStorage": "nenhum armazenamento próprio; use os fluxos existentes do Quiz"
+}
