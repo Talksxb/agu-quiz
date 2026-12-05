@@ -1,0 +1,20 @@
+[
+  {
+    "curriculumId": "PC-16",
+    "slug": "sessao-enap-pc16",
+    "discipline": "Processo Civil",
+    "title": "Tutela provisória: o que pedir contra a Fazenda?",
+    "case": "Uma empresa pede, contra uma autarquia federal, o pagamento imediato de parcelas em atraso. Na mesma ação, pede a preservação de registros eletrônicos que podem ser apagados em dois dias. Você examinaria os dois pedidos pela mesma régua?",
+    "steps": [
+      {"title":"Formule sua hipótese","text":"Em duas frases, explique o que cada medida pretende fazer: entregar desde logo algo do pedido final ou preservar sua utilidade. Que documento você pediria para verificar o risco?"},
+      {"title":"Confira a regra e os limites","text":"Leia o art. 300 e identifique o que falta comprovar. Depois, confira a remissão do art. 1.059. Use a leitura explicada para separar urgência e contraditório prévio, sem presumir que toda liminar é vedada contra a Fazenda.","links":[
+        {"label":"Ler o CPC, art. 300","href":"index.html?abrir=lei&norma=L13105&dispositivo=L13105%3Aart300%3Atexto&painel=texto"},
+        {"label":"CPC, art. 1.059 no Planalto","href":"https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105compilada.htm#art1059"},
+        {"label":"Leitura explicada: contraditório","href":"livros-agu.html?livro=pc-volume-1&secao=pc-volume-1-cap-03-s2"}
+      ]},
+      {"title":"Teste sem consultar","text":"Em Praticar, escolha Processo Civil → Tutela provisória. Resolva duas questões autorais e compare sua justificativa com o comentário após responder.","links":[{"label":"Abrir o treino no Quiz","href":"index.html?abrir=praticar"}]},
+      {"title":"Transfira e retome","text":"Se os registros estiverem preservados por um ano, qual argumento da sua hipótese precisa mudar? Na Biblioteca Inteligente, abra Currículo → Processo Civil → PC-16 e recupere dois conceitos com os cartões. Se já tiver uma sessão em curso, preserve sua fila."}
+    ],
+    "scope": "PC-16 conecta o CPC, o Volume I e as questões e cartões já publicados. O capítulo indicado revisa contraditório; não é um capítulo completo de tutela provisória. A sessão não lê nem altera seu histórico."
+  }
+]
