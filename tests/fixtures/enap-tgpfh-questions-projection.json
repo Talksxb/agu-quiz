@@ -1,0 +1,16 @@
+{
+  "index.html": {
+    "before": "663a6a9edb74b7cba7b3f16316010a49e69c4ac8be151b5b370ff9a7f41d23e3",
+    "after": "73b876ace6a0c18a99b1f28ce17db50918f0c1c29882b2a2e8c74e3b94506c5b",
+    "changes": [
+      {
+        "before": "<script src=\"dados/questoes-autorais-ele001.js\"></script>",
+        "after": "<script src=\"dados/questoes-autorais-ele001.js\"></script>\n<script src=\"dados/questoes-autorais-enap-tgpfh01.js\"></script>"
+      },
+      {
+        "before": "const topicId=(d,t)=>d+'/'+t",
+        "after": "if(window.AGU_AUTHORED_BACKLOG?.some(q=>q.reviewCode==='ENAP-TGPFH-01'))D.splice(D.length-1,0,['TGPFH','Teoria Geral do Direito',['Fontes, vigência e integração do Direito']]);\nconst topicId=(d,t)=>d+'/'+t"
+      }
+    ]
+  }
+}

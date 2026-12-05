@@ -47,6 +47,9 @@ async function main(){
     const file='dados/flashcards-enap-tgpfh01.js';
     assert.equal(sha(await get(BASE+file)),sha(fs.readFileSync(path.join(__dirname,'..',file))),'hash do lote ENAP diverge');
    }
+   if(home.toString('utf8').includes('<script src="dados/questoes-autorais-enap-tgpfh01.js"></script>')){
+    const file='dados/questoes-autorais-enap-tgpfh01.js';assert.equal(sha(await get(BASE+file)),sha(fs.readFileSync(path.join(__dirname,'..',file))),'hash das questões ENAP diverge');
+   }
    assert.match(markup,/href="baralhos-ux\.css\?v=20261115-ux02"/);
    assert.equal(sha(await get(BASE+'baralhos-ux.css?v=20261115-ux02')),sha(fs.readFileSync(path.join(__dirname,'../baralhos-ux.css'))));
    const questionJs=await get(BASE+'questoes-leitor-s18.js?v=20261115-leg10');
