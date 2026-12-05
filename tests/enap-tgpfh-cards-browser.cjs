@@ -20,6 +20,7 @@ const state=p=>p.evaluate(k=>localStorage.getItem(k),key);
    const e=[];p.on('pageerror',error=>e.push(error.message));
    await p.goto(s.base);
    const active=await inspect(p);A.deepEqual(active.filter(id=>!ids.includes(id)),old);A.equal(new Set(active).size,154);
+   A.equal(await p.evaluate(()=>AGUReview.deck().flashcards),154);
    const initial=await state(p);
    await p.evaluate(()=>setView('review'));
    const deck=await p.evaluate(c=>AGUReview.deckList().find(d=>d.code===c),CODE);

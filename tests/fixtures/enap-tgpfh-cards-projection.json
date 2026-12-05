@@ -19,7 +19,7 @@
   },
   "revisao-inteligente.js": {
     "before": "599ad085fb7df68893e448ee2225c26f30d6d1c3f82275e38309b021933ed9d7",
-    "after": "5f4e7eaa87a0140d4d15d428c7408a7fc42e2d1afa3d0fc5e41fd9f36018e0b2",
+    "after": "c4c00619cdfc9a41523939e0302ac64a86d841e6f4129d537bab83f41b8a3560",
     "changes": [
       {
         "before": "const ALL=[...EDITORIAL_CARDS",
@@ -28,6 +28,10 @@
       {
         "before": "const DECK_TITLES=Object.freeze({",
         "after": "const DECK_TITLES=Object.freeze({\n 'ENAP-TGPFH-01':'Fontes, vigência e integração do Direito',"
+      },
+      {
+        "before": "flashcards:EDITORIAL_CARDS.filter(editorialEligible).length",
+        "after": "flashcards:ENAP_TGPFH01_CARDS.length+EDITORIAL_CARDS.filter(editorialEligible).length"
       }
     ]
   },
