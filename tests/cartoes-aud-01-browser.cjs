@@ -67,7 +67,7 @@ async function main(){
   assert.ok(backup.items.agu_quiz_revisao_inteligente_v1);
   await page.reload({waitUntil:'load'});
   assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('agu_quiz_revisao_inteligente_v1'))),before);
-  assert.equal(await page.evaluate(()=>AGUReview.deck().flashcards),109);
+  assert.equal(await page.evaluate(()=>AGUReview.deck().flashcards),expected.cards);
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'sem overflow '+width);
   assert.deepEqual(errors,[]);results.push(test);await context.close();
  }
