@@ -1,0 +1,10 @@
+{
+  "before": "a84fc4c09f44e361bb1a67a896a777f8a69632ba295a0e0493bd9596c9353392",
+  "after": "2306502d111fa5f45c23a2ac21d914b8f68436ebaab826e5d57abe42170b6500",
+  "changes": [
+    {
+      "before": "if(new URLSearchParams(window.location.search).get('abrir')==='praticar')view='quiz';",
+      "after": "{\n const route=new URLSearchParams(window.location.search);\n if(route.get('abrir')==='praticar'){\n  view='quiz';\n  const requested=route.get('tema');\n  const candidate=requested?questionFor(requested,'all'):null;\n  if(candidate){\n   practiceDisc=AGUPractice.prefix(candidate.topic);\n   topicChoice=candidate.topic;\n   current=candidate;\n  }\n }\n}"
+    }
+  ]
+}
