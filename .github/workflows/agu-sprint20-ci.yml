@@ -196,6 +196,8 @@ jobs:
         run: node tests/aud-ux-011-browser.cjs
       - name: EVO — sessão ENAP, remissão, leitura e treino
         run: node tests/evo-sessao-browser.cjs
+      - name: Flashcards ENAP — oito cartões de Teoria Geral e histórico
+        run: node tests/enap-tgpfh-cards-browser.cjs
       - name: Praticar — matéria, formato, resposta e caso com retorno
         run: node tests/praticar-agu-browser.cjs
       - name: PC-16 — jornada real de treino e backup em Chromium

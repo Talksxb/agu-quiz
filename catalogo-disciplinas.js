@@ -24,10 +24,11 @@ const rows=[
 // ACERVO-002: identidade pública do único grupo penal preparado.
 if(root.AGU_ACERVO002_CARDS?.length)rows.splice(rows.length-1,0,['PEN','Direito Penal','#753c59','#f7edf2','#e9bdd3','#412c37']);
 if(root.AGU_ELE001_CARDS?.length)rows.splice(rows.length-1,0,['ELE','Direito Eleitoral','#42636a','#e7f1f3','#bfd9df','#213e44']);
+if(root.AGU_ENAP_TGPFH01_CARDS?.length)rows.splice(rows.length-1,0,['TGPFH','Teoria Geral do Direito','#42636a','#e7f1f3','#bfd9df','#213e44']);
 const catalogue=Object.freeze(rows.map(([code,name,light,lightBg,dark,darkBg])=>Object.freeze({code,name,light,lightBg,dark,darkBg})));
 const byCode=new Map(catalogue.map(x=>[x.code,x]));
 const fallback=Object.freeze({code:'—',name:'Disciplina não identificada',light:'#455a64',lightBg:'#edf2f4',dark:'#d7e3e8',darkBg:'#273b47'});
-function forTopic(topic){return byCode.get(String(topic||'').split('-')[0])||fallback}
+function forTopic(topic){return byCode.get(topic==='ENAP-TGPFH-01'?'TGPFH':String(topic||'').split('-')[0])||fallback}
 function cssVars(topic){const d=forTopic(topic);return `--deck-accent:${d.light};--deck-soft:${d.lightBg};--deck-dark-accent:${d.dark};--deck-dark-soft:${d.darkBg}`}
 // Contrato opcional futuro: sem estatística validada, a resposta é null.
 // Não introduz ranqueamento, fonte remota nem prioridade presumida.

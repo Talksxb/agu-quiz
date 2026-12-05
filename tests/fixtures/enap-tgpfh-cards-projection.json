@@ -1,0 +1,48 @@
+{
+  "index.html": {
+    "before": "2306502d111fa5f45c23a2ac21d914b8f68436ebaab826e5d57abe42170b6500",
+    "after": "663a6a9edb74b7cba7b3f16316010a49e69c4ac8be151b5b370ff9a7f41d23e3",
+    "changes": [
+      {
+        "before": "<script src=\"dados/flashcards-ele001.js\"></script>",
+        "after": "<script src=\"dados/flashcards-ele001.js\"></script>\n<script src=\"dados/flashcards-enap-tgpfh01.js\"></script>"
+      },
+      {
+        "before": "catalogo-disciplinas.js?v=20261203-ele001",
+        "after": "catalogo-disciplinas.js?v=20261205-enap-fc01"
+      },
+      {
+        "before": "revisao-inteligente.js?v=20261203-ele001",
+        "after": "revisao-inteligente.js?v=20261205-enap-fc01"
+      }
+    ]
+  },
+  "revisao-inteligente.js": {
+    "before": "599ad085fb7df68893e448ee2225c26f30d6d1c3f82275e38309b021933ed9d7",
+    "after": "5f4e7eaa87a0140d4d15d428c7408a7fc42e2d1afa3d0fc5e41fd9f36018e0b2",
+    "changes": [
+      {
+        "before": "const ALL=[...EDITORIAL_CARDS",
+        "after": "const ENAP_TGPFH01_CARDS=Array.isArray(global.AGU_ENAP_TGPFH01_CARDS)?global.AGU_ENAP_TGPFH01_CARDS.filter(x=>x?.kind==='flashcard'&&/^enap-tgpfh01-p02-f(?:0[2-57-9]|10)$/.test(x.id)&&x.code==='ENAP-TGPFH-01'&&typeof x.front==='string'&&typeof x.back==='string'&&typeof x.source==='string'&&/^https:\\/\\//.test(x.link)&&x.publicavel===true&&x.notOfficial===true&&x.reviewedAt==='2026-12-05'&&x.reviewId==='ENAP-ROADMAP-001-P0.2-REV'&&/^[a-f0-9]{64}$/.test(x.reviewedCandidateSha256)):[];\nconst ALL=[...ENAP_TGPFH01_CARDS,...EDITORIAL_CARDS"
+      },
+      {
+        "before": "const DECK_TITLES=Object.freeze({",
+        "after": "const DECK_TITLES=Object.freeze({\n 'ENAP-TGPFH-01':'Fontes, vigência e integração do Direito',"
+      }
+    ]
+  },
+  "catalogo-disciplinas.js": {
+    "before": "387d794893dd56631f3696d0b6a2e799c5bc6b8889960462ef64600b14c5a630",
+    "after": "ba333cfe34e2674898f79a37bc3eacbd31de53407b6c7c31bfc5e00c471103f8",
+    "changes": [
+      {
+        "before": "const catalogue=Object.freeze",
+        "after": "if(root.AGU_ENAP_TGPFH01_CARDS?.length)rows.splice(rows.length-1,0,['TGPFH','Teoria Geral do Direito','#42636a','#e7f1f3','#bfd9df','#213e44']);\nconst catalogue=Object.freeze"
+      },
+      {
+        "before": "byCode.get(String(topic||'').split('-')[0])||fallback",
+        "after": "byCode.get(topic==='ENAP-TGPFH-01'?'TGPFH':String(topic||'').split('-')[0])||fallback"
+      }
+    ]
+  }
+}
