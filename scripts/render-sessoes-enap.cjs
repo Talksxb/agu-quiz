@@ -19,7 +19,7 @@ for(const r of rows){
  '<p class="eyebrow">SESSÃO GUIADA · '+esc(r.discipline.toLocaleUpperCase('pt-BR'))+' · 35 MIN</p>\n'+
  '<h1>'+esc(r.title)+'</h1><p>'+esc(r.case)+'</p>\n'+
  '<section class="study-choice" aria-label="Escolha como estudar"><h2>Escolha como estudar</h2><p>Use o mesmo tema para formar uma hipótese, conferir o fundamento ou testar sua resposta.</p><nav class="study-nav" aria-label="Caminhos de estudo">'+
- [{href:'#hipotese',label:'Investigar o caso'},{href:'#fundamento',label:'Ler o fundamento'},{href:themePractice.href,label:'Praticar agora'},{href:'#retomada',label:'Revisar e retomar'}].map(l=>a(l)).join('')+'</nav></section>\n'+
+ [{href:'#hipotese',label:'Investigar o caso'},{href:'#fundamento',label:'Ler o fundamento'},{href:themePractice.href,label:'Praticar agora'},{href:r.reviewRoute||'#retomada',label:'Revisar e retomar'}].map(l=>a(l)).join('')+'</nav></section>\n'+
  '<ol class="steps">\n'+r.steps.map((s,i)=>'<li id="'+anchors[i]+'"><h2>'+esc(s.title)+' <small>'+[5,12,10,8][i]+' min</small></h2><p>'+esc(s.text)+'</p>'+
  (s.links?.length?'<div class="links">'+s.links.map((l,j)=>a(l,i===1&&j===0)).join(' ')+'</div>':'')+'</li>').join('\n')+'</ol>\n'+
  '<details><summary>O que esta sessão conecta?</summary><p>'+esc(r.scope)+'</p></details>\n</main></body></html>\n';

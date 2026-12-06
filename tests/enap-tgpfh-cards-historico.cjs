@@ -10,4 +10,4 @@ function revert(s,f,manifest){
  }
  A.equal(sha(s),e.before,'restituição literal ENAP '+f);return s;
 }
-module.exports=(s,f)=>revert(revert(s,f,require('./fixtures/enap-tgpfh-questions-projection.json')),f,d);
+module.exports=(s,f)=>revert(revert(revert(s,f,require('./fixtures/garfo-revisao-projection.json')),f,require('./fixtures/enap-tgpfh-questions-projection.json')),f,d);
