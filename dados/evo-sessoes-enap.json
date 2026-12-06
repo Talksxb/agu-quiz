@@ -99,5 +99,51 @@
     "scope": "PC-16 conecta o CPC, o Volume I e as questões e cartões já publicados. O capítulo indicado revisa contraditório; não é um capítulo completo de tutela provisória. A sessão não lê nem altera seu histórico.",
     "routeLabel": "Processo Civil",
     "reviewRoute": "index.html?abrir=baralhos&tema=PC-16"
+  },
+  {
+    "curriculumId": "ENAP-TGPFH-01",
+    "slug": "sessao-enap-teoria-geral",
+    "discipline": "Teoria Geral do Direito",
+    "routeLabel": "Teoria Geral do Direito",
+    "title": "Fontes e vigência: qual regra vale neste caso?",
+    "case": "Uma autarquia precisa julgar um pedido já protocolado. Depois do protocolo, foi publicada uma norma geral sobre a prova documental. A equipe diz que, por ser mais recente, ela já vale e substitui automaticamente a regra especial do programa. Quais são as duas perguntas que você faria antes de decidir?",
+    "steps": [
+      {
+        "title": "Formule sua hipótese",
+        "text": "Separe a data em que a nova norma começou a vigorar do que se passou a exigir no caso. Diga também por que duas normas podem coexistir sem uma revogar a outra."
+      },
+      {
+        "title": "Confira a regra e a interpretação",
+        "text": "Leia os arts. 1º, 2º e 6º da LINDB. Anote qual fato distingue publicação de vigência, qual qualifica um conflito real e por que a data do protocolo não resolve sozinha a aplicação no tempo.",
+        "links": [
+          {
+            "label": "Ler a LINDB no Planalto",
+            "href": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del4657compilado.htm#art1"
+          }
+        ]
+      },
+      {
+        "title": "Teste sem consultar",
+        "text": "Escolha duas das dez questões autorais do tema. Antes de conferir, explique a condição que mudaria a resposta. Não tente adivinhar pela palavra mais absoluta.",
+        "links": [
+          {
+            "label": "Abrir o treino no Quiz",
+            "href": "index.html?abrir=praticar&tema=TGPFH%2FFontes%2C%20vig%C3%AAncia%20e%20integra%C3%A7%C3%A3o%20do%20Direito"
+          }
+        ]
+      },
+      {
+        "title": "Transfira e retome",
+        "text": "Volte à sua hipótese. Se a norma posterior for incompatível apenas em parte, o que você precisa demonstrar? Use o baralho para recuperar a distinção, sem substituir uma sessão em andamento.",
+        "links": [
+          {
+            "label": "Abrir o baralho deste tema",
+            "href": "index.html?abrir=baralhos&tema=ENAP-TGPFH-01"
+          }
+        ]
+      }
+    ],
+    "reviewRoute": "index.html?abrir=baralhos&tema=ENAP-TGPFH-01",
+    "scope": "A sessão usa a LINDB e as dez questões e oito flashcards autorais já revisados e disponíveis no Quiz. Este recorte não equivale ao edital oficial nem à cobertura de Políticas Públicas ou Formação Humanística."
   }
 ]

@@ -1,0 +1,12 @@
+{
+  "index.html": {
+    "before": "e7dcd68d3f89ec82c3a68f1969745fa34928053b661e533dbe04ed240013253b",
+    "after": "2b1c6001af216b37178ec23a8aa1ba067577a55b1f77ec0def0f71efceb8c9f8",
+    "changes": [
+      {
+        "before": " } else if(route.get('abrir')==='baralhos'&&route.get('tema')==='PC-16'&&window.AGUReview?.deckList().some(d=>d.code==='PC-16')){\n  // Apenas abre a biblioteca com filtro: n\u00e3o inicia, importa ou substitui sess\u00e3o.\n  view='review';\n  window.AGUReview.deckFilter('topic','PC-16');\n }",
+        "after": " } else if(route.get('abrir')==='baralhos'){\n  const deck=route.get('tema');\n  if(['PC-16','ENAP-TGPFH-01'].includes(deck)&&window.AGUReview?.deckList().some(d=>d.code===deck)){\n   // Apenas abre a biblioteca com filtro: n\u00e3o inicia, importa ou substitui sess\u00e3o.\n   view='review';\n   window.AGUReview.deckFilter('topic',deck);\n  }\n }"
+      }
+    ]
+  }
+}
