@@ -521,10 +521,13 @@ document.querySelectorAll('.nav').forEach(x=>x.onclick=()=>{setView(x.dataset.vi
    topicChoice=candidate.topic;
    current=candidate;
   }
- } else if(route.get('abrir')==='baralhos'&&route.get('tema')==='PC-16'&&window.AGUReview?.deckList().some(d=>d.code==='PC-16')){
-  // Apenas abre a biblioteca com filtro: não inicia, importa ou substitui sessão.
-  view='review';
-  window.AGUReview.deckFilter('topic','PC-16');
+ } else if(route.get('abrir')==='baralhos'){
+  const deck=route.get('tema');
+  if(['PC-16','ENAP-TGPFH-01'].includes(deck)&&window.AGUReview?.deckList().some(d=>d.code===deck)){
+   // Apenas abre a biblioteca com filtro: não inicia, importa ou substitui sessão.
+   view='review';
+   window.AGUReview.deckFilter('topic',deck);
+  }
  }
 }if(new URLSearchParams(window.location.search).get('abrir')==='backup'){view='settings';render();document.getElementById('agu-s20-backup-title')?.focus();document.getElementById('agu-s20-backup-title')?.scrollIntoView({block:'start'});}else if(new URLSearchParams(window.location.search).get('abrir')==='questao'){view='review';window.AGUReview.go('official')}else if(new URLSearchParams(window.location.search).get('abrir')==='lei'){const p=new URLSearchParams(window.location.search),law=p.get('norma')||'L9784',device=p.get('dispositivo');view='legal';AGULegal.openLaw(law,false);if(device&&device.startsWith(law+':'))AGULegal.unit(device);if(p.get('painel')==='texto'||(AGULegal.peek().mobile!=='text'&&window.performance?.getEntriesByType?.('navigation')?.[0]?.type==='navigate'))AGULegal.mobile('text',false);render()}else{render()}
 </script></body></html>
