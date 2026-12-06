@@ -1,0 +1,12 @@
+{
+  "index.html": {
+    "before": "73b876ace6a0c18a99b1f28ce17db50918f0c1c29882b2a2e8c74e3b94506c5b",
+    "after": "e7dcd68d3f89ec82c3a68f1969745fa34928053b661e533dbe04ed240013253b",
+    "changes": [
+      {
+        "before": "  }\n }\n}if(new URLSearchParams(window.location.search).get('abrir')==='backup')",
+        "after": "  }\n } else if(route.get('abrir')==='baralhos'&&route.get('tema')==='PC-16'&&window.AGUReview?.deckList().some(d=>d.code==='PC-16')){\n  // Apenas abre a biblioteca com filtro: n\u00e3o inicia, importa ou substitui sess\u00e3o.\n  view='review';\n  window.AGUReview.deckFilter('topic','PC-16');\n }\n}if(new URLSearchParams(window.location.search).get('abrir')==='backup')"
+      }
+    ]
+  }
+}

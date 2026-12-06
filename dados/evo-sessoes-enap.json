@@ -87,10 +87,17 @@
       },
       {
         "title": "Transfira e retome",
-        "text": "Se os registros estiverem preservados por um ano, qual argumento da sua hipótese precisa mudar? Na Biblioteca Inteligente, abra Currículo → Processo Civil → PC-16 e recupere dois conceitos com os cartões. Se já tiver uma sessão em curso, preserve sua fila."
+        "text": "Se os registros estiverem preservados por um ano, qual argumento da sua hipótese precisa mudar? Recupere dois conceitos com os cartões do tema. Se já tiver uma sessão em curso, você pode retomá-la sem trocar de fila.",
+        "links": [
+          {
+            "label": "Abrir o baralho deste tema",
+            "href": "index.html?abrir=baralhos&tema=PC-16"
+          }
+        ]
       }
     ],
     "scope": "PC-16 conecta o CPC, o Volume I e as questões e cartões já publicados. O capítulo indicado revisa contraditório; não é um capítulo completo de tutela provisória. A sessão não lê nem altera seu histórico.",
-    "routeLabel": "Processo Civil"
+    "routeLabel": "Processo Civil",
+    "reviewRoute": "index.html?abrir=baralhos&tema=PC-16"
   }
 ]
