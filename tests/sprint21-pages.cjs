@@ -56,8 +56,8 @@ async function main(){
      assert.ok(markup.includes('<script src="'+file+'"></script>'),'carregamento explícito ESP '+file);
      assert.equal(sha(await get(BASE+file)),sha(fs.readFileSync(path.join(__dirname,'..',file))),'hash do lote ESP diverge '+file);
     }
-    assert.match(markup,/<script src="praticar-agu\.js\?v=20261207-esp-ia01"><\/script>/);
-    assert.equal(sha(await get(BASE+'praticar-agu.js?v=20261207-esp-ia01')),sha(fs.readFileSync(path.join(__dirname,'../praticar-agu.js'))),'hash do Praticar ESP diverge');
+    assert.match(markup,/<script src="praticar-agu\.js\?v=20261207-esp-ia01-fit"><\/script>/);
+    assert.equal(sha(await get(BASE+'praticar-agu.js?v=20261207-esp-ia01-fit')),sha(fs.readFileSync(path.join(__dirname,'../praticar-agu.js'))),'hash do Praticar ESP diverge');
    }
    assert.match(markup,/href="baralhos-ux\.css\?v=20261115-ux02"/);
    assert.equal(sha(await get(BASE+'baralhos-ux.css?v=20261115-ux02')),sha(fs.readFileSync(path.join(__dirname,'../baralhos-ux.css'))));

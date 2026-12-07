@@ -18,6 +18,9 @@ const {chromium}=require('playwright'),u=require('./aud-ux-browser-utils.cjs');
    a.match(await p.locator('#praticar-count').innerText(),new RegExp('^'+inventory.total+' de '+inventory.total));
    a.equal(await p.locator('#praticar-disc option').count(),inventory.groups.length+1);
    a.equal(await p.locator('#qtopic').inputValue(),'');
+   // Inclui o texto longo de Especializações (quando disponível) sem ampliar a página.
+   const w=await p.evaluate(()=>({viewport:document.documentElement.clientWidth,document:document.documentElement.scrollWidth,filter:document.querySelector('#praticar-disc').getBoundingClientRect().right}));
+   a.ok(w.document<=w.viewport&&w.filter<=w.viewport,JSON.stringify(w));
    await p.selectOption('#praticar-disc','PC');
    await p.selectOption('#praticar-format','mc');
    const topics=await p.locator('#qtopic option').evaluateAll(els=>els.map(e=>e.value));
