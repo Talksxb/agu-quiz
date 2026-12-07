@@ -1,0 +1,61 @@
+{
+  "reviewId": "ADM-SPR-01-RIC-14-20261202 v1.0",
+  "opinionSha256": "c77d4e0e71f957ec5a9e43aa718565c7106ed5b0822cac516212d7f1f7d48fd7",
+  "selectionSha256": "bc3411012a87c71c0fa533355858f38a3c0c7e1c65234cc6aa77f1408608b2cc",
+  "sourceEdition": "1.2",
+  "curricularScope": "ADM-01, ADM-02, ADM-03 (parcial)",
+  "excluded": {
+    "adm-fund-q02": "ajuste formal fora deste lote",
+    "adm-fund-q09": "vínculo CON-18 condicional e sobreposição com DH; fora da primeira integração ENAP"
+  },
+  "resources": {
+    "adm-fund-q01": {
+      "canonicalOriginalSha256": "1a2fc98494eed4a15e35f19c34d11f0e9cd5ea837afba6ce1bb4fcaf164cede5",
+      "projectionSha256": "5365cd531b1b26ff29cab1270090339f42bea770c50f44d4f3259be80a20faff"
+    },
+    "adm-fund-q03": {
+      "canonicalOriginalSha256": "0dfd89fd91b006c79430a9999a4c557288551c60a08d63294ed5aadf62859814",
+      "projectionSha256": "ff845e4e40ea93d5467f1b80da41d147109a5a3c1ad2ac09d4252014e8059733"
+    },
+    "adm-fund-q04": {
+      "canonicalOriginalSha256": "64a7bf130f33cf2c02f55769082c3fb96537021f86630507cb740762c2641be1",
+      "projectionSha256": "bf6943be08b29c2c00fd8920408e0f99818f5d2deaf3c549aa4bf0de2a8ec876"
+    },
+    "adm-fund-q05": {
+      "canonicalOriginalSha256": "af8a378a918747c9feec0ca789b1bdb5e331ec096d7082bff4fbee195014217a",
+      "projectionSha256": "5f76ad278ac4322b99118b74b0417fac0f16f1778d59756bfd8dd3bc159bd7c0"
+    },
+    "adm-fund-q06": {
+      "canonicalOriginalSha256": "0695fa7a02aa149eea90475f87ef8e35f72938b3abedee00706eb537cf633f2b",
+      "projectionSha256": "3821830c865ad4d96c44d162544577e3dffb8bc8e19a977b57a73a17f4fc0f14"
+    },
+    "adm-fund-q07": {
+      "canonicalOriginalSha256": "3b2cd2cafbae7cb7e846b8a8f1004f6149386cda027758be428179f61e15419e",
+      "projectionSha256": "4c7d69e0b4cc14200bdd44ba0212ec9b37360b90a23ded51bb9e94519e887e0c"
+    },
+    "adm-fund-q08": {
+      "canonicalOriginalSha256": "710d7b598ddc8dfe05d47b74d7d05a9bb263398141b9fa5924121830e7a909cb",
+      "projectionSha256": "182ddd18853fd3f868b42d575a93eb30ed65e41116f4561f5a39feb36f8b06dd"
+    },
+    "adm-fund-q10": {
+      "canonicalOriginalSha256": "c5afdd01321de531d3da9143cce1322b41dd7d034abe30a46e04a09f2040862b",
+      "projectionSha256": "f716ee65e57b64f6e815420e2638e4174daf9bf33a47015006a0c9ec7c89e577"
+    },
+    "adm-fund-q11": {
+      "canonicalOriginalSha256": "a156cdad8fbbb2218df8611b9802d7ecce686ffc5db7da2a7d13fe4ed3832d5b",
+      "projectionSha256": "613e964bd1878f6e773e0944a7764e75c441b2817ce0972f442cdaf9f5957595"
+    },
+    "adm-fund-q12": {
+      "canonicalOriginalSha256": "418110d4f35d8e0cbdc5a1b4950d33cd07193f469cfd08799f216dc840fd1490",
+      "projectionSha256": "951417be693509e0826e11bd1719e9356d1f515defab67b7038a260210928161"
+    },
+    "adm-fund-q13": {
+      "canonicalOriginalSha256": "daa2c01db21e36d974bf4c3a0b6550013d6ea60e3e28cda0830d10dbe32e44fd",
+      "projectionSha256": "6eb3cffa071f13f744e27a6b04e6e7fcb118bc2b4daac3169e4bff9f67c468db"
+    },
+    "adm-fund-q14": {
+      "canonicalOriginalSha256": "dd5bf166915e2e07cd46209b2abb9ebfe696794b54360b2258ab64930d9f4073",
+      "projectionSha256": "0565bebc1bdfde9403098d9dcfcc63584314b3b6f9472cd4634b0ac18a880464"
+    }
+  }
+}

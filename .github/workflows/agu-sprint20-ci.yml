@@ -25,6 +25,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: ADM-SPR-01 — integridade das 12 questões
+        run: node tests/adm-spr01-validacao.cjs
       - name: ESP-IA-001 — integridade dos dados revisados e separação do caso
         run: node tests/esp-ia-001-validacao.cjs
       - name: AUD-UX-011 — snapshots, hashes e restituição FC-08
@@ -194,6 +196,8 @@ jobs:
         run: npm install --no-save playwright axe-core
       - name: Instalar Chromium e dependências
         run: npx playwright install --with-deps chromium
+      - name: ADM-SPR-01 — Praticar, currículo e progresso
+        run: node tests/adm-spr01-browser.cjs
       - name: ESP-IA-001 — lote complementar, fidelidade, percurso e preservação
         run: node tests/esp-ia-001-browser.cjs
       - name: AUD-UX-011 — vínculos editoriais, retomada e acessibilidade
@@ -654,6 +658,10 @@ jobs:
         env:
           AGU_TEST_URL: https://talksxb.github.io/agu-quiz/
         run: node tests/livros-leit-001-browser.cjs
+      - name: ADM-SPR-01 — bytes e treino na versão publicada
+        env:
+          AGU_ADM_URL: https://talksxb.github.io/agu-quiz/
+        run: node tests/adm-spr01-browser.cjs
       - name: ESP-IA-001 — bytes e jornada do lote publicado
         env:
           AGU_ESP_URL: https://talksxb.github.io/agu-quiz/

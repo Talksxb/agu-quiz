@@ -1,0 +1,12 @@
+{
+  "index.html": {
+    "before": "0d1a9d90ab45600094c6e48e47f6061e2aaa7e60afd3c361dcc8685288a96157",
+    "after": "02432476516e74c73584456e33874f4bb726436806b0c6fcfe08c700171fdafa",
+    "changes": [
+      {
+        "before": "<script src=\"dados/questoes-autorais-esp-ia01.js\"></script>",
+        "after": "<script src=\"dados/questoes-autorais-esp-ia01.js\"></script>\n<script src=\"dados/questoes-autorais-adm-spr01.js\"></script>"
+      }
+    ]
+  }
+}
