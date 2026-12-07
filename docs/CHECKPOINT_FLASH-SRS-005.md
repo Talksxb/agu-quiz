@@ -1,0 +1,13 @@
+# FLASH-SRS-005 — escopo novo expressamente autorizado
+Data: 30/11/2026 BRT. Não é reconstrução do roadmap original. Autorização nesta conversa após bloqueio 7291308952.
+Base main b74ba990436c08ba10b298b8c0eaf696d6c996c0; origem literal PR #137 HEAD 1d4506d2fb984e91d5959697479b2dd7b6f64d6b, checkpoint pós-CI 7291168479. Cinco runs 46439346908, 46439346688, 46439346894, 46439346768, 46439346742 reconfirmados success. ZIP 15388812248 baixado novamente: 111939 bytes, 16 entradas, CRC OK, SHA256 dfb2a6c02e3515453128c100b0b8be9e44bb4748beabd192a869e9e7fba488e4; relatórios lidos.
+## Aceites autorizados
+A. Recuperação antes da revelação, quatro avaliações voluntárias, feedback jurídico e fontes existentes, prévia dos próximos intervalos, progresso e retomada, ameixa/marfim.
+B. Uma fila efetiva, vencidos primeiro, FSRS-6/90%, Again 10 min, até seis inéditos/semana civil, orçamento estimado 60 min/semana (não tempo medido); reduzir inéditos diante de acúmulo, sem descartar vencidos.
+C. Base Mestra v5.2 FINAL, Método Cognitivo Transversal v2 e Caderno v2.1 FINAL consultados nos arquivos montados: hipótese antes da consulta, fundamento/objeção/aplicação a caso novo, avaliação voluntária e Caderno conciso; acerto e retenção estimada não são domínio. Sem atribuir competência automática nem alterar acervo.
+D. Chromium 320/360/390/768/1280, teclado/foco, toque emulado, axe e ampliação 200%; não equivale a Android/TalkBack físico.
+E. Nove categorias históricas efetivamente preenchidas em fixture sintética, S20 nativo, importador específico, versões incompatíveis, corrupção, quota, concorrência, recuperação/retorno sem perda; testar delta sem reimplementar 004. Distinguir categorias opcionais novas.
+F. Regressão integral verde HEAD exato, artefatos recuperados por bytes/CRC/hash, checkpoint pós-CI, limites e GO/NO-GO.
+## Governança
+Branch exclusiva derivada do commit 004 (sem mesclar a PR #137); todos os arquivos da 004 preservados, exceto adaptação explícita do workflow de CI nesta branch para permitir/testar o delta. Transformações de apresentação/preview apenas em montagem temporária loopback. Nenhuma alteração em arquivos de main, acervo, gabaritos, IDs ou motor ativo; preservar AUD-UX-011 e hashes históricos. PR draft, sem merge/publicação/migração pessoal/ativação. Não executar 006. Não certificar antes da CI e inspeção material.
+Status inicial: escopo autorizado, execução candidata, evidência 005 pendente.
