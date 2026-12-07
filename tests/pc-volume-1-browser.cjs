@@ -1,6 +1,7 @@
 'use strict';
 const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),http=require('node:http');
 const R=path.resolve(__dirname,'..'),A='livros/respostas/pc-volume-1.html';
+const espCount=Number(fs.existsSync(path.join(R,'livros/catalogo-esp-ia.json')));
 const S=http.createServer((q,s)=>{const f=path.resolve(R,'.'+new URL(q.url,'http://localhost').pathname.replace(/\/$/,'/index.html'));if(!f.startsWith(R+'/'))return s.writeHead(403).end();fs.readFile(f,(e,b)=>s.writeHead(e?404:200,{'Content-Type':f.endsWith('.js')?'application/javascript':f.endsWith('.css')?'text/css':f.endsWith('.json')?'application/json':'text/html; charset=UTF-8'}).end(b))});
 (async()=>{
  await new Promise(r=>S.listen(0,'127.0.0.1',r));
@@ -14,7 +15,8 @@ const S=http.createServer((q,s)=>{const f=path.resolve(R,'.'+new URL(q.url,'http
    await p.goto(base+'livros-agu.html');
    const card=p.locator('[data-book="pc-volume-1"]');await card.waitFor();
    assert.deepEqual(await p.locator('#discipline-PC + div button').evaluateAll(xs=>xs.map(x=>x.dataset.book)),['pc-volume-1','pc-volume-3']);
-   assert.equal(await p.locator('#cards button[data-book]:not([data-book^="ele-volume-"])').count(),15);
+   assert.equal(await p.locator('#cards button[data-book="esp-ia-01"]').count(),espCount);
+   assert.equal(await p.locator('#cards button[data-book]:not([data-book^="ele-volume-"]):not([data-book="esp-ia-01"])').count(),15);
    assert.equal(await p.locator('#discipline-AMB + div button').count(),9);
    if(width<768) await card.tap();else await card.press('Enter');
    const w=()=>p.waitForFunction(()=>document.getElementById('book')?.dataset.chapterId==='pc-volume-1'&&document.querySelectorAll('#read-full [data-source-section]').length===18);
