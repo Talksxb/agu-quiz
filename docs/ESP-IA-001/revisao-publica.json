@@ -1,0 +1,293 @@
+{
+  "lote": "ESP-IA-001",
+  "edicao": "0.2",
+  "complementar": true,
+  "sha256_candidata": "d63fb9838f743e85b6d049ec44a8adfe7c6b5385ff292e8ef09008811ffc067f",
+  "sha256_parecer": "5f08d8a778ca4e0f0187b72b711cc81bf945d3ec07117b8276bd89a910305088",
+  "sha256_matriz": "b8a9d1322f16a7e1ba8ec1aa4d5ba17838175136be4e836f8f8229f378036633",
+  "recursos": [
+    {
+      "id": "ESP-IA-01-Q01",
+      "alterado": true,
+      "hash_v02": "9b1520722d089fa0f6b1af8ee9abb95d47d41d49e430514ff38426a5e57c7ea3",
+      "gabarito": "C",
+      "campos_alterados": [
+        "versao",
+        "comentario"
+      ],
+      "decisao": "elegivel_no_recorte"
+    },
+    {
+      "id": "ESP-IA-01-Q02",
+      "alterado": false,
+      "hash_v02": "d7a2254ebc0b4807a278d58bcdfa99b026a3c5fbee268835b2df27ce3ad3b624",
+      "gabarito": "C",
+      "campos_alterados": [],
+      "decisao": "elegivel_no_recorte"
+    },
+    {
+      "id": "ESP-IA-01-Q03",
+      "alterado": false,
+      "hash_v02": "618f1107e927ba10914f33011af27ff7ce125ae4c9873714e001be2a10e3e095",
+      "gabarito": "E",
+      "campos_alterados": [],
+      "decisao": "elegivel_no_recorte"
+    },
+    {
+      "id": "ESP-IA-01-Q04",
+      "alterado": false,
+      "hash_v02": "cd39cba3745ab5700bacce05c516761e24724d2b3dfa4604bb032d164229e422",
+      "gabarito": "E",
+      "campos_alterados": [],
+      "decisao": "elegivel_no_recorte"
+    },
+    {
+      "id": "ESP-IA-01-Q05",
+      "alterado": false,
+      "hash_v02": "56b87912e34296682f09a372b9601494312220d9d59016594d54b0cfda4cf260",
+      "gabarito": "E",
+      "campos_alterados": [],
+      "decisao": "elegivel_no_recorte"
+    },
+    {
+      "id": "ESP-IA-01-Q06",
+      "alterado": false,
+      "hash_v02": "275729a50db40db04d214af0fcdeb9ce1142e7b6434eb15262d9a67ee6665980",
+      "gabarito": "C",
+      "campos_alterados": [],
+      "decisao": "elegivel_no_recorte"
+    },
+    {
+      "id": "ESP-IA-01-Q07",
+      "alterado": false,
+      "hash_v02": "46277d37c624919a76742e2f4db1f525b91f2e285bb02d00ed55b81461280ae9",
+      "gabarito": "C",
+      "campos_alterados": [],
+      "decisao": "elegivel_no_recorte"
+    },
+    {
+      "id": "ESP-IA-01-Q08",
+      "alterado": false,
+      "hash_v02": "7501ca5d5006d23b3d8f3ea00935b6d25208cf20020d7f0db70208cd62a2894d",
+      "gabarito": "C",
+      "campos_alterados": [],
+      "decisao": "elegivel_no_recorte"
+    },
+    {
+      "id": "ESP-IA-01-Q09",
+      "alterado": false,
+      "hash_v02": "2a330dab86d5e3823843bf6284ffeb620df6bad2456806d688aa6c256d95c15a",
+      "gabarito": "C",
+      "campos_alterados": [],
+      "decisao": "elegivel_no_recorte"
+    },
+    {
+      "id": "ESP-IA-01-Q10",
+      "alterado": false,
+      "hash_v02": "4e1a22974d4e2465d1c4dfd61ee15046656877a2d452989b865bd9365d564db3",
+      "gabarito": "E",
+      "campos_alterados": [],
+      "decisao": "elegivel_no_recorte"
+    },
+    {
+      "id": "ESP-IA-01-Q11",
+      "alterado": false,
+      "hash_v02": "77e3fe3c18a7a1f97f187f4783a85b427ab2aab8722daa13a759f299a13aa50e",
+      "gabarito": "E",
+      "campos_alterados": [],
+      "decisao": "elegivel_no_recorte"
+    },
+    {
+      "id": "ESP-IA-01-Q12",
+      "alterado": false,
+      "hash_v02": "e7452d8e27fe2094327fcae4a895032ea02674b06be13fde72d89bfffbdf33bc",
+      "gabarito": "E",
+      "campos_alterados": [],
+      "decisao": "elegivel_no_recorte"
+    },
+    {
+      "id": "ESP-IA-01-Q13",
+      "alterado": false,
+      "hash_v02": "541e607c8bb7a3cec695afed65d7e0e26c2c955c7af3a8f5ea6c284e11151730",
+      "gabarito": "C",
+      "campos_alterados": [],
+      "decisao": "elegivel_no_recorte"
+    },
+    {
+      "id": "ESP-IA-01-Q14",
+      "alterado": false,
+      "hash_v02": "5159f40716bd10ace14065093824a7d9df0be4427ea36240daa3b383426b844c",
+      "gabarito": "C",
+      "campos_alterados": [],
+      "decisao": "elegivel_no_recorte"
+    },
+    {
+      "id": "ESP-IA-01-Q15",
+      "alterado": false,
+      "hash_v02": "babb4db1150635dee2d4569a259d11c31555f244a879f76c73ab1af908c99bba",
+      "gabarito": "C",
+      "campos_alterados": [],
+      "decisao": "elegivel_no_recorte"
+    },
+    {
+      "id": "ESP-IA-01-Q16",
+      "alterado": false,
+      "hash_v02": "ee3c3c96eb49299d180a9e56014919c083055ffd3765b2c856c2aec3cd591812",
+      "gabarito": "E",
+      "campos_alterados": [],
+      "decisao": "elegivel_no_recorte"
+    },
+    {
+      "id": "ESP-IA-01-F01",
+      "alterado": false,
+      "hash_v02": "8137a532bdf9816f6d927e3239b521c7999c9b3bd349f60a4b364e3941ec743d",
+      "gabarito": null,
+      "campos_alterados": [],
+      "decisao": "elegivel_no_recorte"
+    },
+    {
+      "id": "ESP-IA-01-F02",
+      "alterado": false,
+      "hash_v02": "88aa828c209f3bb1176221a98660ea056901cc4646dd0a0bde42be2cff3eea9a",
+      "gabarito": null,
+      "campos_alterados": [],
+      "decisao": "elegivel_no_recorte"
+    },
+    {
+      "id": "ESP-IA-01-F03",
+      "alterado": true,
+      "hash_v02": "245bbf730e54c250b903b1b51451ccf6c7f57acb09b4a81a3fa10667a5d8d1df",
+      "gabarito": null,
+      "campos_alterados": [
+        "versao",
+        "verso",
+        "fundamento"
+      ],
+      "decisao": "elegivel_no_recorte"
+    },
+    {
+      "id": "ESP-IA-01-F04",
+      "alterado": true,
+      "hash_v02": "b43fff365410477c707e24dcea9d5dc34771f76b60c576fd244ed3c49e9771f2",
+      "gabarito": null,
+      "campos_alterados": [
+        "versao",
+        "frente",
+        "verso",
+        "fundamento"
+      ],
+      "decisao": "elegivel_no_recorte"
+    },
+    {
+      "id": "ESP-IA-01-F05",
+      "alterado": false,
+      "hash_v02": "2ea11edc4447edeca0f7c3fff15db910a0b2c305480bdbfaa82601b440d99f99",
+      "gabarito": null,
+      "campos_alterados": [],
+      "decisao": "elegivel_no_recorte"
+    },
+    {
+      "id": "ESP-IA-01-F06",
+      "alterado": false,
+      "hash_v02": "47555d040d4e0eea471fce9046c1147e559177959084060ce9d06f70862fdbd7",
+      "gabarito": null,
+      "campos_alterados": [],
+      "decisao": "elegivel_no_recorte"
+    },
+    {
+      "id": "ESP-IA-01-F07",
+      "alterado": false,
+      "hash_v02": "0eb617672aefc020fb52ea15aeedf9635e9a4516f6c4d74cc9dc78e35faa82c0",
+      "gabarito": null,
+      "campos_alterados": [],
+      "decisao": "elegivel_no_recorte"
+    },
+    {
+      "id": "ESP-IA-01-F08",
+      "alterado": true,
+      "hash_v02": "302ac5139970f82cdc7f04bf34e74d67fceab6fefb84b1ec1ba127dbdc3fa713",
+      "gabarito": null,
+      "campos_alterados": [
+        "versao",
+        "verso",
+        "fundamento"
+      ],
+      "decisao": "elegivel_no_recorte"
+    },
+    {
+      "id": "ESP-IA-01-F09",
+      "alterado": false,
+      "hash_v02": "43ada6ac9aeef8037b9ba5b12ce52dd3cfc43acedac86c1421e2c7ed5ac1a4d6",
+      "gabarito": null,
+      "campos_alterados": [],
+      "decisao": "elegivel_no_recorte"
+    },
+    {
+      "id": "ESP-IA-01-F10",
+      "alterado": false,
+      "hash_v02": "74d9120c39e5cd623d3686c20f6734aa4941b03fb740eef1e8bb6d445a85292a",
+      "gabarito": null,
+      "campos_alterados": [],
+      "decisao": "elegivel_no_recorte"
+    },
+    {
+      "id": "ESP-IA-01-F11",
+      "alterado": false,
+      "hash_v02": "87b15f025cc914efc95a5b079c17ee35cab831a58311c9c204c6c14d94ec0551",
+      "gabarito": null,
+      "campos_alterados": [],
+      "decisao": "elegivel_no_recorte"
+    },
+    {
+      "id": "ESP-IA-01-F12",
+      "alterado": false,
+      "hash_v02": "2c398fa86a94782ba2cce52f19c5e0bf9d8d882cfcc10781490f6e6be0d7005e",
+      "gabarito": null,
+      "campos_alterados": [],
+      "decisao": "elegivel_no_recorte"
+    },
+    {
+      "id": "ESP-IA-01-F13",
+      "alterado": false,
+      "hash_v02": "929d234f76a75163a286ff01000c2bd915839ec8b5ff097d98e6555ac86056d7",
+      "gabarito": null,
+      "campos_alterados": [],
+      "decisao": "elegivel_no_recorte"
+    },
+    {
+      "id": "ESP-IA-01-F14",
+      "alterado": false,
+      "hash_v02": "714b8495416a2af84138de9e8bbe353049b7307dc579911f1fb1cc279137d2b3",
+      "gabarito": null,
+      "campos_alterados": [],
+      "decisao": "elegivel_no_recorte"
+    },
+    {
+      "id": "ESP-IA-01-F15",
+      "alterado": false,
+      "hash_v02": "6286cc51d96a271bf68d5f497e9b269c058f8e2e76a7ebd927f80c832a96dc1f",
+      "gabarito": null,
+      "campos_alterados": [],
+      "decisao": "elegivel_no_recorte"
+    },
+    {
+      "id": "ESP-IA-01-F16",
+      "alterado": false,
+      "hash_v02": "8f36d593a9f66933412274852805ae9499af4425882512dddef8e132be59c233",
+      "gabarito": null,
+      "campos_alterados": [],
+      "decisao": "elegivel_no_recorte"
+    },
+    {
+      "id": "ESP-IA-01-F17",
+      "alterado": false,
+      "hash_v02": "d2689a631caf72f1ff6d2377400b0678b31051741c69ff5629a21b4c5581001d",
+      "gabarito": null,
+      "campos_alterados": [],
+      "decisao": "elegivel_no_recorte"
+    }
+  ],
+  "glossario": "remissão módulos III e IV → Volumes III e IV; ajuste autorizado pelo parecer",
+  "piloto_alternativo": "segregado; não importado",
+  "status": "candidato de integração; CI e Pages não confirmados"
+}

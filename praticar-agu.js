@@ -2,7 +2,7 @@
 (function(root){
  'use strict';
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- const special={SEG:'Seguridade Social',ELE:'Direito Eleitoral',DIG:'Direito Digital',AGU:'Advocacia Pública'};
+ const special={'ESP-IA':'Especializações · IA e Contratos (complementar)',SEG:'Seguridade Social',ELE:'Direito Eleitoral',DIG:'Direito Digital',AGU:'Advocacia Pública'};
  const prefix=topic=>topic.split('/')[0];
  const compare=(a,b)=>a.localeCompare(b,'pt-BR');
  const formats={all:'Todos os formatos',ce:'Certo ou errado',mc:'Múltipla escolha',open:'Resposta aberta'};

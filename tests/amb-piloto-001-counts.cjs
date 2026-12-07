@@ -6,7 +6,8 @@ const html=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8');
 const ele=html.includes('<script src="dados/questoes-autorais-ele001.js"></script>');
 const enap=html.includes('<script src="dados/flashcards-enap-tgpfh01.js"></script>');
 const enapQ=html.includes('<script src="dados/questoes-autorais-enap-tgpfh01.js"></script>');
-const withEle=x=>ele?{questions:x.questions+12+(enapQ?10:0),cards:x.cards+12+(enap?8:0),decks:x.decks+6+(enap?1:0)}:x;
+const esp=Object.freeze({questions:html.includes('<script src="dados/questoes-autorais-esp-ia01.js"></script>')?16:0,cards:html.includes('<script src="dados/flashcards-esp-ia01.js"></script>')?17:0,decks:html.includes('<script src="dados/flashcards-esp-ia01.js"></script>')?1:0});
+const withEle=x=>({questions:x.questions+(ele?12+(enapQ?10:0):0)+esp.questions,cards:x.cards+(ele?12+(enap?8:0):0)+esp.cards,decks:x.decks+(ele?6+(enap?1:0):0)+esp.decks});
 const hasPC16=html.includes('<script src="dados/questoes-autorais-pc16.js"></script>');
 const pilot=process.env.AGU_AMB_HISTORICAL_PROJECTION!=='1';
 const baseline=Object.freeze({questions:84,cards:109,decks:31});
@@ -17,4 +18,4 @@ const activatedPEN05=Object.freeze(hasPC16?{questions:108,cards:134,decks:37}:{q
 const baselineWithPEN05=Object.freeze(hasPC16?{questions:102,cards:126,decks:33}:{questions:94,cards:116,decks:32});
 const pen05=process.env.AGU_PEN05_HISTORICAL_PROJECTION!=='1';
 const expected=pilot?(pen05?withEle(activatedPEN05):withEle(active)):baseline;
-module.exports={baseline,active,expected,activatedPEN05:withEle(activatedPEN05),baselineWithPEN05:withEle(baselineWithPEN05),deckLabel:new RegExp(expected.cards+' cartões · '+expected.decks+' baralhos')};
+module.exports={esp,baseline,active,expected,activatedPEN05:withEle(activatedPEN05),baselineWithPEN05:withEle(baselineWithPEN05),deckLabel:new RegExp(expected.cards+' cartões · '+expected.decks+' baralhos')};

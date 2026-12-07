@@ -1,0 +1,348 @@
+{
+  "schema": "agu-chapter-v1",
+  "id": "esp-ia-01",
+  "editorialId": "ESP-IA-001",
+  "title": "Como uma máquina aprende: da classificação ao modelo generativo",
+  "discipline": {
+    "id": "ESP-IA",
+    "name": "Especializações · IA e Contratos (complementar)"
+  },
+  "edition": "0.2",
+  "metadataVersion": "1.0",
+  "canonical": "livros/esp-ia-01/CAPITULO.md",
+  "readerPath": "livros/esp-ia-01.json",
+  "reader": {
+    "id": "esp-ia-01",
+    "category": "Especializações · Inteligência Artificial e Contratos",
+    "curricular_id": "ESP-IA-01 (complementar, não oficial)",
+    "title": "Como uma máquina aprende: da classificação ao modelo generativo",
+    "edition": "0.2",
+    "source": "CAPITULO.md",
+    "source_format": "markdown",
+    "verification": "Revisão independente no recorte · especialização complementar, sem equivalência oficial"
+  },
+  "curricularIds": [
+    "ESP-IA-01"
+  ],
+  "complementary": true,
+  "officialCurricularIds": [],
+  "dates": {
+    "edition": "2026-12-06",
+    "auditCutoff": "2026-12-06",
+    "legalConsultation": "06/12/2026; parecer independente no recorte"
+  },
+  "verification": {
+    "status": "revisao_independente_no_recorte",
+    "gaps": [
+      "Não equivale a ID oficial, certificação integral ou domínio."
+    ]
+  },
+  "sections": [
+    {
+      "id": "esp-ia-01-s01",
+      "marker": "01",
+      "title": "Abertura",
+      "page": 0,
+      "sha256": "8b19f8a2d66d43a43e01ab59c43294db8a0492b6602d6d06b94993540098a016",
+      "headings": []
+    },
+    {
+      "id": "esp-ia-01-s02",
+      "marker": "02",
+      "title": "1. O problema que precede o contrato",
+      "page": 1,
+      "sha256": "2ef5f9457621ff57148ac64f520c16d1a3afe467f99dc7b90e6a78990e97ff84",
+      "headings": []
+    },
+    {
+      "id": "esp-ia-01-s03",
+      "marker": "03",
+      "title": "2. IA, algoritmo, modelo e sistema",
+      "page": 2,
+      "sha256": "ac12e8447f124311ec5264ce405906b4a1dc86953ac5d11273dca491daf57e02",
+      "headings": []
+    },
+    {
+      "id": "esp-ia-01-s04",
+      "marker": "04",
+      "title": "3. Aprender significa otimizar, não compreender como uma pessoa",
+      "page": 3,
+      "sha256": "3d23895b4f61ef11f95bcada8e2c210953d0e9f8aa835acd80b27fb56e753503",
+      "headings": []
+    },
+    {
+      "id": "esp-ia-01-s05",
+      "marker": "05",
+      "title": "4. Aprendizado supervisionado: transformar exemplos em previsões",
+      "page": 4,
+      "sha256": "ca09e20a7aae3640f7cc950fa778ef4aff51cae028290ff90de9b38ed10fa6ca",
+      "headings": []
+    },
+    {
+      "id": "esp-ia-01-s06",
+      "marker": "06",
+      "title": "5. Aprendizado não supervisionado e auto-supervisionado",
+      "page": 5,
+      "sha256": "7bb5af918ae23641358bcb88c93ff03b611d3e09248cb5297687e889ac89a147",
+      "headings": []
+    },
+    {
+      "id": "esp-ia-01-s07",
+      "marker": "07",
+      "title": "6. Aprendizado por reforço: ações, consequências e incentivos",
+      "page": 6,
+      "sha256": "1e2540dd93ea2a25fc776fe660cb5e96050f13465049da8615270f4e054a4925",
+      "headings": []
+    },
+    {
+      "id": "esp-ia-01-s08",
+      "marker": "08",
+      "title": "7. Redes neurais e deep learning: como se formam representações",
+      "page": 7,
+      "sha256": "31b7d7aa7ee68027cd4e64f21854266caac5f36a56298e7867c019b0465f5fb3",
+      "headings": []
+    },
+    {
+      "id": "esp-ia-01-s09",
+      "marker": "09",
+      "title": "8. Transformers e mecanismos de atenção",
+      "page": 8,
+      "sha256": "17040edae31271d4def4e6d1578d6c555234069830aac78c84821bc64a4cac08",
+      "headings": []
+    },
+    {
+      "id": "esp-ia-01-s10",
+      "marker": "10",
+      "title": "9. Modelos discriminativos, generativos, foundation models e LLMs",
+      "page": 9,
+      "sha256": "b9f057def74cd2731d302ee39ae2541a6bf5a9adb18e6e150e07c3d4ce8f1e6f",
+      "headings": []
+    },
+    {
+      "id": "esp-ia-01-s11",
+      "marker": "11",
+      "title": "10. Multimodalidade: mais de uma forma de informação",
+      "page": 10,
+      "sha256": "91591dac37228ed6f750947b6aa836dff411ce76f5972f3de9354bb8c65e87c8",
+      "headings": []
+    },
+    {
+      "id": "esp-ia-01-s12",
+      "marker": "12",
+      "title": "11. A tradução técnico-jurídica: objeto, dados, entregáveis e risco",
+      "page": 11,
+      "sha256": "81275846c46e6c9824a07995c6dcda3b218547a0f9724812e27b7a8849bc2b6b",
+      "headings": []
+    },
+    {
+      "id": "esp-ia-01-s13",
+      "marker": "13",
+      "title": "12. Direito positivo no recorte inicial",
+      "page": 12,
+      "sha256": "ab75e02f455040898ae54750169fe192df21160e91bae5434f00f576fdc4ff15",
+      "headings": []
+    },
+    {
+      "id": "esp-ia-01-s14",
+      "marker": "14",
+      "title": "13. Caso resolvido: autarquia e triagem automatizada",
+      "page": 13,
+      "sha256": "b0180cd443e1553acdd3fbc045131393b846d35ad73d0dd4514c5b6bf80abc1f",
+      "headings": []
+    },
+    {
+      "id": "esp-ia-01-s15",
+      "marker": "15",
+      "title": "14. Síntese e recuperação",
+      "page": 14,
+      "sha256": "3576dfcd082aee9df30bd34092e582d0f99c1d8b97d831e9b83f8324bdaac6da",
+      "headings": []
+    },
+    {
+      "id": "esp-ia-01-s16",
+      "marker": "16",
+      "title": "15. Mapa de cobertura e continuidade",
+      "page": 15,
+      "sha256": "37baf95b9567a0cf7a78aaed0ccf0fa648b9a9902af14883f56684ed1ae323a1",
+      "headings": []
+    },
+    {
+      "id": "esp-ia-01-s17",
+      "marker": "17",
+      "title": "Glossário bilíngue",
+      "page": 16,
+      "sha256": "08cbfb9e54fef8c2c5c3a311a60c23e3370b3fe0218f10d82748f5b8aef0df65",
+      "headings": []
+    },
+    {
+      "id": "esp-ia-01-s18",
+      "marker": "18",
+      "title": "Laboratório contratual",
+      "page": 17,
+      "sha256": "116af37c554df63fc47e9e71f6d30d4849d53fb3d91c3e193e7195d1094ebb91",
+      "headings": []
+    },
+    {
+      "id": "esp-ia-01-s19",
+      "marker": "19",
+      "title": "Fontes primárias",
+      "page": 18,
+      "sha256": "8840f6991ded72be65c0fd7e814fd33d8b71c391f1576c1ebcd1f3e5f36f9ac5",
+      "headings": []
+    },
+    {
+      "id": "esp-ia-01-s20",
+      "marker": "20",
+      "title": "Conexões editoriais",
+      "page": 19,
+      "sha256": "5795949f8ae122c4e45661ec6507a614411bca673478951997bbaf8aa782d65b",
+      "headings": []
+    }
+  ],
+  "coverage": [
+    {
+      "curricularId": "ESP-IA-01",
+      "subitem": "Fundamentos técnicos e conexão jurídica — complementar",
+      "sections": [
+        "esp-ia-01-s01",
+        "esp-ia-01-s02",
+        "esp-ia-01-s03",
+        "esp-ia-01-s04",
+        "esp-ia-01-s05",
+        "esp-ia-01-s06",
+        "esp-ia-01-s07",
+        "esp-ia-01-s08",
+        "esp-ia-01-s09",
+        "esp-ia-01-s10",
+        "esp-ia-01-s11",
+        "esp-ia-01-s12",
+        "esp-ia-01-s13",
+        "esp-ia-01-s14",
+        "esp-ia-01-s15",
+        "esp-ia-01-s16"
+      ],
+      "status": "delimitado"
+    }
+  ],
+  "sources": [],
+  "resources": [],
+  "activities": [
+    {
+      "id": "esp-ia-01-c02",
+      "sectionId": "esp-ia-01-s14",
+      "type": "aplicar",
+      "nature": "autoral",
+      "title": "Caso C02 · formule sua hipótese",
+      "prompt": "# Caso autônomo — ESP-IA-01-C02\nUma fundação pública pretende usar serviço de IA para encaminhar pedidos de bolsas e produzir minuta de resposta. O fornecedor anuncia modelo multimodal “que aprende continuamente”, mas o técnico esclarece que envia exemplos no prompt e documentos de referência ao serviço de terceiro. O relatório de avaliação usa documentos quase idênticos aos da configuração e mostra 99% de acurácia média, sem desempenho para recursos urgentes. O contrato permite reaproveitar entradas para treinamento geral, e não descreve versão, retenção ou fluxo de dados. O sistema não decide sozinho a concessão, mas pode atrasar pedidos.\n\nRedija minimanifestação de 20–40 linhas, indicando problema, competência, regime jurídico no recorte da Lei 14.133 e LGPD, objeção à sua conclusão, alternativas e providências. Explique por que não é possível concluir que houve treinamento, por que a multimodalidade não resolve o problema de validação e quais critérios de aceite e limites de dados pedir. Não suponha que a lei determine arquitetura específica. A solução está em arquivo separado; não consulte antes de tentar.\n",
+      "answer": "## Caso autônomo C02 — solução de referência\nA instrução é insuficiente para aprovação no estado narrado. A equipe de contratação, com apoio técnico, deve demonstrar necessidade, alternativas e objeto nos termos do art. 18 da Lei 14.133; a especificação e o regime de fornecimento devem refletir a prestação real (art. 92, I e IV). A assessoria jurídica analisa essa instrução e os requisitos normativos, sem substituir a avaliação técnica.\n\nExemplos e documentos no contexto não comprovam ajuste de pesos. O fornecedor deve descrever mecanismo, versão, dependências, entradas e saídas; a fundação deve comparar classificação simples e geração de minuta, verificar desempenho em documentos diferentes, grupos e classes relevantes, estabelecer revisão de urgentes e teste reservado. A multimodalidade não garante correção ou capacidade de gerar todas as modalidades. O desempenho médio obtido com documentos semelhantes não demonstra generalização.\n\nHavendo dados pessoais, definir finalidade, necessidade e fundamento do tratamento, conforme arts. 6º e 23 da LGPD, além de avaliar regras aplicáveis a compartilhamento, retenção, segurança e uso ulterior; a autorização contratual ampla não basta. A concessão não é exclusivamente automatizada no enunciado, mas o encaminhamento ou a prioridade podem constituir decisões próprias que afetem os interesses do titular. Verificar se cada decisão é unicamente baseada em tratamento automatizado de dados pessoais, inclusive se existe intervenção humana efetiva; não afirmar incidência nem exclusão automática do art. 20.\n\nObjeção: urgência e proteção de segredo podem justificar documentação limitada. Alternativa: piloto controlado juridicamente cabível, dados fictícios ou adequadamente tratados, métricas funcionais sem exigência desnecessária de segredos. Recomendar complementação da instrução e novo exame antes de contratar; não presumir nulidade nem obrigatoriedade universal de entrega dos pesos. Fontes J1/J2, T1–T8.\n\nRubrica didática (não espelho oficial): problema 2; fontes 3; objeção 2; solução 2; clareza 1. O caso resolvido não constitui produção do estudante. Revisão independente pendente.\n",
+      "curricularIds": [
+        "ESP-IA-01"
+      ]
+    },
+    {
+      "id": "esp-ia-01-recuperacao",
+      "sectionId": "esp-ia-01-s15",
+      "type": "recuperar",
+      "nature": "autoral",
+      "title": "Recuperação ativa",
+      "prompt": "### 14. Síntese e recuperação\n\nA distinção mais importante é entre a tarefa, o método de aprendizado, o modelo treinado e o sistema que o oferece. Supervisionado usa alvos fornecidos; auto-supervisionado constrói alvos a partir de dados; não supervisionado explora estrutura sem rótulos da tarefa; reforço aprende estratégias a partir de consequências. Redes neurais aprendem representações; Transformers empregam atenção; um LLM gera ou processa linguagem sem garantir verdade; modelos fundacionais são bases adaptáveis. A personalização percebida não demonstra treinamento. O risco e o objeto contratual dependem da operação real, não do rótulo comercial.\n\nAntes de consultar as soluções em `RECUPERACAO_E_CASO_SOLUCOES.md`, explique de memória: (1) algoritmo versus arquitetura e modelo; (2) treino versus inferência; (3) por que auto-supervisão não equivale à ausência de alvo; (4) por que 98% de acurácia pode ser insuficiente; (5) qual o papel de Q, K e V; (6) por que exemplos no prompt não demonstram fine-tuning; (7) por que multimodalidade não demonstra geração; (8) quais informações solicitar para um objeto público de triagem.\n\nPratique com `CADERNO_CEGO.md` (questões autorais, não oficiais), `CASO_AUTONOMO.md` e `LABORATORIO.md`. Os gabaritos e comentários estão separados. Nenhum resultado de aprendizagem foi registrado.\n\n",
+      "answer": "# Recuperação e solução do caso autônomo — candidato 0.2\n\n1. Algoritmo é procedimento, arquitetura é organização, modelo treinado reúne estrutura e parâmetros ajustados.\n2. Treino ajusta componentes aprendidos; inferência usa o estado do modelo para produzir saída. Contexto pode mudar sem novo treino.\n3. A auto-supervisão deriva alvos dos próprios dados, por exemplo, próximo token; não depende de rótulo humano por exemplo.\n4. Classe rara pode ser ignorada com acurácia elevada; calcular recall e precisão por classe e custos de erro.\n5. Q e K produzem escores de atenção; V fornece representações combinadas segundo os pesos normalizados.\n6. Exemplos no contexto alteram condicionamento, não demonstram atualização dos parâmetros.\n7. Processar múltiplas modalidades não implica gerar todas elas: CLIP é exemplo de alinhamento imagem-texto.\n8. Definir tarefa, alternativa técnica, fluxo de dados, versão, método, artefatos, avaliação representativa, limites e fiscalização.\n\n",
+      "curricularIds": [
+        "ESP-IA-01"
+      ]
+    }
+  ],
+  "propositions": [],
+  "approval": {
+    "status": "aprovado",
+    "inputSha256": "d63fb9838f743e85b6d049ec44a8adfe7c6b5385ff292e8ef09008811ffc067f",
+    "record": "docs/ESP-IA-001/revisao-publica.json"
+  },
+  "reviewCards": [
+    {
+      "cardId": "ESP-IA-01-F01",
+      "status": "aprovado",
+      "label": "ESP-IA-01 · complementar"
+    },
+    {
+      "cardId": "ESP-IA-01-F02",
+      "status": "aprovado",
+      "label": "ESP-IA-01 · complementar"
+    },
+    {
+      "cardId": "ESP-IA-01-F03",
+      "status": "aprovado",
+      "label": "ESP-IA-01 · complementar"
+    },
+    {
+      "cardId": "ESP-IA-01-F04",
+      "status": "aprovado",
+      "label": "ESP-IA-01 · complementar"
+    },
+    {
+      "cardId": "ESP-IA-01-F05",
+      "status": "aprovado",
+      "label": "ESP-IA-01 · complementar"
+    },
+    {
+      "cardId": "ESP-IA-01-F06",
+      "status": "aprovado",
+      "label": "ESP-IA-01 · complementar"
+    },
+    {
+      "cardId": "ESP-IA-01-F07",
+      "status": "aprovado",
+      "label": "ESP-IA-01 · complementar"
+    },
+    {
+      "cardId": "ESP-IA-01-F08",
+      "status": "aprovado",
+      "label": "ESP-IA-01 · complementar"
+    },
+    {
+      "cardId": "ESP-IA-01-F09",
+      "status": "aprovado",
+      "label": "ESP-IA-01 · complementar"
+    },
+    {
+      "cardId": "ESP-IA-01-F10",
+      "status": "aprovado",
+      "label": "ESP-IA-01 · complementar"
+    },
+    {
+      "cardId": "ESP-IA-01-F11",
+      "status": "aprovado",
+      "label": "ESP-IA-01 · complementar"
+    },
+    {
+      "cardId": "ESP-IA-01-F12",
+      "status": "aprovado",
+      "label": "ESP-IA-01 · complementar"
+    },
+    {
+      "cardId": "ESP-IA-01-F13",
+      "status": "aprovado",
+      "label": "ESP-IA-01 · complementar"
+    },
+    {
+      "cardId": "ESP-IA-01-F14",
+      "status": "aprovado",
+      "label": "ESP-IA-01 · complementar"
+    },
+    {
+      "cardId": "ESP-IA-01-F15",
+      "status": "aprovado",
+      "label": "ESP-IA-01 · complementar"
+    },
+    {
+      "cardId": "ESP-IA-01-F16",
+      "status": "aprovado",
+      "label": "ESP-IA-01 · complementar"
+    },
+    {
+      "cardId": "ESP-IA-01-F17",
+      "status": "aprovado",
+      "label": "ESP-IA-01 · complementar"
+    }
+  ]
+}

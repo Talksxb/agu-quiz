@@ -1,6 +1,7 @@
 'use strict';
 const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),http=require('node:http');
 const R=path.resolve(__dirname,'..'),A='livros/respostas/pc-volume-3.html';
+const espCount=Number(fs.existsSync(path.join(R,'livros/catalogo-esp-ia.json')));
 const S=http.createServer((q,s)=>{const f=path.resolve(R,'.'+new URL(q.url,'http://localhost').pathname.replace(/\/$/,'/index.html'));if(!f.startsWith(R+'/'))return s.writeHead(403).end();fs.readFile(f,(e,b)=>s.writeHead(e?404:200,{'Content-Type':f.endsWith('.js')?'application/javascript':f.endsWith('.css')?'text/css':f.endsWith('.json')?'application/json':'text/html; charset=UTF-8'}).end(b))});
 (async()=>{await new Promise(r=>S.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+S.address().port+'/';const browser=await chromium.launch({executablePath:process.env.AGU_CHROMIUM_BIN||undefined,headless:true,args:['--no-sandbox']});
 try{for(const width of [320,390,768,1280]){
@@ -8,7 +9,8 @@ try{for(const width of [320,390,768,1280]){
  p.on('request',r=>requests.push(new URL(r.url()).pathname));p.on('pageerror',e=>errors.push(String(e)));
  await p.goto(base+'livros-agu.html');
  const card=p.locator('[data-book="pc-volume-3"]');await card.waitFor();
- assert.equal(await p.locator('#cards button[data-book]:not([data-book^="ele-volume-"])').count(),15);
+ assert.equal(await p.locator('#cards button[data-book="esp-ia-01"]').count(),espCount);
+ assert.equal(await p.locator('#cards button[data-book]:not([data-book^="ele-volume-"]):not([data-book="esp-ia-01"])').count(),15);
  assert.equal(await p.locator('#discipline-AMB + div button').count(),9);
  if(width<768)await card.tap();else{await card.focus();await p.keyboard.press('Enter')}
  await p.waitForFunction(()=>document.getElementById('book')?.dataset.chapterId==='pc-volume-3'&&document.querySelectorAll('#read-full [data-source-section]').length===8);
@@ -30,6 +32,7 @@ try{for(const width of [320,390,768,1280]){
  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
  await p.getByRole('link',{name:'Voltar ao leitor'}).click();await p.waitForURL(u=>u.searchParams.get('secao')==='pc-volume-3-respostas'); // optional URL confirmation below uses parsed URL
  assert.equal(new URL(p.url()).searchParams.get('secao'),'pc-volume-3-respostas');
+ await p.locator('#book[data-chapter-id="pc-volume-3"]').waitFor();
  await p.locator('#method-backup').click();
  await p.getByRole('link',{name:'Retomar o Método AGU'}).waitFor();
  assert.match(await p.getByRole('link',{name:'Retomar o Método AGU'}).getAttribute('href'),/livro=pc-volume-3$/);

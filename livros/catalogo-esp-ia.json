@@ -1,0 +1,23 @@
+{
+  "schema": "agu-method-catalog-v1",
+  "disciplines": [
+    {
+      "id": "ESP-IA",
+      "name": "Especializações · Inteligência Artificial e Contratos",
+      "chapters": [
+        {
+          "id": "esp-ia-01",
+          "title": "Como uma máquina aprende: da classificação ao modelo generativo",
+          "edition": "0.2",
+          "curricularIds": [
+            "ESP-IA-01"
+          ],
+          "reader": "livros/esp-ia-01.json",
+          "method": "livros/metodo/esp-ia-01.json",
+          "status": "aprovado_para_integracao",
+          "complementary": true
+        }
+      ]
+    }
+  ]
+}
