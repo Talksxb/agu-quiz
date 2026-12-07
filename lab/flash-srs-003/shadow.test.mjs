@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {prepare,observe,discard} from './shadow.mjs';
+const at='2026-11-29T15:00:00.000Z',item={id:'synthetic',kind:'flashcard'};
+const prior={schema:'agu-review-v1',cards:{},attempts:[]},raw=JSON.stringify(prior);
+const event={id:'rv-fixture',itemId:item.id,kind:'flashcard',at,rating:'errei',selected:null,correct:null,due:'2026-11-30',stage:0};
+const next={...prior,cards:{synthetic:{seen:1,stage:0,errors:1,due:event.due,last:at,ease:'errei'}},attempts:[event]};
+test('shadow preview all grades and observe exactly one actual evaluation',async()=>{const p=await prepare({raw,item,at});assert.equal(p.status,'ready');assert.equal(Object.keys(p.previews).length,4);assert.equal(p.previews.errei.dueAt,'2026-11-29T15:10:00.000Z');assert.equal(p.previews.facil.legacyDue,'2026-12-20');assert.equal(observe(p,JSON.stringify(next),event.id).status,'observed');assert.equal(discard({},JSON.stringify(next)).liveRaw,JSON.stringify(next));assert.equal(raw,JSON.stringify(prior));});
+test('no fabricated replay and no official or suspended items',async()=>{for(const v of [{...item,kind:'official'},{...item,suspended:true}])assert.equal((await prepare({raw,item:v,at})).status,'excluded');assert.equal((await prepare({raw:JSON.stringify({...prior,attempts:[event]}),item,at})).status,'incomplete');assert.equal((await prepare({raw:JSON.stringify(next),item,at})).status,'incomplete');});
+test('stale, duplicate, altered schedule, wrong event and concurrent item refused',async()=>{const p=await prepare({raw,item,at});for(const v of [prior,{...next,attempts:[event,event]},{...next,cards:{...next.cards,another:{stage:0}}},{...next,cards:{synthetic:{...next.cards.synthetic,due:'2099-01-01'}}},{...next,attempts:[{...event,kind:'official'}]}])assert.equal(observe(p,JSON.stringify(v),event.id).status,'conflict');});
