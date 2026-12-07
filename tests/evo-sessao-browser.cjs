@@ -14,7 +14,7 @@ const graph=require('../dados/evo-piloto-adm53.json');
  const b=await chromium.launch({executablePath:process.env.AGU_CHROMIUM_BIN||undefined,args:['--no-sandbox']});
  try{
   for(const width of [320,390,430,1280]){
-   const page=await b.newPage({viewport:{width,height:740},isMobile:width<500,hasTouch:width<500});
+   const page=await b.newPage({viewport:{width,height:740},isMobile:width<500,hasTouch:width<500,reducedMotion:'reduce'});
    const errors=[];page.on('pageerror',e=>errors.push(e.message));
    const local=new URL('sessao-enap.html',server.base);
    await page.goto(local.href);
@@ -81,7 +81,10 @@ const graph=require('../dados/evo-piloto-adm53.json');
    await page.getByRole('button',{name:'Conferir resposta'}).waitFor();
    assert.equal(await page.locator('.feedback').count(),0);
    await page.locator('.option').first().click();
-   await page.getByRole('button',{name:'Conferir resposta'}).click();
+   const submit=page.getByRole('button',{name:'Conferir resposta'});
+   // Escolher recria o painel; traga o botão novo ao centro antes de tocar.
+   await submit.evaluate(el=>el.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'}));
+   if(width<500)await submit.tap();else await submit.click();
    assert.equal(await page.locator('.feedback').count(),1);
    await page.reload();
    assert.equal(await page.locator('#praticar-disc').inputValue(),'PC');
