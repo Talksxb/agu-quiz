@@ -2,6 +2,7 @@
 const A=require('node:assert/strict'), {chromium}=require('playwright'), path=require('node:path'),u=require('./aud-ux-browser-utils.cjs');
 const fs=require('node:fs'),vm=require('node:vm');
 const rows={window:{}};vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../dados/flashcards-enap-tgpfh01.js'),'utf8'),rows);
+const {esp}=require('./amb-piloto-001-counts.cjs');
 const CODE='ENAP-TGPFH-01', key='agu_quiz_revisao_inteligente_v1';
 const cards=rows.window.AGU_ENAP_TGPFH01_CARDS,ids=Array.from(cards,c=>c.id);
 const inspect=p=>p.evaluate(()=>AGUReview.searchCards().map(x=>x.id));
@@ -19,15 +20,15 @@ const state=p=>p.evaluate(k=>localStorage.getItem(k),key);
   await baseline.route('**/flashcards-enap-tgpfh01.js',r=>r.fulfill({status:200,contentType:'text/javascript',body:''}));
   if(activeQ)await baseline.route('**/questoes-autorais-enap-tgpfh01.js',r=>r.fulfill({status:200,contentType:'text/javascript',body:''}));
   await baseline.goto(s.base);
-  const old=await inspect(baseline),oldQ=await baseline.evaluate(()=>Array.from(Q));await baseline.close();A.equal(old.length,146);A.equal(oldQ.length,120);
+  const old=await inspect(baseline),oldQ=await baseline.evaluate(()=>Array.from(Q));await baseline.close();A.equal(old.length,146+esp.cards);A.equal(oldQ.length,120+esp.questions);
   A.equal(qIds.length,activeQ?10:0);A.equal(new Set(qIds).size,qIds.length);
   if(activeQ){A.deepEqual(questions.map(q=>q.right),[0,1,0,0,1,1,0,0,1,1]);A.ok(questions.every(q=>q.notOfficial&&q.reviewCode===CODE&&q.publicavel&&q.opts.length===2));}
   for(const width of [320,390,1280]){
    const p=await b.newPage({viewport:{width,height:840},hasTouch:width<600});
    const e=[];p.on('pageerror',error=>e.push(error.message));
    await p.goto(s.base);
-   const active=await inspect(p);A.deepEqual(active.filter(id=>!ids.includes(id)),old);A.equal(new Set(active).size,154);
-   A.equal(await p.evaluate(()=>AGUReview.deck().flashcards),154);
+   const active=await inspect(p);A.deepEqual(active.filter(id=>!ids.includes(id)),old);A.equal(new Set(active).size,154+esp.cards);
+   A.equal(await p.evaluate(()=>AGUReview.deck().flashcards),154+esp.cards);
    const initial=await state(p);
    await p.evaluate(()=>setView('review'));
    const deck=await p.evaluate(c=>AGUReview.deckList().find(d=>d.code===c),CODE);
@@ -47,7 +48,7 @@ const state=p=>p.evaluate(k=>localStorage.getItem(k),key);
    let done=JSON.parse(await state(p));A.deepEqual(done.attempts.map(x=>x.itemId),ids);
    await p.reload();A.deepEqual(JSON.parse(await state(p)).attempts,done.attempts);
    if(activeQ){
-    const bank=await p.evaluate(()=>Array.from(Q));A.deepEqual(bank.filter(q=>!qIds.includes(q.id)),oldQ);A.deepEqual(bank.filter(q=>qIds.includes(q.id)),questions);A.equal(new Set(bank.map(q=>q.id)).size,130);
+    const bank=await p.evaluate(()=>Array.from(Q));A.deepEqual(bank.filter(q=>!qIds.includes(q.id)),oldQ);A.deepEqual(bank.filter(q=>qIds.includes(q.id)),questions);A.equal(new Set(bank.map(q=>q.id)).size,130+esp.questions);
     A.deepEqual(await p.evaluate(c=>AGUAuthoredQuestions.forCode(c).map(q=>q.id),CODE),qIds);
     const group=await p.evaluate(()=>AGUPractice.catalog(Q,D).find(g=>g.code==='TGPFH')?.name);A.equal(group,'Teoria Geral do Direito');
     for(const q of questions){

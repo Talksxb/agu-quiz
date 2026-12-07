@@ -1,9 +1,17 @@
 'use strict';
 const A=require('node:assert/strict'),path=require('node:path'),{chromium}=require('playwright'),u=require('./aud-ux-browser-utils.cjs');
 const {questions,cards}=require('./esp-ia-001-validacao.cjs');
+const fs=require('node:fs'),crypto=require('node:crypto');
 const qIds=questions.map(x=>x.id),fIds=cards.map(x=>x.id);
 (async()=>{
- const s=await u.server(path.resolve(__dirname,'..')),b=await chromium.launch({executablePath:process.env.AGU_CHROMIUM_BIN,args:['--no-sandbox']});
+ const root=path.resolve(__dirname,'..'),url=process.env.AGU_ESP_URL;
+ if(url){
+  A.equal(url,'https://talksxb.github.io/agu-quiz/');
+  for(const f of ['index.html','revisao-inteligente.js','catalogo-disciplinas.js','praticar-agu.js','metodo-agu.js','livros-agu.html','recursos-curriculares.js','dados/questoes-autorais-esp-ia01.js','dados/flashcards-esp-ia01.js','livros/esp-ia-01.json','livros/metodo/esp-ia-01.json','livros/catalogo-esp-ia.json']){
+   const res=await fetch(new URL(f+'?esp='+Date.now(),url),{cache:'no-store',signal:AbortSignal.timeout(20000)});A.equal(res.status,200,f);A.equal(crypto.createHash('sha256').update(Buffer.from(await res.arrayBuffer())).digest('hex'),crypto.createHash('sha256').update(fs.readFileSync(path.join(root,f))).digest('hex'),f);
+  }
+ }
+ const s=url?{base:url,close(){}}:await u.server(root),b=await chromium.launch({executablePath:process.env.AGU_CHROMIUM_BIN,args:['--no-sandbox']});
  try{
   for(const width of [390,1280]){
    const p=await b.newPage({viewport:{width,height:844},hasTouch:width<600});
