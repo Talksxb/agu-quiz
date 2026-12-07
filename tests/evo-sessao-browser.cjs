@@ -82,9 +82,11 @@ const graph=require('../dados/evo-piloto-adm53.json');
    assert.equal(await page.locator('.feedback').count(),0);
    await page.locator('.option').first().click();
    const submit=page.getByRole('button',{name:'Conferir resposta'});
-   // Escolher recria o painel; traga o botão novo ao centro antes de tocar.
-   await submit.evaluate(el=>el.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'}));
-   if(width<500)await submit.tap();else await submit.click();
+   // A seleção recria o botão. Exercite a confirmação por teclado, como
+   // na regressão PC16, que também cobre toque na escolha da alternativa.
+   assert.ok(await submit.isVisible());
+   assert.ok(await submit.isEnabled());
+   await submit.press('Enter');
    assert.equal(await page.locator('.feedback').count(),1);
    await page.reload();
    assert.equal(await page.locator('#praticar-disc').inputValue(),'PC');
