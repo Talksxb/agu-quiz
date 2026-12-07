@@ -51,6 +51,11 @@ async function main(){
    if(home.toString('utf8').includes('<script src="dados/questoes-autorais-enap-tgpfh01.js"></script>')){
     const file='dados/questoes-autorais-enap-tgpfh01.js';assert.equal(sha(await get(BASE+file)),sha(fs.readFileSync(path.join(__dirname,'..',file))),'hash das questões ENAP diverge');
    }
+   const admFile='dados/questoes-autorais-adm-spr01.js', admTag='<script src="'+admFile+'"></script>';
+   if(home.toString('utf8').includes(admTag)){
+    assert.ok(markup.includes(admTag),'carregamento explícito ADM-SPR-01');
+    assert.equal(sha(await get(BASE+admFile)),sha(fs.readFileSync(path.join(__dirname,'..',admFile))),'hash do lote ADM-SPR-01 diverge');
+   }
    if(esp){
     for(const file of ['dados/flashcards-esp-ia01.js','dados/questoes-autorais-esp-ia01.js']){
      assert.ok(markup.includes('<script src="'+file+'"></script>'),'carregamento explícito ESP '+file);
