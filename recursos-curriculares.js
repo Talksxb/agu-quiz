@@ -1,7 +1,7 @@
 /* AUD-UX-004: índice de recursos públicos; matriz privada somente na memória local. */
 (function(root){
 'use strict';
-const valid=id=>typeof id==='string'&&/^[A-Z]+(?:-[A-Z]+)*-\d{2,3}[a-z]?$/.test(id);
+const valid=id=>typeof id==='string'&&!id.startsWith('ESP-IA-')&&/^[A-Z]+(?:-[A-Z]+)*-\d{2,3}[a-z]?$/.test(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function collect(env=root,matrix=null){
  const topics=new Map(),get=(id,title='')=>{if(!valid(id))return null;if(!topics.has(id))topics.set(id,{id,title,cards:[],books:[],laws:[],official:[],historical:[],authored:[]});const t=topics.get(id);if(title&&!t.title)t.title=title;return t};
