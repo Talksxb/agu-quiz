@@ -29,8 +29,8 @@
   const currentTopic=current&&topics.has(topic);
   return '<p class="muted small" id="praticar-count" role="status">'+allowed.length+' de '+rows.length+' questões e desafios autorais</p>'+
    '<div class="split" style="flex-wrap:wrap;align-items:end">'+
-   '<label for="praticar-disc">Matéria<select id="praticar-disc" onchange="setPracticeFilter(this.id,this.value)">'+option('all','Todas as matérias',!picked)+groups.map(g=>option(g.code,g.name,g===picked)).join('')+'</select></label>'+
-   '<label for="praticar-format">Formato<select id="praticar-format" onchange="setPracticeFilter(this.id,this.value)">'+Object.entries(formats).map(([id,name])=>option(id,name,id===mode)).join('')+'</select></label></div>'+
+   '<label for="praticar-disc" style="max-width:100%;min-width:0">Matéria<select id="praticar-disc" style="max-width:100%;min-width:0" onchange="setPracticeFilter(this.id,this.value)">'+option('all','Todas as matérias',!picked)+groups.map(g=>option(g.code,g.name,g===picked)).join('')+'</select></label>'+
+   '<label for="praticar-format" style="max-width:100%;min-width:0">Formato<select id="praticar-format" style="max-width:100%;min-width:0" onchange="setPracticeFilter(this.id,this.value)">'+Object.entries(formats).map(([id,name])=>option(id,name,id===mode)).join('')+'</select></label></div>'+
    '<label for="qtopic">Tema<select id="qtopic" style="width:100%;min-width:0" onchange="if(this.value)startQuiz(this.value)">'+option('','Escolha um tema'+(allowed.length?' para começar':''),!currentTopic)+options.map(([t,n])=>option(t,label(t)+' ('+n+')',currentTopic&&t===topic)).join('')+'</select></label>'+
    '<p class="small"><a href="questoes-vigentes.html">Questões oficiais com revisão de vigência</a> · <a href="casos-agu.html">Casos da AGU</a></p>';
  }

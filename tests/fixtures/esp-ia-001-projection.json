@@ -1,7 +1,7 @@
 {
   "index.html": {
     "before": "2b1c6001af216b37178ec23a8aa1ba067577a55b1f77ec0def0f71efceb8c9f8",
-    "after": "17b5c3da721ee8cd43f6aa4d4ac2ba19052d90f7b5e90a563619881d32ae9cc5",
+    "after": "0d1a9d90ab45600094c6e48e47f6061e2aaa7e60afd3c361dcc8685288a96157",
     "changes": [
       {
         "before": "<script src=\"dados/flashcards-enap-tgpfh01.js\"></script>\n<script src=\"dados/questoes-auditadas-s18.js?v=20261112-s18a\"></script>\n",
@@ -17,7 +17,7 @@
       },
       {
         "before": "<script src=\"questoes-agu-bank.js?v=20261124-q03\"></script>\n<script src=\"praticar-agu.js?v=20261204-praticar01\"></script>\n<script>\n",
-        "after": "<script src=\"questoes-agu-bank.js?v=20261124-q03\"></script>\n<script src=\"praticar-agu.js?v=20261207-esp-ia01\"></script>\n<script>\n"
+        "after": "<script src=\"questoes-agu-bank.js?v=20261124-q03\"></script>\n<script src=\"praticar-agu.js?v=20261207-esp-ia01-fit\"></script>\n<script>\n"
       },
       {
         "before": "};\nfunction evidencePanel(q){let e=LEGAL_EVIDENCE[q.id];if(!e)return `<div class=\"note\"><b>Explica\u00e7\u00e3o pedag\u00f3gica, ainda n\u00e3o auditada:</b> n\u00e3o usar como posi\u00e7\u00e3o oficial certificada. Fundamento normativo e jurisprudencial espec\u00edfico pendente.</div>`;return `<div class=\"note\"><b>${e.kind==='jurisprudencia'?'Fundamento jurisprudencial':'Fundamento normativo'} confirmado pontualmente:</b> ${esc(e.ref)} \u00b7 consulta ${esc(e.checked)}<p>${esc(e.basis)}</p><a href=\"${esc(e.url)}\" target=\"_blank\" rel=\"noopener noreferrer\">${e.kind==='jurisprudencia'?'Conferir tese oficial':'Conferir texto da norma'}</a><p class=\"small muted\">${esc(e.limit)}</p>${e.additionalSources?.length?'<details><summary>Outras fontes oficiais</summary><ul>'+e.additionalSources.map(f=>'<li><a href=\"'+esc(f.url)+'\" target=\"_blank\" rel=\"noopener noreferrer\">'+esc(f.label)+'</a></li>').join('')+'</ul></details>':''}${q.chapterId&&q.sectionId?'<p><a href=\"livros-agu.html?livro='+encodeURIComponent(q.chapterId)+'&amp;secao='+encodeURIComponent(q.sectionId)+'\">Revisar fundamento no cap\u00edtulo</a></p>':''}${q.reviewCode&&window.AGUReview?.exactDeck(q.reviewCode)?'<p><button type=\"button\" class=\"secondary\" onclick=\"AGUCurriculum.cards(event.detail===0,\\''+esc(q.reviewCode)+'\\')\">Revisar cart\u00f5es de '+esc(q.reviewCode)+'</button></p>':''}</div>`}\n// BACKLOG-ADM-001: mesmo banco, avaliador, hist\u00f3rico e revis\u00e3o das quest\u00f5es autorais.\n",
@@ -67,11 +67,27 @@
   },
   "praticar-agu.js": {
     "before": "25a0d5d236e7acfd08d062f80343aca014b68927a895e380d541875054a26ffa",
-    "after": "bb75f66a4463d73383a637adfae4544ee2443db4b2fb668e0296642c1e3e5367",
+    "after": "00df27e3469be7d64e773096df3cb3cd3d8c4e7b3b93d56c933ef9093887a842",
     "changes": [
       {
         "before": " const esc=s=>String(s??'').replace(/[&<>\"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',\"'\":'&#39;'}[c]));\n const special={SEG:'Seguridade Social',ELE:'Direito Eleitoral',DIG:'Direito Digital',AGU:'Advocacia P\u00fablica'};\n const prefix=topic=>topic.split('/')[0];\n",
         "after": " const esc=s=>String(s??'').replace(/[&<>\"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',\"'\":'&#39;'}[c]));\n const special={'ESP-IA':'Especializa\u00e7\u00f5es \u00b7 IA e Contratos (complementar)',SEG:'Seguridade Social',ELE:'Direito Eleitoral',DIG:'Direito Digital',AGU:'Advocacia P\u00fablica'};\n const prefix=topic=>topic.split('/')[0];\n"
+      },
+      {
+        "before": "<label for=\"praticar-disc\"",
+        "after": "<label for=\"praticar-disc\" style=\"max-width:100%;min-width:0\""
+      },
+      {
+        "before": "<select id=\"praticar-disc\"",
+        "after": "<select id=\"praticar-disc\" style=\"max-width:100%;min-width:0\""
+      },
+      {
+        "before": "<label for=\"praticar-format\"",
+        "after": "<label for=\"praticar-format\" style=\"max-width:100%;min-width:0\""
+      },
+      {
+        "before": "<select id=\"praticar-format\"",
+        "after": "<select id=\"praticar-format\" style=\"max-width:100%;min-width:0\""
       }
     ]
   },
