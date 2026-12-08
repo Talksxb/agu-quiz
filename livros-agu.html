@@ -301,7 +301,9 @@ async function openBook(id){
  $('page').replaceChildren();data.pages.forEach((p,i)=>{const op=document.createElement('option');op.value=String(i);op.textContent=(i+1)+'. '+p.label;$('page').appendChild(op)});
  $('wpm').textContent='—';$('recall').value='';history.replaceState(null,'','?livro='+encodeURIComponent(id)+(requestedIndex>=0?'&secao='+encodeURIComponent(requestedSection):'')+(location.hash||''));
  renderCurrent();
- if(requestedIndex>=0)document.getElementById(requestedSection)?.focus({preventScroll:true});
+ if(requestedIndex>=0&&query.get('atividade')==='aplicar'&&window.AGUMethod?.openSectionPractice?.(requestedSection)){
+  const href=new URL(location.href);href.searchParams.set('atividade','aplicar');history.replaceState(null,'',href);
+ }else if(requestedIndex>=0)document.getElementById(requestedSection)?.focus({preventScroll:true});
  }catch(err){$('book-title').textContent='Livro indisponível';notify('Não foi possível carregar o livro: '+err.message)}
 }
 function closeBook(){if(running)pause();book=null;$('book').hidden=true;$('catalog').hidden=false;history.replaceState(null,'',location.pathname);$('method-backup').href='./?abrir=backup&retorno=metodo';$('catalog-title').focus?.();window.AGUMethod?.renderCatalog()}
