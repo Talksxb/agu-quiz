@@ -79,6 +79,8 @@ jobs:
         run: node tests/pc-volume-3-validacao.cjs
       - name: Volume I — hashes, mapa das seções e caderno separado
         run: node tests/pc-volume-1-validacao.cjs
+      - name: Volume IV — fidelidade, quatro capítulos e gabaritos separados
+        run: node tests/pc-volume-4-validacao.cjs
       - name: Volumes Eleitorais — integridade dos textos e cadernos
         run: node tests/ele-volumes-validacao.cjs
       - name: PUB-LIVROS-AMB-001 — cinco capítulos, 11 IDs e hashes legados
@@ -270,6 +272,8 @@ jobs:
         run: node tests/pc-volume-3-browser.cjs
       - name: Volume I — leitor, gabarito voluntário, retorno e acervo
         run: node tests/pc-volume-1-browser.cjs
+      - name: Volume IV — leitor, teclado, retorno e gabarito separado
+        run: node tests/pc-volume-4-browser.cjs
       - name: Volumes Eleitorais — jornada no leitor em quatro larguras
         run: node tests/ele-volumes-browser.cjs
       - name: Constitucional IV · leitura e caderno separados

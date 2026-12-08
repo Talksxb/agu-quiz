@@ -26,7 +26,7 @@ assert.doesNotMatch(restored,/\*\*Respostas\.\*\*|id="r-|Conferência da transfe
 assert.doesNotMatch(restored+answer,/github\.com\/Talksxb|NORM-PC-|AUD0[1-4]|libfile_/i);
 assert.doesNotMatch(answer,/<(?:script|iframe|img|link)\b|\son[a-z]+=/i);
 const supplement=json('livros/catalogo-processo-civil.json');
-assert.deepEqual(supplement.disciplines.map(d=>[d.id,d.chapters.map(x=>x.id)]),[['PC',['pc-volume-1',id]]]);
+assert.deepEqual(supplement.disciplines.map(d=>[d.id,d.chapters.filter(x=>x.id!=='pc-volume-4').map(x=>x.id)]),[['PC',['pc-volume-1',id]]]);
 assert.deepEqual(supplement.disciplines[0].chapters.find(c=>c.id===id).curricularIds,ids);
 assert.equal(json('livros/catalogo.json').disciplines.some(d=>d.id==='PC'),false);
 console.log('PC-VOLUME-III_OK: fontes e leitura recompiladas; gabarito isolado; 4 IDs e 12 vínculos curriculares.');

@@ -14,6 +14,7 @@ for(const c of chapters){
  if(data.reader.original_html)files.add(data.reader.original_html);
  for(const r of data.resources)if(r.src)files.add(r.src);
 }
+if(fs.existsSync(path.join(ROOT,'livros/pc-volume-4.json')))for(const p of ['livros/catalogo-processo-civil.json','livros/pc-volume-4.json','livros/metodo/pc-volume-4.json','livros/fontes/pc-volume-4.md','livros/respostas/pc-volume-4.html'])files.add(p);
 for(const p of files)assert.ok(/^[a-z0-9/.-]+$/.test(p)&&!p.split('/').includes('..'),'caminho público inválido: '+p);
 const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 async function verify(){

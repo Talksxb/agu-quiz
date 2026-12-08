@@ -1,0 +1,36 @@
+{
+  "id": "pc-volume-4",
+  "edition": "0.3",
+  "sourceSha256": "5c0fde91c231baaacec594287dd6f998a278d2af86a46f4befabcb43ee4e8fce",
+  "inputSha256": "9c541104dca200053a31dbf6017a62494805fddc37bd625af63e2d568d3aac5c",
+  "sections": [
+    {
+      "id": "pc-volume-4-abertura",
+      "sha256": "4e4d36507068a7bb491cb464b57a5ea70c7467d96c575cae44f1c7d88eb5d313",
+      "characters": 1108
+    },
+    {
+      "id": "pc-volume-4-pc-24",
+      "sha256": "e91d5e76b6df826369181a4781cb7e48319d5e3393375d45d5d83242397ab2d3",
+      "characters": 15615
+    },
+    {
+      "id": "pc-volume-4-pc-25",
+      "sha256": "6f6ff18b4d30dd8bd1fbc0d510e100aa207d8fe313b5d9446c3051c6dc7cb268",
+      "characters": 15598
+    },
+    {
+      "id": "pc-volume-4-pc-26",
+      "sha256": "e3438743650cebae6bd6370d4a77197e545c3373aae2abdb53bb0c57405dd56f",
+      "characters": 18256
+    },
+    {
+      "id": "pc-volume-4-pc-27",
+      "sha256": "f96dd2949e5c5ceeb0c0b6d6e35d99c433cab2ff30aa32bae506870378ae1c79",
+      "characters": 14496
+    }
+  ],
+  "textualLosses": [],
+  "visualDifferences": [],
+  "resources": []
+}
