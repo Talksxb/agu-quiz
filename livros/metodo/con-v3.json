@@ -1,0 +1,739 @@
+{
+  "schema": "agu-chapter-v1",
+  "id": "con-v3",
+  "editorialId": "LIVRO-CON-003",
+  "title": "Volume III · Federação, Estado e Organização dos Poderes",
+  "discipline": {
+    "id": "CON",
+    "name": "Direito Constitucional"
+  },
+  "edition": "1.0",
+  "metadataVersion": "1.0",
+  "canonical": "livros/fontes/con-v3.md",
+  "readerPath": "livros/con-v3.json",
+  "reader": {
+    "id": "con-v3",
+    "category": "Direito Constitucional",
+    "curricular_id": "CON-31",
+    "title": "Volume III · Federação, Estado e Organização dos Poderes",
+    "edition": "Volume III · v1.0",
+    "source": "LIVRO-CON-003 · edição derivada de leitura",
+    "source_format": "markdown",
+    "verification": "Verificação pontual; sem certificação curricular integral",
+    "transcription_note": "Gabaritos e recuperação separados, para consulta voluntária."
+  },
+  "curricularIds": [
+    "CON-31",
+    "CON-32",
+    "CON-33",
+    "CON-34",
+    "CON-35",
+    "CON-36",
+    "CON-37",
+    "CON-38",
+    "CON-39",
+    "CON-40",
+    "CON-41",
+    "CON-42",
+    "CON-43"
+  ],
+  "dates": {
+    "edition": "2026-12-08",
+    "auditCutoff": "2026-11-04",
+    "legalConsultation": "08/12/2026 (pontual)"
+  },
+  "sections": [
+    {
+      "id": "con-v3-abertura",
+      "marker": "01",
+      "title": "LIVRO-CON-003 — Federação, Estado e Organização dos Poderes",
+      "page": 0,
+      "sha256": "7c6605ce952577c322f4b83b842e5ecfd40be46cae04a12ddc9d6ae6bb9ceb9c",
+      "headings": [
+        {
+          "id": "con-v3-abertura-h1",
+          "level": 1,
+          "title": "LIVRO-CON-003 — Federação, Estado e Organização dos Poderes"
+        },
+        {
+          "id": "con-v3-abertura-h2",
+          "level": 2,
+          "title": "Apresentação"
+        },
+        {
+          "id": "con-v3-abertura-h3",
+          "level": 2,
+          "title": "Sumário navegável"
+        },
+        {
+          "id": "con-v3-abertura-h4",
+          "level": 2,
+          "title": "Mapa literal edital–seções"
+        }
+      ]
+    },
+    {
+      "id": "con-v3-cap-01",
+      "marker": "02",
+      "title": "Capítulo 1 — Teoria do Estado e Estado Democrático de Direito",
+      "page": 1,
+      "sha256": "ea389d267de733cb15fb1790267d392104cef1abff18257503623ecf60d5da3f",
+      "headings": [
+        {
+          "id": "con-v3-cap-01-h1",
+          "level": 1,
+          "title": "Capítulo 1 — Teoria do Estado e Estado Democrático de Direito"
+        },
+        {
+          "id": "con-v3-cap-01-h2",
+          "level": 2,
+          "title": "1.1. Estado, poder e legitimidade"
+        },
+        {
+          "id": "con-v3-cap-01-h3",
+          "level": 2,
+          "title": "1.2. Estado, governo e regime: quatro classificações distintas"
+        },
+        {
+          "id": "con-v3-cap-01-h4",
+          "level": 2,
+          "title": "1.3. Do Estado liberal ao Estado Democrático de Direito"
+        },
+        {
+          "id": "con-v3-cap-01-h5",
+          "level": 2,
+          "title": "1.4. A arquitetura dos arts. 1º a 4º da Constituição"
+        },
+        {
+          "id": "con-v3-cap-01-h6",
+          "level": 3,
+          "title": "Caso AGU resolvido — C01-CASO-01"
+        },
+        {
+          "id": "con-v3-cap-01-h7",
+          "level": 3,
+          "title": "Questões autorais comentadas"
+        },
+        {
+          "id": "con-v3-cap-01-h8",
+          "level": 3,
+          "title": "Síntese e recuperação ativa"
+        }
+      ]
+    },
+    {
+      "id": "con-v3-cap-02",
+      "marker": "03",
+      "title": "Capítulo 2 — Federalismo e repartição de competências",
+      "page": 2,
+      "sha256": "793dcac449bbf7f5007b8a894ac430bba05ca27b7c861b279dfa53303f779bdb",
+      "headings": [
+        {
+          "id": "con-v3-cap-02-h1",
+          "level": 1,
+          "title": "Capítulo 2 — Federalismo e repartição de competências"
+        },
+        {
+          "id": "con-v3-cap-02-h2",
+          "level": 2,
+          "title": "2.1. Formação e modelos federativos"
+        },
+        {
+          "id": "con-v3-cap-02-h3",
+          "level": 2,
+          "title": "2.2. Repartição material e legislativa"
+        },
+        {
+          "id": "con-v3-cap-02-h4",
+          "level": 2,
+          "title": "2.3. Conflitos e jurisprudência: a matéria efetiva da lei"
+        },
+        {
+          "id": "con-v3-cap-02-h5",
+          "level": 2,
+          "title": "2.4. Federalismo cooperativo, finanças e coordenação"
+        },
+        {
+          "id": "con-v3-cap-02-h6",
+          "level": 2,
+          "title": "2.5. Intervenção: pressupostos e procedimento"
+        },
+        {
+          "id": "con-v3-cap-02-h7",
+          "level": 2,
+          "title": "2.6. Representação interventiva — Lei 12.562/2011"
+        },
+        {
+          "id": "con-v3-cap-02-h8",
+          "level": 3,
+          "title": "Caso AGU resolvido — C02-CASO-01"
+        },
+        {
+          "id": "con-v3-cap-02-h9",
+          "level": 3,
+          "title": "Questões autorais comentadas"
+        },
+        {
+          "id": "con-v3-cap-02-h10",
+          "level": 3,
+          "title": "Síntese e recuperação ativa"
+        }
+      ]
+    },
+    {
+      "id": "con-v3-cap-03",
+      "marker": "04",
+      "title": "Capítulo 3 — União, estados e demais entes federativos",
+      "page": 3,
+      "sha256": "a3ae23ecf3d199e33732ebb477758f7bdc6a71f0d9b0ff9ff7c27b857bf10e4d",
+      "headings": [
+        {
+          "id": "con-v3-cap-03-h1",
+          "level": 1,
+          "title": "Capítulo 3 — União, estados e demais entes federativos"
+        },
+        {
+          "id": "con-v3-cap-03-h2",
+          "level": 2,
+          "title": "3.1. União e República Federativa do Brasil"
+        },
+        {
+          "id": "con-v3-cap-03-h3",
+          "level": 2,
+          "title": "3.2. Bens e competências federais"
+        },
+        {
+          "id": "con-v3-cap-03-h4",
+          "level": 2,
+          "title": "3.3. Estado-membro e poder constituinte decorrente"
+        },
+        {
+          "id": "con-v3-cap-03-h5",
+          "level": 2,
+          "title": "3.4. Simetria constitucional: limite e não molde universal"
+        },
+        {
+          "id": "con-v3-cap-03-h6",
+          "level": 2,
+          "title": "3.5. Municípios, DF, territórios e alteração territorial"
+        },
+        {
+          "id": "con-v3-cap-03-h7",
+          "level": 3,
+          "title": "Caso AGU resolvido — C03-CASO-01"
+        },
+        {
+          "id": "con-v3-cap-03-h8",
+          "level": 3,
+          "title": "Questões autorais comentadas"
+        },
+        {
+          "id": "con-v3-cap-03-h9",
+          "level": 3,
+          "title": "Síntese e recuperação ativa"
+        }
+      ]
+    },
+    {
+      "id": "con-v3-cap-04",
+      "marker": "05",
+      "title": "Capítulo 4 — Separação dos Poderes",
+      "page": 4,
+      "sha256": "af88c5d043cb2953aabff318cd3e9e77b15b573377fe3174fe6b9862e74b940c",
+      "headings": [
+        {
+          "id": "con-v3-cap-04-h1",
+          "level": 1,
+          "title": "Capítulo 4 — Separação dos Poderes"
+        },
+        {
+          "id": "con-v3-cap-04-h2",
+          "level": 2,
+          "title": "4.1. Divisão funcional e controle recíproco"
+        },
+        {
+          "id": "con-v3-cap-04-h3",
+          "level": 2,
+          "title": "4.2. Freios e contrapesos em funcionamento"
+        },
+        {
+          "id": "con-v3-cap-04-h4",
+          "level": 2,
+          "title": "4.3. Políticas públicas e limites judiciais"
+        },
+        {
+          "id": "con-v3-cap-04-h5",
+          "level": 2,
+          "title": "4.4. Delegação e cooperação"
+        },
+        {
+          "id": "con-v3-cap-04-h6",
+          "level": 3,
+          "title": "Caso AGU resolvido — C04-CASO-01"
+        },
+        {
+          "id": "con-v3-cap-04-h7",
+          "level": 3,
+          "title": "Questões autorais comentadas"
+        },
+        {
+          "id": "con-v3-cap-04-h8",
+          "level": 3,
+          "title": "Síntese e recuperação ativa"
+        }
+      ]
+    },
+    {
+      "id": "con-v3-cap-05",
+      "marker": "06",
+      "title": "Capítulo 5 — Constituição e Administração Pública",
+      "page": 5,
+      "sha256": "7acce10768850f2e0ecd0239858144527b18a6b8a85fb4adec7a79f65a41c628",
+      "headings": [
+        {
+          "id": "con-v3-cap-05-h1",
+          "level": 1,
+          "title": "Capítulo 5 — Constituição e Administração Pública"
+        },
+        {
+          "id": "con-v3-cap-05-h2",
+          "level": 2,
+          "title": "5.1. Administração constitucionalizada"
+        },
+        {
+          "id": "con-v3-cap-05-h3",
+          "level": 2,
+          "title": "5.2. Os princípios expressos do art. 37"
+        },
+        {
+          "id": "con-v3-cap-05-h4",
+          "level": 2,
+          "title": "5.3. Princípios adicionais e motivação"
+        },
+        {
+          "id": "con-v3-cap-05-h5",
+          "level": 2,
+          "title": "5.4. Concurso, integridade e controle"
+        },
+        {
+          "id": "con-v3-cap-05-h6",
+          "level": 2,
+          "title": "5.5. Responsabilidade civil do Estado"
+        },
+        {
+          "id": "con-v3-cap-05-h7",
+          "level": 3,
+          "title": "Caso AGU resolvido — C05-CASO-01"
+        },
+        {
+          "id": "con-v3-cap-05-h8",
+          "level": 3,
+          "title": "Questões autorais comentadas"
+        },
+        {
+          "id": "con-v3-cap-05-h9",
+          "level": 3,
+          "title": "Síntese e recuperação ativa"
+        }
+      ]
+    },
+    {
+      "id": "con-v3-cap-06",
+      "marker": "07",
+      "title": "Capítulo 6 — Servidores públicos, inclusão e antidiscriminação",
+      "page": 6,
+      "sha256": "6d3adad0b50fe7bf414375b0bc4d053180a47aaa8ae842e65c981e7cf1d60c79",
+      "headings": [
+        {
+          "id": "con-v3-cap-06-h1",
+          "level": 1,
+          "title": "Capítulo 6 — Servidores públicos, inclusão e antidiscriminação"
+        },
+        {
+          "id": "con-v3-cap-06-h2",
+          "level": 2,
+          "title": "6.1. Agentes públicos e modelos de vínculo"
+        },
+        {
+          "id": "con-v3-cap-06-h3",
+          "level": 2,
+          "title": "6.2. A ADI 2135 e a dimensão temporal do regime jurídico"
+        },
+        {
+          "id": "con-v3-cap-06-h4",
+          "level": 2,
+          "title": "6.3. Ingresso, concursos e direito à nomeação"
+        },
+        {
+          "id": "con-v3-cap-06-h5",
+          "level": 2,
+          "title": "6.4. Remuneração, teto e acumulação"
+        },
+        {
+          "id": "con-v3-cap-06-h6",
+          "level": 2,
+          "title": "6.5. Estabilidade, avaliação e perda do cargo"
+        },
+        {
+          "id": "con-v3-cap-06-h7",
+          "level": 2,
+          "title": "6.6. Direitos coletivos, previdência e reformas de 2026"
+        },
+        {
+          "id": "con-v3-cap-06-h8",
+          "level": 2,
+          "title": "6.7. Inclusão e antidiscriminação: igualdade de acesso e permanência"
+        },
+        {
+          "id": "con-v3-cap-06-h9",
+          "level": 3,
+          "title": "6.7.1. Cotas étnico-raciais e Lei 15.142/2025"
+        },
+        {
+          "id": "con-v3-cap-06-h10",
+          "level": 3,
+          "title": "Caso AGU resolvido — C06-CASO-01"
+        },
+        {
+          "id": "con-v3-cap-06-h11",
+          "level": 3,
+          "title": "Questões autorais comentadas"
+        },
+        {
+          "id": "con-v3-cap-06-h12",
+          "level": 3,
+          "title": "Síntese e recuperação ativa"
+        }
+      ]
+    },
+    {
+      "id": "con-v3-cap-07",
+      "marker": "08",
+      "title": "Capítulo 7 — Poder Legislativo e processo legislativo",
+      "page": 7,
+      "sha256": "fc942dc1b745925d87c0a6eef5ae57b82b96c4416c998e8f8492c0448cd82247",
+      "headings": [
+        {
+          "id": "con-v3-cap-07-h1",
+          "level": 1,
+          "title": "Capítulo 7 — Poder Legislativo e processo legislativo"
+        },
+        {
+          "id": "con-v3-cap-07-h2",
+          "level": 2,
+          "title": "7.1. Congresso Nacional e bicameralismo"
+        },
+        {
+          "id": "con-v3-cap-07-h3",
+          "level": 2,
+          "title": "7.2. Atribuições legislativas e fiscalização"
+        },
+        {
+          "id": "con-v3-cap-07-h4",
+          "level": 2,
+          "title": "7.3. Estatuto constitucional dos parlamentares"
+        },
+        {
+          "id": "con-v3-cap-07-h5",
+          "level": 2,
+          "title": "7.4. Comissões parlamentares de inquérito"
+        },
+        {
+          "id": "con-v3-cap-07-h6",
+          "level": 2,
+          "title": "7.5. Processo legislativo: competência, iniciativa e deliberação"
+        },
+        {
+          "id": "con-v3-cap-07-h7",
+          "level": 2,
+          "title": "7.6. Sanção, veto, promulgação e publicação"
+        },
+        {
+          "id": "con-v3-cap-07-h8",
+          "level": 2,
+          "title": "7.7. Espécies normativas e procedimentos especiais"
+        },
+        {
+          "id": "con-v3-cap-07-h9",
+          "level": 2,
+          "title": "7.8. Vícios, controle preventivo e controle judicial"
+        },
+        {
+          "id": "con-v3-cap-07-h10",
+          "level": 3,
+          "title": "Caso AGU resolvido — C07-CASO-01"
+        },
+        {
+          "id": "con-v3-cap-07-h11",
+          "level": 3,
+          "title": "Questões autorais comentadas"
+        },
+        {
+          "id": "con-v3-cap-07-h12",
+          "level": 3,
+          "title": "Síntese e recuperação ativa"
+        }
+      ]
+    },
+    {
+      "id": "con-v3-cap-08",
+      "marker": "09",
+      "title": "Capítulo 8 — Poder Executivo e competências presidenciais",
+      "page": 8,
+      "sha256": "2a50038e340caa4507d4a13dc65a1665b0560e803d5ba85e3d7d2b6c8f01414b",
+      "headings": [
+        {
+          "id": "con-v3-cap-08-h1",
+          "level": 1,
+          "title": "Capítulo 8 — Poder Executivo e competências presidenciais"
+        },
+        {
+          "id": "con-v3-cap-08-h2",
+          "level": 2,
+          "title": "8.1. Presidencialismo, parlamentarismo e modelos mistos"
+        },
+        {
+          "id": "con-v3-cap-08-h3",
+          "level": 2,
+          "title": "8.2. Presidente, Vice e ministros: organização e continuidade"
+        },
+        {
+          "id": "con-v3-cap-08-h4",
+          "level": 2,
+          "title": "8.3. Atribuições presidenciais e limites da delegação"
+        },
+        {
+          "id": "con-v3-cap-08-h5",
+          "level": 2,
+          "title": "8.4. Poder regulamentar, decreto executivo e decreto autônomo"
+        },
+        {
+          "id": "con-v3-cap-08-h6",
+          "level": 2,
+          "title": "8.5. Medidas provisórias: excepcionalidade, limites e procedimento"
+        },
+        {
+          "id": "con-v3-cap-08-h7",
+          "level": 2,
+          "title": "8.6. Conversão, rejeição, caducidade e transições"
+        },
+        {
+          "id": "con-v3-cap-08-h8",
+          "level": 3,
+          "title": "Caso AGU resolvido — C08-CASO-01"
+        },
+        {
+          "id": "con-v3-cap-08-h9",
+          "level": 3,
+          "title": "Questões autorais comentadas"
+        },
+        {
+          "id": "con-v3-cap-08-h10",
+          "level": 3,
+          "title": "Síntese e recuperação ativa"
+        }
+      ]
+    },
+    {
+      "id": "con-v3-cap-09",
+      "marker": "10",
+      "title": "Capítulo 9 — Responsabilidade constitucional e defesa institucional",
+      "page": 9,
+      "sha256": "abe640e195ad4d113eb6025703a47cad39dc239385aa5d22a57d4afc9ccc6eb0",
+      "headings": [
+        {
+          "id": "con-v3-cap-09-h1",
+          "level": 1,
+          "title": "Capítulo 9 — Responsabilidade constitucional e defesa institucional"
+        },
+        {
+          "id": "con-v3-cap-09-h2",
+          "level": 2,
+          "title": "9.1. Responsabilidade republicana e crimes de responsabilidade"
+        },
+        {
+          "id": "con-v3-cap-09-h3",
+          "level": 2,
+          "title": "9.2. Infrações comuns, imunidades temporárias e ministros"
+        },
+        {
+          "id": "con-v3-cap-09-h4",
+          "level": 2,
+          "title": "9.3. Impeachment: sequência e garantias"
+        },
+        {
+          "id": "con-v3-cap-09-h5",
+          "level": 2,
+          "title": "9.4. Esferas de responsabilidade"
+        },
+        {
+          "id": "con-v3-cap-09-h6",
+          "level": 2,
+          "title": "9.5. Estado de defesa e estado de sítio"
+        },
+        {
+          "id": "con-v3-cap-09-h7",
+          "level": 3,
+          "title": "Caso AGU resolvido — C09-CASO-01"
+        },
+        {
+          "id": "con-v3-cap-09-h8",
+          "level": 3,
+          "title": "Questões autorais comentadas"
+        },
+        {
+          "id": "con-v3-cap-09-h9",
+          "level": 3,
+          "title": "Síntese e recuperação ativa"
+        }
+      ]
+    },
+    {
+      "id": "con-v3-fontes",
+      "marker": "11",
+      "title": "Referências, auditoria e mapa de atualização",
+      "page": 10,
+      "sha256": "d6a516c16837b02531998170e0c5cbb4806fb68245533f2ff53fd67b5a62b119",
+      "headings": [
+        {
+          "id": "con-v3-fontes-h1",
+          "level": 1,
+          "title": "Referências, auditoria e mapa de atualização"
+        },
+        {
+          "id": "con-v3-fontes-h2",
+          "level": 2,
+          "title": "A. Fontes oficiais diretamente examinadas e registros de acesso"
+        },
+        {
+          "id": "con-v3-fontes-h3",
+          "level": 2,
+          "title": "B. Jurisprudência e respectivo grau de verificação"
+        },
+        {
+          "id": "con-v3-fontes-h4",
+          "level": 2,
+          "title": "C. Fontes complementares e doutrina"
+        },
+        {
+          "id": "con-v3-fontes-h5",
+          "level": 2,
+          "title": "E. Mapa diferencial de atualização"
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "curricularId": "CON-31",
+      "sections": [
+        "con-v3-cap-02"
+      ],
+      "status": "delimitado"
+    },
+    {
+      "curricularId": "CON-32",
+      "sections": [
+        "con-v3-cap-02"
+      ],
+      "status": "delimitado"
+    },
+    {
+      "curricularId": "CON-33",
+      "sections": [
+        "con-v3-cap-01"
+      ],
+      "status": "delimitado"
+    },
+    {
+      "curricularId": "CON-34",
+      "sections": [
+        "con-v3-cap-04"
+      ],
+      "status": "delimitado"
+    },
+    {
+      "curricularId": "CON-35",
+      "sections": [
+        "con-v3-cap-03"
+      ],
+      "status": "delimitado"
+    },
+    {
+      "curricularId": "CON-36",
+      "sections": [
+        "con-v3-cap-03"
+      ],
+      "status": "delimitado"
+    },
+    {
+      "curricularId": "CON-37",
+      "sections": [
+        "con-v3-cap-03"
+      ],
+      "status": "delimitado"
+    },
+    {
+      "curricularId": "CON-38",
+      "sections": [
+        "con-v3-cap-05"
+      ],
+      "status": "delimitado"
+    },
+    {
+      "curricularId": "CON-39",
+      "sections": [
+        "con-v3-cap-06"
+      ],
+      "status": "delimitado"
+    },
+    {
+      "curricularId": "CON-40",
+      "sections": [
+        "con-v3-cap-07"
+      ],
+      "status": "delimitado"
+    },
+    {
+      "curricularId": "CON-41",
+      "sections": [
+        "con-v3-cap-08"
+      ],
+      "status": "delimitado"
+    },
+    {
+      "curricularId": "CON-42",
+      "sections": [
+        "con-v3-cap-08"
+      ],
+      "status": "delimitado"
+    },
+    {
+      "curricularId": "CON-43",
+      "sections": [
+        "con-v3-cap-09"
+      ],
+      "status": "delimitado"
+    }
+  ],
+  "sources": [],
+  "activities": [],
+  "resources": [],
+  "propositions": [],
+  "reviewCards": [],
+  "verification": {
+    "status": "revisado_pontualmente",
+    "gaps": [
+      "Sem certificação integral do currículo."
+    ]
+  },
+  "approval": {
+    "status": "aprovado",
+    "editorialReviewSha256": "b959a67a1900a55927cd57fa5f7656ea0853229d457de9ebecec0c7c967ccde9",
+    "sourceReviewSha256": "1838c2b2a35224621e4cc2481ba3e585762edf4736359ca17763780474d97324",
+    "differentialCovers": "Delta da edição-base, não certificação integral."
+  },
+  "inputSha256": "99730bc017db6e2cb4dcded5e7242a164472876b668453074b5de86ce540445b",
+  "answersInputSha256": "503f9f7c0fd0eeb80a46735152499015fafe7913f7467ee8f4f870493161585e",
+  "sourceSha256": "841bbcecddd4f527ada1f9604937c81d4f2a451191d79e41e3d4deb7d0e9d188"
+}
