@@ -27,7 +27,11 @@ const snapshot=()=>({q:Array.from(Q),c:AGUReview.searchCards(),d:AGUReview.deckL
    const admRows=admActive?require('./adm-spr01-validacao.cjs').rows:[];
    const admIds=new Set(admRows.map(x=>x.id));
    A.deepEqual(now.q.filter(x=>admIds.has(x.id)),admRows);
-   A.deepEqual(now.q.filter(x=>!x.id.startsWith('ELE-LIV-')&&!qIds.has(x.id)&&!espQ.has(x.id)&&!admIds.has(x.id)),base.q);
+   const tgEnabled=fs.readFileSync(path.join(root,'index.html'),'utf8').includes('<script src="dados/questoes-autorais-enap-tgpfh02.js"></script>');
+   const tg=tgEnabled?require('./enap-tgpfh02-validacao.cjs'):{qs:[],cs:[]};
+   const tgQ=new Set(tg.qs.map(x=>x.id)),tgF=new Set(tg.cs.map(x=>x.id));
+   A.deepEqual(now.q.filter(x=>tgQ.has(x.id)),tg.qs);
+   A.deepEqual(now.q.filter(x=>!tgQ.has(x.id)&&!x.id.startsWith('ELE-LIV-')&&!qIds.has(x.id)&&!espQ.has(x.id)&&!admIds.has(x.id)),base.q);
    // A projeção histórica restitui também o lote ENAP posterior. Validar separadamente o delta exato, sem relaxar a comparação dos registros antigos.
    const enapFile=path.join(root,'dados/flashcards-enap-tgpfh01.js');
    const enapActive=fs.readFileSync(path.join(root,'index.html'),'utf8').includes('<script src="dados/flashcards-enap-tgpfh01.js"></script>');
@@ -38,9 +42,10 @@ const snapshot=()=>({q:Array.from(Q),c:AGUReview.searchCards(),d:AGUReview.deckL
    A.deepEqual(now.c.filter(x=>enapIds.has(x.id)).map(x=>({id:x.id,code:x.code,front:x.front,back:x.back,source:x.source,validation:x.validation,origin:x.origin})),enap.map(x=>({id:x.id,code:x.code,front:x.front,back:x.back,source:x.source,validation:x.validation,origin:x.origin})));
    const fields=x=>({id:x.id,code:x.code,front:x.front,back:x.back,source:x.source,validation:x.validation,origin:x.origin});
    A.deepEqual(now.c.filter(x=>espF.has(x.id)).map(fields),esp.cards.map(fields));
-   A.deepEqual(now.c.filter(x=>!x.id.startsWith('ELE-LIV-')&&!enapIds.has(x.id)&&!espF.has(x.id)),base.c);
-   A.deepEqual(now.d.filter(x=>!/^ELE-0[1-6]$/.test(x)&&!(enapActive&&x==='ENAP-TGPFH-01')&&!(espF.size&&x==='ESP-IA-01')),base.d);
-   A.equal(now.q.length-base.q.length,12+qIds.size+espQ.size+admIds.size);A.equal(now.c.length-base.c.length,12+enapIds.size+espF.size);A.equal(now.d.length-base.d.length,6+(enapActive?1:0)+(espF.size?1:0));
+   A.deepEqual(now.c.filter(x=>tgF.has(x.id)).map(fields),tg.cs.map(fields));
+   A.deepEqual(now.c.filter(x=>!tgF.has(x.id)&&!x.id.startsWith('ELE-LIV-')&&!enapIds.has(x.id)&&!espF.has(x.id)),base.c);
+   A.deepEqual(now.d.filter(x=>!/^ELE-0[1-6]$/.test(x)&&!(enapActive&&x==='ENAP-TGPFH-01')&&!(espF.size&&x==='ESP-IA-01')&&!(tgF.size&&x==='ENAP-TGPFH-02')),base.d);
+   A.equal(now.q.length-base.q.length,12+qIds.size+espQ.size+admIds.size+tgQ.size);A.equal(now.c.length-base.c.length,12+enapIds.size+espF.size+tgF.size);A.equal(now.d.length-base.d.length,6+(enapActive?1:0)+(espF.size?1:0)+(tgF.size?1:0));
    for(const item of q){
     await p.evaluate(()=>setView('curriculum'));
     await p.locator('#agu-curricular-discipline').selectOption('ELE');

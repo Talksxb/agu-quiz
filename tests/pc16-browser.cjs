@@ -12,7 +12,7 @@ const choice=(q,i)=>q.type==='mc'?String.fromCharCode(65+i)+'. '+q.opts[i]:q.opt
 const ele=fs.existsSync(P.join(ROOT,'dados/questoes-autorais-ele001.js'));
 const enap=fs.readFileSync(P.join(ROOT,'index.html'),'utf8').includes('flashcards-enap-tgpfh01.js');
 const enapQ=fs.readFileSync(P.join(ROOT,'index.html'),'utf8').includes('questoes-autorais-enap-tgpfh01.js')?10:0;
-const {esp,adm}=require('./amb-piloto-001-counts.cjs'),plusLaterLots=xs=>xs.map((n,i)=>n+[esp.questions+adm,esp.cards,esp.decks][i]);
+const {esp,adm,tg}=require('./amb-piloto-001-counts.cjs'),plusLaterLots=xs=>xs.map((n,i)=>n+[esp.questions+adm+tg.questions,esp.cards+tg.cards,esp.decks+tg.decks][i]);
 const rootCount=plusLaterLots(ele?[120+enapQ,146+(enap?8:0),43+(enap?1:0)]:[108,134,37]),priorCount=plusLaterLots(ele?[112+enapQ,136+(enap?8:0),42+(enap?1:0)]:[100,124,36]);
 async function curriculum(p){
  await p.getByRole('button',{name:'Biblioteca Inteligente',exact:true}).press('Enter');
