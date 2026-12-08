@@ -36,3 +36,31 @@ for(const file of Object.keys(require('./fixtures/aud-ux-004-delta.json'))){
  }
 }
 console.log('AUD_UX_004_NODE_OK: IDs exatos, oito livros aprovados, sete vigentes, 397 vínculos referenciais, sufixos e validação sem matriz privada no pacote');
+
+
+// PED-INT-001: catálogos correntes, sem alterar fixtures históricas.
+{
+ const live={};live.window=live;vm.createContext(live);
+ for(const f of ['dados/questoes-agu-2015.js','dados/questoes-agu-2023.js','dados/questoes-agu-pf-2023.js'])vm.runInContext(fs.readFileSync(path.join(ROOT,f),'utf8'),live);
+ const catalog=api.collect(live),s=api.incidenceSummary(catalog.topics,catalog.incidence);
+ assert.deepEqual(s[2015],{available:true,denominator:200,confirmed:161,partial:39,annulled:8,confirmedNotAnnulled:156});
+ assert.deepEqual([s[2023].available,s[2023].confirmed,s[2023].partial,s[2023].annulled],[true,80,20,7]);
+ assert.equal(catalog.topics.filter(t=>t.historical.some(x=>x.classification)).length,180);
+ assert.equal(catalog.topics.flatMap(t=>t.historical).filter(r=>r.year==='pf2023'&&!r.classification).length,97);
+ const t=catalog.topics.find(t=>t.id==='ELE-03');
+ assert.deepEqual(t.historical.filter(x=>x.year===2023).map(x=>x.n),[96,98,100]);
+ const altered={...live,AGUQuestionCatalog2015:live.AGUQuestionCatalog2015.map((row,i)=>i===0?{...row,code:'AGU-02'}:row)};
+ assert.equal(api.collect(altered).incidence[2015],false);
+ assert.equal(api.incidenceSummary(api.collect(altered).topics,api.collect(altered).incidence)[2015].confirmed,0);
+ live.AGUPlannerContext=()=>({answers:[
+  {origin:'oficial_cebraspe_2023',originalQuestionNumber:96,correct:false,confidence:'high'},
+  {origin:'oficial_cebraspe_2023',originalQuestionNumber:96,correct:false,confidence:'high'},
+  {origin:'oficial_cebraspe_pf2023',originalQuestionNumber:96,correct:false,confidence:'high'},
+  {origin:'inédita',curricular_id:'ELE-03',question:'q',correct:true,confidence:'low'}
+ ]});
+ live.AGUReview={availableForTopic:code=>[{code,due:'2026-12-07'},{code,due:'2026-12-09'},{code:'ELE-02',due:'2026-12-07'}]};
+ assert.deepEqual(api.localSignals(t,live,new Date(2026,11,8)),{due:1,currentErrors:0,historicalErrors:1,highErrors:1,lowCorrect:1,repeated:1});
+ live.AGUReview={availableForTopic:()=>[]};
+ assert.equal(api.suggestedTopic(catalog.topics.filter(t=>t.id.startsWith('ELE-')),live,catalog.incidence).id,'ELE-03');
+}
+console.log('PED_INT_001_NODE_OK: 300 AU, 180 IDs, PF segregado, classificação por versão, sinais locais');
