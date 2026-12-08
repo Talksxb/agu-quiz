@@ -1,0 +1,719 @@
+{
+  "schema": "agu-chapter-v1",
+  "id": "con-v2",
+  "editorialId": "LIVRO-CON-002",
+  "title": "Volume II · Constituição Econômica, Social e Coletiva",
+  "discipline": {
+    "id": "CON",
+    "name": "Direito Constitucional"
+  },
+  "edition": "1.0",
+  "metadataVersion": "1.0",
+  "canonical": "livros/fontes/con-v2.md",
+  "readerPath": "livros/con-v2.json",
+  "reader": {
+    "id": "con-v2",
+    "category": "Direito Constitucional",
+    "curricular_id": "CON-26",
+    "title": "Volume II · Constituição Econômica, Social e Coletiva",
+    "edition": "Volume II · v1.0",
+    "source": "LIVRO-CON-002 · edição derivada de leitura",
+    "source_format": "markdown",
+    "verification": "Verificação pontual; sem certificação curricular integral",
+    "transcription_note": "Gabaritos e recuperação separados, para consulta voluntária."
+  },
+  "curricularIds": [
+    "CON-26",
+    "CON-27",
+    "CON-28",
+    "CON-29",
+    "CON-30",
+    "CON-52",
+    "CON-53",
+    "CON-54",
+    "CON-55",
+    "CON-56",
+    "CON-57",
+    "CON-58",
+    "CON-59"
+  ],
+  "dates": {
+    "edition": "2026-12-08",
+    "auditCutoff": "2026-11-04",
+    "legalConsultation": "08/12/2026 (pontual)"
+  },
+  "sections": [
+    {
+      "id": "con-v2-abertura",
+      "marker": "01",
+      "title": "LIVRO-CON-002 — Constituição Econômica, Social e Coletiva",
+      "page": 0,
+      "sha256": "f2526d54f4435374a71b76a5f25922fcbd3642f02054ec1f0ede653fe271c9c8",
+      "headings": [
+        {
+          "id": "con-v2-abertura-h1",
+          "level": 1,
+          "title": "LIVRO-CON-002 — Constituição Econômica, Social e Coletiva"
+        },
+        {
+          "id": "con-v2-abertura-h2",
+          "level": 2,
+          "title": "Sumário"
+        },
+        {
+          "id": "con-v2-abertura-h3",
+          "level": 2,
+          "title": "Apresentação — a Constituição como organização das condições de vida"
+        },
+        {
+          "id": "con-v2-abertura-h4",
+          "level": 3,
+          "title": "Programa oficial e rota de leitura"
+        },
+        {
+          "id": "con-v2-abertura-h5",
+          "level": 3,
+          "title": "Governança da edição"
+        }
+      ]
+    },
+    {
+      "id": "con-v2-cap-01",
+      "marker": "02",
+      "title": "Capítulo 1 — Direitos sociais e sua concretização",
+      "page": 1,
+      "sha256": "5f99f2758f6e4e78a2c25038a5a9bd3c1a454a6c275dad375fa6fde551275325",
+      "headings": [
+        {
+          "id": "con-v2-cap-01-h1",
+          "level": 1,
+          "title": "Capítulo 1 — Direitos sociais e sua concretização"
+        },
+        {
+          "id": "con-v2-cap-01-h2",
+          "level": 2,
+          "title": "1.1. O problema: o direito que existe no papel e falta na vida"
+        },
+        {
+          "id": "con-v2-cap-01-h3",
+          "level": 2,
+          "title": "1.2. Natureza jurídica e arquitetura de efetivação"
+        },
+        {
+          "id": "con-v2-cap-01-h4",
+          "level": 2,
+          "title": "1.3. Mínimo existencial, reserva do possível e igualdade distributiva"
+        },
+        {
+          "id": "con-v2-cap-01-h5",
+          "level": 2,
+          "title": "1.4. Proibição do retrocesso social"
+        },
+        {
+          "id": "con-v2-cap-01-h6",
+          "level": 2,
+          "title": "1.5. Judicialização: a jurisdição não administra ordinariamente, mas protege direitos"
+        },
+        {
+          "id": "con-v2-cap-01-h7",
+          "level": 3,
+          "title": "Quadro de distinções"
+        },
+        {
+          "id": "con-v2-cap-01-h8",
+          "level": 2,
+          "title": "1.6. Caso AGU resolvido — fechamento de centros de acolhimento"
+        },
+        {
+          "id": "con-v2-cap-01-h9",
+          "level": 2,
+          "title": "1.7. Questões comentadas — autorais, certo ou errado"
+        }
+      ]
+    },
+    {
+      "id": "con-v2-cap-02",
+      "marker": "03",
+      "title": "Capítulo 2 — Direito fundamental e humano à saúde",
+      "page": 2,
+      "sha256": "0b9c174d083662bee570bc6b19dad8836b0effa46d0ad9bafa8fde7c8469a5af",
+      "headings": [
+        {
+          "id": "con-v2-cap-02-h1",
+          "level": 1,
+          "title": "Capítulo 2 — Direito fundamental e humano à saúde"
+        },
+        {
+          "id": "con-v2-cap-02-h2",
+          "level": 2,
+          "title": "2.1. O problema: a tecnologia desejada e o direito à saúde"
+        },
+        {
+          "id": "con-v2-cap-02-h3",
+          "level": 2,
+          "title": "2.2. Direito humano e direito fundamental"
+        },
+        {
+          "id": "con-v2-cap-02-h4",
+          "level": 2,
+          "title": "2.3. Universalidade, igualdade, integralidade e regulação de tecnologias"
+        },
+        {
+          "id": "con-v2-cap-02-h5",
+          "level": 2,
+          "title": "2.4. Tema 6 e Súmula Vinculante 61: excepcionalidade e prova cumulativa"
+        },
+        {
+          "id": "con-v2-cap-02-h6",
+          "level": 3,
+          "title": "Tipos de pretensão e sua resposta"
+        },
+        {
+          "id": "con-v2-cap-02-h7",
+          "level": 2,
+          "title": "2.5. Caso AGU resolvido — medicamento não incorporado"
+        },
+        {
+          "id": "con-v2-cap-02-h8",
+          "level": 2,
+          "title": "2.6. Questões comentadas — autorais"
+        }
+      ]
+    },
+    {
+      "id": "con-v2-cap-03",
+      "marker": "04",
+      "title": "Capítulo 3 — Sistema Único de Saúde",
+      "page": 3,
+      "sha256": "8a63f26a0e7d8f3f936fa47451f71a4611e6eb300c27d01540f87c169033000e",
+      "headings": [
+        {
+          "id": "con-v2-cap-03-h1",
+          "level": 1,
+          "title": "Capítulo 3 — Sistema Único de Saúde"
+        },
+        {
+          "id": "con-v2-cap-03-h2",
+          "level": 2,
+          "title": "3.1. O problema: quem deve entregar o medicamento e quem paga?"
+        },
+        {
+          "id": "con-v2-cap-03-h3",
+          "level": 2,
+          "title": "3.2. Atribuições e governança interfederativa"
+        },
+        {
+          "id": "con-v2-cap-03-h4",
+          "level": 3,
+          "title": "SUS: prevenção e gestão de estoques"
+        },
+        {
+          "id": "con-v2-cap-03-h5",
+          "level": 2,
+          "title": "3.3. Financiamento e responsabilidade"
+        },
+        {
+          "id": "con-v2-cap-03-h6",
+          "level": 2,
+          "title": "3.4. Tema 793: solidariedade sem desorganização"
+        },
+        {
+          "id": "con-v2-cap-03-h7",
+          "level": 2,
+          "title": "3.5. Tema 1234 — a mudança de modelo: competência, custeio e fluxo"
+        },
+        {
+          "id": "con-v2-cap-03-h8",
+          "level": 3,
+          "title": "A. Medicamentos não incorporados com registro"
+        },
+        {
+          "id": "con-v2-cap-03-h9",
+          "level": 3,
+          "title": "B. Custeio e efetividade do cumprimento"
+        },
+        {
+          "id": "con-v2-cap-03-h10",
+          "level": 3,
+          "title": "C. Medicamentos incorporados e a alteração oncológica"
+        },
+        {
+          "id": "con-v2-cap-03-h11",
+          "level": 3,
+          "title": "D. Controle judicial, plataforma e prova"
+        },
+        {
+          "id": "con-v2-cap-03-h12",
+          "level": 2,
+          "title": "3.6. Caso AGU resolvido — três processos diferentes"
+        },
+        {
+          "id": "con-v2-cap-03-h13",
+          "level": 2,
+          "title": "3.7. Questões comentadas — autorais"
+        }
+      ]
+    },
+    {
+      "id": "con-v2-cap-04",
+      "marker": "05",
+      "title": "Capítulo 4 — Constituição e trabalho",
+      "page": 4,
+      "sha256": "11c14926fa8036a7069abf82390110d307ded768c9433e4e317834b040d148dd",
+      "headings": [
+        {
+          "id": "con-v2-cap-04-h1",
+          "level": 1,
+          "title": "Capítulo 4 — Constituição e trabalho"
+        },
+        {
+          "id": "con-v2-cap-04-h2",
+          "level": 2,
+          "title": "4.1. O problema: eficiência econômica e proteção de quem trabalha"
+        },
+        {
+          "id": "con-v2-cap-04-h3",
+          "level": 2,
+          "title": "4.2. Direitos dos trabalhadores e patamar constitucional"
+        },
+        {
+          "id": "con-v2-cap-04-h4",
+          "level": 2,
+          "title": "4.3. Liberdade sindical, negociação e greve"
+        },
+        {
+          "id": "con-v2-cap-04-h5",
+          "level": 2,
+          "title": "4.4. Terceirização, autonomia e fraude"
+        },
+        {
+          "id": "con-v2-cap-04-h6",
+          "level": 2,
+          "title": "4.5. Caso AGU resolvido — contratação de serviços continuados"
+        },
+        {
+          "id": "con-v2-cap-04-h7",
+          "level": 2,
+          "title": "4.6. Questões comentadas — autorais"
+        }
+      ]
+    },
+    {
+      "id": "con-v2-cap-05",
+      "marker": "06",
+      "title": "Capítulo 5 — Limitações constitucionais ao poder de tributar",
+      "page": 5,
+      "sha256": "7660fd1db23e0debca6e65081b48c477b020adf5f12dff4da3d9fb43365ca346",
+      "headings": [
+        {
+          "id": "con-v2-cap-05-h1",
+          "level": 1,
+          "title": "Capítulo 5 — Limitações constitucionais ao poder de tributar"
+        },
+        {
+          "id": "con-v2-cap-05-h2",
+          "level": 2,
+          "title": "5.1. O problema: arrecadar para realizar direitos sem violar direitos"
+        },
+        {
+          "id": "con-v2-cap-05-h3",
+          "level": 2,
+          "title": "5.2. Legalidade, tipicidade e segurança jurídica"
+        },
+        {
+          "id": "con-v2-cap-05-h4",
+          "level": 2,
+          "title": "5.3. Anterioridades: exercício e noventena"
+        },
+        {
+          "id": "con-v2-cap-05-h5",
+          "level": 2,
+          "title": "5.4. Isonomia, capacidade contributiva, não confisco e circulação"
+        },
+        {
+          "id": "con-v2-cap-05-h6",
+          "level": 2,
+          "title": "5.5. Imunidade, isenção e não incidência"
+        },
+        {
+          "id": "con-v2-cap-05-h7",
+          "level": 2,
+          "title": "5.6. Reforma tributária: Constituição permanente, lei complementar e transição"
+        },
+        {
+          "id": "con-v2-cap-05-h8",
+          "level": 3,
+          "title": "Calendário constitucional básico (consumo)"
+        },
+        {
+          "id": "con-v2-cap-05-h9",
+          "level": 2,
+          "title": "5.7. Caso AGU resolvido — aumento de tributo para financiar saúde"
+        },
+        {
+          "id": "con-v2-cap-05-h10",
+          "level": 2,
+          "title": "5.8. Questões comentadas — autorais"
+        }
+      ]
+    },
+    {
+      "id": "con-v2-cap-06",
+      "marker": "07",
+      "title": "Capítulo 6 — Constituição econômica e financeira",
+      "page": 6,
+      "sha256": "fa7706538c3d9b30aa6f1a2ff54ea75d8d7397b46f9e418c84ec7dcb7c269f5c",
+      "headings": [
+        {
+          "id": "con-v2-cap-06-h1",
+          "level": 1,
+          "title": "Capítulo 6 — Constituição econômica e financeira"
+        },
+        {
+          "id": "con-v2-cap-06-h2",
+          "level": 2,
+          "title": "6.1. O problema: o Estado deve produzir, regular ou financiar?"
+        },
+        {
+          "id": "con-v2-cap-06-h3",
+          "level": 2,
+          "title": "6.2. Fundamentos e princípios da ordem econômica"
+        },
+        {
+          "id": "con-v2-cap-06-h4",
+          "level": 2,
+          "title": "6.3. Intervenção direta: serviço público, empresa estatal e monopólio"
+        },
+        {
+          "id": "con-v2-cap-06-h5",
+          "level": 2,
+          "title": "6.4. Intervenção indireta: Estado normativo e regulador"
+        },
+        {
+          "id": "con-v2-cap-06-h6",
+          "level": 2,
+          "title": "6.5. Constituição financeira: autorização democrática, planejamento e controle"
+        },
+        {
+          "id": "con-v2-cap-06-h7",
+          "level": 2,
+          "title": "6.6. Responsabilidade fiscal e sustentabilidade de políticas"
+        },
+        {
+          "id": "con-v2-cap-06-h8",
+          "level": 3,
+          "title": "Quadro de decisão"
+        },
+        {
+          "id": "con-v2-cap-06-h9",
+          "level": 3,
+          "title": "Responsabilidade fiscal: separar o fundamento jurídico, o fundo e o tempo"
+        },
+        {
+          "id": "con-v2-cap-06-h10",
+          "level": 2,
+          "title": "6.7. Caso AGU resolvido — empresa de tecnologia e exclusividade"
+        },
+        {
+          "id": "con-v2-cap-06-h11",
+          "level": 2,
+          "title": "6.8. Questões comentadas — autorais"
+        }
+      ]
+    },
+    {
+      "id": "con-v2-cap-07",
+      "marker": "08",
+      "title": "Capítulo 7 — Constituição ambiental",
+      "page": 7,
+      "sha256": "713df73713be9c36baa883f9b2e9de582b45be257885a7b5642e3e2eb2ba0a0b",
+      "headings": [
+        {
+          "id": "con-v2-cap-07-h1",
+          "level": 1,
+          "title": "Capítulo 7 — Constituição ambiental"
+        },
+        {
+          "id": "con-v2-cap-07-h2",
+          "level": 2,
+          "title": "7.1. Problema de partida — proteger para quem?"
+        },
+        {
+          "id": "con-v2-cap-07-h3",
+          "level": 2,
+          "title": "7.2. Deveres constitucionais específicos e licenciamento"
+        },
+        {
+          "id": "con-v2-cap-07-h4",
+          "level": 2,
+          "title": "7.3. Prevenção, precaução e desenvolvimento sustentável"
+        },
+        {
+          "id": "con-v2-cap-07-h5",
+          "level": 2,
+          "title": "7.4. Federalismo ambiental e responsabilidades"
+        },
+        {
+          "id": "con-v2-cap-07-h6",
+          "level": 2,
+          "title": "7.5. Clima, omissões constitucionais e controle estrutural"
+        },
+        {
+          "id": "con-v2-cap-07-h7",
+          "level": 2,
+          "title": "7.6. Caso AGU resolvido — autorização de empreendimento e incerteza ambiental"
+        },
+        {
+          "id": "con-v2-cap-07-h8",
+          "level": 2,
+          "title": "7.7. Questões comentadas — autorais"
+        }
+      ]
+    },
+    {
+      "id": "con-v2-cap-08",
+      "marker": "09",
+      "title": "Capítulo 8 — Direitos indígenas e quilombolas",
+      "page": 8,
+      "sha256": "c9753cfff96bc757958562a7129d67fa3f4e2e8ca96e34c5e7144084f9d9f829",
+      "headings": [
+        {
+          "id": "con-v2-cap-08-h1",
+          "level": 1,
+          "title": "Capítulo 8 — Direitos indígenas e quilombolas"
+        },
+        {
+          "id": "con-v2-cap-08-h2",
+          "level": 2,
+          "title": "8.1. Problema de partida — propriedade registral e pertencimento territorial"
+        },
+        {
+          "id": "con-v2-cap-08-h3",
+          "level": 2,
+          "title": "8.2. Direitos originários e ocupação tradicional indígena"
+        },
+        {
+          "id": "con-v2-cap-08-h4",
+          "level": 2,
+          "title": "8.3. Marco temporal: uma controvérsia que exige separar quatro questões"
+        },
+        {
+          "id": "con-v2-cap-08-h5",
+          "level": 2,
+          "title": "8.4. Direitos quilombolas: território, cultura e reparação"
+        },
+        {
+          "id": "con-v2-cap-08-h6",
+          "level": 2,
+          "title": "8.5. Convenção 169 da OIT: participação e consulta prévia"
+        },
+        {
+          "id": "con-v2-cap-08-h7",
+          "level": 2,
+          "title": "8.6. Caso AGU resolvido — infraestrutura e dois territórios tradicionais"
+        },
+        {
+          "id": "con-v2-cap-08-h8",
+          "level": 2,
+          "title": "8.7. Questões comentadas — autorais"
+        }
+      ]
+    },
+    {
+      "id": "con-v2-cap-09",
+      "marker": "10",
+      "title": "Capítulo 9 — Interesses difusos e coletivos",
+      "page": 9,
+      "sha256": "498d06a9ff8351b1d76013ef80cc3b786251444aca9629342f33f4a7c74995b7",
+      "headings": [
+        {
+          "id": "con-v2-cap-09-h1",
+          "level": 1,
+          "title": "Capítulo 9 — Interesses difusos e coletivos"
+        },
+        {
+          "id": "con-v2-cap-09-h2",
+          "level": 2,
+          "title": "9.1. Problema de partida — uma lesão, milhares de processos?"
+        },
+        {
+          "id": "con-v2-cap-09-h3",
+          "level": 2,
+          "title": "9.2. Classificação: titularidade, indivisibilidade e origem comum"
+        },
+        {
+          "id": "con-v2-cap-09-h4",
+          "level": 2,
+          "title": "9.3. Legitimação e representação adequada"
+        },
+        {
+          "id": "con-v2-cap-09-h5",
+          "level": 2,
+          "title": "9.4. Ação civil pública, ação popular e mandado de segurança coletivo"
+        },
+        {
+          "id": "con-v2-cap-09-h6",
+          "level": 2,
+          "title": "9.5. Coisa julgada, competência e a armadilha territorial"
+        },
+        {
+          "id": "con-v2-cap-09-h7",
+          "level": 2,
+          "title": "9.6. Tutela estrutural e Advocacia Pública"
+        },
+        {
+          "id": "con-v2-cap-09-h8",
+          "level": 2,
+          "title": "9.7. Caso AGU resolvido — exclusão automatizada de beneficiários"
+        },
+        {
+          "id": "con-v2-cap-09-h9",
+          "level": 2,
+          "title": "9.8. Questões comentadas — autorais"
+        }
+      ]
+    },
+    {
+      "id": "con-v2-fontes",
+      "marker": "11",
+      "title": "Matriz de cobertura, referências oficiais e mapa de atualização",
+      "page": 10,
+      "sha256": "52b91a9a950dda3798376de227ede4d5af9a97b4dfa54fddcda2d0c03483304a",
+      "headings": [
+        {
+          "id": "con-v2-fontes-h1",
+          "level": 1,
+          "title": "Matriz de cobertura, referências oficiais e mapa de atualização"
+        },
+        {
+          "id": "con-v2-fontes-h2",
+          "level": 2,
+          "title": "1. Rastreabilidade curricular e normativa"
+        },
+        {
+          "id": "con-v2-fontes-h3",
+          "level": 2,
+          "title": "2. Índice de fontes oficiais para reconsulta"
+        },
+        {
+          "id": "con-v2-fontes-h4",
+          "level": 2,
+          "title": "4. Mapa de atualização — pontos prioritários antes de utilizar em peça real ou revisão futura"
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "curricularId": "CON-26",
+      "sections": [
+        "con-v2-cap-01"
+      ],
+      "status": "delimitado"
+    },
+    {
+      "curricularId": "CON-27",
+      "sections": [
+        "con-v2-cap-02"
+      ],
+      "status": "delimitado"
+    },
+    {
+      "curricularId": "CON-28",
+      "sections": [
+        "con-v2-cap-02"
+      ],
+      "status": "delimitado"
+    },
+    {
+      "curricularId": "CON-29",
+      "sections": [
+        "con-v2-cap-03"
+      ],
+      "status": "delimitado"
+    },
+    {
+      "curricularId": "CON-30",
+      "sections": [
+        "con-v2-cap-04"
+      ],
+      "status": "delimitado"
+    },
+    {
+      "curricularId": "CON-52",
+      "sections": [
+        "con-v2-cap-05"
+      ],
+      "status": "delimitado"
+    },
+    {
+      "curricularId": "CON-53",
+      "sections": [
+        "con-v2-cap-06"
+      ],
+      "status": "delimitado"
+    },
+    {
+      "curricularId": "CON-54",
+      "sections": [
+        "con-v2-cap-06"
+      ],
+      "status": "delimitado"
+    },
+    {
+      "curricularId": "CON-55",
+      "sections": [
+        "con-v2-cap-06"
+      ],
+      "status": "delimitado"
+    },
+    {
+      "curricularId": "CON-56",
+      "sections": [
+        "con-v2-cap-07"
+      ],
+      "status": "delimitado"
+    },
+    {
+      "curricularId": "CON-57",
+      "sections": [
+        "con-v2-cap-08"
+      ],
+      "status": "delimitado"
+    },
+    {
+      "curricularId": "CON-58",
+      "sections": [
+        "con-v2-cap-08"
+      ],
+      "status": "delimitado"
+    },
+    {
+      "curricularId": "CON-59",
+      "sections": [
+        "con-v2-cap-09"
+      ],
+      "status": "delimitado"
+    }
+  ],
+  "sources": [],
+  "activities": [],
+  "resources": [],
+  "propositions": [],
+  "reviewCards": [],
+  "verification": {
+    "status": "revisado_pontualmente",
+    "gaps": [
+      "Sem certificação integral do currículo."
+    ]
+  },
+  "approval": {
+    "status": "aprovado",
+    "editorialReviewSha256": "790d27ca35983c28362cfd005c6bf9dddcf1bdc1e4044ae57451e5123d05e37d",
+    "sourceReviewSha256": "5efcaf88c5d04426c3425980ef2dccf993865abc8bae7fbd564df8d86414161f",
+    "differentialCovers": "Delta da edição-base, não certificação integral."
+  },
+  "inputSha256": "b7a3b67a70d77ce441f03a4ec687f6beb42f452e20a98741347a248d9b4e536e",
+  "answersInputSha256": "a6938b7473e86c6f675149322dd47148c5e09a866d31423b59582228b7ef181b",
+  "sourceSha256": "9786194443e431a8fd65bfe7af8f85a93dff89cdf200e952df7240f2be1d9f27"
+}

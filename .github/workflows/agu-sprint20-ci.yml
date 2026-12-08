@@ -268,6 +268,8 @@ jobs:
         run: node tests/con-v4-browser.cjs
       - name: Constitucional V · leitura e caderno separados
         run: node tests/con-v5-browser.cjs
+      - name: Constitucional II e III · leitura e respostas separadas
+        run: node tests/con-ii-iii-browser.cjs
       - name: PUB-LIVROS-AMB-001 — novos livros em quatro viewports
         run: node tests/pub-livros-amb-001-browser.cjs
       - name: MÉTODO-AGU-001 — quatro capítulos, atividades, legado e acessibilidade móvel
