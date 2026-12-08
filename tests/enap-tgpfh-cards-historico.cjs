@@ -12,6 +12,8 @@ function revert(s,f,manifest){
 }
 const restoreGarfoConstitucional=(s,f)=>revert(s,f,require('./fixtures/garfo-constitucional-projection.json'));
 module.exports=(s,f)=>{
+ // PED-INT-001: restituição literal exclusiva para os testes das versões anteriores.
+ s=revert(s,f,require('./fixtures/ped-int-001-projection.json'));
  s=restoreGarfoConstitucional(s,f);
  for(const m of ['adm-spr01','esp-ia-001','garfo-teoria-geral','garfo-revisao','enap-tgpfh-questions'])s=revert(s,f,require('./fixtures/'+m+'-projection.json'));
  return revert(s,f,d);
