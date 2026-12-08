@@ -33,8 +33,9 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
    if(!s.available)continue;
    const seen=new Set();
    for(const t of topics)for(const r of t.historical||[]){
-    if(r.year!==y||!r.classification||seen.has(r.n))continue;
-    seen.add(r.n);if(r.classification==='confirmado'){s.confirmed++;if(!r.annulled)s.confirmedNotAnnulled++}else s.partial++;
+    const classification=r.year===y?incidenceClass(y,r.n,available):null;
+    if(!classification||seen.has(r.n))continue;
+    seen.add(r.n);if(classification==='confirmado'){s.confirmed++;if(!r.annulled)s.confirmedNotAnnulled++}else s.partial++;
     if(r.annulled)s.annulled++;
    }
   }
@@ -98,7 +99,7 @@ function collect(env=root,matrix=null){
  for(const [code,refs]of Object.entries(env.AGU_CON_V1_LEGAL?.references||{})){const t=get(code);if(t)t.conSources=refs;}
  const contract=env.AGUVigenteContract;
  for(const q of env.AGUCurrentQuestions?.items||[])if(contract?.eligible(q))get(q.code)?.official.push({id:q.id,n:q.n});
- for(const [key,rows]of Object.entries({2023:env.AGUQuestionCatalog,2015:env.AGUQuestionCatalog2015,pf2023:env.AGUQuestionCatalogPF2023}))for(const q of rows||[])get(q.code)?.historical.push({year:key==='pf2023'?key:Number(key),n:q.n,annulled:q.key==='X',...(key==='pf2023'?{}:{classification:incidenceClass(Number(key),q.n,incidence)})});
+ for(const [key,rows]of Object.entries({2023:env.AGUQuestionCatalog,2015:env.AGUQuestionCatalog2015,pf2023:env.AGUQuestionCatalogPF2023}))for(const q of rows||[])get(q.code)?.historical.push({year:key==='pf2023'?key:Number(key),n:q.n,annulled:q.key==='X'});
  for(const q of env.AGU_AUTHORED_BACKLOG||[])for(const code of q.curricularIds||[])get(code)?.authored.push({id:q.id,title:q.title});
  let local=false;try{local=!!matrix&&env.AGUValidateMatrix?.(matrix)===true}catch(_){}
  if(local)for(const x of matrix.itens){const t=get(x.id);if(t)t.title=x.titulo_operacional}
@@ -118,7 +119,7 @@ function panel(matrix){
  (t.conSources?.length?'<h4>Fontes constitucionais do Livro I</h4><p class="small muted">Seleção pontual, não certificação integral. Exemplos normativos não substituem teoria; os vínculos complementares preservam o tópico primário do Caderno.</p>'+items(t.conSources,r=>'<a href="'+esc(r.url)+'" target="_blank" rel="noopener noreferrer">'+esc(r.locator)+' (fonte oficial)</a><p class="small muted">'+esc(r.relation)+'</p>'+(r.unit&&r.primaryCode!==t.id?'<a href="index.html?abrir=lei&amp;norma=CF88&amp;dispositivo='+encodeURIComponent(r.unit)+'">Ler dispositivo · sessão primária '+esc(r.primaryCode)+'</a>':'')): '')+
  '<h4>Questões autorais · '+t.authored.length+'</h4>'+items(t.authored,q=>'<button type="button" class="secondary" onclick="AGUAuthoredQuestions.open(\''+esc(q.id)+'\',event.detail===0)">'+esc(q.title)+'</button>')+
  '<h4>Questões do lote vigente · '+t.official.length+'</h4>'+items(t.official,q=>'<a href="questoes-vigentes.html?questao='+encodeURIComponent(q.id)+'">Questão '+q.n+' · '+esc(q.id)+'</a>')+
- '<details><summary>Referências históricas · '+t.historical.length+'</summary><p class="small muted">Exigem o PDF original na sessão. Anuladas são consultivas, sem pontuação. Gabaritos históricos são preservados.</p>'+items(t.historical,q=>'<button class="secondary" type="button" onclick="AGUCurriculum.historical(\''+q.year+'\','+q.n+',event.detail===0)">'+(q.year==='pf2023'?'Procurador Federal 2023':'Advogado da União '+q.year)+' · Q'+q.n+(q.annulled?' · anulada':'')+(q.classification?' · vínculo '+(q.classification==='confirmado'?'confirmado editorialmente':'parcial'):'')+'</button>')+'</details></article>':'<p>Nenhum recurso disponível.</p>')+'</section>';
+ '<details><summary>Referências históricas · '+t.historical.length+'</summary><p class="small muted">Exigem o PDF original na sessão. Anuladas são consultivas, sem pontuação. Gabaritos históricos são preservados.</p>'+items(t.historical,q=>'<button class="secondary" type="button" onclick="AGUCurriculum.historical(\''+q.year+'\','+q.n+',event.detail===0)">'+(q.year==='pf2023'?'Procurador Federal 2023':'Advogado da União '+q.year)+' · Q'+q.n+(q.annulled?' · anulada':'')+(incidenceClass(q.year,q.n,last.incidence)?' · vínculo '+(incidenceClass(q.year,q.n,last.incidence)==='confirmado'?'confirmado editorialmente':'parcial'):'')+'</button>')+'</details></article>':'<p>Nenhum recurso disponível.</p>')+'</section>';
 }
 function focus(id){root.document?.getElementById(id)?.focus?.()}
 function select(id){if(!last?.topics.some(t=>t.id===id))return false;selected=id;root.render?.();focus('agu-curricular-topic');return true}
