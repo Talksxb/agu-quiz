@@ -13,6 +13,8 @@ function revert(s,f,manifest){
 const restoreTgpfh02=(s,f)=>revert(s,f,require('./fixtures/enap-tgpfh02-projection.json'));
 const restoreGarfoConstitucional=(s,f)=>revert(restoreTgpfh02(s,f),f,require('./fixtures/garfo-constitucional-projection.json'));
 module.exports=(s,f)=>{
+ // PED-INT-001: restituição literal exclusiva para os testes das versões anteriores.
+ s=revert(s,f,require('./fixtures/ped-int-001-projection.json'));
  s=restoreGarfoConstitucional(s,f);
  for(const m of ['adm-spr01','esp-ia-001','garfo-teoria-geral','garfo-revisao','enap-tgpfh-questions'])s=revert(s,f,require('./fixtures/'+m+'-projection.json'));
  return revert(s,f,d);
