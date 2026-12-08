@@ -31,6 +31,7 @@ const u=require('./aud-ux-browser-utils.cjs'),root=path.resolve(__dirname,'..'),
   const electoral=await resources.innerText();
   assert.match(electoral,/Flashcards · 2/);assert.match(electoral,/Questões autorais · 2/);
   assert.match(electoral,/Questões do lote vigente · 0/);assert.match(electoral,/Referências históricas · 3/);
+  const incidence=await p.locator('#agu-curricular-incidence').innerText();assert.match(incidence,/AU 2023: 3 de 100/);assert.match(incidence,/3 vínculos confirmados/);assert.match(incidence,/não exclui relevância curricular/);
   await p.locator('#agu-curricular-resources details > summary').press('Enter');const hist=p.locator('#agu-curricular-resources details button').first();await hist.press('Enter');assert.equal(await p.locator('#aq-year').inputValue(),'2023');assert.equal(await p.locator('#aq-number').inputValue(),'96');assert.ok(await p.locator('#aq-submit').isDisabled());
   scans.historical=await u.scan(p);assert.equal(await p.evaluate(()=>AGUReview.attemptsInfo().length),0);
   await p.reload();await p.evaluate(()=>setView('curriculum'));assert.equal(await p.evaluate(()=>AGUReview.attemptsInfo().length),0);assert.equal(await p.evaluate(()=>localStorage.getItem('agu_quiz_curriculo_repo_v1')),null);
