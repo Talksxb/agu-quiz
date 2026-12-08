@@ -24,6 +24,8 @@ async function main(){
  const home=fs.readFileSync(path.join(__dirname,'../index.html'));
  const enap=home.toString('utf8').includes('<script src="dados/flashcards-enap-tgpfh01.js"></script>');
  const esp=home.toString('utf8').includes('<script src="dados/flashcards-esp-ia01.js"></script>');
+ const fcFile='dados/flashcards-fc-acelerado-001.js',fcTag='<script src="'+fcFile+'"></script>';
+ const fc=home.toString('utf8').includes(fcTag);
  const backupVersion=home.toString('utf8').match(/backup-local-s20\.js\?v=([^"\s]+)/)?.[1];
  assert.ok(backupVersion,'Checkout sem versão de cache do backup');
  for(let attempt=1;attempt<=7;attempt++){
@@ -39,10 +41,16 @@ async function main(){
    for(const script of scripts){
     const m=markup.match(new RegExp('<script src="'+script.replaceAll('.','\\.')+'\\?v=([^"]+)"'));
     assert.ok(m,'script não listado '+script);
-    assert.equal(m[1],(script==='revisao-inteligente.js'||script==='catalogo-disciplinas.js')&&esp?'20261207-esp-ia01':(script==='revisao-inteligente.js'||script==='catalogo-disciplinas.js')&&enap?'20261205-enap-fc01':(script==='revisao-inteligente.js'||script==='catalogo-disciplinas.js')&&home.toString().includes('questoes-autorais-ele001.js')?'20261203-ele001':script==='revisao-inteligente.js'||script==='dados/flashcards-aud02-2015-atualizados-lote03.js'?'20261116-cards-aud03':script==='dados/flashcards-aud02-2015-atualizados-lote02.js'?'20261115-cards-aud02':script==='dados/flashcards-aud02-2015-atualizados-lote01.js'?'20261115-cards-aud01':script==='leitor-juridico.js'?'20261204-remissoes':script==='dados/legislacao-oficial-bloco02.js'?'20261203-oficial02':script==='dados/legislacao-oficial-bloco01.js'?'20261203-oficial01':script==='dados/legislacao-lei001.js'?'20261203-lei001':script==='dados/codigos-cc-cpc.js'?'20261115-codigos01':script==='backup-local-s20.js'?'20261123-metodo03':script==='catalogo-disciplinas.js'?'20261115-ux01':script==='meu-estudo.js'?'20261115-leg12':script==='estudo-integrado.js'?'20261115-leg09':script==='leitor-consolidacao.js'?'20261113-leg02':script==='dados/legislacao-s13.js'?'20261114-leg06':'20261113-s35a','versão de cache '+script);
+    assert.equal(m[1],fc&&(script==='revisao-inteligente.js'||script==='catalogo-disciplinas.js')?'20261208-fc-acelerado001':(script==='revisao-inteligente.js'||script==='catalogo-disciplinas.js')&&esp?'20261207-esp-ia01':(script==='revisao-inteligente.js'||script==='catalogo-disciplinas.js')&&enap?'20261205-enap-fc01':(script==='revisao-inteligente.js'||script==='catalogo-disciplinas.js')&&home.toString().includes('questoes-autorais-ele001.js')?'20261203-ele001':script==='revisao-inteligente.js'||script==='dados/flashcards-aud02-2015-atualizados-lote03.js'?'20261116-cards-aud03':script==='dados/flashcards-aud02-2015-atualizados-lote02.js'?'20261115-cards-aud02':script==='dados/flashcards-aud02-2015-atualizados-lote01.js'?'20261115-cards-aud01':script==='leitor-juridico.js'?'20261204-remissoes':script==='dados/legislacao-oficial-bloco02.js'?'20261203-oficial02':script==='dados/legislacao-oficial-bloco01.js'?'20261203-oficial01':script==='dados/legislacao-lei001.js'?'20261203-lei001':script==='dados/codigos-cc-cpc.js'?'20261115-codigos01':script==='backup-local-s20.js'?'20261123-metodo03':script==='catalogo-disciplinas.js'?'20261115-ux01':script==='meu-estudo.js'?'20261115-leg12':script==='estudo-integrado.js'?'20261115-leg09':script==='leitor-consolidacao.js'?'20261113-leg02':script==='dados/legislacao-s13.js'?'20261114-leg06':'20261113-s35a','versão de cache '+script);
     const remoteJs=await get(BASE+script+'?v='+m[1]);
     const local=fs.readFileSync(path.join(__dirname,'..',script));
     assert.equal(sha(remoteJs),sha(local),'hash do asset diverge '+script);
+   }
+   if(fc){
+    assert.ok(markup.includes(fcTag),'carregamento explícito do lote de 49 cartões');
+    const ours=fs.readFileSync(path.join(__dirname,'..',fcFile));
+    assert.equal(sha(ours),'8f523ac7175fb945541d9289496aece2caeba40c979c4929465c54caec04d24c','SHA congelado da primeira leva');
+    assert.equal(sha(await get(BASE+fcFile)),sha(ours),'hash do lote de 49 cartões diverge');
    }
    if(enap){
     const file='dados/flashcards-enap-tgpfh01.js';

@@ -43,9 +43,13 @@ const snapshot=()=>({q:Array.from(Q),c:AGUReview.searchCards(),d:AGUReview.deckL
    const fields=x=>({id:x.id,code:x.code,front:x.front,back:x.back,source:x.source,validation:x.validation,origin:x.origin});
    A.deepEqual(now.c.filter(x=>espF.has(x.id)).map(fields),esp.cards.map(fields));
    A.deepEqual(now.c.filter(x=>tgF.has(x.id)).map(fields),tg.cs.map(fields));
-   A.deepEqual(now.c.filter(x=>!tgF.has(x.id)&&!x.id.startsWith('ELE-LIV-')&&!enapIds.has(x.id)&&!espF.has(x.id)),base.c);
-   A.deepEqual(now.d.filter(x=>!/^ELE-0[1-6]$/.test(x)&&!(enapActive&&x==='ENAP-TGPFH-01')&&!(espF.size&&x==='ESP-IA-01')&&!(tgF.size&&x==='ENAP-TGPFH-02')),base.d);
-   A.equal(now.q.length-base.q.length,12+qIds.size+espQ.size+admIds.size+tgQ.size);A.equal(now.c.length-base.c.length,12+enapIds.size+espF.size+tgF.size);A.equal(now.d.length-base.d.length,6+(enapActive?1:0)+(espF.size?1:0)+(tgF.size?1:0));
+   const fcActive=fs.readFileSync(path.join(root,'index.html'),'utf8').includes('<script src="dados/flashcards-fc-acelerado-001.js"></script>');
+   const fc=fcActive?require('./fc-acelerado001-validacao.cjs'):{cards:[],decks:{}};
+   const fcIds=new Set(fc.cards.map(x=>x.id)),fcDecks=new Set(Object.keys(fc.decks));
+   A.deepEqual(now.c.filter(x=>fcIds.has(x.id)).map(fields),fc.cards.map(fields));
+   A.deepEqual(now.c.filter(x=>!fcIds.has(x.id)&&!tgF.has(x.id)&&!x.id.startsWith('ELE-LIV-')&&!enapIds.has(x.id)&&!espF.has(x.id)),base.c);
+   A.deepEqual(now.d.filter(x=>!fcDecks.has(x)&&!/^ELE-0[1-6]$/.test(x)&&!(enapActive&&x==='ENAP-TGPFH-01')&&!(espF.size&&x==='ESP-IA-01')&&!(tgF.size&&x==='ENAP-TGPFH-02')),base.d);
+   A.equal(now.q.length-base.q.length,12+qIds.size+espQ.size+admIds.size+tgQ.size);A.equal(now.c.length-base.c.length,12+enapIds.size+espF.size+tgF.size+fcIds.size);A.equal(now.d.length-base.d.length,6+(enapActive?1:0)+(espF.size?1:0)+(tgF.size?1:0)+fcDecks.size);
    for(const item of q){
     await p.evaluate(()=>setView('curriculum'));
     await p.locator('#agu-curricular-discipline').selectOption('ELE');
