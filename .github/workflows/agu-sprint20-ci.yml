@@ -27,6 +27,8 @@ jobs:
           node-version: '22'
       - name: ENAP-TGPFH-02 — revisão, fidelidade e 18 IDs novos
         run: node tests/enap-tgpfh02-validacao.cjs
+      - name: Flashcards · primeira leva, 49 IDs, fontes e deltas
+        run: node tests/fc-acelerado001-validacao.cjs
       - name: ADM-SPR-01 — integridade das 12 questões
         run: node tests/adm-spr01-validacao.cjs
       - name: ESP-IA-001 — integridade dos dados revisados e separação do caso
@@ -200,6 +202,8 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: ENAP-TGPFH-02 — treino, cartões, fontes e progresso
         run: node tests/enap-tgpfh02-browser.cjs
+      - name: Flashcards · seis baralhos, recuperação e histórico
+        run: node tests/fc-acelerado001-browser.cjs
       - name: ADM-SPR-01 — Praticar, currículo e progresso
         run: node tests/adm-spr01-browser.cjs
       - name: ESP-IA-001 — lote complementar, fidelidade, percurso e preservação

@@ -22,7 +22,7 @@ A.equal(data.resources['enap-tgpfh02-p04-f07'].originalSha256,'baaf73b11dafac22d
 A.deepEqual(Object.keys(manifest).sort(),['catalogo-disciplinas.js','index.html','revisao-inteligente.js']);
 const restore=require('./enap-tgpfh-cards-historico.cjs').restoreTgpfh02;
 for(const f of Object.keys(manifest)){
- const b=r(f);A.equal(hash(b),manifest[f].after);const restored=restore(b,f);A.equal(hash(restored),manifest[f].before);
+ const b=require('./enap-tgpfh-cards-historico.cjs').restoreFcAcelerado001(r(f),f);A.equal(hash(b),manifest[f].after);const restored=restore(b,f);A.equal(hash(restored),manifest[f].before);
  A.throws(()=>restore(b+'\n',f));A.doesNotMatch(restored,/ENAP-TGPFH-02|AGU_ENAP_TGPFH02/);
 }
 if(require.main===module)console.log('ENAP_TGPFH02_VALIDACAO_OK 10+8, integridade, sem reuso duplicado');
