@@ -17,7 +17,8 @@ for(const q of rows){
  A.equal(q.reviewId,record.reviewId);A.equal(q.source.url,q.evidence.url);A.ok(q.source.url.startsWith('https://'));
 }
 const html=read('index.html'), fixture=require('./fixtures/adm-spr01-projection.json')['index.html'];
-A.equal(sha(html),fixture.after);A.equal(sha(html.replace(fixture.changes[0].after,fixture.changes[0].before)),fixture.before);
+const admHtml=require('./enap-tgpfh-cards-historico.cjs').restoreGarfoConstitucional(html,'index.html');
+A.equal(sha(admHtml),fixture.after);A.equal(sha(admHtml.replace(fixture.changes[0].after,fixture.changes[0].before)),fixture.before);
 const authors={AGU_AUTHORED_BACKLOG:[]};authors.window=authors;
 for(const m of html.matchAll(/<script src="(dados\/questoes-autorais[^"]+\.js)"><\/script>/g))if(m[1]!==file)vm.runInNewContext(read(m[1]),authors);
 const norm=s=>s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();

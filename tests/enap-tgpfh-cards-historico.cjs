@@ -10,4 +10,10 @@ function revert(s,f,manifest){
  }
  A.equal(sha(s),e.before,'restituição literal ENAP '+f);return s;
 }
-module.exports=(s,f)=>revert(revert(revert(revert(revert(revert(s,f,require('./fixtures/adm-spr01-projection.json')),f,require('./fixtures/esp-ia-001-projection.json')),f,require('./fixtures/garfo-teoria-geral-projection.json')),f,require('./fixtures/garfo-revisao-projection.json')),f,require('./fixtures/enap-tgpfh-questions-projection.json')),f,d);
+const restoreGarfoConstitucional=(s,f)=>revert(s,f,require('./fixtures/garfo-constitucional-projection.json'));
+module.exports=(s,f)=>{
+ s=restoreGarfoConstitucional(s,f);
+ for(const m of ['adm-spr01','esp-ia-001','garfo-teoria-geral','garfo-revisao','enap-tgpfh-questions'])s=revert(s,f,require('./fixtures/'+m+'-projection.json'));
+ return revert(s,f,d);
+};
+module.exports.restoreGarfoConstitucional=restoreGarfoConstitucional;

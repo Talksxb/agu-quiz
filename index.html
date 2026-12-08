@@ -526,7 +526,7 @@ document.querySelectorAll('.nav').forEach(x=>x.onclick=()=>{setView(x.dataset.vi
   }
  } else if(route.get('abrir')==='baralhos'){
   const deck=route.get('tema');
-  if(['PC-16','ENAP-TGPFH-01','ESP-IA-01'].includes(deck)&&window.AGUReview?.deckList().some(d=>d.code===deck)){
+  if(['PC-16','ENAP-TGPFH-01','ESP-IA-01','CON-09'].includes(deck)&&window.AGUReview?.deckList().some(d=>d.code===deck)){
    // Apenas abre a biblioteca com filtro: não inicia, importa ou substitui sessão.
    view='review';
    window.AGUReview.deckFilter('topic',deck);

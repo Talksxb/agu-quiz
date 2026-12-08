@@ -12,14 +12,14 @@ const eleBooks=Object.freeze(['ele-volume-1','ele-volume-2']);
 const supplementalKnown=id=>pcBooks.includes(id)||eleBooks.includes(id)||id==='esp-ia-01';
 async function getJSON(p){if(!/^livros\/[a-z0-9/.-]+\.json$/.test(p)||p.includes('..'))throw Error('Caminho editorial inválido');const r=await fetch(p,{cache:'no-cache'});if(!r.ok)throw Error('HTTP '+r.status);return r.json()}
 function preferences(){const p=record().preferences||{},size=Number(p.size),height=Number(p.height);document.documentElement.style.setProperty('--reading-size',(size>=18&&size<=28?size:20)+'px');document.documentElement.style.setProperty('--reading-height',height>=1.5&&height<=2.3?height:1.85);$('reading-size').value=size>=18&&size<=28?size:20;$('reading-height').value=height>=1.5&&height<=2.3?height:1.85}
-function setActivity(value,focus=false){if(!['estudar','aplicar','recuperar','revisar'].includes(value))return;activity=value;
+function setActivity(value,focus=false,sectionId=null){if(!['estudar','aplicar','recuperar','revisar'].includes(value))return;activity=value;
  for(const b of document.querySelectorAll('[data-method-activity]'))b.setAttribute('aria-pressed',String(b.dataset.methodActivity===value));
  $('study-panel').hidden=value!=='estudar';$('method-activities').hidden=!['aplicar','recuperar'].includes(value);$('method-review').hidden=value!=='revisar';
  if(value!=='estudar')root.AGULivros?.pause();
- if(['aplicar','recuperar'].includes(value))renderActivities(value);if(value==='revisar')renderReview();if(focus)$(value==='estudar'?'book-title':value==='revisar'?'review-title':'activity-title').focus();
+ if(['aplicar','recuperar'].includes(value))renderActivities(value,sectionId);if(value==='revisar')renderReview();if(focus)$(value==='estudar'?'book-title':value==='revisar'?'review-title':'activity-title').focus();
 }
-function renderActivities(type){const box=$('activity-list');box.replaceChildren();$('activity-title').textContent=type==='aplicar'?'Aplicar ao problema jurídico':'Recuperar sem consultar';
- const items=(current?.activities||[]).filter(a=>a.type===type);if(!items.length){box.appendChild(el('p','Este capítulo ainda não tem atividades editoriais associadas.'));return}
+function renderActivities(type,sectionId){const box=$('activity-list');box.replaceChildren();$('activity-title').textContent=type==='aplicar'?'Aplicar ao problema jurídico':'Recuperar sem consultar';
+ const items=(current?.activities||[]).filter(a=>a.type===type&&(!sectionId||a.sectionId===sectionId));if(!items.length){box.appendChild(el('p','Este capítulo ainda não tem atividades editoriais associadas.'));return}
  for(const a of items){const item=el('article',undefined,'method-activity'),heading=el('h4',a.title),ref=el('a','Consultar a seção de origem'),prompt=el('div',undefined,'reader');
  ref.href='#'+a.sectionId;ref.addEventListener('click',e=>{e.preventDefault();setActivity('estudar');root.AGULivros.move(current.sections.findIndex(s=>s.id===a.sectionId));document.getElementById(a.sectionId)?.focus()});
  root.AGULivros.renderText(prompt,a.prompt);item.append(heading,el('p',a.nature+' · '+(a.curricularIds||current.curricularIds).join(', ')),ref,prompt);
@@ -101,12 +101,20 @@ async function init(manifest){try{catalog=await getJSON('livros/catalogo.json');
   catalog.disciplines.push(d);
  }catch{/* catálogo original continua disponível */}
  for(const c of catalog.disciplines.flatMap(d=>d.chapters))manifest[c.id]=c.reader;renderCatalog();const list=$('collection-list');list.replaceChildren();for(const collectionPath of catalog.collections||[]){if(!/^livros\/colecoes\/[a-z0-9-]+\.json$/.test(collectionPath))throw Error('Caminho de coleção inválido');const col=await getJSON(collectionPath);const group=el('li');group.appendChild(el('strong',col.title));const chapters=el('ol');for(const c of col.chapters)chapters.appendChild(el('li',c.title+' · '+(c.status.publication==='publicado'?'Publicado':c.status.production==='produzido'?'Produzido; revisão e publicação pendentes':'Planejado')));group.appendChild(chapters);list.appendChild(group)}}catch(e){notice('Catálogo integrado indisponível. Os destinos anteriores continuam disponíveis. '+e.message)}
- for(const b of document.querySelectorAll('[data-method-activity]'))b.addEventListener('click',()=>setActivity(b.dataset.methodActivity,true));
+ for(const b of document.querySelectorAll('[data-method-activity]'))b.addEventListener('click',()=>{
+  const href=new URL(location.href);
+  if(href.searchParams.has('atividade')){href.searchParams.delete('atividade');history.replaceState(null,'',href)}
+  setActivity(b.dataset.methodActivity,true);
+ });
  for(const control of ['reading-size','reading-height'])$(control).addEventListener('input',()=>{patch({preferences:{size:Number($('reading-size').value),height:Number($('reading-height').value)}});preferences()});
  $('figure-close').addEventListener('click',()=>$('figure-dialog').close());$('figure-dialog').addEventListener('close',()=>zoomTrigger?.focus());$('figure-scale').addEventListener('input',resizeFigure);$('figure-orientation').addEventListener('change',resizeFigure);
  return catalog;
 }
-root.AGUMethod={init,loadBook,decorate,renderCatalog,renderReview,setActivity,resetRendering:()=>{renderedBook=''},sectionId:(index=Number($('page').value))=>current?.sections[index]?.id,indexForSectionId:id=>current?.sections.findIndex(s=>s.id===id)??-1,edition:()=>current?.edition,curricularIds:()=>current?.curricularIds??[]};
+function openSectionPractice(sectionId){
+ if(!current?.sections.some(s=>s.id===sectionId)||!current.activities.some(a=>a.type==='aplicar'&&a.sectionId===sectionId))return false;
+ setActivity('aplicar',true,sectionId);return true;
+}
+root.AGUMethod={openSectionPractice,init,loadBook,decorate,renderCatalog,renderReview,setActivity,resetRendering:()=>{renderedBook=''},sectionId:(index=Number($('page').value))=>current?.sections[index]?.id,indexForSectionId:id=>current?.sections.findIndex(s=>s.id===id)??-1,edition:()=>current?.edition,curricularIds:()=>current?.curricularIds??[]};
 // O motor original chama render() ao revelar/avaliar; somente o painel contextual é atualizado.
 root.render=()=>{if(activity==='revisar')renderReview()};
 })(window);

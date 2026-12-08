@@ -145,5 +145,53 @@
     ],
     "reviewRoute": "index.html?abrir=baralhos&tema=ENAP-TGPFH-01",
     "scope": "A sessão usa a LINDB e as dez questões e oito flashcards autorais já revisados e disponíveis no Quiz. Este recorte não equivale ao edital oficial nem à cobertura de Políticas Públicas ou Formação Humanística."
+  },
+  {
+    "curriculumId": "CON-09",
+    "slug": "sessao-enap-constitucional",
+    "discipline": "Direito Constitucional",
+    "title": "Poder de reforma: uma PEC pode afastar o controle judicial?",
+    "case": "Uma PEC quer impedir a revisão judicial de atos do Executivo que afetem direitos individuais. O argumento é que autoridades eleitas deveriam ter a última palavra. Como você orientaria a análise da proposta?",
+    "steps": [
+      {
+        "title": "Formule sua hipótese",
+        "text": "Separe o poder de aprovar uma emenda dos limites ao conteúdo da reforma. Em duas frases, identifique a garantia em jogo e formule a melhor objeção à sua hipótese."
+      },
+      {
+        "title": "Confira procedimento e limites",
+        "text": "Use o § 2º para localizar o quórum. Leia também o § 4º no texto oficial e compare com o art. 5º, XXXV. No capítulo, veja como essas regras entram no parecer sobre a PEC.",
+        "links": [
+          {
+            "label": "Ler a CF, art. 60, § 2º",
+            "href": "index.html?abrir=lei&norma=CF88&dispositivo=CF88%3Aart60%3Ap2&painel=texto"
+          },
+          {
+            "label": "Constituição completa, art. 60",
+            "href": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art60"
+          },
+          {
+            "label": "Ler o capítulo Poder constituinte",
+            "href": "livros-agu.html?livro=con-v1&secao=con-v1-s05"
+          }
+        ]
+      },
+      {
+        "title": "Pratique com as questões do capítulo",
+        "text": "Resolva as questões do capítulo 4 sem abrir a solução. Justifique a resposta antes de conferir. Use o caso novo do capítulo para testar se sua justificativa se mantém em outra PEC.",
+        "links": [
+          {
+            "label": "Abrir as questões do capítulo",
+            "href": "livros-agu.html?livro=con-v1&secao=con-v1-s05&atividade=aplicar"
+          }
+        ]
+      },
+      {
+        "title": "Transfira e retome",
+        "text": "Se o quórum estiver correto, o que ainda precisa ser examinado? Compare o caso com uma reforma que apenas reorganiza o procedimento judicial. Os cartões revisam quórum, impedimentos e limites materiais; abrir o catálogo não inicia uma sessão."
+      }
+    ],
+    "scope": "CON-09 conecta o capítulo 4 do livro Teoria da Constituição e Direitos Fundamentais, suas questões autorais e os cartões existentes. Não inclui novas questões no banco, não representa cobertura integral de Constitucional e não altera o histórico.",
+    "routeLabel": "Constitucional",
+    "reviewRoute": "index.html?abrir=baralhos&tema=CON-09"
   }
 ]
