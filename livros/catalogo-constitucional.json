@@ -59,6 +59,29 @@
       "reader": "livros/con-v2.json",
       "method": "livros/metodo/con-v2.json",
       "status": "aprovado_para_integracao"
+    },
+    {
+      "id": "con-v3",
+      "title": "Volume III · Federação, Estado e Organização dos Poderes",
+      "edition": "1.0",
+      "curricularIds": [
+        "CON-31",
+        "CON-32",
+        "CON-33",
+        "CON-34",
+        "CON-35",
+        "CON-36",
+        "CON-37",
+        "CON-38",
+        "CON-39",
+        "CON-40",
+        "CON-41",
+        "CON-42",
+        "CON-43"
+      ],
+      "reader": "livros/con-v3.json",
+      "method": "livros/metodo/con-v3.json",
+      "status": "aprovado_para_integracao"
     }
   ]
 }

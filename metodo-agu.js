@@ -9,7 +9,7 @@ function record(){const r=safeDB()?.[current?.id]||{};return current&&root.AGUMe
 function patch(change){if(!current)return false;const db=safeDB();if(!db||!root.AGUMethodProgress.validate(db)){notice('O registro local está inválido. Os dados anteriores foram preservados; a leitura continua disponível.');return false}try{const previous=root.AGUMethodProgress.prepare(db[current.id]||{},current.edition);db[current.id]={...previous,...change};if(!root.AGUMethodProgress.validate(db))throw Error('Registro incompatível');localStorage.setItem(KEY,JSON.stringify(db));return true}catch{notice('Não foi possível guardar neste navegador. O registro anterior foi preservado.');return false}}
 const pcBooks=Object.freeze(['pc-volume-1','pc-volume-3']);
 const eleBooks=Object.freeze(['ele-volume-1','ele-volume-2']);
-const supplementalKnown=id=>pcBooks.includes(id)||eleBooks.includes(id)||id==='esp-ia-01'||id==='con-v4'||id==='con-v5'||id==='con-v2';
+const supplementalKnown=id=>pcBooks.includes(id)||eleBooks.includes(id)||id==='esp-ia-01'||id==='con-v4'||id==='con-v5'||id==='con-v2'||id==='con-v3';
 async function getJSON(p){if(!/^livros\/[a-z0-9/.-]+\.json$/.test(p)||p.includes('..'))throw Error('Caminho editorial inválido');const r=await fetch(p,{cache:'no-cache'});if(!r.ok)throw Error('HTTP '+r.status);return r.json()}
 function preferences(){const p=record().preferences||{},size=Number(p.size),height=Number(p.height);document.documentElement.style.setProperty('--reading-size',(size>=18&&size<=28?size:20)+'px');document.documentElement.style.setProperty('--reading-height',height>=1.5&&height<=2.3?height:1.85);$('reading-size').value=size>=18&&size<=28?size:20;$('reading-height').value=height>=1.5&&height<=2.3?height:1.85}
 function setActivity(value,focus=false,sectionId=null){if(!['estudar','aplicar','recuperar','revisar'].includes(value))return;activity=value;
@@ -86,7 +86,7 @@ async function init(manifest){try{catalog=await getJSON('livros/catalogo.json');
  try{
   const data=await getJSON('livros/catalogo-constitucional.json'),d=catalog.disciplines.find(x=>x.id==='CON');
   if(data.schema!=='agu-constitutional-supplement-v1'||!Array.isArray(data.chapters)||!d)throw Error('Suplemento Constitucional inválido');
-  const specs={"con-v2":["CON-26","CON-27","CON-28","CON-29","CON-30","CON-52","CON-53","CON-54","CON-55","CON-56","CON-57","CON-58","CON-59"],'con-v4':['CON-10','CON-11','CON-12','CON-13','CON-14','CON-15','CON-16','CON-17'],'con-v5':['CON-44','CON-45','CON-46','CON-47','CON-48','CON-49','CON-50','CON-51']};
+  const specs={"con-v2":["CON-26","CON-27","CON-28","CON-29","CON-30","CON-52","CON-53","CON-54","CON-55","CON-56","CON-57","CON-58","CON-59"],"con-v3":["CON-31","CON-32","CON-33","CON-34","CON-35","CON-36","CON-37","CON-38","CON-39","CON-40","CON-41","CON-42","CON-43"],'con-v4':['CON-10','CON-11','CON-12','CON-13','CON-14','CON-15','CON-16','CON-17'],'con-v5':['CON-44','CON-45','CON-46','CON-47','CON-48','CON-49','CON-50','CON-51']};
   const taken=new Set(catalog.disciplines.flatMap(x=>x.chapters.map(c=>c.id)));
   for(const [id,ids] of Object.entries(specs)){
    const found=data.chapters.filter(c=>c?.id===id),c=found[0];
