@@ -36,6 +36,29 @@
       "reader": "livros/con-v5.json",
       "method": "livros/metodo/con-v5.json",
       "status": "aprovado_para_integracao"
+    },
+    {
+      "id": "con-v2",
+      "title": "Volume II · Constituição Econômica, Social e Coletiva",
+      "edition": "1.0",
+      "curricularIds": [
+        "CON-26",
+        "CON-27",
+        "CON-28",
+        "CON-29",
+        "CON-30",
+        "CON-52",
+        "CON-53",
+        "CON-54",
+        "CON-55",
+        "CON-56",
+        "CON-57",
+        "CON-58",
+        "CON-59"
+      ],
+      "reader": "livros/con-v2.json",
+      "method": "livros/metodo/con-v2.json",
+      "status": "aprovado_para_integracao"
     }
   ]
 }
