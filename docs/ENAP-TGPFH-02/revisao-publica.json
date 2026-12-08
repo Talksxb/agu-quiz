@@ -1,0 +1,85 @@
+{
+  "reviewId": "ENAP-ROADMAP-001-P0.4-REV-DIF",
+  "sourceEdition": "0.2",
+  "manifestSha256": "aa0bb11ebc6d360490b2fdae64cbf61b41cc9e316e60039bf3901e16935aa67c",
+  "opinionSha256": "72db18554397b0e0de217072fea52cbffeebe4023ebc718c234b3ce93c9d2b85",
+  "resources": {
+    "enap-tgpfh02-p04-q01": {
+      "originalSha256": "9e7b991463c08a03abe8c15342bee7a49a94532312e9e6f9dc6e2568ae652871",
+      "projectionSha256": "9e13f98ee89033f8c57b716110a8041579e76631dfe89b1d86a849a330b037ce"
+    },
+    "enap-tgpfh02-p04-q02": {
+      "originalSha256": "b0e8520609cc84832041724cbb3bf07a99975d4561148b62873614737d426da5",
+      "projectionSha256": "7277382d254f8fb09c2c35ccd4a8afe1848fda92bfeba966a5c7f6f188e7afc6"
+    },
+    "enap-tgpfh02-p04-q03": {
+      "originalSha256": "8e6493bdb37b38481cd818df47baea28affe5c3c6dd3b447b36d9141cf566362",
+      "projectionSha256": "04557818c5352eb043cec9f39abc821f49446526571b098886273f0a80dbde3f"
+    },
+    "enap-tgpfh02-p04-q04": {
+      "originalSha256": "7d237680f82da49b674c20d38905ca9e71c0ef3b25a1278de8eb598b4bfb0ce4",
+      "projectionSha256": "30b25b47cfa483e137150a9cb856c15dd7001168c32944dfc1a783e2beabd4ff"
+    },
+    "enap-tgpfh02-p04-q05": {
+      "originalSha256": "030ace7ab53cbb2730414e17df75143756b6fb9ab74e8b3dc8bc079bd99b7c1e",
+      "projectionSha256": "2e0beddd1b20c1b65966718d47ec70d46d36078b8f0bcf6b362d11c7907d9921"
+    },
+    "enap-tgpfh02-p04-q06": {
+      "originalSha256": "6fe337e10b21f8de2e5623ddc64ecbda958ab94b3417e982ca268c8f247f904f",
+      "projectionSha256": "5e94ff4403800e84544ad28d497b57a766bf0b4464aa33ac8c65a58c4ef15fc0"
+    },
+    "enap-tgpfh02-p04-q07": {
+      "originalSha256": "d5b2fd064a4c61f7c223c13cce8e8806f1494eea7710d71ced004eb07982f7ae",
+      "projectionSha256": "21edc039060ff4839374be5853e842fc12b8f1502b360ee70b7163e66bc03c24"
+    },
+    "enap-tgpfh02-p04-q08": {
+      "originalSha256": "f0e5cf5c08232c0a617a3ac4743885b02f830814412a269f87b964e89f29a15d",
+      "projectionSha256": "f4360c597e9a0d0c0ce7376a8cfb80fc80e2d0dc8836c846dd67111fecb2a574"
+    },
+    "enap-tgpfh02-p04-q09": {
+      "originalSha256": "479edf96713b81809ec9201748ec5fb721298846e090337685d687248fa3cf93",
+      "projectionSha256": "e66b0d645ca29d5e50508f527ab03a6ea8022441e391283e5ee8e55ce87e9089"
+    },
+    "enap-tgpfh02-p04-q10": {
+      "originalSha256": "d22cb9e44e22f13c324d97bcd6197aedc2af2946c67153e84d088ca18c261826",
+      "projectionSha256": "846b246ea2756b83acc6ea69875e3ed155b885f71c43e206b826ac5874ea1e35"
+    },
+    "enap-tgpfh02-p04-f01": {
+      "originalSha256": "31044ab696f16b2274467b2cc6ef21e7872a1aadb048ef2d911b30e144e3f04f",
+      "projectionSha256": "c9e98e5bf45e46f55d17d2b8506c279f8d06a1167b0daf81b34bdbe64cfac1e0"
+    },
+    "enap-tgpfh02-p04-f02": {
+      "originalSha256": "72f01a3c40991c28acb1f00968ce2c0ccc9458b97d78c5ccbda0e6a7e5157146",
+      "projectionSha256": "8bf90baa8f78e97bf4f582918588a09115133b0ffeb9c90df48f4c81e382a450"
+    },
+    "enap-tgpfh02-p04-f03": {
+      "originalSha256": "34825b75bf9059bddd028ad8e7c4dafbd296d43b07a7072421da5cd0c2098e9c",
+      "projectionSha256": "5f95a1f30ff97ac2c7deb78ec25c048a0dea5f0e1ade53355b38826bb0f809a8"
+    },
+    "enap-tgpfh02-p04-f04": {
+      "originalSha256": "7cbc00dec88193dbaf7843c0f805f685af323209207d7e68e1d25f3ab3287523",
+      "projectionSha256": "7445e6763639e254c318c02d525424e2b3f94db44770cf153cdb1dbd7c0dc49d"
+    },
+    "enap-tgpfh02-p04-f05": {
+      "originalSha256": "341a1af79f797f5735c55fe0ff19a61015cdf29e9433c33d266b376b87c82ecb",
+      "projectionSha256": "253f90a6afd77efc5bd1e763b453dd1dae311c8cc3e054f1d9f829ff360f3757"
+    },
+    "enap-tgpfh02-p04-f06": {
+      "originalSha256": "e181577b4d9ec1fdfa3b2e29de4bcb1a613a518894b2c7537326f60787e4ede7",
+      "projectionSha256": "219dc357c7ee09cb0984e7b9dedc635baa4cc3d9805ddce8970745c6a13412a6"
+    },
+    "enap-tgpfh02-p04-f07": {
+      "originalSha256": "baaf73b11dafac22dc7824f99f8df3a2bcb902d78d0f015947b89927dff3dc19",
+      "projectionSha256": "cd898268eccc99e487227ad77237c687ca0556845d848e02470e0c873e1a5049"
+    },
+    "enap-tgpfh02-p04-f08": {
+      "originalSha256": "c33ce5fdc0bcb31168b75020cf7c44d63328b9ee17fabcf39abe890a85345de8",
+      "projectionSha256": "25f4a883add05139f4bfbed415e795eecf8895dcd5b5b813525f29db7ea5a546"
+    }
+  },
+  "reusedNotRepublished": [
+    "metodo-con-v1-fecha011-cand-11",
+    "metodo-con-v1-fecha011-cand-12"
+  ],
+  "scope": "Lote editorial, sem publicação do capítulo e sem certificação de edital."
+}

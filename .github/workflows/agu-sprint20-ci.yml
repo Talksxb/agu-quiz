@@ -25,6 +25,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: ENAP-TGPFH-02 — revisão, fidelidade e 18 IDs novos
+        run: node tests/enap-tgpfh02-validacao.cjs
       - name: ADM-SPR-01 — integridade das 12 questões
         run: node tests/adm-spr01-validacao.cjs
       - name: ESP-IA-001 — integridade dos dados revisados e separação do caso
@@ -196,6 +198,8 @@ jobs:
         run: npm install --no-save playwright axe-core
       - name: Instalar Chromium e dependências
         run: npx playwright install --with-deps chromium
+      - name: ENAP-TGPFH-02 — treino, cartões, fontes e progresso
+        run: node tests/enap-tgpfh02-browser.cjs
       - name: ADM-SPR-01 — Praticar, currículo e progresso
         run: node tests/adm-spr01-browser.cjs
       - name: ESP-IA-001 — lote complementar, fidelidade, percurso e preservação
@@ -528,6 +532,10 @@ jobs:
           node -e "fetch('https://talksxb.github.io/agu-quiz/laboratorio-leitura.html').then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.text()}).then(t=>{if(!t.includes('Laboratório de Leitura Jurídica'))throw Error('Conteúdo divergente'); console.log('LAB_PUBLICADO_OK')}).catch(e=>{console.error(e);process.exit(1)})"
       - name: Instalar navegador para validar a URL publicada
         run: npm install --no-save playwright axe-core && npx playwright install --with-deps chromium
+      - name: ENAP-TGPFH-02 — hashes HTTP e jornada publicada
+        env:
+          AGU_TGPFH02_URL: https://talksxb.github.io/agu-quiz/
+        run: node tests/enap-tgpfh02-browser.cjs
       - name: PC-16 — hashes HTTP e 18 recursos autorais na URL publicada
         env:
           AGU_TEST_URL: https://talksxb.github.io/agu-quiz/

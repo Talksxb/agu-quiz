@@ -29,7 +29,7 @@ const catalogue=Object.freeze(rows.map(([code,name,light,lightBg,dark,darkBg])=>
 const byCode=new Map(catalogue.map(x=>[x.code,x]));
 const fallback=Object.freeze({code:'—',name:'Disciplina não identificada',light:'#455a64',lightBg:'#edf2f4',dark:'#d7e3e8',darkBg:'#273b47'});
 const complementaryIA=Object.freeze({code:'ESP-IA',name:'Especializações · IA e Contratos',light:'#42636a',lightBg:'#e7f1f3',dark:'#bfd9df',darkBg:'#213e44'});
-function forTopic(topic){if(topic==='ESP-IA-01'||topic==='ESP-IA')return complementaryIA;return byCode.get(topic==='ENAP-TGPFH-01'?'TGPFH':String(topic||'').split('-')[0])||fallback}
+function forTopic(topic){if(topic==='ESP-IA-01'||topic==='ESP-IA')return complementaryIA;return byCode.get(['ENAP-TGPFH-01','ENAP-TGPFH-02'].includes(topic)?'TGPFH':String(topic||'').split('-')[0])||fallback}
 function cssVars(topic){const d=forTopic(topic);return `--deck-accent:${d.light};--deck-soft:${d.lightBg};--deck-dark-accent:${d.dark};--deck-dark-soft:${d.darkBg}`}
 // Contrato opcional futuro: sem estatística validada, a resposta é null.
 // Não introduz ranqueamento, fonte remota nem prioridade presumida.

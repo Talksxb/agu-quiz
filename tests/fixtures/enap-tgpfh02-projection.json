@@ -1,0 +1,48 @@
+{
+  "index.html": {
+    "before": "2d939a37946da66e6dacf2d281afc3a6bac509317ee626ed44314319d3ac503c",
+    "after": "c56064436eb31100fb653753a1ea934fc73f2746d8b6b92cbfc355f24595789c",
+    "changes": [
+      {
+        "before": "<script src=\"dados/flashcards-enap-tgpfh01.js\"></script>",
+        "after": "<script src=\"dados/flashcards-enap-tgpfh01.js\"></script>\n<script src=\"dados/flashcards-enap-tgpfh02.js\"></script>"
+      },
+      {
+        "before": "<script src=\"dados/questoes-autorais-enap-tgpfh01.js\"></script>",
+        "after": "<script src=\"dados/questoes-autorais-enap-tgpfh01.js\"></script>\n<script src=\"dados/questoes-autorais-enap-tgpfh02.js\"></script>"
+      },
+      {
+        "before": "if(window.AGU_AUTHORED_BACKLOG?.some(q=>q.reviewCode==='ENAP-TGPFH-01'))D.splice(D.length-1,0,['TGPFH','Teoria Geral do Direito',['Fontes, vigência e integração do Direito']]);",
+        "after": "if(window.AGU_AUTHORED_BACKLOG?.some(q=>q.reviewCode==='ENAP-TGPFH-01'))D.splice(D.length-1,0,['TGPFH','Teoria Geral do Direito',['Fontes, vigência e integração do Direito']]);\nif(window.AGU_AUTHORED_BACKLOG?.some(q=>q.reviewCode==='ENAP-TGPFH-02'))D.find(d=>d[0]==='TGPFH')?.[2].push('Argumentação e consequências da decisão');"
+      }
+    ]
+  },
+  "catalogo-disciplinas.js": {
+    "before": "bc91894b6820640d9951de3349f0b8c3a8552411a15d5501a57904e8752c032f",
+    "after": "d1ecf26eace24d1826d230cca48e730fd91584e41fdc6f1be133f336e16245db",
+    "changes": [
+      {
+        "before": "topic==='ENAP-TGPFH-01'?'TGPFH'",
+        "after": "['ENAP-TGPFH-01','ENAP-TGPFH-02'].includes(topic)?'TGPFH'"
+      }
+    ]
+  },
+  "revisao-inteligente.js": {
+    "before": "f98803ced6922a7a5c0084c41426f9a3c0cfd0cdf841825b017c1fd7c30bf672",
+    "after": "935042e445d5f23faeb05c3baaad93756395e01c0ca48b403ac4249a39801d22",
+    "changes": [
+      {
+        "before": "const ALL=[...ESP_IA01_CARDS,",
+        "after": "const ENAP_TGPFH02_CARDS=Array.isArray(global.AGU_ENAP_TGPFH02_CARDS)?global.AGU_ENAP_TGPFH02_CARDS.filter(x=>x?.kind==='flashcard'&&/^enap-tgpfh02-p04-f0[1-8]$/.test(x.id)&&x.code==='ENAP-TGPFH-02'&&typeof x.front==='string'&&typeof x.back==='string'&&typeof x.source==='string'&&/^https:\\/\\//.test(x.link)&&x.publicavel===true&&x.notOfficial===true&&x.reviewId==='ENAP-ROADMAP-001-P0.4-REV-DIF'&&/^[a-f0-9]{64}$/.test(x.reviewedCandidateSha256)):[];\nconst ALL=[...ENAP_TGPFH02_CARDS,...ESP_IA01_CARDS,"
+      },
+      {
+        "before": "flashcards:ESP_IA01_CARDS.length+",
+        "after": "flashcards:ENAP_TGPFH02_CARDS.length+ESP_IA01_CARDS.length+"
+      },
+      {
+        "before": " 'ENAP-TGPFH-01':'Fontes, vigência e integração do Direito',",
+        "after": " 'ENAP-TGPFH-01':'Fontes, vigência e integração do Direito',\n 'ENAP-TGPFH-02':'Argumentação e consequências da decisão',"
+      }
+    ]
+  }
+}
