@@ -64,3 +64,16 @@ console.log('AUD_UX_004_NODE_OK: IDs exatos, oito livros aprovados, sete vigente
  assert.equal(api.suggestedTopic(catalog.topics.filter(t=>t.id.startsWith('ELE-')),live,catalog.incidence).id,'ELE-03');
 }
 console.log('PED_INT_001_NODE_OK: 300 AU, 180 IDs, PF segregado, classificação por versão, sinais locais');
+
+// PED-INT-001: o teste ativo mantém os bytes correntes e a restituição histórica exata.
+{
+ const f='recursos-curriculares.js',s=fs.readFileSync(path.join(ROOT,f),'utf8');
+ const d=require('./fixtures/ped-int-001-projection.json')[f],sha=x=>require('node:crypto').createHash('sha256').update(x).digest('hex');
+ assert.equal(sha(s),d.after);
+ let previous=s;
+ for(const c of [...d.changes].reverse()){assert.equal(previous.split(c.after).length,2);previous=previous.replace(c.after,()=>c.before);}
+ assert.equal(sha(previous),d.before);
+ const restore=require('./enap-tgpfh-cards-historico.cjs');
+ assert.equal(restore(s,f),restore(previous,f));
+ assert.throws(()=>restore(s+'\n',f));
+}
