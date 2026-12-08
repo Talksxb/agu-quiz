@@ -1,0 +1,520 @@
+{
+  "schema": "agu-chapter-v1",
+  "id": "con-v5",
+  "editorialId": "LIVRO-CON-VOLUME-V",
+  "title": "Volume V · Organização da Justiça e Advocacia Pública",
+  "discipline": {
+    "id": "CON",
+    "name": "Direito Constitucional"
+  },
+  "edition": "1.0",
+  "metadataVersion": "1.0",
+  "canonical": "livros/fontes/con-v5.md",
+  "readerPath": "livros/con-v5.json",
+  "reader": {
+    "id": "con-v5",
+    "category": "Direito Constitucional",
+    "curricular_id": "CON-44",
+    "title": "Volume V · Organização da Justiça e Advocacia Pública",
+    "edition": "Volume V · v1.0",
+    "source": "LIVRO-CON-004 · edição derivada de leitura",
+    "source_format": "markdown",
+    "verification": "Conferência pontual; não certifica cobertura integral ou domínio",
+    "transcription_note": "Caderno de respostas separado, para consulta voluntária."
+  },
+  "curricularIds": [
+    "CON-44",
+    "CON-45",
+    "CON-46",
+    "CON-47",
+    "CON-48",
+    "CON-49",
+    "CON-50",
+    "CON-51"
+  ],
+  "dates": {
+    "edition": "2026-12-08",
+    "auditCutoff": "2026-11-04",
+    "legalConsultation": "08/12/2026 · conferência pontual"
+  },
+  "sections": [
+    {
+      "id": "con-v5-abertura",
+      "marker": "01",
+      "title": "Direito Constitucional · Volume V",
+      "page": 0,
+      "sha256": "c3c9be3c5d9b7951b6f20daacea0e4ce8d785cfbbd5b0ac087eaab0dc020c63d",
+      "headings": [
+        {
+          "id": "con-v5-abertura-h1",
+          "level": 1,
+          "title": "Direito Constitucional · Volume V"
+        },
+        {
+          "id": "con-v5-abertura-h2",
+          "level": 2,
+          "title": "Organização da Justiça e Advocacia Pública"
+        },
+        {
+          "id": "con-v5-abertura-h3",
+          "level": 3,
+          "title": "Roteiro"
+        },
+        {
+          "id": "con-v5-abertura-h4",
+          "level": 3,
+          "title": "Mapa do edital histórico"
+        }
+      ]
+    },
+    {
+      "id": "con-v5-cap-09",
+      "marker": "02",
+      "title": "Capítulo 9 — Poder Judiciário e magistratura",
+      "page": 1,
+      "sha256": "76cb58b95fa89045f81e42f29f09fd12f3e95bbd697fbf2617b6a59ee0a9939f",
+      "headings": [
+        {
+          "id": "con-v5-cap-09-h1",
+          "level": 2,
+          "title": "Capítulo 9 — Poder Judiciário e magistratura"
+        },
+        {
+          "id": "con-v5-cap-09-h2",
+          "level": 3,
+          "title": "9.1. Independência, organização e garantias institucionais"
+        },
+        {
+          "id": "con-v5-cap-09-h3",
+          "level": 3,
+          "title": "9.2. Estatuto constitucional da magistratura"
+        },
+        {
+          "id": "con-v5-cap-09-h4",
+          "level": 3,
+          "title": "9.3. Garantias e vedações"
+        },
+        {
+          "id": "con-v5-cap-09-h5",
+          "level": 3,
+          "title": "9.4. Conselho Nacional de Justiça"
+        }
+      ]
+    },
+    {
+      "id": "con-v5-cap-10",
+      "marker": "03",
+      "title": "Capítulo 10 — Ativismo judicial e limites da jurisdição",
+      "page": 2,
+      "sha256": "0bc8af5c1a801330e731f8accf5efae21b9e4f89086a9c8d37e428678cdb4d67",
+      "headings": [
+        {
+          "id": "con-v5-cap-10-h1",
+          "level": 2,
+          "title": "Capítulo 10 — Ativismo judicial e limites da jurisdição"
+        },
+        {
+          "id": "con-v5-cap-10-h2",
+          "level": 3,
+          "title": "10.1. Judicialização não é sinônimo de ativismo"
+        },
+        {
+          "id": "con-v5-cap-10-h3",
+          "level": 3,
+          "title": "10.2. Democracia, direitos e capacidades institucionais"
+        },
+        {
+          "id": "con-v5-cap-10-h4",
+          "level": 3,
+          "title": "10.3. Tema 698: finalidade, plano e execução"
+        },
+        {
+          "id": "con-v5-cap-10-h5",
+          "level": 3,
+          "title": "10.4. Diálogo institucional como técnica de concretização"
+        }
+      ]
+    },
+    {
+      "id": "con-v5-cap-11",
+      "marker": "04",
+      "title": "Capítulo 11 — STF, STJ e Justiça Federal",
+      "page": 3,
+      "sha256": "42715fa02430f784fc997ec40c0a39d410a76238c9850c04f0f2dc365bb698fa",
+      "headings": [
+        {
+          "id": "con-v5-cap-11-h1",
+          "level": 2,
+          "title": "Capítulo 11 — STF, STJ e Justiça Federal"
+        },
+        {
+          "id": "con-v5-cap-11-h2",
+          "level": 3,
+          "title": "11.1. Distribuição de funções e competência do STF"
+        },
+        {
+          "id": "con-v5-cap-11-h3",
+          "level": 3,
+          "title": "11.2. STJ: organização e competência"
+        },
+        {
+          "id": "con-v5-cap-11-h4",
+          "level": 3,
+          "title": "11.3. Atualização indispensável — relevância no recurso especial em 2026"
+        },
+        {
+          "id": "con-v5-cap-11-h5",
+          "level": 3,
+          "title": "11.4. Justiça Federal: organização e regras de competência"
+        }
+      ]
+    },
+    {
+      "id": "con-v5-cap-12",
+      "marker": "05",
+      "title": "Capítulo 12 — Justiça do Trabalho",
+      "page": 4,
+      "sha256": "a6125111945d2b6962bf0f561ed6ef62e459768cbf8f0c8541bc83f7367fce26",
+      "headings": [
+        {
+          "id": "con-v5-cap-12-h1",
+          "level": 2,
+          "title": "Capítulo 12 — Justiça do Trabalho"
+        },
+        {
+          "id": "con-v5-cap-12-h2",
+          "level": 3,
+          "title": "12.1. Organização e especialização"
+        },
+        {
+          "id": "con-v5-cap-12-h3",
+          "level": 3,
+          "title": "12.2. O art. 114 e a ampliação pela EC 45"
+        },
+        {
+          "id": "con-v5-cap-12-h4",
+          "level": 3,
+          "title": "12.3. Servidores públicos: natureza do vínculo e da pretensão"
+        },
+        {
+          "id": "con-v5-cap-12-h5",
+          "level": 3,
+          "title": "12.4. Contratos de prestação de serviços e atualização aberta"
+        }
+      ]
+    },
+    {
+      "id": "con-v5-cap-13",
+      "marker": "06",
+      "title": "Capítulo 13 — Ministério Público e funções essenciais à Justiça",
+      "page": 5,
+      "sha256": "90b2ce3307ad70e15af86f3ee369c83355d2f8e39d37121d2264fdfaf2efca53",
+      "headings": [
+        {
+          "id": "con-v5-cap-13-h1",
+          "level": 2,
+          "title": "Capítulo 13 — Ministério Público e funções essenciais à Justiça"
+        },
+        {
+          "id": "con-v5-cap-13-h2",
+          "level": 3,
+          "title": "13.1. Missão, princípios e autonomia"
+        },
+        {
+          "id": "con-v5-cap-13-h3",
+          "level": 3,
+          "title": "13.2. Chefia, garantias e funções"
+        },
+        {
+          "id": "con-v5-cap-13-h4",
+          "level": 3,
+          "title": "13.3. Controle e atuação perante tribunais"
+        },
+        {
+          "id": "con-v5-cap-13-h5",
+          "level": 3,
+          "title": "13.4. Funções essenciais: diferença de finalidade"
+        }
+      ]
+    },
+    {
+      "id": "con-v5-cap-14",
+      "marker": "07",
+      "title": "Capítulo 14 — Advocacia-Geral da União e PGFN",
+      "page": 6,
+      "sha256": "b26efab95b2550c2a43cc9226c3c02e8c13e80e4924b8a3b25a768a0fd94e75f",
+      "headings": [
+        {
+          "id": "con-v5-cap-14-h1",
+          "level": 2,
+          "title": "Capítulo 14 — Advocacia-Geral da União e PGFN"
+        },
+        {
+          "id": "con-v5-cap-14-h2",
+          "level": 3,
+          "title": "14.1. Instituição de Estado e função constitucional"
+        },
+        {
+          "id": "con-v5-cap-14-h3",
+          "level": 3,
+          "title": "14.2. Arquitetura orgânica e carreiras"
+        },
+        {
+          "id": "con-v5-cap-14-h4",
+          "level": 3,
+          "title": "14.3. Representação, consultoria e assessoramento"
+        },
+        {
+          "id": "con-v5-cap-14-h5",
+          "level": 3,
+          "title": "14.4. Pareceres, orientação e segurança jurídica"
+        },
+        {
+          "id": "con-v5-cap-14-h6",
+          "level": 3,
+          "title": "14.5. PGFN e a especialização fiscal"
+        },
+        {
+          "id": "con-v5-cap-14-h7",
+          "level": 3,
+          "title": "14.6. Advocacia preventiva e consensualidade"
+        }
+      ]
+    },
+    {
+      "id": "con-v5-cap-15",
+      "marker": "08",
+      "title": "Capítulo 15 — Advocacia Pública estadual e distrital",
+      "page": 7,
+      "sha256": "ec2d00ded8339c3c415090c342291f8cbe5f25e82a9931bd6b19033e66edda87",
+      "headings": [
+        {
+          "id": "con-v5-cap-15-h1",
+          "level": 2,
+          "title": "Capítulo 15 — Advocacia Pública estadual e distrital"
+        },
+        {
+          "id": "con-v5-cap-15-h2",
+          "level": 3,
+          "title": "15.1. O sentido da unidade da representação e consultoria"
+        },
+        {
+          "id": "con-v5-cap-15-h3",
+          "level": 3,
+          "title": "15.2. Exceções estritas e autonomia"
+        },
+        {
+          "id": "con-v5-cap-15-h4",
+          "level": 3,
+          "title": "15.3. Jurisprudência recente: leitura de alcance e modulação"
+        },
+        {
+          "id": "con-v5-cap-15-h5",
+          "level": 3,
+          "title": "15.4. Caso de integração federativa"
+        }
+      ]
+    },
+    {
+      "id": "con-v5-questoes",
+      "marker": "09",
+      "title": "Questões autorais · certo ou errado",
+      "page": 8,
+      "sha256": "bda0ebade6bda8715a41ce7e6c44d84d430c64c784a87e17c855bccaedc61c2f",
+      "headings": [
+        {
+          "id": "con-v5-questoes-h1",
+          "level": 2,
+          "title": "Questões autorais · certo ou errado"
+        }
+      ]
+    },
+    {
+      "id": "con-v5-recuperacao",
+      "marker": "10",
+      "title": "Recuperação ativa",
+      "page": 9,
+      "sha256": "930ef323d7fa2f8e119cd2c5604a24cabbe8f4a5b46f0e5ffbdf6cb3f16db7d9",
+      "headings": [
+        {
+          "id": "con-v5-recuperacao-h1",
+          "level": 2,
+          "title": "Recuperação ativa"
+        },
+        {
+          "id": "con-v5-recuperacao-h2",
+          "level": 3,
+          "title": "Capítulo 9"
+        },
+        {
+          "id": "con-v5-recuperacao-h3",
+          "level": 3,
+          "title": "Capítulo 10"
+        },
+        {
+          "id": "con-v5-recuperacao-h4",
+          "level": 3,
+          "title": "Capítulo 11"
+        },
+        {
+          "id": "con-v5-recuperacao-h5",
+          "level": 3,
+          "title": "Capítulo 12"
+        },
+        {
+          "id": "con-v5-recuperacao-h6",
+          "level": 3,
+          "title": "Capítulo 13"
+        },
+        {
+          "id": "con-v5-recuperacao-h7",
+          "level": 3,
+          "title": "Capítulo 14"
+        },
+        {
+          "id": "con-v5-recuperacao-h8",
+          "level": 3,
+          "title": "Capítulo 15"
+        }
+      ]
+    },
+    {
+      "id": "con-v5-pratica",
+      "marker": "11",
+      "title": "Prática aplicada",
+      "page": 10,
+      "sha256": "531deb36b5438603c36d26842ce781e6e8a7994bd212491db2b2ccefd76dc1b2",
+      "headings": [
+        {
+          "id": "con-v5-pratica-h1",
+          "level": 2,
+          "title": "Prática aplicada"
+        },
+        {
+          "id": "con-v5-pratica-h2",
+          "level": 3,
+          "title": "Nota jurídica — implementação de decisão estrutural"
+        },
+        {
+          "id": "con-v5-pratica-h3",
+          "level": 3,
+          "title": "Produção própria e avaliação"
+        }
+      ]
+    },
+    {
+      "id": "con-v5-fontes",
+      "marker": "12",
+      "title": "Fontes essenciais e escopo",
+      "page": 11,
+      "sha256": "ea2ae5ed93617e3bcbd2a12049e68a76fd6b8e4b0d0080977631404d0a5b712f",
+      "headings": [
+        {
+          "id": "con-v5-fontes-h1",
+          "level": 2,
+          "title": "Fontes essenciais e escopo"
+        },
+        {
+          "id": "con-v5-fontes-h2",
+          "level": 3,
+          "title": "Atualização de 08/12/2026 · CNJ e CNMP"
+        },
+        {
+          "id": "con-v5-fontes-h3",
+          "level": 3,
+          "title": "Registro seletivo de jurisprudência do manuscrito de origem"
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "curricularId": "CON-44",
+      "subitem": "Poder Judiciário: organização; estatuto constitucional da magistratura.",
+      "sections": [
+        "con-v5-cap-09"
+      ],
+      "status": "delimitado"
+    },
+    {
+      "curricularId": "CON-45",
+      "subitem": "Ativismo judicial.",
+      "sections": [
+        "con-v5-cap-10"
+      ],
+      "status": "delimitado"
+    },
+    {
+      "curricularId": "CON-46",
+      "subitem": "Supremo Tribunal Federal: organização e competência.",
+      "sections": [
+        "con-v5-cap-11"
+      ],
+      "status": "delimitado"
+    },
+    {
+      "curricularId": "CON-47",
+      "subitem": "Superior Tribunal de Justiça: organização e competência. Justiça federal: organização e competência.",
+      "sections": [
+        "con-v5-cap-11"
+      ],
+      "status": "delimitado"
+    },
+    {
+      "curricularId": "CON-48",
+      "subitem": "Justiça do trabalho: organização e competência.",
+      "sections": [
+        "con-v5-cap-12"
+      ],
+      "status": "delimitado"
+    },
+    {
+      "curricularId": "CON-49",
+      "subitem": "Ministério Público: princípios constitucionais.",
+      "sections": [
+        "con-v5-cap-13"
+      ],
+      "status": "delimitado"
+    },
+    {
+      "curricularId": "CON-50",
+      "subitem": "Advocacia-Geral da União: representação judicial e extrajudicial da União; consultoria e assessoramento jurídico do Poder Executivo; organização e funcionamento. Procuradoria-Geral da Fazenda Nacional.",
+      "sections": [
+        "con-v5-cap-14"
+      ],
+      "status": "delimitado"
+    },
+    {
+      "curricularId": "CON-51",
+      "subitem": "Representação judicial e consultoria jurídica dos estados e do Distrito Federal.",
+      "sections": [
+        "con-v5-cap-15"
+      ],
+      "status": "delimitado"
+    }
+  ],
+  "sources": [],
+  "activities": [],
+  "resources": [],
+  "propositions": [],
+  "verification": {
+    "status": "revisado_pontualmente",
+    "gaps": [
+      "Sem certificação curricular integral."
+    ]
+  },
+  "visualDifferences": [
+    "Caderno separado."
+  ],
+  "approval": {
+    "status": "aprovado",
+    "record": "Revisão distinta, confirmação diferencial e fechamento em 08/12/2026; integração condicionada aos testes.",
+    "reviewSha256": "dbdb09cbf7ad861e91864c6c88bb98ca6969e3b4a0e71aba8daf26c5b8270910",
+    "readerInputSha256": "3314c1ddf7a93086766a48d5b6c468331a718ab0ad6b459fe7199025784420e0",
+    "answersInputSha256": "93fddbde1b0a88208000ed657b99ea9ea3edf2338c7749695b04df9c4b199364"
+  },
+  "inputSha256": "3314c1ddf7a93086766a48d5b6c468331a718ab0ad6b459fe7199025784420e0",
+  "answersInputSha256": "93fddbde1b0a88208000ed657b99ea9ea3edf2338c7749695b04df9c4b199364",
+  "sourceSha256": "f69d6c7e61d9fcc06d8c777717d6bb76566c246a8329bb2dcb990fd3aa5649c6",
+  "reviewCards": []
+}

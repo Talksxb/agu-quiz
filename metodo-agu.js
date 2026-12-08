@@ -9,7 +9,7 @@ function record(){const r=safeDB()?.[current?.id]||{};return current&&root.AGUMe
 function patch(change){if(!current)return false;const db=safeDB();if(!db||!root.AGUMethodProgress.validate(db)){notice('O registro local está inválido. Os dados anteriores foram preservados; a leitura continua disponível.');return false}try{const previous=root.AGUMethodProgress.prepare(db[current.id]||{},current.edition);db[current.id]={...previous,...change};if(!root.AGUMethodProgress.validate(db))throw Error('Registro incompatível');localStorage.setItem(KEY,JSON.stringify(db));return true}catch{notice('Não foi possível guardar neste navegador. O registro anterior foi preservado.');return false}}
 const pcBooks=Object.freeze(['pc-volume-1','pc-volume-3']);
 const eleBooks=Object.freeze(['ele-volume-1','ele-volume-2']);
-const supplementalKnown=id=>pcBooks.includes(id)||eleBooks.includes(id)||id==='esp-ia-01'||id==='con-v4';
+const supplementalKnown=id=>pcBooks.includes(id)||eleBooks.includes(id)||id==='esp-ia-01'||id==='con-v4'||id==='con-v5';
 async function getJSON(p){if(!/^livros\/[a-z0-9/.-]+\.json$/.test(p)||p.includes('..'))throw Error('Caminho editorial inválido');const r=await fetch(p,{cache:'no-cache'});if(!r.ok)throw Error('HTTP '+r.status);return r.json()}
 function preferences(){const p=record().preferences||{},size=Number(p.size),height=Number(p.height);document.documentElement.style.setProperty('--reading-size',(size>=18&&size<=28?size:20)+'px');document.documentElement.style.setProperty('--reading-height',height>=1.5&&height<=2.3?height:1.85);$('reading-size').value=size>=18&&size<=28?size:20;$('reading-height').value=height>=1.5&&height<=2.3?height:1.85}
 function setActivity(value,focus=false,sectionId=null){if(!['estudar','aplicar','recuperar','revisar'].includes(value))return;activity=value;
@@ -82,11 +82,17 @@ async function init(manifest){try{catalog=await getJSON('livros/catalogo.json');
   });
   if(entries.length)catalog.disciplines.push({...pc,chapters:entries});
  }catch{/* catálogo original continua disponível */}
- // Volume IV de Constitucional, extensão aditiva do catálogo legado.
+ // Volumes IV e V: extensão Constitucional aditiva e validação independente por volume.
  try{
-  const data=await getJSON('livros/catalogo-constitucional.json'),c=data.chapters?.[0],d=catalog.disciplines.find(x=>x.id==='CON');
-  if(data.schema!=='agu-constitutional-supplement-v1'||data.chapters?.length!==1||!d||c?.id!=='con-v4'||c.edition!=='1.0'||typeof c.title!=='string'||c.reader!=='livros/con-v4.json'||c.method!=='livros/metodo/con-v4.json'||JSON.stringify(c.curricularIds)!=='["CON-10","CON-11","CON-12","CON-13","CON-14","CON-15","CON-16","CON-17"]'||catalog.disciplines.some(x=>x.chapters.some(y=>y.id===c.id)))throw Error('Suplemento Constitucional inválido');
-  d.chapters.push(c);
+  const data=await getJSON('livros/catalogo-constitucional.json'),d=catalog.disciplines.find(x=>x.id==='CON');
+  if(data.schema!=='agu-constitutional-supplement-v1'||!Array.isArray(data.chapters)||!d)throw Error('Suplemento Constitucional inválido');
+  const specs={'con-v4':['CON-10','CON-11','CON-12','CON-13','CON-14','CON-15','CON-16','CON-17'],'con-v5':['CON-44','CON-45','CON-46','CON-47','CON-48','CON-49','CON-50','CON-51']};
+  const taken=new Set(catalog.disciplines.flatMap(x=>x.chapters.map(c=>c.id)));
+  for(const [id,ids] of Object.entries(specs)){
+   const found=data.chapters.filter(c=>c?.id===id),c=found[0];
+   if(found.length!==1||taken.has(id)||c.edition!=='1.0'||typeof c.title!=='string'||c.reader!=='livros/'+id+'.json'||c.method!=='livros/metodo/'+id+'.json'||JSON.stringify(c.curricularIds)!==JSON.stringify(ids))continue;
+   d.chapters.push(c);
+  }
  }catch{/* catálogo original continua disponível */}
  // O catálogo Eleitoral não reescreve os catálogos legados nem depende do suplemento PC.
  try{
