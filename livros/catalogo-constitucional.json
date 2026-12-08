@@ -18,6 +18,24 @@
       "reader": "livros/con-v4.json",
       "method": "livros/metodo/con-v4.json",
       "status": "aprovado_para_integracao"
+    },
+    {
+      "id": "con-v5",
+      "title": "Volume V · Organização da Justiça e Advocacia Pública",
+      "edition": "1.0",
+      "curricularIds": [
+        "CON-44",
+        "CON-45",
+        "CON-46",
+        "CON-47",
+        "CON-48",
+        "CON-49",
+        "CON-50",
+        "CON-51"
+      ],
+      "reader": "livros/con-v5.json",
+      "method": "livros/metodo/con-v5.json",
+      "status": "aprovado_para_integracao"
     }
   ]
 }

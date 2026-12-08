@@ -24,7 +24,7 @@ assert.equal(sha(fs.readFileSync(path.join(root,'livros/con-v1.json'))),'779c3ce
   const old=await p.evaluate(()=>JSON.parse(localStorage.getItem('agu_livros_reader_v1')||'{}')['con-v1']??null);
   await p.goto(url);
   await p.locator('#discipline-CON + .grid [data-book=con-v4]').waitFor();
-  assert.deepEqual(await p.locator('#discipline-CON + .grid [data-book]').evaluateAll(xs=>xs.map(x=>x.dataset.book)),['con-v1','con-v4']);
+  assert.deepEqual(await p.locator('#discipline-CON + .grid [data-book]:not([data-book="con-v5"])').evaluateAll(xs=>xs.map(x=>x.dataset.book)),['con-v1','con-v4']);
   for(const k of ['questoes','recuperacao','pratica']){
    await p.goto(url+'?livro=con-v4&secao=con-v4-'+k);
    const answers=p.locator('#read-full a[href="livros/respostas/con-v4.html#'+k+'"]');
