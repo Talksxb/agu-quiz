@@ -45,8 +45,9 @@ console.log('AUD_UX_004_NODE_OK: IDs exatos, oito livros aprovados, sete vigente
  const catalog=api.collect(live),s=api.incidenceSummary(catalog.topics,catalog.incidence);
  assert.deepEqual(s[2015],{available:true,denominator:200,confirmed:161,partial:39,annulled:8,confirmedNotAnnulled:156});
  assert.deepEqual([s[2023].available,s[2023].confirmed,s[2023].partial,s[2023].annulled],[true,80,20,7]);
- assert.equal(catalog.topics.filter(t=>t.historical.some(x=>x.classification)).length,180);
- assert.equal(catalog.topics.flatMap(t=>t.historical).filter(r=>r.year==='pf2023'&&!r.classification).length,97);
+ assert.equal(catalog.topics.filter(t=>t.historical.some(x=>x.year===2015||x.year===2023)).length,180);
+ assert.equal(catalog.topics.flatMap(t=>t.historical).filter(r=>r.year==='pf2023').length,97);
+ assert.ok(catalog.topics.flatMap(t=>t.historical).every(r=>Object.keys(r).sort().join(',')==='annulled,n,year'),'contrato de registros históricos preservado');
  const t=catalog.topics.find(t=>t.id==='ELE-03');
  assert.deepEqual(t.historical.filter(x=>x.year===2023).map(x=>x.n),[96,98,100]);
  const altered={...live,AGUQuestionCatalog2015:live.AGUQuestionCatalog2015.map((row,i)=>i===0?{...row,code:'AGU-02'}:row)};
