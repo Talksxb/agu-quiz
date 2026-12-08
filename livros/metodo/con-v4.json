@@ -1,0 +1,559 @@
+{
+  "schema": "agu-chapter-v1",
+  "id": "con-v4",
+  "editorialId": "LIVRO-CON-VOLUME-IV",
+  "title": "Volume IV · Jurisdição Constitucional",
+  "discipline": {
+    "id": "CON",
+    "name": "Direito Constitucional"
+  },
+  "edition": "1.0",
+  "metadataVersion": "1.0",
+  "canonical": "livros/fontes/con-v4.md",
+  "readerPath": "livros/con-v4.json",
+  "reader": {
+    "id": "con-v4",
+    "category": "Direito Constitucional",
+    "curricular_id": "CON-10",
+    "title": "Volume IV · Jurisdição Constitucional",
+    "edition": "Volume IV · v1.0",
+    "source": "LIVRO-CON-004 · edição derivada de leitura",
+    "source_format": "markdown",
+    "verification": "Conferência pontual; não certifica cobertura integral ou domínio",
+    "transcription_note": "Caderno de respostas separado, para consulta voluntária."
+  },
+  "curricularIds": [
+    "CON-10",
+    "CON-11",
+    "CON-12",
+    "CON-13",
+    "CON-14",
+    "CON-15",
+    "CON-16",
+    "CON-17"
+  ],
+  "dates": {
+    "edition": "2026-12-08",
+    "auditCutoff": "2026-11-04",
+    "legalConsultation": "08/12/2026 · conferência pontual"
+  },
+  "sections": [
+    {
+      "id": "con-v4-abertura",
+      "marker": "01",
+      "title": "Direito Constitucional · Volume IV",
+      "page": 0,
+      "sha256": "079ea1139df9fa3ddfec03e346b81fb5f5292af784378366b94fe55f719f6e8d",
+      "headings": [
+        {
+          "id": "con-v4-abertura-h1",
+          "level": 1,
+          "title": "Direito Constitucional · Volume IV"
+        },
+        {
+          "id": "con-v4-abertura-h2",
+          "level": 2,
+          "title": "Jurisdição Constitucional"
+        },
+        {
+          "id": "con-v4-abertura-h3",
+          "level": 3,
+          "title": "Roteiro"
+        },
+        {
+          "id": "con-v4-abertura-h4",
+          "level": 3,
+          "title": "Mapa do edital histórico"
+        }
+      ]
+    },
+    {
+      "id": "con-v4-cap-01",
+      "marker": "02",
+      "title": "Capítulo 1 — Fundamentos da jurisdição constitucional",
+      "page": 1,
+      "sha256": "a5ad9541eca059022d17dc38e7152eb4aad7898a0526ce8880cde100de491cfe",
+      "headings": [
+        {
+          "id": "con-v4-cap-01-h1",
+          "level": 2,
+          "title": "Capítulo 1 — Fundamentos da jurisdição constitucional"
+        },
+        {
+          "id": "con-v4-cap-01-h2",
+          "level": 3,
+          "title": "1.1. A Constituição como limite jurídico do poder"
+        },
+        {
+          "id": "con-v4-cap-01-h3",
+          "level": 3,
+          "title": "1.2. Os modelos comparados: competência e efeitos não são a mesma coisa"
+        },
+        {
+          "id": "con-v4-cap-01-h4",
+          "level": 3,
+          "title": "1.3. Evolução brasileira"
+        },
+        {
+          "id": "con-v4-cap-01-h5",
+          "level": 3,
+          "title": "1.4. Classificações que mudam a solução"
+        },
+        {
+          "id": "con-v4-cap-01-h6",
+          "level": 3,
+          "title": "1.5. Objeto, parâmetro e efeitos"
+        }
+      ]
+    },
+    {
+      "id": "con-v4-cap-02",
+      "marker": "03",
+      "title": "Capítulo 2 — Controle difuso de constitucionalidade",
+      "page": 2,
+      "sha256": "311fc1a11aec35413174596f6e8a671b2779301e5112f1e8a5278566846f3671",
+      "headings": [
+        {
+          "id": "con-v4-cap-02-h1",
+          "level": 2,
+          "title": "Capítulo 2 — Controle difuso de constitucionalidade"
+        },
+        {
+          "id": "con-v4-cap-02-h2",
+          "level": 3,
+          "title": "2.1. A questão prejudicial e o juiz natural"
+        },
+        {
+          "id": "con-v4-cap-02-h3",
+          "level": 3,
+          "title": "2.2. Reserva de plenário"
+        },
+        {
+          "id": "con-v4-cap-02-h4",
+          "level": 3,
+          "title": "2.3. Senado, efeitos e precedentes"
+        },
+        {
+          "id": "con-v4-cap-02-h5",
+          "level": 3,
+          "title": "2.4. Recurso extraordinário e repercussão geral"
+        },
+        {
+          "id": "con-v4-cap-02-h6",
+          "level": 3,
+          "title": "2.5. Retroatividade e coisa julgada"
+        }
+      ]
+    },
+    {
+      "id": "con-v4-cap-03",
+      "marker": "04",
+      "title": "Capítulo 3 — Normas constitucionais inconstitucionais",
+      "page": 3,
+      "sha256": "0192741e3229d6b55c76d0b8eb78f1db41e22acd1d25ae96dff728d5504bc701",
+      "headings": [
+        {
+          "id": "con-v4-cap-03-h1",
+          "level": 2,
+          "title": "Capítulo 3 — Normas constitucionais inconstitucionais"
+        },
+        {
+          "id": "con-v4-cap-03-h2",
+          "level": 3,
+          "title": "3.1. A questão de legitimidade da própria Constituição"
+        },
+        {
+          "id": "con-v4-cap-03-h3",
+          "level": 3,
+          "title": "3.2. Norma originária versus norma derivada"
+        },
+        {
+          "id": "con-v4-cap-03-h4",
+          "level": 3,
+          "title": "3.3. Comparação e fronteiras"
+        }
+      ]
+    },
+    {
+      "id": "con-v4-cap-04",
+      "marker": "05",
+      "title": "Capítulo 4 — Ação direta de inconstitucionalidade",
+      "page": 4,
+      "sha256": "b11fcb578b07e1677ddd5e4f10cb0b4186c24d4cf1db5943c540cddedcda67dd",
+      "headings": [
+        {
+          "id": "con-v4-cap-04-h1",
+          "level": 2,
+          "title": "Capítulo 4 — Ação direta de inconstitucionalidade"
+        },
+        {
+          "id": "con-v4-cap-04-h2",
+          "level": 3,
+          "title": "4.1. A função da ADI e o objeto da fiscalização"
+        },
+        {
+          "id": "con-v4-cap-04-h3",
+          "level": 3,
+          "title": "4.2. Legitimação e pertinência temática"
+        },
+        {
+          "id": "con-v4-cap-04-h4",
+          "level": 3,
+          "title": "4.3. Procedimento e abertura da causa de pedir"
+        },
+        {
+          "id": "con-v4-cap-04-h5",
+          "level": 3,
+          "title": "4.4. Cautelar e julgamento"
+        },
+        {
+          "id": "con-v4-cap-04-h6",
+          "level": 3,
+          "title": "4.5. Eficácia, modulação e técnicas decisórias"
+        },
+        {
+          "id": "con-v4-cap-04-h7",
+          "level": 3,
+          "title": "4.6. Controle abstrato estadual"
+        }
+      ]
+    },
+    {
+      "id": "con-v4-cap-05",
+      "marker": "06",
+      "title": "Capítulo 5 — Ação declaratória de constitucionalidade",
+      "page": 5,
+      "sha256": "56d6db0355993223449cdb3275e1338f455ad09370b78317d3d4d751b15ab001",
+      "headings": [
+        {
+          "id": "con-v4-cap-05-h1",
+          "level": 2,
+          "title": "Capítulo 5 — Ação declaratória de constitucionalidade"
+        },
+        {
+          "id": "con-v4-cap-05-h2",
+          "level": 3,
+          "title": "5.1. Presunção de constitucionalidade e necessidade de confirmação"
+        },
+        {
+          "id": "con-v4-cap-05-h3",
+          "level": 3,
+          "title": "5.2. Controvérsia judicial relevante e procedimento"
+        },
+        {
+          "id": "con-v4-cap-05-h4",
+          "level": 3,
+          "title": "5.3. Cautelar e julgamento ambivalente"
+        }
+      ]
+    },
+    {
+      "id": "con-v4-cap-06",
+      "marker": "07",
+      "title": "Capítulo 6 — Arguição de descumprimento de preceito fundamental",
+      "page": 6,
+      "sha256": "1b5a14a6e8587d763f71f54d62dd4d0bea90ac07c4d9e026d16d8faa15b8976a",
+      "headings": [
+        {
+          "id": "con-v4-cap-06-h1",
+          "level": 2,
+          "title": "Capítulo 6 — Arguição de descumprimento de preceito fundamental"
+        },
+        {
+          "id": "con-v4-cap-06-h2",
+          "level": 3,
+          "title": "6.1. Uma via para lesões que escapam à ADI"
+        },
+        {
+          "id": "con-v4-cap-06-h3",
+          "level": 3,
+          "title": "6.2. Modalidades, recepção e subsidiariedade"
+        },
+        {
+          "id": "con-v4-cap-06-h4",
+          "level": 3,
+          "title": "6.3. Procedimento, cautelar e efeitos"
+        },
+        {
+          "id": "con-v4-cap-06-h5",
+          "level": 3,
+          "title": "6.4. Tutela estrutural e seus limites"
+        }
+      ]
+    },
+    {
+      "id": "con-v4-cap-07",
+      "marker": "08",
+      "title": "Capítulo 7 — Inconstitucionalidade por omissão",
+      "page": 7,
+      "sha256": "a8497f27f92a13b6262a1309edcb8c3229cdbae18224f42546fcecb4d3f73aa5",
+      "headings": [
+        {
+          "id": "con-v4-cap-07-h1",
+          "level": 2,
+          "title": "Capítulo 7 — Inconstitucionalidade por omissão"
+        },
+        {
+          "id": "con-v4-cap-07-h2",
+          "level": 3,
+          "title": "7.1. Quando não agir também viola a Constituição"
+        },
+        {
+          "id": "con-v4-cap-07-h3",
+          "level": 3,
+          "title": "7.2. ADO: fiscalização objetiva da mora"
+        },
+        {
+          "id": "con-v4-cap-07-h4",
+          "level": 3,
+          "title": "7.3. Mandado de injunção: o direito inviabilizado"
+        },
+        {
+          "id": "con-v4-cap-07-h5",
+          "level": 3,
+          "title": "7.4. Da declaração de mora à concretização"
+        },
+        {
+          "id": "con-v4-cap-07-h6",
+          "level": 3,
+          "title": "7.5. Comparação sistemática após o estudo das cinco vias"
+        }
+      ]
+    },
+    {
+      "id": "con-v4-cap-08",
+      "marker": "09",
+      "title": "Capítulo 8 — Advogado-Geral da União no controle de constitucionalidade",
+      "page": 8,
+      "sha256": "4af209abdf7cd5662e3e468f76c1adb48e7859432e7e2c0f80c74e1f5d45366e",
+      "headings": [
+        {
+          "id": "con-v4-cap-08-h1",
+          "level": 2,
+          "title": "Capítulo 8 — Advogado-Geral da União no controle de constitucionalidade"
+        },
+        {
+          "id": "con-v4-cap-08-h2",
+          "level": 3,
+          "title": "8.1. Três posições institucionais que não se confundem"
+        },
+        {
+          "id": "con-v4-cap-08-h3",
+          "level": 3,
+          "title": "8.2. Regra de defesa e evolução jurisprudencial"
+        },
+        {
+          "id": "con-v4-cap-08-h4",
+          "level": 3,
+          "title": "8.3. Ritos distintos e atuação prática"
+        }
+      ]
+    },
+    {
+      "id": "con-v4-questoes",
+      "marker": "10",
+      "title": "Questões autorais · certo ou errado",
+      "page": 9,
+      "sha256": "43789849aa934494c294b49c1e3a0c1b8e6aa57f5e521c0dc50af43869161abf",
+      "headings": [
+        {
+          "id": "con-v4-questoes-h1",
+          "level": 2,
+          "title": "Questões autorais · certo ou errado"
+        }
+      ]
+    },
+    {
+      "id": "con-v4-recuperacao",
+      "marker": "11",
+      "title": "Recuperação ativa",
+      "page": 10,
+      "sha256": "9dfc9421c2620d2df3d8d1e09c66729544f268d111604aa2c26a22e99e3a9c16",
+      "headings": [
+        {
+          "id": "con-v4-recuperacao-h1",
+          "level": 2,
+          "title": "Recuperação ativa"
+        },
+        {
+          "id": "con-v4-recuperacao-h2",
+          "level": 3,
+          "title": "Capítulo 1"
+        },
+        {
+          "id": "con-v4-recuperacao-h3",
+          "level": 3,
+          "title": "Capítulo 2"
+        },
+        {
+          "id": "con-v4-recuperacao-h4",
+          "level": 3,
+          "title": "Capítulo 3"
+        },
+        {
+          "id": "con-v4-recuperacao-h5",
+          "level": 3,
+          "title": "Capítulo 4"
+        },
+        {
+          "id": "con-v4-recuperacao-h6",
+          "level": 3,
+          "title": "Capítulo 5"
+        },
+        {
+          "id": "con-v4-recuperacao-h7",
+          "level": 3,
+          "title": "Capítulo 6"
+        },
+        {
+          "id": "con-v4-recuperacao-h8",
+          "level": 3,
+          "title": "Capítulo 7"
+        },
+        {
+          "id": "con-v4-recuperacao-h9",
+          "level": 3,
+          "title": "Capítulo 8"
+        }
+      ]
+    },
+    {
+      "id": "con-v4-pratica",
+      "marker": "12",
+      "title": "Prática aplicada",
+      "page": 11,
+      "sha256": "aad529125196deba161b6750e1f389a106f95558b63b6ff6ea217c9bd7e2789a",
+      "headings": [
+        {
+          "id": "con-v4-pratica-h1",
+          "level": 2,
+          "title": "Prática aplicada"
+        },
+        {
+          "id": "con-v4-pratica-h2",
+          "level": 3,
+          "title": "Discursiva — controle abstrato e estabilidade das relações jurídicas"
+        },
+        {
+          "id": "con-v4-pratica-h3",
+          "level": 3,
+          "title": "Produção própria e avaliação"
+        }
+      ]
+    },
+    {
+      "id": "con-v4-fontes",
+      "marker": "13",
+      "title": "Fontes essenciais e escopo",
+      "page": 12,
+      "sha256": "7450efd8349af68984d1a91a3d4bd28b8ca8363fd3a695868dd12e009492a3a6",
+      "headings": [
+        {
+          "id": "con-v4-fontes-h1",
+          "level": 2,
+          "title": "Fontes essenciais e escopo"
+        },
+        {
+          "id": "con-v4-fontes-h2",
+          "level": 3,
+          "title": "Registro seletivo de jurisprudência do manuscrito de origem"
+        },
+        {
+          "id": "con-v4-fontes-h3",
+          "level": 3,
+          "title": "Nota editorial · quem propõe a ação"
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "curricularId": "CON-10",
+      "subitem": "Controle de constitucionalidade: direito comparado.",
+      "sections": [
+        "con-v4-cap-01"
+      ],
+      "status": "delimitado"
+    },
+    {
+      "curricularId": "CON-11",
+      "subitem": "Controle de constitucionalidade: sistema brasileiro. Evolução histórica.",
+      "sections": [
+        "con-v4-cap-01",
+        "con-v4-cap-02"
+      ],
+      "status": "delimitado"
+    },
+    {
+      "curricularId": "CON-12",
+      "subitem": "O papel do Advogado-Geral da União no controle de constitucionalidade.",
+      "sections": [
+        "con-v4-cap-08"
+      ],
+      "status": "delimitado"
+    },
+    {
+      "curricularId": "CON-13",
+      "subitem": "Inconstitucionalidade: normas constitucionais inconstitucionais.",
+      "sections": [
+        "con-v4-cap-03"
+      ],
+      "status": "delimitado"
+    },
+    {
+      "curricularId": "CON-14",
+      "subitem": "Inconstitucionalidade por omissão.",
+      "sections": [
+        "con-v4-cap-07"
+      ],
+      "status": "delimitado"
+    },
+    {
+      "curricularId": "CON-15",
+      "subitem": "Ação direta de inconstitucionalidade: origem, evolução e estado atual.",
+      "sections": [
+        "con-v4-cap-04"
+      ],
+      "status": "delimitado"
+    },
+    {
+      "curricularId": "CON-16",
+      "subitem": "Ação declaratória de constitucionalidade.",
+      "sections": [
+        "con-v4-cap-05"
+      ],
+      "status": "delimitado"
+    },
+    {
+      "curricularId": "CON-17",
+      "subitem": "Arguição de descumprimento de preceito fundamental.",
+      "sections": [
+        "con-v4-cap-06"
+      ],
+      "status": "delimitado"
+    }
+  ],
+  "sources": [],
+  "activities": [],
+  "resources": [],
+  "propositions": [],
+  "verification": {
+    "status": "revisado_pontualmente",
+    "gaps": [
+      "Sem certificação curricular integral."
+    ]
+  },
+  "visualDifferences": [
+    "Caderno separado."
+  ],
+  "approval": {
+    "status": "aprovado",
+    "record": "Revisão distinta e confirmação diferencial de 08/12/2026; integração condicionada aos testes.",
+    "reviewSha256": "73278af9b8c33a556fd7d4e527c444e551f5680902752f2778c754993f614943",
+    "readerInputSha256": "47f0ca1a956fc801f9ed9a00cac41115e2c0a1a5bacd6ba41f19c9b941e12f40",
+    "answersInputSha256": "d8bb60676cd2b5385df70d614cbfc754493329055aedd2961d399f46f1ee70be"
+  },
+  "inputSha256": "71adef459bfc5a123b0c39575772dcd79b30e01004afa9217a72750a27fe366d",
+  "sourceSha256": "fdc96bb399588e882fa3f92dbf4ce243c166da3075201bdd7ad1c9fb54d4e192",
+  "reviewCards": []
+}

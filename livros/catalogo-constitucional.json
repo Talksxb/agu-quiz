@@ -1,0 +1,23 @@
+{
+  "schema": "agu-constitutional-supplement-v1",
+  "chapters": [
+    {
+      "id": "con-v4",
+      "title": "Volume IV · Jurisdição Constitucional",
+      "edition": "1.0",
+      "curricularIds": [
+        "CON-10",
+        "CON-11",
+        "CON-12",
+        "CON-13",
+        "CON-14",
+        "CON-15",
+        "CON-16",
+        "CON-17"
+      ],
+      "reader": "livros/con-v4.json",
+      "method": "livros/metodo/con-v4.json",
+      "status": "aprovado_para_integracao"
+    }
+  ]
+}
