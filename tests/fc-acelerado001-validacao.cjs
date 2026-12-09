@@ -18,10 +18,10 @@ for(const [k,d] of Object.entries(decks)){
  A.deepEqual(cards.filter(c=>c.code===k).map(c=>c.id),d.ids);
 }
 for(const c of cards){A.ok(c.kind==='flashcard'&&c.notOfficial===true&&c.publicavel===true);A.ok(c.front&&c.back&&c.source&&c.trap);A.match(c.reviewedCandidateSha256,/^[a-f0-9]{64}$/);A.equal(new URL(c.link).protocol,'https:');}
-const m=require('./fixtures/fc-acelerado001-projection.json'), restore=require('./enap-tgpfh-cards-historico.cjs').restoreFcAcelerado001;
+const m=require('./fixtures/fc-acelerado001-projection.json'), {restoreFcAcelerado001:restore,restoreGarfoEle04}=require('./enap-tgpfh-cards-historico.cjs');
 A.deepEqual(Object.keys(m).sort(),['catalogo-disciplinas.js','index.html','revisao-inteligente.js']);
 for(const k of Object.keys(m)){
- const actual=read(k);A.equal(sha(actual),m[k].after);A.equal(sha(restore(actual,k)),m[k].before);
+ const actual=restoreGarfoEle04(read(k),k);A.equal(sha(actual),m[k].after);A.equal(sha(restore(actual,k)),m[k].before);
  A.throws(()=>restore(actual+'\n',k));
 }
 A.equal(read('index.html').split('<script src="'+payload+'"></script>').length,2);

@@ -1,0 +1,16 @@
+{
+  "index.html": {
+    "before": "b68b2c5e9240c9f80f67c6123244c565f9c2d32af3b21e58e0d6bd73a57ce666",
+    "after": "867c2e42dc097c60c7fb9602fd5b2d0f4f042045f66a82a49a3c91be705c1bf4",
+    "changes": [
+      {
+        "before": "  const candidate=requested?questionFor(requested,'all'):null;",
+        "after": "  const question=route.get('questao');\n  const exact=requested==='ELE/Direito Eleitoral'&&question==='ELE-LIV-Q004'\n    ?Q.find(q=>q.id===question&&q.topic===requested&&q.reviewCode==='ELE-04'&&q.publicavel===true):null;\n  const candidate=exact||(requested?questionFor(requested,'all'):null);"
+      },
+      {
+        "before": "['PC-16','ENAP-TGPFH-01','ESP-IA-01','CON-09'].includes(deck)",
+        "after": "['PC-16','ENAP-TGPFH-01','ESP-IA-01','CON-09','ELE-04'].includes(deck)"
+      }
+    ]
+  }
+}

@@ -193,5 +193,50 @@
     "scope": "CON-09 conecta o capítulo 4 do livro Teoria da Constituição e Direitos Fundamentais, suas questões autorais e os cartões existentes. Não inclui novas questões no banco, não representa cobertura integral de Constitucional e não altera o histórico.",
     "routeLabel": "Constitucional",
     "reviewRoute": "index.html?abrir=baralhos&tema=CON-09"
+  },
+  {
+    "curriculumId": "ELE-04",
+    "slug": "sessao-eleitoral-precampanha",
+    "discipline": "Direito Eleitoral",
+    "routeLabel": "Pré-campanha",
+    "complementary": true,
+    "title": "Pré-campanha: quando a exposição de propostas ultrapassa o limite?",
+    "case": "Antes do início da propaganda, uma pessoa que pretende se candidatar apresenta propostas em entrevista sem pedir votos. Depois, apoiadores reproduzem a mensagem em um painel na rodovia. Você trataria os dois fatos da mesma forma?",
+    "steps": [
+      {
+        "title": "Formule sua hipótese",
+        "text": "Separe conteúdo, meio e data. Antes de concluir, escreva o fato que pediria para verificar a autoria e outro que poderia mudar o enquadramento."
+      },
+      {
+        "title": "Compare os fundamentos",
+        "text": "Leve sua hipótese ao capítulo 3. Compare a exposição de plataformas em entrevista com a veiculação de conteúdo eleitoral em meio proscrito.",
+        "links": [
+          {
+            "label": "Ler o capítulo de pré-campanha",
+            "href": "livros-agu.html?livro=ele-volume-1&secao=ele-volume-1-cap-3"
+          },
+          {
+            "label": "Resolução 23.610 no TSE",
+            "href": "https://www.tse.jus.br/legislacao/compilada/res/2019/resolucao-no-23-610-de-18-de-dezembro-de-2019?texto=compilado"
+          }
+        ]
+      },
+      {
+        "title": "Teste a hipótese",
+        "text": "Julgue o caso da entrevista sem consultar a correção. Observe qual detalhe sobre a emissora precisa estar comprovado.",
+        "links": [
+          {
+            "label": "Abrir a questão de entrevista",
+            "href": "index.html?abrir=praticar&tema=ELE%2FDireito%20Eleitoral&questao=ELE-LIV-Q004"
+          }
+        ]
+      },
+      {
+        "title": "Transfira e retome",
+        "text": "No baralho, compare pedido de voto, equivalência semântica e limites do meio. Abrir os cartões não inicia nem troca sua sessão atual."
+      }
+    ],
+    "scope": "Percurso complementar de Advogado da União, fora do ENAP. Conecta material já publicado. Não adiciona questões ou cartões nem altera o histórico.",
+    "reviewRoute": "index.html?abrir=baralhos&tema=ELE-04"
   }
 ]
