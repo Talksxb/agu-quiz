@@ -1,0 +1,12 @@
+{
+  "index.html": {
+    "before": "867c2e42dc097c60c7fb9602fd5b2d0f4f042045f66a82a49a3c91be705c1bf4",
+    "after": "7640a29de5d0cc8fe21c1061f7c66ffc90aba379e8b148b917e577ac85e2256b",
+    "changes": [
+      {
+        "before": "<script src=\"dados/questoes-autorais-enap-tgpfh02.js\"></script>",
+        "after": "<script src=\"dados/questoes-autorais-enap-tgpfh02.js\"></script>\n<script src=\"dados/questoes-autorais-enap-piso-civ.js\"></script>\n<script src=\"dados/questoes-autorais-enap-piso-dig.js\"></script>"
+      }
+    ]
+  }
+}
