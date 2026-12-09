@@ -1,0 +1,336 @@
+{
+  "schema": "agu-chapter-v1",
+  "id": "pc-volume-4",
+  "editorialId": "LIVRO-PC-VOLUME-IV",
+  "title": "Volume IV · Tribunais, recursos e precedentes",
+  "discipline": {
+    "id": "PC",
+    "name": "Direito Processual Civil"
+  },
+  "edition": "0.3",
+  "metadataVersion": "1.0",
+  "canonical": "livros/fontes/pc-volume-4.md",
+  "readerPath": "livros/pc-volume-4.json",
+  "reader": {
+    "id": "pc-volume-4",
+    "title": "Volume IV · Tribunais, recursos e precedentes",
+    "category": "Direito Processual Civil",
+    "curricular_id": "PC-24",
+    "edition": "Volume IV · v0.3",
+    "source": "Edição jurídico-editorial revisada",
+    "source_format": "markdown",
+    "verification": "Conferência no recorte declarado, sem certificação curricular integral",
+    "transcription_note": "Respostas no caderno separado."
+  },
+  "curricularIds": [
+    "PC-24",
+    "PC-25",
+    "PC-26",
+    "PC-27"
+  ],
+  "dates": {
+    "edition": "2026-12-08",
+    "legalConsultation": "Cotejo pontual dos manuscritos",
+    "auditCutoff": "2026-11-04"
+  },
+  "sections": [
+    {
+      "id": "pc-volume-4-abertura",
+      "marker": "01",
+      "title": "Abertura e sumário",
+      "page": 0,
+      "sha256": "4e4d36507068a7bb491cb464b57a5ea70c7467d96c575cae44f1c7d88eb5d313",
+      "headings": [
+        {
+          "id": "pc-volume-4-abertura-h1",
+          "level": 1,
+          "title": "Processo Civil · Volume IV"
+        },
+        {
+          "id": "pc-volume-4-abertura-h2",
+          "level": 2,
+          "title": "Tribunais, recursos e precedentes"
+        },
+        {
+          "id": "pc-volume-4-abertura-h3",
+          "level": 3,
+          "title": "Por onde começar"
+        },
+        {
+          "id": "pc-volume-4-abertura-h4",
+          "level": 3,
+          "title": "Sumário"
+        }
+      ]
+    },
+    {
+      "id": "pc-volume-4-pc-24",
+      "marker": "02",
+      "title": "Processos nos tribunais e competência originária",
+      "page": 1,
+      "sha256": "e91d5e76b6df826369181a4781cb7e48319d5e3393375d45d5d83242397ab2d3",
+      "headings": [
+        {
+          "id": "pc-volume-4-pc-24-h1",
+          "level": 2,
+          "title": "PC-24 · Processos nos tribunais e competência originária"
+        },
+        {
+          "id": "pc-volume-4-pc-24-h2",
+          "level": 3,
+          "title": "1. Quem decide, e em que qualidade?"
+        },
+        {
+          "id": "pc-volume-4-pc-24-h3",
+          "level": 3,
+          "title": "2. Da distribuição ao julgamento colegiado"
+        },
+        {
+          "id": "pc-volume-4-pc-24-h4",
+          "level": 3,
+          "title": "3. Incidente de arguição de inconstitucionalidade"
+        },
+        {
+          "id": "pc-volume-4-pc-24-h5",
+          "level": 3,
+          "title": "4. Conflito de competência"
+        },
+        {
+          "id": "pc-volume-4-pc-24-h6",
+          "level": 3,
+          "title": "5. Ação rescisória e reclamação: duas vias autônomas, dois objetos"
+        },
+        {
+          "id": "pc-volume-4-pc-24-h7",
+          "level": 3,
+          "title": "6. Caso AGU resolvido"
+        },
+        {
+          "id": "pc-volume-4-pc-24-h8",
+          "level": 3,
+          "title": "7. Recuperação ativa"
+        }
+      ]
+    },
+    {
+      "id": "pc-volume-4-pc-25",
+      "marker": "03",
+      "title": "Recursos e outros meios de impugnação",
+      "page": 2,
+      "sha256": "6f6ff18b4d30dd8bd1fbc0d510e100aa207d8fe313b5d9446c3051c6dc7cb268",
+      "headings": [
+        {
+          "id": "pc-volume-4-pc-25-h1",
+          "level": 2,
+          "title": "PC-25 · Recursos e outros meios de impugnação"
+        },
+        {
+          "id": "pc-volume-4-pc-25-h2",
+          "level": 3,
+          "title": "1. Um processo, quatro decisões"
+        },
+        {
+          "id": "pc-volume-4-pc-25-h3",
+          "level": 3,
+          "title": "2. Primeiro, classifique o pronunciamento"
+        },
+        {
+          "id": "pc-volume-4-pc-25-h4",
+          "level": 3,
+          "title": "3. Apelação e agravo de instrumento: o momento é parte da resposta"
+        },
+        {
+          "id": "pc-volume-4-pc-25-h5",
+          "level": 3,
+          "title": "4. Decisão individual, vício do julgado e recursos de função específica"
+        },
+        {
+          "id": "pc-volume-4-pc-25-h6",
+          "level": 3,
+          "title": "5. Recurso não é qualquer instrumento de revisão"
+        },
+        {
+          "id": "pc-volume-4-pc-25-h7",
+          "level": 3,
+          "title": "6. Retorno ao caso AGU"
+        },
+        {
+          "id": "pc-volume-4-pc-25-h8",
+          "level": 3,
+          "title": "7. Cinco questões de recuperação ativa"
+        }
+      ]
+    },
+    {
+      "id": "pc-volume-4-pc-26",
+      "marker": "04",
+      "title": "Repercussão geral e relevância federal",
+      "page": 3,
+      "sha256": "e3438743650cebae6bd6370d4a77197e545c3373aae2abdb53bb0c57405dd56f",
+      "headings": [
+        {
+          "id": "pc-volume-4-pc-26-h1",
+          "level": 2,
+          "title": "PC-26 · Repercussão geral e relevância federal"
+        },
+        {
+          "id": "pc-volume-4-pc-26-h2",
+          "level": 3,
+          "title": "Antes do filtro: qual é a pergunta jurídica?"
+        },
+        {
+          "id": "pc-volume-4-pc-26-h3",
+          "level": 3,
+          "title": "STF: repercussão geral é relevância constitucional além do processo"
+        },
+        {
+          "id": "pc-volume-4-pc-26-h4",
+          "level": 3,
+          "title": "STJ: relevância federal vigente, com um marco temporal específico"
+        },
+        {
+          "id": "pc-volume-4-pc-26-h5",
+          "level": 3,
+          "title": "Tramitação e transição: três planos que não se confundem"
+        },
+        {
+          "id": "pc-volume-4-pc-26-h6",
+          "level": 3,
+          "title": "Caso AGU — Um sistema, dois acórdãos, duas perguntas"
+        },
+        {
+          "id": "pc-volume-4-pc-26-h7",
+          "level": 3,
+          "title": "Cinco questões autorais para resolver sem gabarito"
+        },
+        {
+          "id": "pc-volume-4-pc-26-h8",
+          "level": 3,
+          "title": "Fontes primárias para voltar ao texto"
+        }
+      ]
+    },
+    {
+      "id": "pc-volume-4-pc-27",
+      "marker": "05",
+      "title": "Precedentes e demandas repetitivas",
+      "page": 4,
+      "sha256": "f96dd2949e5c5ceeb0c0b6d6e35d99c433cab2ff30aa32bae506870378ae1c79",
+      "headings": [
+        {
+          "id": "pc-volume-4-pc-27-h1",
+          "level": 2,
+          "title": "PC-27 · Precedentes e demandas repetitivas"
+        },
+        {
+          "id": "pc-volume-4-pc-27-h2",
+          "level": 3,
+          "title": "1. O problema antes da tese"
+        },
+        {
+          "id": "pc-volume-4-pc-27-h3",
+          "level": 3,
+          "title": "2. Como ler antes de aplicar"
+        },
+        {
+          "id": "pc-volume-4-pc-27-h4",
+          "level": 3,
+          "title": "3. Três caminhos para questões que merecem coordenação"
+        },
+        {
+          "id": "pc-volume-4-pc-27-h5",
+          "level": 3,
+          "title": "4. Porta de impugnação e alcance"
+        },
+        {
+          "id": "pc-volume-4-pc-27-h6",
+          "level": 3,
+          "title": "5. Precedente não é coisa julgada"
+        },
+        {
+          "id": "pc-volume-4-pc-27-h7",
+          "level": 3,
+          "title": "6. Volta ao caso"
+        },
+        {
+          "id": "pc-volume-4-pc-27-h8",
+          "level": 3,
+          "title": "Questões autorais · certo ou errado"
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "curricularId": "PC-24",
+      "subitem": "Processos nos tribunais e competência originária",
+      "sections": [
+        "pc-volume-4-pc-24"
+      ],
+      "status": "delimitado"
+    },
+    {
+      "curricularId": "PC-25",
+      "subitem": "Recursos e outros meios de impugnação",
+      "sections": [
+        "pc-volume-4-pc-25"
+      ],
+      "status": "delimitado"
+    },
+    {
+      "curricularId": "PC-26",
+      "subitem": "Repercussão geral e relevância federal",
+      "sections": [
+        "pc-volume-4-pc-26"
+      ],
+      "status": "delimitado"
+    },
+    {
+      "curricularId": "PC-27",
+      "subitem": "Precedentes e demandas repetitivas",
+      "sections": [
+        "pc-volume-4-pc-27"
+      ],
+      "status": "delimitado"
+    }
+  ],
+  "sources": [
+    {
+      "id": "edital-43",
+      "url": "https://cdn.cebraspe.org.br/concursos/agu_22_advogado/arquivos/ED_1_2022_AGU_ADVOGADO_ABERTURA.PDF#page=43",
+      "locator": "Edital 1/2022, item 17.2.1, p. 43",
+      "consultedAt": "2026-12-08",
+      "status": "confirmado_pontualmente",
+      "scope": "Tópicos 24 a 27 do programa histórico."
+    },
+    {
+      "id": "edital-44",
+      "url": "https://cdn.cebraspe.org.br/concursos/agu_22_advogado/arquivos/ED_1_2022_AGU_ADVOGADO_ABERTURA.PDF#page=44",
+      "locator": "Edital 1/2022, item 17.2.1, p. 44",
+      "consultedAt": "2026-12-08",
+      "status": "confirmado_pontualmente",
+      "scope": "Tópicos 24 a 27 do programa histórico."
+    }
+  ],
+  "activities": [],
+  "resources": [],
+  "propositions": [],
+  "verification": {
+    "status": "revisado_pontualmente",
+    "gaps": [
+      "Sem certificação integral. Nenhum efeito sobre publicação."
+    ]
+  },
+  "approval": {
+    "status": "aprovado",
+    "inputSha256": "9c541104dca200053a31dbf6017a62494805fddc37bd625af63e2d568d3aac5c",
+    "record": "Parecer jurídico-editorial distinto v1.0 da edição 0.3; a publicação depende dos gates técnicos.",
+    "readerSha256": "4d93552dd7fd45b5b7367da7bdabc260cffe8536f4048c736b927508db0f8af6",
+    "answersSha256": "9d2e8dff57317ca65611f9447dcff6f286d3fcb5b384596413b9ff8084e3bd30",
+    "editorialManifestSha256": "ee354c01aee7bf26db4bf818a91f25d42454efba1e8601daf2abd2e840594841",
+    "evidenceSha256": "2f3eaf0f24a045dd5a0bb616a4a9dc3cdf757803798810581a5bb6244cdd98e3"
+  },
+  "inputSha256": "9c541104dca200053a31dbf6017a62494805fddc37bd625af63e2d568d3aac5c",
+  "sourceSha256": "5c0fde91c231baaacec594287dd6f998a278d2af86a46f4befabcb43ee4e8fce",
+  "reviewCards": []
+}

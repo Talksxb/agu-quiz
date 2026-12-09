@@ -39,6 +39,20 @@
           "reader": "livros/pc-volume-3.json",
           "method": "livros/metodo/pc-volume-3.json",
           "status": "aprovado_para_integracao"
+        },
+        {
+          "id": "pc-volume-4",
+          "title": "Volume IV · Tribunais, recursos e precedentes",
+          "edition": "0.3",
+          "curricularIds": [
+            "PC-24",
+            "PC-25",
+            "PC-26",
+            "PC-27"
+          ],
+          "reader": "livros/pc-volume-4.json",
+          "method": "livros/metodo/pc-volume-4.json",
+          "status": "aprovado_para_integracao"
         }
       ]
     }

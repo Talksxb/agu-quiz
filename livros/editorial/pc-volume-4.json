@@ -1,0 +1,133 @@
+{
+  "schema": "agu-chapter-v1",
+  "id": "pc-volume-4",
+  "editorialId": "LIVRO-PC-VOLUME-IV",
+  "title": "Volume IV · Tribunais, recursos e precedentes",
+  "discipline": {
+    "id": "PC",
+    "name": "Direito Processual Civil"
+  },
+  "edition": "0.3",
+  "metadataVersion": "1.0",
+  "canonical": "livros/fontes/pc-volume-4.md",
+  "readerPath": "livros/pc-volume-4.json",
+  "reader": {
+    "id": "pc-volume-4",
+    "title": "Volume IV · Tribunais, recursos e precedentes",
+    "category": "Direito Processual Civil",
+    "curricular_id": "PC-24",
+    "edition": "Volume IV · v0.3",
+    "source": "Edição jurídico-editorial revisada",
+    "source_format": "markdown",
+    "verification": "Conferência no recorte declarado, sem certificação curricular integral",
+    "transcription_note": "Respostas no caderno separado."
+  },
+  "curricularIds": [
+    "PC-24",
+    "PC-25",
+    "PC-26",
+    "PC-27"
+  ],
+  "dates": {
+    "edition": "2026-12-08",
+    "legalConsultation": "Cotejo pontual dos manuscritos",
+    "auditCutoff": "2026-11-04"
+  },
+  "sections": [
+    {
+      "id": "pc-volume-4-abertura",
+      "marker": "01",
+      "title": "Abertura e sumário"
+    },
+    {
+      "id": "pc-volume-4-pc-24",
+      "marker": "02",
+      "title": "Processos nos tribunais e competência originária"
+    },
+    {
+      "id": "pc-volume-4-pc-25",
+      "marker": "03",
+      "title": "Recursos e outros meios de impugnação"
+    },
+    {
+      "id": "pc-volume-4-pc-26",
+      "marker": "04",
+      "title": "Repercussão geral e relevância federal"
+    },
+    {
+      "id": "pc-volume-4-pc-27",
+      "marker": "05",
+      "title": "Precedentes e demandas repetitivas"
+    }
+  ],
+  "coverage": [
+    {
+      "curricularId": "PC-24",
+      "subitem": "Processos nos tribunais e competência originária",
+      "sections": [
+        "pc-volume-4-pc-24"
+      ],
+      "status": "delimitado"
+    },
+    {
+      "curricularId": "PC-25",
+      "subitem": "Recursos e outros meios de impugnação",
+      "sections": [
+        "pc-volume-4-pc-25"
+      ],
+      "status": "delimitado"
+    },
+    {
+      "curricularId": "PC-26",
+      "subitem": "Repercussão geral e relevância federal",
+      "sections": [
+        "pc-volume-4-pc-26"
+      ],
+      "status": "delimitado"
+    },
+    {
+      "curricularId": "PC-27",
+      "subitem": "Precedentes e demandas repetitivas",
+      "sections": [
+        "pc-volume-4-pc-27"
+      ],
+      "status": "delimitado"
+    }
+  ],
+  "sources": [
+    {
+      "id": "edital-43",
+      "url": "https://cdn.cebraspe.org.br/concursos/agu_22_advogado/arquivos/ED_1_2022_AGU_ADVOGADO_ABERTURA.PDF#page=43",
+      "locator": "Edital 1/2022, item 17.2.1, p. 43",
+      "consultedAt": "2026-12-08",
+      "status": "confirmado_pontualmente",
+      "scope": "Tópicos 24 a 27 do programa histórico."
+    },
+    {
+      "id": "edital-44",
+      "url": "https://cdn.cebraspe.org.br/concursos/agu_22_advogado/arquivos/ED_1_2022_AGU_ADVOGADO_ABERTURA.PDF#page=44",
+      "locator": "Edital 1/2022, item 17.2.1, p. 44",
+      "consultedAt": "2026-12-08",
+      "status": "confirmado_pontualmente",
+      "scope": "Tópicos 24 a 27 do programa histórico."
+    }
+  ],
+  "activities": [],
+  "resources": [],
+  "propositions": [],
+  "verification": {
+    "status": "revisado_pontualmente",
+    "gaps": [
+      "Sem certificação integral. Nenhum efeito sobre publicação."
+    ]
+  },
+  "approval": {
+    "status": "aprovado",
+    "inputSha256": "9c541104dca200053a31dbf6017a62494805fddc37bd625af63e2d568d3aac5c",
+    "record": "Parecer jurídico-editorial distinto v1.0 da edição 0.3; a publicação depende dos gates técnicos.",
+    "readerSha256": "4d93552dd7fd45b5b7367da7bdabc260cffe8536f4048c736b927508db0f8af6",
+    "answersSha256": "9d2e8dff57317ca65611f9447dcff6f286d3fcb5b384596413b9ff8084e3bd30",
+    "editorialManifestSha256": "ee354c01aee7bf26db4bf818a91f25d42454efba1e8601daf2abd2e840594841",
+    "evidenceSha256": "2f3eaf0f24a045dd5a0bb616a4a9dc3cdf757803798810581a5bb6244cdd98e3"
+  }
+}

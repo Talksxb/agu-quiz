@@ -17,5 +17,5 @@ A.equal(returns.length,47); A.equal(new Set(returns.map(x=>x[1])).size,18); A.ok
 A.equal((raw.match(/Correção guiada<\/h3>/g)||[]).length,8);
 A.doesNotMatch(s+raw,/github\.com\/Talksxb|NORM-PC-|AUD0[1-4]|libfile_/i);
 A.doesNotMatch(raw,/<(?:script|iframe|img|link|base|object)\b|\son[a-z]+=/i);
-A.deepEqual(j('livros/catalogo-processo-civil.json').disciplines.map(d=>[d.id,d.chapters.map(c=>c.id)]),[['PC',[id,'pc-volume-3']]]);
+A.deepEqual(j('livros/catalogo-processo-civil.json').disciplines.map(d=>[d.id,d.chapters.filter(c=>c.id!=='pc-volume-4').map(c=>c.id)]),[['PC',[id,'pc-volume-3']]]);
 console.log('PC-VOLUME-I_OK');
