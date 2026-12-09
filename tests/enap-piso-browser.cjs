@@ -1,0 +1,63 @@
+'use strict';
+const a=require('node:assert/strict'),fs=require('node:fs'),P=require('node:path'),vm=require('node:vm');
+const u=require('./aud-ux-browser-utils.cjs'),{chromium}=require('playwright');
+const R=P.resolve(__dirname,'..'),{rows,activeFiles}=require('./enap-piso-validacao.cjs');
+const known=new Set(rows.map(q=>q.id)),label={CIV:'Direito Civil',DIG:'Direito Digital'};
+const norm=s=>s.normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^a-z0-9]/g,'');
+(async()=>{
+ const live=process.env.AGU_ENAP_PISO_URL;
+ const host=live?{base:live,close(){}}:await u.server(R),url=new URL('index.html?abrir=praticar',host.base).href;
+ const browser=await chromium.launch({executablePath:process.env.AGU_CHROMIUM_BIN,args:['--no-sandbox'],...(live&&process.env.HTTPS_PROXY?{proxy:{server:process.env.HTTPS_PROXY}}:{})});
+ const safe=async p=>await p.evaluate(()=>({Q,store:localStorage.getItem('agu_quiz_mvp1_2026'),decks:AGUReview.deckList(),cards:AGUReview.searchCards(),count:AGUReview.deck().flashcards}));
+ try{
+  const base=await browser.newPage({ignoreHTTPSErrors:!!live});
+  if(live)for(const asset of ['index.html',...activeFiles]){
+   const target=new URL(asset,host.base);target.searchParams.set('checkPiso',Date.now());
+   const r=await base.request.get(target.href);a.equal(r.status(),200,asset);a.deepEqual(await r.body(),fs.readFileSync(P.join(R,asset)),asset);
+  }
+  for(const file of activeFiles)await base.route('**/'+file,r=>r.fulfill({status:200,contentType:'application/javascript',body:''}));
+  await base.goto(url);const orig=await safe(base);a.equal(orig.Q.length,168);a.equal(orig.count,228);await base.close();
+  a.equal(new Set(rows.map(q=>norm(q.stem))).size,rows.length);
+  a.equal(rows.filter(q=>orig.Q.some(o=>norm(o.stem)===norm(q.stem))).length,0,'sem sombra literal no banco publicado');
+  for(const width of [320,390,1280]){
+   const p=await browser.newPage({viewport:{width,height:810},hasTouch:width<=430,isMobile:width<=430,ignoreHTTPSErrors:!!live}); p.setDefaultTimeout(10000);
+   const errors=[];p.on('pageerror',e=>errors.push(e.message));
+   await p.goto(url);
+   const actual=await safe(p);a.equal(actual.Q.length,168+rows.length);a.deepEqual(actual.Q.filter(q=>!known.has(q.id)),orig.Q);a.deepEqual(actual.decks,orig.decks);a.deepEqual(actual.cards,orig.cards);a.equal(actual.count,orig.count);a.equal(actual.store,orig.store);
+   a.equal(new Set(actual.Q.map(q=>q.id)).size,actual.Q.length);
+   await p.evaluate(()=>AGUReview.deckStart('CON-06'));
+   const legacyReview=await p.evaluate(()=>AGUReview.deckSession());a.equal(legacyReview.code,'CON-06');
+   await p.selectOption('#praticar-disc','ADM');
+   await p.selectOption('#qtopic','ADM/Atos administrativos');
+   await p.locator('.option').first().click();await p.getByRole('button',{name:'Conferir resposta'}).click();
+   const first=await p.evaluate(()=>JSON.parse(localStorage.getItem('agu_quiz_mvp1_2026')).answers[0]);a.ok(first.question);
+   let tested=0;
+   for(const [d,name] of Object.entries(label)){
+    const inp=p.locator('#praticar-disc');await inp.selectOption(d);
+    a.equal(await inp.locator('option:checked').textContent(),name);
+    const topics=[...new Set(rows.filter(q=>q.topic.startsWith(d+'/')).map(q=>q.topic))];
+    for(const topic of topics){
+     await p.selectOption('#qtopic',topic);
+     const qs=rows.filter(q=>q.topic===topic);
+     for(const q of width===390?qs:qs.slice(0,1)){
+      a.equal(await p.evaluate(id=>AGUAuthoredQuestions.open(id),q.id),true);
+      await p.getByText(q.stem,{exact:true}).waitFor();
+      a.equal(await p.locator('.feedback').count(),0);
+      await p.locator('.option').nth(q.right).click();await p.getByRole('button',{name:'Conferir resposta'}).click();
+      await p.locator('.feedback').getByText(q.why,{exact:true}).first().waitFor();
+      a.equal(await p.locator('.feedback a').first().getAttribute('href'),q.source.url);
+      const last=await p.evaluate(()=>JSON.parse(localStorage.getItem('agu_quiz_mvp1_2026')).answers.at(-1));
+      a.deepEqual([last.question,last.correct],[q.id,true]);tested++;
+     }
+    }
+   }
+   await p.reload();
+   const after=await safe(p),saved=JSON.parse(after.store);
+   a.deepEqual(saved.answers[0],first);a.equal(saved.answers.length,1+tested);
+   a.deepEqual(await p.evaluate(()=>AGUReview.deckSession()),legacyReview);a.deepEqual(after.cards,orig.cards);a.equal(after.count,orig.count);
+   a.deepEqual(errors,[]);a.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+   console.log('ENAP_PISO_CIV_DIG_BROWSER_OK',width,'tested',tested,'bank',after.Q.length,'cards',228);
+   await p.close();
+  }
+ }finally{await browser.close();host.close();}
+})().catch(e=>{console.error(e);process.exitCode=1});

@@ -25,6 +25,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: ENAP CIV/DIG — revisão, fontes e 25 IDs autorizados
+        run: node tests/enap-piso-validacao.cjs
       - name: ENAP-TGPFH-02 — revisão, fidelidade e 18 IDs novos
         run: node tests/enap-tgpfh02-validacao.cjs
       - name: Flashcards · primeira leva, 49 IDs, fontes e deltas
@@ -171,6 +173,17 @@ jobs:
         run: node tests/codigos-cc-cpc-validacao.js
       - name: Biblioteca 02 — matérias editoriais, filtros e preservação de dados
         run: node tests/biblioteca-leis-02-validacao.js
+  enap-piso-navegador:
+    name: ENAP CIV/DIG · filtro, gabarito, fonte e preservação
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright axe-core && npx playwright install --with-deps chromium
+      - run: node tests/enap-piso-browser.cjs
   exportacao-editorial:
     runs-on: ubuntu-latest
     timeout-minutes: 8

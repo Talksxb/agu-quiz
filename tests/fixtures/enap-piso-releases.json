@@ -1,0 +1,39 @@
+{
+  "dados/questoes-autorais-enap-piso-civ.js": {
+    "sha256": "d95583aad8deffdd9823a7c6383cc663ced2c32e645ac4dee40d9778cabec02b",
+    "ids": [
+      "CIV18-PR02-01",
+      "CIV18-PR02-02",
+      "CIV18-PR02-03",
+      "CIV18-PR02-04",
+      "ENAP-PRX-CIV-05",
+      "ENAP-PRX-CIV-06",
+      "ENAP-PRX-CIV-07",
+      "ENAP-PRX-CIV-08",
+      "ENAP-PRX-CIV-09",
+      "ENAP-PRX-CIV-10"
+    ],
+    "discipline": "CIV"
+  },
+  "dados/questoes-autorais-enap-piso-dig.js": {
+    "sha256": "fe50dab55044b92157c1ec5aaa033a6fd2112a8986084969ec287909726f9a3a",
+    "ids": [
+      "LGPD-PR02-01",
+      "LGPD-PR02-02",
+      "LGPD-PR02-04",
+      "ENAP-PRX-DIG-05",
+      "ENAP-PRX-DIG-07",
+      "DIG-AMPL-01-Q01",
+      "DIG-AMPL-01-Q02",
+      "DIG-AMPL-01-Q03",
+      "DIG-AMPL-01-Q04",
+      "DIG-AMPL-01-Q05",
+      "DIG-AMPL-01-Q06",
+      "DIG-AMPL-01-Q07",
+      "DIG-AMPL-01-Q08",
+      "DIG-AMPL-01-Q09",
+      "DIG-AMPL-01-Q10"
+    ],
+    "discipline": "DIG"
+  }
+}
