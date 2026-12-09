@@ -83,5 +83,16 @@
       "FH-ET-10"
     ],
     "discipline": "FH"
+  },
+  "dados/questoes-autorais-enap-piso-con.js": {
+    "sha256": "2220b2956288473c01b176f2825eb00af467cdaf6cb452a79eb0df0fba37d93c",
+    "ids": [
+      "ENAP-LAC-CON-01",
+      "ENAP-LAC-CON-02",
+      "ENAP-LAC-CON-03",
+      "ENAP-CON-ADO-01",
+      "ENAP-CON-ADO-02"
+    ],
+    "discipline": "CON"
   }
 }

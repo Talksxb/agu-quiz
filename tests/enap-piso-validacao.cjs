@@ -23,8 +23,9 @@ if(require.main===module){
  const projection=require('./fixtures/enap-piso-civ-dig-projection.json')['index.html'];
  const restored=require('./enap-tgpfh-cards-historico.cjs').restorePiso(html,'index.html');
  A.equal(sha(restored),projection.before);
- A.deepEqual(activeFiles,Object.keys(manifest));A.equal(rows.length,55);
+ A.deepEqual(activeFiles,Object.keys(manifest));A.equal(rows.length,60);
+ A.deepEqual(Object.keys(evidence),['pc5','c1','con4','con5']);
  A.throws(()=>require('./enap-tgpfh-cards-historico.cjs').restorePiso(html+'\n','index.html'));
- console.log('ENAP_PISO_CIV_DIG_VALIDADO',rows.length);
+ console.log('ENAP_PISO_NOVE_TRILHAS_VALIDADO',rows.length);
 }
 module.exports={rows,activeFiles,evidence};

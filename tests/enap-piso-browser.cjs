@@ -1,8 +1,8 @@
 'use strict';
 const a=require('node:assert/strict'),fs=require('node:fs'),P=require('node:path'),vm=require('node:vm');
 const u=require('./aud-ux-browser-utils.cjs'),{chromium}=require('playwright');
-const R=P.resolve(__dirname,'..'),{rows,activeFiles}=require('./enap-piso-validacao.cjs');
-const known=new Set(rows.map(q=>q.id)),label={CIV:'Direito Civil',DIG:'Direito Digital',DH:'Direitos Humanos',PP:'Políticas Públicas',FH:'Formação Humanística'};
+const R=P.resolve(__dirname,'..'),{rows,activeFiles,evidence}=require('./enap-piso-validacao.cjs');
+const known=new Set(rows.map(q=>q.id)),label={CIV:'Direito Civil',DIG:'Direito Digital',DH:'Direitos Humanos',PP:'Políticas Públicas',FH:'Formação Humanística',CON:'Direito Constitucional'};
 const norm=s=>s.normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^a-z0-9]/g,'');
 (async()=>{
  const live=process.env.AGU_ENAP_PISO_URL;
@@ -50,6 +50,13 @@ const norm=s=>s.normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replace(/[
       a.deepEqual([last.question,last.correct],[q.id,true]);tested++;
      }
     }
+   }
+   for(const id of Object.keys(evidence)){
+    const q=orig.Q.find(x=>x.id===id);a.ok(q);
+    await p.evaluate(({topic,id})=>startQuiz(topic,id),q);
+    await p.getByText(q.stem,{exact:true}).waitFor();a.equal(await p.locator('.feedback').count(),0);
+    await p.locator('.option').nth(q.right).click();await p.getByRole('button',{name:'Conferir resposta'}).click();
+    a.equal(await p.locator('.feedback a').first().getAttribute('href'),evidence[id].url);tested++;
    }
    await p.reload();
    const after=await safe(p),saved=JSON.parse(after.store);
