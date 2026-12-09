@@ -108,6 +108,9 @@ select,input{max-width:100%}
 <script src="dados/questoes-autorais-enap-tgpfh02.js"></script>
 <script src="dados/questoes-autorais-enap-piso-civ.js"></script>
 <script src="dados/questoes-autorais-enap-piso-dig.js"></script>
+<script src="dados/questoes-autorais-enap-piso-dh.js"></script>
+<script src="dados/questoes-autorais-enap-piso-pp.js"></script>
+<script src="dados/questoes-autorais-enap-piso-fh.js"></script>
 <script src="dados/questoes-autorais-esp-ia01.js"></script>
 <script src="dados/questoes-autorais-adm-spr01.js"></script>
 <script src="recursos-curriculares.js"></script>
@@ -129,6 +132,8 @@ if(window.AGU_ACERVO004_CARDS?.length)D.find(d=>d[0]==='PEN')?.[2].push('Concurs
 if(window.AGU_AMB_PILOTO_001_CARDS?.length)D.find(d=>d[0]==='AMB')?.[2].push('SISNAMA e PNMA','Biodiversidade','Crimes ambientais');
 if(window.AGU_AUTHORED_BACKLOG?.some(q=>q.reviewCode==='ENAP-TGPFH-01'))D.splice(D.length-1,0,['TGPFH','Teoria Geral do Direito',['Fontes, vigência e integração do Direito']]);
 if(window.AGU_AUTHORED_BACKLOG?.some(q=>q.reviewCode==='ENAP-TGPFH-02'))D.find(d=>d[0]==='TGPFH')?.[2].push('Argumentação e consequências da decisão');
+if(window.AGU_AUTHORED_BACKLOG?.some(q=>q.topic?.startsWith('PP/')))D.splice(D.length-1,0,['PP','Políticas Públicas',[]]);
+if(window.AGU_AUTHORED_BACKLOG?.some(q=>q.topic?.startsWith('FH/')))D.splice(D.length-1,0,['FH','Formação Humanística',[]]);
 const topicId=(d,t)=>d+'/'+t, now=()=>new Date().toISOString(), day=s=>new Date(s).toLocaleDateString('pt-BR'), mins=m=>Math.floor(m/60)+'h '+String(m%60).padStart(2,'0')+'m';
 const sourceAdm={label:'Lei 9.784/1999, arts. 11 a 15',url:'https://www.planalto.gov.br/ccivil_03/leis/l9784.htm',verified:'2026-11-04',status:'referência pré-cadastrada; revalidação pendente'};
 const sourceLrf={label:'LC 101/2000, arts. 1º e 2º',url:'https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp101.htm',verified:'2026-11-04',status:'referência pré-cadastrada; revalidação pendente'};

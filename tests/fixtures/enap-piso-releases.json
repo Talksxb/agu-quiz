@@ -35,5 +35,53 @@
       "DIG-AMPL-01-Q10"
     ],
     "discipline": "DIG"
+  },
+  "dados/questoes-autorais-enap-piso-dh.js": {
+    "sha256": "8a88e5eef232fab1ef32b5a73303ff5692f478b8018c65ad20a66859da886e13",
+    "ids": [
+      "ENAP-LAC-DH-01",
+      "ENAP-LAC-DH-02",
+      "ENAP-LAC-DH-03",
+      "ENAP-LAC-DH-04",
+      "ENAP-PRX-DH-05",
+      "ENAP-PRX-DH-06",
+      "ENAP-PRX-DH-07",
+      "ENAP-PRX-DH-08",
+      "ENAP-PRX-DH-09",
+      "ENAP-PRX-DH-10"
+    ],
+    "discipline": "DH"
+  },
+  "dados/questoes-autorais-enap-piso-pp.js": {
+    "sha256": "01b060d4b9a97cf6fd38011239b0998a9b6ded430d1f149e063ff30d07a1ed4e",
+    "ids": [
+      "AUT240-PP-001",
+      "AUT240-PP-002",
+      "AUT240-PP-003",
+      "AUT240-PP-004",
+      "AUT240-PP-005",
+      "AUT240-PP-006",
+      "AUT240-PP-007",
+      "AUT240-PP-008",
+      "AUT240-PP-009",
+      "AUT240-PP-010"
+    ],
+    "discipline": "PP"
+  },
+  "dados/questoes-autorais-enap-piso-fh.js": {
+    "sha256": "3985b4defd39e01b8a4814d1e8c7338ae752d0e8d8e380a4be9095f97e0e6179",
+    "ids": [
+      "FH-ET-01",
+      "FH-ET-02",
+      "FH-ET-03",
+      "FH-ET-04",
+      "FH-ET-05",
+      "FH-ET-06",
+      "FH-ET-07",
+      "FH-ET-08",
+      "FH-ET-09",
+      "FH-ET-10"
+    ],
+    "discipline": "FH"
   }
 }
