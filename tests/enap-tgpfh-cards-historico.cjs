@@ -10,7 +10,7 @@ function revert(s,f,manifest){
  }
  A.equal(sha(s),e.before,'restituição literal ENAP '+f);return s;
 }
-const restorePiso=(s,f)=>['dh-pp-fh','civ-dig'].reduce((x,m)=>revert(x,f,require('./fixtures/enap-piso-'+m+'-projection.json')),s);
+const restorePiso=(s,f)=>['con-reuso','dh-pp-fh','civ-dig'].reduce((x,m)=>revert(x,f,require('./fixtures/enap-piso-'+m+'-projection.json')),s);
 const restoreGarfoEle04=(s,f)=>revert(restorePiso(s,f),f,require('./fixtures/garfo-ele04-projection.json'));
 const restoreFcAcelerado001=(s,f)=>revert(restoreGarfoEle04(s,f),f,require('./fixtures/fc-acelerado001-projection.json'));
 const restoreTgpfh02=(s,f)=>revert(restoreFcAcelerado001(s,f),f,require('./fixtures/enap-tgpfh02-projection.json'));

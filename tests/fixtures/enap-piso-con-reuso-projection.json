@@ -1,0 +1,16 @@
+{
+  "index.html": {
+    "before": "5f9fb9b7044e3f65b65016881f02ae80b8e657c59e80e68f126c0e35d3eccac0",
+    "after": "4da634b29c1046b021b86665573fd82f4c2917745e247efdc91b52ae639f8762",
+    "changes": [
+      {
+        "before": "<script src=\"dados/questoes-autorais-enap-piso-fh.js\"></script>",
+        "after": "<script src=\"dados/questoes-autorais-enap-piso-fh.js\"></script>\n<script src=\"dados/questoes-autorais-enap-piso-con.js\"></script>"
+      },
+      {
+        "before": "function evidencePanel(q)",
+        "after": "Object.assign(LEGAL_EVIDENCE,window.AGU_ENAP_PISO_EVIDENCE||{});\nfunction evidencePanel(q)"
+      }
+    ]
+  }
+}
