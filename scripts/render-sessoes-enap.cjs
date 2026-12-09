@@ -8,15 +8,15 @@ const anchors=['hipotese','fundamento','pratica','retomada'];
 const a=(l,primary)=>'<a'+(primary?' class="cta"':'')+' href="'+esc(l.href)+'">'+esc(l.label)+'</a>';
 const slugs=new Set();
 for(const r of rows){
- if(!/^sessao-enap(?:-[a-z0-9-]+)?$/.test(r.slug)||slugs.has(r.slug)||r.steps.length!==anchors.length)throw Error('Sessão inválida: '+r.slug);
+ if(!(r.complementary===true?r.slug==='sessao-eleitoral-precampanha':/^sessao-enap(?:-[a-z0-9-]+)?$/.test(r.slug))||slugs.has(r.slug)||r.steps.length!==anchors.length)throw Error('Sessão inválida: '+r.slug);
  slugs.add(r.slug);
- const topics=rows.map(o=>o===r?'<a href="'+esc(o.slug)+'.html" aria-current="page">'+esc(o.routeLabel)+'</a>':a({href:o.slug+'.html',label:'Próxima matéria: '+o.routeLabel})).join('');
+ const topics=rows.filter(o=>r.complementary?o===r:!o.complementary).map(o=>o===r?'<a href="'+esc(o.slug)+'.html" aria-current="page">'+esc(o.routeLabel)+'</a>':a({href:o.slug+'.html',label:'Próxima matéria: '+o.routeLabel})).join('');
  const themePractice=r.steps[2].links?.[0];
  if(!themePractice)throw Error('Treino temático ausente: '+r.slug);
- const page='<!doctype html>\n<html lang="pt-BR"><head><meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<title>'+esc(r.discipline)+' | Sessão ENAP</title>\n<link rel="stylesheet" href="sessao-enap.css"></head>\n<body><a class="skip" href="#tema">Ir ao tema</a><main id="tema">\n'+
+ const page='<!doctype html>\n<html lang="pt-BR"><head><meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<title>'+esc(r.discipline)+(r.complementary?' | Sessão complementar':' | Sessão ENAP')+'</title>\n<link rel="stylesheet" href="sessao-enap.css"></head>\n<body><a class="skip" href="#tema">Ir ao tema</a><main id="tema">\n'+
  '<a href="index.html?abrir=praticar">← Voltar a Praticar</a>\n'+
  '<nav class="topic-nav" aria-label="Matérias">'+topics+'</nav>\n'+
- '<p class="eyebrow">SESSÃO GUIADA · '+esc(r.discipline.toLocaleUpperCase('pt-BR'))+' · 35 MIN</p>\n'+
+ '<p class="eyebrow">SESSÃO GUIADA · '+esc(r.discipline.toLocaleUpperCase('pt-BR'))+ (r.complementary?' · COMPLEMENTAR · 35 MIN':' · 35 MIN')+'</p>\n'+
  '<h1>'+esc(r.title)+'</h1><p>'+esc(r.case)+'</p>\n'+
  '<section class="study-choice" aria-label="Escolha como estudar"><h2>Escolha como estudar</h2><p>Use o mesmo tema para formar uma hipótese, conferir o fundamento ou testar sua resposta.</p><nav class="study-nav" aria-label="Caminhos de estudo">'+
  [{href:'#hipotese',label:'Investigar o caso'},{href:'#fundamento',label:'Ler o fundamento'},{href:themePractice.href,label:'Praticar agora'},{href:r.reviewRoute||'#retomada',label:'Revisar e retomar'}].map(l=>a(l)).join('')+'</nav></section>\n'+

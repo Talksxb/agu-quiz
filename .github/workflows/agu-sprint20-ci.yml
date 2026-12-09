@@ -214,6 +214,8 @@ jobs:
         run: node tests/aud-ux-011-browser.cjs
       - name: EVO — sessão ENAP, remissão, leitura e treino
         run: node tests/evo-sessao-browser.cjs
+      - name: Eleitoral complementar — capítulo, questão, revisão e progresso
+        run: node tests/evo-ele04-local.cjs
       - name: Flashcards ENAP — oito cartões de Teoria Geral e histórico
         run: node tests/enap-tgpfh-cards-browser.cjs
       - name: Praticar — matéria, formato, resposta e caso com retorno

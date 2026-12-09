@@ -522,7 +522,10 @@ document.querySelectorAll('.nav').forEach(x=>x.onclick=()=>{setView(x.dataset.vi
  if(route.get('abrir')==='praticar'){
   view='quiz';
   const requested=route.get('tema');
-  const candidate=requested?questionFor(requested,'all'):null;
+  const question=route.get('questao');
+  const exact=requested==='ELE/Direito Eleitoral'&&question==='ELE-LIV-Q004'
+    ?Q.find(q=>q.id===question&&q.topic===requested&&q.reviewCode==='ELE-04'&&q.publicavel===true):null;
+  const candidate=exact||(requested?questionFor(requested,'all'):null);
   if(candidate){
    practiceDisc=AGUPractice.prefix(candidate.topic);
    topicChoice=candidate.topic;
@@ -530,7 +533,7 @@ document.querySelectorAll('.nav').forEach(x=>x.onclick=()=>{setView(x.dataset.vi
   }
  } else if(route.get('abrir')==='baralhos'){
   const deck=route.get('tema');
-  if(['PC-16','ENAP-TGPFH-01','ESP-IA-01','CON-09'].includes(deck)&&window.AGUReview?.deckList().some(d=>d.code===deck)){
+  if(['PC-16','ENAP-TGPFH-01','ESP-IA-01','CON-09','ELE-04'].includes(deck)&&window.AGUReview?.deckList().some(d=>d.code===deck)){
    // Apenas abre a biblioteca com filtro: não inicia, importa ou substitui sessão.
    view='review';
    window.AGUReview.deckFilter('topic',deck);
