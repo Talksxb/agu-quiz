@@ -1,0 +1,16 @@
+{
+  "index.html": {
+    "before": "7640a29de5d0cc8fe21c1061f7c66ffc90aba379e8b148b917e577ac85e2256b",
+    "after": "5f9fb9b7044e3f65b65016881f02ae80b8e657c59e80e68f126c0e35d3eccac0",
+    "changes": [
+      {
+        "before": "<script src=\"dados/questoes-autorais-enap-piso-dig.js\"></script>",
+        "after": "<script src=\"dados/questoes-autorais-enap-piso-dig.js\"></script>\n<script src=\"dados/questoes-autorais-enap-piso-dh.js\"></script>\n<script src=\"dados/questoes-autorais-enap-piso-pp.js\"></script>\n<script src=\"dados/questoes-autorais-enap-piso-fh.js\"></script>"
+      },
+      {
+        "before": "const topicId=(d,t)=>d+",
+        "after": "if(window.AGU_AUTHORED_BACKLOG?.some(q=>q.topic?.startsWith('PP/')))D.splice(D.length-1,0,['PP','Políticas Públicas',[]]);\nif(window.AGU_AUTHORED_BACKLOG?.some(q=>q.topic?.startsWith('FH/')))D.splice(D.length-1,0,['FH','Formação Humanística',[]]);\nconst topicId=(d,t)=>d+"
+      }
+    ]
+  }
+}

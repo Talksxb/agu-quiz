@@ -25,7 +25,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: ENAP CIV/DIG — revisão, fontes e 25 IDs autorizados
+      - name: ENAP — revisão, fontes e IDs autorizados
         run: node tests/enap-piso-validacao.cjs
       - name: ENAP-TGPFH-02 — revisão, fidelidade e 18 IDs novos
         run: node tests/enap-tgpfh02-validacao.cjs
@@ -174,7 +174,7 @@ jobs:
       - name: Biblioteca 02 — matérias editoriais, filtros e preservação de dados
         run: node tests/biblioteca-leis-02-validacao.js
   enap-piso-navegador:
-    name: ENAP CIV/DIG · filtro, gabarito, fonte e preservação
+    name: ENAP · filtro, gabarito, fonte e preservação
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:

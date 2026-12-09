@@ -2,7 +2,7 @@
 const a=require('node:assert/strict'),fs=require('node:fs'),P=require('node:path'),vm=require('node:vm');
 const u=require('./aud-ux-browser-utils.cjs'),{chromium}=require('playwright');
 const R=P.resolve(__dirname,'..'),{rows,activeFiles}=require('./enap-piso-validacao.cjs');
-const known=new Set(rows.map(q=>q.id)),label={CIV:'Direito Civil',DIG:'Direito Digital'};
+const known=new Set(rows.map(q=>q.id)),label={CIV:'Direito Civil',DIG:'Direito Digital',DH:'Direitos Humanos',PP:'Políticas Públicas',FH:'Formação Humanística'};
 const norm=s=>s.normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^a-z0-9]/g,'');
 (async()=>{
  const live=process.env.AGU_ENAP_PISO_URL;
@@ -56,7 +56,7 @@ const norm=s=>s.normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replace(/[
    a.deepEqual(saved.answers[0],first);a.equal(saved.answers.length,1+tested);
    a.deepEqual(await p.evaluate(()=>AGUReview.deckSession()),legacyReview);a.deepEqual(after.cards,orig.cards);a.equal(after.count,orig.count);
    a.deepEqual(errors,[]);a.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
-   console.log('ENAP_PISO_CIV_DIG_BROWSER_OK',width,'tested',tested,'bank',after.Q.length,'cards',228);
+   console.log('ENAP_PISO_BROWSER_OK',width,'tested',tested,'bank',after.Q.length,'cards',228);
    await p.close();
   }
  }finally{await browser.close();host.close();}
