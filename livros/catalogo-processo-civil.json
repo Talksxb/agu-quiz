@@ -53,6 +53,24 @@
           "reader": "livros/pc-volume-4.json",
           "method": "livros/metodo/pc-volume-4.json",
           "status": "aprovado_para_integracao"
+        },
+        {
+          "id": "pc-volume-5",
+          "title": "Volume V · Vias especiais, tutela coletiva e transformação da Justiça",
+          "edition": "0.4",
+          "curricularIds": [
+            "PC-19",
+            "PC-29",
+            "PC-30",
+            "PC-31",
+            "PC-33",
+            "PC-35",
+            "PC-36",
+            "PC-37"
+          ],
+          "reader": "livros/pc-volume-5.json",
+          "method": "livros/metodo/pc-volume-5.json",
+          "status": "aprovado_para_integracao"
         }
       ]
     }
