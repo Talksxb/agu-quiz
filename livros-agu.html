@@ -353,12 +353,33 @@ function renderCurrent(){
  setProgress();notify('Trecho '+(index+1)+' de '+book.pages.length+'. Inicie o cronômetro quando começar a ler.');
  focusHeading();window.AGUMethod?.resetRendering();window.AGUMethod?.decorate(book,index);$('book').dataset.chapterId=book.id;$('method-backup').href='./?abrir=backup&retorno=metodo&livro='+encodeURIComponent(book.id);
 }
+// Errata textual visível, sem reedição nem mudança no estado da leitura.
+async function adm54Errata(book){
+ const digest=async s=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s))),x=>x.toString(16).padStart(2,'0')).join('');
+ const sections=book.pages,original=sections[9];
+ const originalParagraph=typeof original?.text==='string'?original.text.split('\n\n').filter(p=>p.startsWith('**Atualização legislativa relevante:**')):[];
+ const failure=()=>Object.assign(new Error('Não foi possível verificar a errata de contratação temporária.'),{code:'ADM54_ERRATA_INDISPONIVEL'});
+ try{
+  if(!globalThis.crypto?.subtle||sections.length!==17||book.edition!=="LIVRO-ADM-002 · edição 1.0 (18/11/2026)"||original?.label!=="9. Contratação temporária: a exceção decorre da necessidade, não do nome do contrato"||
+     originalParagraph.length!==1||await digest(original.text)!=="ef6e314849e12b935eea4908fca5e6654936bdb7e13242ececfdbe698f39300b"||await digest(originalParagraph[0])!=="c537f9b4ad8277cabef45ae04de0092ecdec60480822a9bb2a21a3fd832cf576")throw failure();
+  const response=await fetch("livros/recursos/adm-54-s10-errata-20261210.md",{cache:'no-cache',redirect:'error'});if(!response.ok)throw failure();
+  const errata=await response.text();if(await digest(errata)!=="f09f4620b629c2d32526ac66a0ee74168d455af0eb76d4edfc1273f35eb808c9")throw failure();
+  return {...book,pages:sections.map((page,i)=>i===9?{...page,text:page.text.replace(originalParagraph[0],()=>errata.trimEnd())}:page)};
+ }catch(err){
+  if(err?.code==='ADM54_ERRATA_INDISPONIVEL')throw err;
+  throw failure();
+ }
+}
+const adm54Retry='Recarregue a página. Seu progresso não foi alterado.';
 async function openBook(id){
  if(!Object.prototype.hasOwnProperty.call(manifest,id))return;const sequence=++openSequence,query=new URLSearchParams(location.search),requestedSection=query.get('livro')===id?query.get('secao'):null;
+ if(id==='adm-54'){stop();book=null;$('study-panel').hidden=true;}
+ if($('book-status').textContent===adm54Retry)$('book-status').textContent='';
  notify('');$('catalog').hidden=true;$('book').hidden=false;$('book').removeAttribute('data-chapter-id');$('method-tabs').hidden=true;$('read-full').replaceChildren();$('method-activities').hidden=true;$('method-review').hidden=true;$('book-title').textContent='Carregando livro...';
  try{
  const response=await fetch(manifest[id],{cache:'no-cache'});if(!response.ok)throw Error('HTTP '+response.status);
- const data=await response.json();if(!data||data.id!==id||!Array.isArray(data.pages)||!data.pages.length||data.pages.some(p=>!p.text))throw Error('Arquivo editorial inválido');
+ let data=await response.json();if(!data||data.id!==id||!Array.isArray(data.pages)||!data.pages.length||data.pages.some(p=>!p.text))throw Error('Arquivo editorial inválido');
+ if(id==='adm-54')data=await adm54Errata(data);
  if(sequence!==openSequence)return;if(await window.AGUMethod?.loadBook(data)===false||sequence!==openSequence)return;book=data;const previous=safeLoad()?.[id]||{},state=window.AGUMethodProgress.validate({[id]:previous})?window.AGUMethodProgress.active(previous,window.AGUMethod?.edition()):{};completed=Array.isArray(state.done)?[...new Set(state.done.filter(n=>Number.isInteger(n)&&n>=0&&n<data.pages.length))]:[];
  const requestedIndex=window.AGUMethod?.indexForSectionId(requestedSection)??-1,stableIndex=window.AGUMethod?.indexForSectionId(state.sectionId)??-1;index=requestedIndex>=0?requestedIndex:stableIndex>=0?stableIndex:Number.isInteger(state.page)?Math.max(0,Math.min(state.page,data.pages.length-1)):0;lastWpm=null;
  $('book-title').textContent=data.title;$('book-category').textContent=data.category+' · '+displayCurricularIds(data.curricular_id,window.AGUMethod?.curricularIds?.());
@@ -384,7 +405,14 @@ async function openBook(id){
    else document.getElementById(requestedSection)?.focus({preventScroll:true});
   }else document.getElementById(requestedSection)?.focus({preventScroll:true});
  }
- }catch(err){$('book-title').textContent='Livro indisponível';notify('Não foi possível carregar o livro: '+err.message)}
+ }catch(err){
+  if(id==='adm-54'&&err?.code==='ADM54_ERRATA_INDISPONIVEL'){
+   if(sequence!==openSequence||$('book').hidden)return;
+   $('book-title').textContent=err.message;$('book-status').textContent=adm54Retry;
+   $('book-title').focus();return;
+  }
+  $('book-title').textContent='Livro indisponível';notify('Não foi possível carregar o livro: '+err.message)
+ }
 }
 function closeBook(){if(running)pause();book=null;$('book').hidden=true;$('catalog').hidden=false;history.replaceState(null,'',location.pathname);$('method-backup').href='./?abrir=backup&retorno=metodo';$('catalog-title').focus?.();window.AGUMethod?.renderCatalog()}
 function clearSectionRequest(){if(book&&new URLSearchParams(location.search).has('secao'))history.replaceState(null,'','?livro='+encodeURIComponent(book.id)+(location.hash||''))}
