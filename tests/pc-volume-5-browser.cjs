@@ -28,7 +28,7 @@ const R=p.resolve(__dirname,'..'),u=require(p.join(R,'tests/aud-ux-browser-utils
   const target=v+'-pc-35';const atSection=id=>pg.waitForFunction(id=>Number(document.querySelector('#page').value)===AGUMethod.indexForSectionId(id),id);
   const checkStorage=async(last)=>{const x=await pg.evaluate(()=>({books:JSON.parse(localStorage.getItem('agu_livros_reader_v1')),review:localStorage.getItem('agu_quiz_revisao_inteligente_v1')}));for(const [id,val] of Object.entries(prior))A.deepEqual(x.books[id],val);A.deepEqual(x.books[v].done,[1,3]);A.equal(x.books[v].sectionId,last);A.equal(x.review,testRev)};
   await pg.goto(s.base+'livros-agu.html');const card=pg.locator('[data-book="'+v+'"]');
-  await card.waitFor();A.deepEqual(await pg.locator('#cards [data-book^="pc-volume-"]').evaluateAll(xs=>xs.map(x=>x.dataset.book)),['pc-volume-1','pc-volume-3','pc-volume-4',v]);
+  await card.waitFor();A.deepEqual(await pg.locator('#cards [data-book^="pc-volume-"]').evaluateAll(xs=>xs.map(x=>x.dataset.book)),['pc-volume-1','pc-volume-2','pc-volume-3','pc-volume-4',v]);
   if(w<=430)await card.tap();else await card.press('Enter');
   const read=pg.locator('#read-full');await ready();await atSection(v+'-pc-33');await checkStorage(v+'-pc-33');
   const ls=read.locator('a[href^="livros/respostas/pc-volume-5.html"]');

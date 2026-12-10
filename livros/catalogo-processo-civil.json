@@ -27,6 +27,26 @@
           "status": "aprovado_para_integracao"
         },
         {
+          "id": "pc-volume-2",
+          "title": "Volume II · Atos, tutela provisória e processo de conhecimento",
+          "edition": "0.3",
+          "curricularIds": [
+            "PC-11",
+            "PC-12",
+            "PC-13",
+            "PC-14",
+            "PC-15",
+            "PC-16",
+            "PC-17",
+            "PC-18",
+            "PC-20",
+            "PC-32"
+          ],
+          "reader": "livros/pc-volume-2.json",
+          "method": "livros/metodo/pc-volume-2.json",
+          "status": "aprovado_para_integracao"
+        },
+        {
           "id": "pc-volume-3",
           "title": "Volume III · Liquidação, cumprimento, execução e créditos públicos",
           "edition": "0.4",

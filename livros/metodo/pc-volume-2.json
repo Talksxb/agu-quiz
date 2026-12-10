@@ -1,0 +1,758 @@
+{
+  "schema": "agu-chapter-v1",
+  "id": "pc-volume-2",
+  "editorialId": "LIVRO-PC-VOLUME-II",
+  "title": "Volume II · Atos, tutela provisória e processo de conhecimento",
+  "discipline": {
+    "id": "PC",
+    "name": "Direito Processual Civil"
+  },
+  "edition": "0.3",
+  "metadataVersion": "1.0",
+  "canonical": "livros/fontes/pc-volume-2.md",
+  "readerPath": "livros/pc-volume-2.json",
+  "reader": {
+    "id": "pc-volume-2",
+    "title": "Volume II · Atos, tutela provisória e processo de conhecimento",
+    "category": "Direito Processual Civil",
+    "curricular_id": "PC-11",
+    "edition": "Volume II · v0.3",
+    "source": "Edição jurídico-editorial revisada",
+    "source_format": "markdown",
+    "verification": "Conferência no recorte declarado, sem certificação curricular integral",
+    "transcription_note": "Respostas no caderno separado."
+  },
+  "curricularIds": [
+    "PC-11",
+    "PC-12",
+    "PC-13",
+    "PC-14",
+    "PC-15",
+    "PC-16",
+    "PC-17",
+    "PC-18",
+    "PC-20",
+    "PC-32"
+  ],
+  "dates": {
+    "edition": "2026-12-10",
+    "legalConsultation": "Cotejo pontual dos manuscritos e fontes do parecer de conjunto",
+    "auditCutoff": "2026-11-04"
+  },
+  "sections": [
+    {
+      "id": "pc-volume-2-abertura",
+      "marker": "01",
+      "title": "Abertura e sumário",
+      "page": 0,
+      "sha256": "ce67be5578572ecd1133968e000bdd7c07b3eb7ac6c89a5a70525ae23ba44303",
+      "headings": [
+        {
+          "id": "pc-volume-2-abertura-h1",
+          "level": 1,
+          "title": "Processo Civil · Volume II"
+        },
+        {
+          "id": "pc-volume-2-abertura-h2",
+          "level": 2,
+          "title": "Atos, tutela provisória e processo de conhecimento"
+        },
+        {
+          "id": "pc-volume-2-abertura-h3",
+          "level": 3,
+          "title": "Sumário"
+        }
+      ]
+    },
+    {
+      "id": "pc-volume-2-pc-11-12",
+      "marker": "02",
+      "title": "O relógio e a forma do processo: o que a lei fixa e o que pode ser pactuado",
+      "page": 1,
+      "sha256": "67506baa6f24111fece906f9e59ff12a598301d220f91c5119123dfe62934bd7",
+      "headings": [
+        {
+          "id": "pc-volume-2-pc-11-12-h1",
+          "level": 2,
+          "title": "PC-11/12 · O relógio e a forma do processo: o que a lei fixa e o que pode ser pactuado"
+        },
+        {
+          "id": "pc-volume-2-pc-11-12-h2",
+          "level": 3,
+          "title": "1. Caso de partida: um horário, um calendário e uma minuta"
+        },
+        {
+          "id": "pc-volume-2-pc-11-12-h3",
+          "level": 3,
+          "title": "2. Forma e lugar: finalidade não equivale a liberdade sem limites"
+        },
+        {
+          "id": "pc-volume-2-pc-11-12-h4",
+          "level": 3,
+          "title": "3. Tempo: a lei fornece três perguntas"
+        },
+        {
+          "id": "pc-volume-2-pc-11-12-h5",
+          "level": 3,
+          "title": "4. Acordo de procedimento não é ordem judicial"
+        },
+        {
+          "id": "pc-volume-2-pc-11-12-h6",
+          "level": 3,
+          "title": "5. Camada pública: autorização, motivo e protocolo"
+        },
+        {
+          "id": "pc-volume-2-pc-11-12-h7",
+          "level": 3,
+          "title": "6. Retorno ao caso"
+        },
+        {
+          "id": "pc-volume-2-pc-11-12-h8",
+          "level": 3,
+          "title": "Exercícios"
+        }
+      ]
+    },
+    {
+      "id": "pc-volume-2-pc-13",
+      "marker": "03",
+      "title": "Comunicação dos atos processuais",
+      "page": 2,
+      "sha256": "bd1052aefba98c9c542358ef042db9829400d27ac27ce74302f46c6044a7a6d0",
+      "headings": [
+        {
+          "id": "pc-volume-2-pc-13-h1",
+          "level": 2,
+          "title": "PC-13 · Comunicação dos atos processuais"
+        },
+        {
+          "id": "pc-volume-2-pc-13-h2",
+          "level": 3,
+          "title": "1. Qual é o ato e quem precisa conhecê-lo?"
+        },
+        {
+          "id": "pc-volume-2-pc-13-h3",
+          "level": 3,
+          "title": "2. O canal eletrônico não tem uma regra única"
+        },
+        {
+          "id": "pc-volume-2-pc-13-h4",
+          "level": 3,
+          "title": "3. Fazenda Pública e destinatário correto"
+        },
+        {
+          "id": "pc-volume-2-pc-13-h5",
+          "level": 3,
+          "title": "4. Correio, oficial, edital e comunicações entre juízos"
+        },
+        {
+          "id": "pc-volume-2-pc-13-h6",
+          "level": 3,
+          "title": "5. Três testes antes de afirmar que um prazo correu"
+        },
+        {
+          "id": "pc-volume-2-pc-13-h7",
+          "level": 3,
+          "title": "Fontes primárias"
+        },
+        {
+          "id": "pc-volume-2-pc-13-h8",
+          "level": 3,
+          "title": "Exercícios"
+        }
+      ]
+    },
+    {
+      "id": "pc-volume-2-pc-14",
+      "marker": "04",
+      "title": "Invalidades processuais",
+      "page": 3,
+      "sha256": "ded1f34e5982671c07a20a1de2e9611ece6fe650ceb3dd670187a9f93bc87cf8",
+      "headings": [
+        {
+          "id": "pc-volume-2-pc-14-h1",
+          "level": 2,
+          "title": "PC-14 · Invalidades processuais"
+        },
+        {
+          "id": "pc-volume-2-pc-14-h2",
+          "level": 3,
+          "title": "1. Uma falha de forma, duas consequências possíveis"
+        },
+        {
+          "id": "pc-volume-2-pc-14-h3",
+          "level": 3,
+          "title": "2. As quatro perguntas antes de arguir"
+        },
+        {
+          "id": "pc-volume-2-pc-14-h4",
+          "level": 3,
+          "title": "3. Três aplicações em que a regra geral não basta"
+        },
+        {
+          "id": "pc-volume-2-pc-14-h5",
+          "level": 4,
+          "title": "Citação e intimação: não trocar os remédios"
+        },
+        {
+          "id": "pc-volume-2-pc-14-h6",
+          "level": 4,
+          "title": "Ministério Público: ouvir antes de invalidar"
+        },
+        {
+          "id": "pc-volume-2-pc-14-h7",
+          "level": 4,
+          "title": "O que exatamente se pede?"
+        },
+        {
+          "id": "pc-volume-2-pc-14-h8",
+          "level": 3,
+          "title": "Para aplicar sem decorar"
+        },
+        {
+          "id": "pc-volume-2-pc-14-h9",
+          "level": 3,
+          "title": "Fontes oficiais"
+        },
+        {
+          "id": "pc-volume-2-pc-14-h10",
+          "level": 3,
+          "title": "Exercícios"
+        }
+      ]
+    },
+    {
+      "id": "pc-volume-2-pc-15",
+      "marker": "05",
+      "title": "Distribuição, registro e valor da causa",
+      "page": 4,
+      "sha256": "a453c4e20316324b49f6021c33a2733ffda9542ffa291a83b7124849159f068b",
+      "headings": [
+        {
+          "id": "pc-volume-2-pc-15-h1",
+          "level": 2,
+          "title": "PC-15 · Distribuição, registro e valor da causa"
+        },
+        {
+          "id": "pc-volume-2-pc-15-h2",
+          "level": 3,
+          "title": "1. Uma ação nova não apaga a distribuição anterior"
+        },
+        {
+          "id": "pc-volume-2-pc-15-h3",
+          "level": 3,
+          "title": "2. Registro, distribuição, prevenção e controle"
+        },
+        {
+          "id": "pc-volume-2-pc-15-h4",
+          "level": 3,
+          "title": "3. Primeiro interprete o pedido; depois calcule"
+        },
+        {
+          "id": "pc-volume-2-pc-15-h5",
+          "level": 4,
+          "title": "Um efeito de competência que interessa à Fazenda"
+        },
+        {
+          "id": "pc-volume-2-pc-15-h6",
+          "level": 3,
+          "title": "4. Como impugnar, decidir e recorrer sem misturar prazos"
+        },
+        {
+          "id": "pc-volume-2-pc-15-h7",
+          "level": 3,
+          "title": "Síntese em quatro perguntas"
+        },
+        {
+          "id": "pc-volume-2-pc-15-h8",
+          "level": 3,
+          "title": "Exercícios"
+        }
+      ]
+    },
+    {
+      "id": "pc-volume-2-pc-16",
+      "marker": "06",
+      "title": "Tutela provisória e Fazenda Pública",
+      "page": 5,
+      "sha256": "983ee9974a439220253aebd09472e0a2b39ffd9fb65f24db8412c88f0e105ddd",
+      "headings": [
+        {
+          "id": "pc-volume-2-pc-16-h1",
+          "level": 2,
+          "title": "PC-16 · Tutela provisória e Fazenda Pública"
+        },
+        {
+          "id": "pc-volume-2-pc-16-h2",
+          "level": 3,
+          "title": "Proteger o processo ou adiantar o resultado?"
+        },
+        {
+          "id": "pc-volume-2-pc-16-h3",
+          "level": 3,
+          "title": "1. Classifique o efeito antes de escolher a técnica"
+        },
+        {
+          "id": "pc-volume-2-pc-16-h4",
+          "level": 3,
+          "title": "2. Regras gerais: quem decide, com qual motivação e por quanto tempo"
+        },
+        {
+          "id": "pc-volume-2-pc-16-h5",
+          "level": 3,
+          "title": "3. Tutela de urgência: as três perguntas sobre prova, risco e reversão"
+        },
+        {
+          "id": "pc-volume-2-pc-16-h6",
+          "level": 3,
+          "title": "4. A urgência antecedente tem dois procedimentos, não um só"
+        },
+        {
+          "id": "pc-volume-2-pc-16-h7",
+          "level": 3,
+          "title": "5. Estabilização: uma medida pode permanecer eficaz sem fazer coisa julgada"
+        },
+        {
+          "id": "pc-volume-2-pc-16-h8",
+          "level": 3,
+          "title": "6. Tutela da evidência: leia cada inciso e só depois pergunte se cabe liminar"
+        },
+        {
+          "id": "pc-volume-2-pc-16-h9",
+          "level": 3,
+          "title": "7. Fazenda Pública: o polo passivo não decide, mas o efeito pedido importa"
+        },
+        {
+          "id": "pc-volume-2-pc-16-h10",
+          "level": 3,
+          "title": "8. Retorno ao caso: uma resposta jurídica não precisa aceitar ou negar tudo"
+        },
+        {
+          "id": "pc-volume-2-pc-16-h11",
+          "level": 3,
+          "title": "Síntese para retomar sem decorar"
+        },
+        {
+          "id": "pc-volume-2-pc-16-h12",
+          "level": 3,
+          "title": "Fontes oficiais"
+        },
+        {
+          "id": "pc-volume-2-pc-16-h13",
+          "level": 3,
+          "title": "Exercícios"
+        },
+        {
+          "id": "pc-volume-2-pc-16-h14",
+          "level": 4,
+          "title": "PC16-LII-Q01 · A–E"
+        },
+        {
+          "id": "pc-volume-2-pc-16-h15",
+          "level": 4,
+          "title": "PC16-LII-Q02 · A–E"
+        },
+        {
+          "id": "pc-volume-2-pc-16-h16",
+          "level": 4,
+          "title": "PC16-LII-Q03 · C/E"
+        },
+        {
+          "id": "pc-volume-2-pc-16-h17",
+          "level": 4,
+          "title": "PC16-LII-Q04 · C/E"
+        },
+        {
+          "id": "pc-volume-2-pc-16-h18",
+          "level": 4,
+          "title": "PC16-LII-Q05 · C/E"
+        }
+      ]
+    },
+    {
+      "id": "pc-volume-2-pc-17",
+      "marker": "07",
+      "title": "Formação, suspensão e extinção do processo",
+      "page": 6,
+      "sha256": "430bc422ca0483f4cf3e520596cd07d21aca0e191f4f65af8b4f3d023e63c039",
+      "headings": [
+        {
+          "id": "pc-volume-2-pc-17-h1",
+          "level": 2,
+          "title": "PC-17 · Formação, suspensão e extinção do processo"
+        },
+        {
+          "id": "pc-volume-2-pc-17-h2",
+          "level": 3,
+          "title": "1. Três pedidos feitos no mesmo dia"
+        },
+        {
+          "id": "pc-volume-2-pc-17-h3",
+          "level": 3,
+          "title": "2. Formação: protocolo não é citação"
+        },
+        {
+          "id": "pc-volume-2-pc-17-h4",
+          "level": 3,
+          "title": "3. Suspensão: qual fato impede o avanço?"
+        },
+        {
+          "id": "pc-volume-2-pc-17-h5",
+          "level": 3,
+          "title": "4. Extinção: corrigir antes de encerrar, quando possível"
+        },
+        {
+          "id": "pc-volume-2-pc-17-h6",
+          "level": 3,
+          "title": "5. A decisão no caso"
+        },
+        {
+          "id": "pc-volume-2-pc-17-h7",
+          "level": 3,
+          "title": "Fontes primárias"
+        },
+        {
+          "id": "pc-volume-2-pc-17-h8",
+          "level": 3,
+          "title": "Exercícios"
+        },
+        {
+          "id": "pc-volume-2-pc-17-h9",
+          "level": 3,
+          "title": "Transferência"
+        }
+      ]
+    },
+    {
+      "id": "pc-volume-2-pc-18",
+      "marker": "08",
+      "title": "Processo de conhecimento e procedimento comum",
+      "page": 7,
+      "sha256": "e599a996f6b71ae75eeaea9928fd39aef993fc6d72e04ec08b5f5c251b7cecbd",
+      "headings": [
+        {
+          "id": "pc-volume-2-pc-18-h1",
+          "level": 2,
+          "title": "PC-18 · Processo de conhecimento e procedimento comum"
+        },
+        {
+          "id": "pc-volume-2-pc-18-h2",
+          "level": 3,
+          "title": "1. O procedimento comum e o objeto que será decidido"
+        },
+        {
+          "id": "pc-volume-2-pc-18-h3",
+          "level": 3,
+          "title": "2. Petição inicial: sanar o defeito não é rejeitar o direito"
+        },
+        {
+          "id": "pc-volume-2-pc-18-h4",
+          "level": 3,
+          "title": "3. Audiência inicial e solução consensual com a Fazenda"
+        },
+        {
+          "id": "pc-volume-2-pc-18-h5",
+          "level": 3,
+          "title": "4. Contestação, reconvenção e revelia"
+        },
+        {
+          "id": "pc-volume-2-pc-18-h6",
+          "level": 3,
+          "title": "5. Providências preliminares, julgamento e saneamento"
+        },
+        {
+          "id": "pc-volume-2-pc-18-h7",
+          "level": 3,
+          "title": "6. Instrução e prova: decidir quem pode demonstrar cada fato"
+        },
+        {
+          "id": "pc-volume-2-pc-18-h8",
+          "level": 3,
+          "title": "7. Sentença, coisa julgada e remessa necessária"
+        },
+        {
+          "id": "pc-volume-2-pc-18-h9",
+          "level": 3,
+          "title": "8. Julgamento das obrigações de fazer, não fazer e entregar coisa"
+        },
+        {
+          "id": "pc-volume-2-pc-18-h10",
+          "level": 3,
+          "title": "9. Ações exacionais e antiexacionais: cobrança, oposição e suspensão"
+        },
+        {
+          "id": "pc-volume-2-pc-18-h11",
+          "level": 3,
+          "title": "10. O que fazer no caso da autarquia"
+        },
+        {
+          "id": "pc-volume-2-pc-18-h12",
+          "level": 3,
+          "title": "11. Síntese e recuperação"
+        },
+        {
+          "id": "pc-volume-2-pc-18-h13",
+          "level": 3,
+          "title": "12. Mapa do edital e trilha de fontes"
+        },
+        {
+          "id": "pc-volume-2-pc-18-h14",
+          "level": 3,
+          "title": "Exercícios"
+        },
+        {
+          "id": "pc-volume-2-pc-18-h15",
+          "level": 4,
+          "title": "PC18-Q01 · C/E"
+        },
+        {
+          "id": "pc-volume-2-pc-18-h16",
+          "level": 4,
+          "title": "PC18-Q02 · A–E"
+        },
+        {
+          "id": "pc-volume-2-pc-18-h17",
+          "level": 4,
+          "title": "PC18-Q03 · C/E"
+        },
+        {
+          "id": "pc-volume-2-pc-18-h18",
+          "level": 4,
+          "title": "PC18-Q04 · A–E"
+        },
+        {
+          "id": "pc-volume-2-pc-18-h19",
+          "level": 4,
+          "title": "PC18-Q05 · C/E"
+        }
+      ]
+    },
+    {
+      "id": "pc-volume-2-pc-20",
+      "marker": "09",
+      "title": "Coisa julgada: o que a decisão tornou definitivo?",
+      "page": 8,
+      "sha256": "1e6d75d1394f32a1b05b535c395c7030876a88eab2afb46f1884a1846441e8da",
+      "headings": [
+        {
+          "id": "pc-volume-2-pc-20-h1",
+          "level": 2,
+          "title": "PC-20 · Coisa julgada: o que a decisão tornou definitivo?"
+        },
+        {
+          "id": "pc-volume-2-pc-20-h2",
+          "level": 3,
+          "title": "1. Nem toda decisão definitiva se torna indiscutível fora do processo"
+        },
+        {
+          "id": "pc-volume-2-pc-20-h3",
+          "level": 3,
+          "title": "2. Questão principal, questão prejudicial e motivo"
+        },
+        {
+          "id": "pc-volume-2-pc-20-h4",
+          "level": 3,
+          "title": "3. Pessoas, períodos e relações continuadas"
+        },
+        {
+          "id": "pc-volume-2-pc-20-h5",
+          "level": 3,
+          "title": "4. Qual instrumento cabe contra o título?"
+        },
+        {
+          "id": "pc-volume-2-pc-20-h6",
+          "level": 3,
+          "title": "5. Outras estabilidades e resposta ao caso"
+        },
+        {
+          "id": "pc-volume-2-pc-20-h7",
+          "level": 3,
+          "title": "Fontes oficiais de conferência"
+        },
+        {
+          "id": "pc-volume-2-pc-20-h8",
+          "level": 3,
+          "title": "Exercícios"
+        },
+        {
+          "id": "pc-volume-2-pc-20-h9",
+          "level": 3,
+          "title": "Transferência"
+        }
+      ]
+    },
+    {
+      "id": "pc-volume-2-pc-32",
+      "marker": "10",
+      "title": "Suspensão de segurança e de decisões com eficácia imediata",
+      "page": 9,
+      "sha256": "25cb5cf4f9daf10195993c09b991ad3b6815715f1f44f4064bbf80aa420dbec5",
+      "headings": [
+        {
+          "id": "pc-volume-2-pc-32-h1",
+          "level": 2,
+          "title": "PC-32 · Suspensão de segurança e de decisões com eficácia imediata"
+        },
+        {
+          "id": "pc-volume-2-pc-32-h2",
+          "level": 3,
+          "title": "1. Duas portas para problemas distintos"
+        },
+        {
+          "id": "pc-volume-2-pc-32-h3",
+          "level": 3,
+          "title": "2. Identificar a lei antes de escolher a via"
+        },
+        {
+          "id": "pc-volume-2-pc-32-h4",
+          "level": 3,
+          "title": "3. Agravo, novo pedido e duração"
+        },
+        {
+          "id": "pc-volume-2-pc-32-h5",
+          "level": 3,
+          "title": "4. O que a Fazenda precisa provar no caso"
+        },
+        {
+          "id": "pc-volume-2-pc-32-h6",
+          "level": 3,
+          "title": "Fontes oficiais"
+        },
+        {
+          "id": "pc-volume-2-pc-32-h7",
+          "level": 3,
+          "title": "Exercícios"
+        },
+        {
+          "id": "pc-volume-2-pc-32-h8",
+          "level": 3,
+          "title": "Transferência"
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "curricularId": "PC-11",
+      "subitem": "Forma, tempo e lugar dos atos",
+      "sections": [
+        "pc-volume-2-pc-11-12"
+      ],
+      "status": "delimitado"
+    },
+    {
+      "curricularId": "PC-12",
+      "subitem": "Convenções processuais e protocolos institucionais",
+      "sections": [
+        "pc-volume-2-pc-11-12"
+      ],
+      "status": "delimitado"
+    },
+    {
+      "curricularId": "PC-13",
+      "subitem": "Comunicação dos atos processuais",
+      "sections": [
+        "pc-volume-2-pc-13"
+      ],
+      "status": "delimitado"
+    },
+    {
+      "curricularId": "PC-14",
+      "subitem": "Invalidades processuais",
+      "sections": [
+        "pc-volume-2-pc-14"
+      ],
+      "status": "delimitado"
+    },
+    {
+      "curricularId": "PC-15",
+      "subitem": "Distribuição, registro e valor da causa",
+      "sections": [
+        "pc-volume-2-pc-15"
+      ],
+      "status": "delimitado"
+    },
+    {
+      "curricularId": "PC-16",
+      "subitem": "Tutela provisória e Fazenda Pública",
+      "sections": [
+        "pc-volume-2-pc-16"
+      ],
+      "status": "delimitado"
+    },
+    {
+      "curricularId": "PC-17",
+      "subitem": "Formação, suspensão e extinção do processo",
+      "sections": [
+        "pc-volume-2-pc-17"
+      ],
+      "status": "delimitado"
+    },
+    {
+      "curricularId": "PC-18",
+      "subitem": "Processo de conhecimento e procedimento comum",
+      "sections": [
+        "pc-volume-2-pc-18"
+      ],
+      "status": "delimitado"
+    },
+    {
+      "curricularId": "PC-20",
+      "subitem": "Coisa julgada: o que a decisão tornou definitivo?",
+      "sections": [
+        "pc-volume-2-pc-20"
+      ],
+      "status": "delimitado"
+    },
+    {
+      "curricularId": "PC-32",
+      "subitem": "Suspensão de segurança e de decisões com eficácia imediata",
+      "sections": [
+        "pc-volume-2-pc-32"
+      ],
+      "status": "delimitado"
+    }
+  ],
+  "sources": [
+    {
+      "id": "edital-43",
+      "url": "https://cdn.cebraspe.org.br/concursos/agu_22_advogado/arquivos/ED_1_2022_AGU_ADVOGADO_ABERTURA.PDF#page=43",
+      "locator": "Edital 1/2022, item 17.2.1, p. 43",
+      "consultedAt": "2026-12-09",
+      "status": "confirmado_pontualmente",
+      "scope": "Remissão ao recorte histórico do programa, sem inferência para concurso futuro."
+    },
+    {
+      "id": "edital-44",
+      "url": "https://cdn.cebraspe.org.br/concursos/agu_22_advogado/arquivos/ED_1_2022_AGU_ADVOGADO_ABERTURA.PDF#page=44",
+      "locator": "Edital 1/2022, item 17.2.1, p. 44",
+      "consultedAt": "2026-12-09",
+      "status": "confirmado_pontualmente",
+      "scope": "Remissão ao recorte histórico do programa, sem inferência para concurso futuro."
+    }
+  ],
+  "activities": [],
+  "resources": [],
+  "propositions": [],
+  "verification": {
+    "status": "revisado_pontualmente",
+    "gaps": [
+      "Sem certificação curricular integral. Exercícios somente na leitura, com as respostas separadas."
+    ]
+  },
+  "approval": {
+    "status": "aprovado",
+    "inputSha256": "901bc434dd7779d6792e792943ffbad8874933cdaa73a0aa805681d2fe5316b9",
+    "record": "Parecer jurídico-editorial distinto de conjunto v1.0 vincula a leitura projetada v0.3, o caderno preservado e a prova do delta; publicação sujeita a gates.",
+    "readerSha256": "17812fdc66bf9aa54e7574bb65f63f72b4633c810fa9dfb750db38ddbf43d39a",
+    "answersSha256": "79a32b865c0c3c76798b11bf633f10e54d8b0c9e67a608ed57b8dd1a82d10fb8",
+    "editorialManifestSha256": "03f36e9d9583b4923c7d70a26a343205f7a3bfcfdf153a4ac0169179219ab4be",
+    "baseReaderSha256": "59e87f65f3a01459f08e325a35544bc062da1416069c19770da0ddf0d4bbe0fb",
+    "differentialSha256": "bc7ba9aaed4f16a0ad124469bcc238317b299da0091201666f1d02729761b052",
+    "differentialProofSha256": "0afe166a20e0a101e942da20c0dc0c51383432c9e40c2e6ba11c6b475186d563",
+    "evidenceSha256": "2709c63a67ba2d52cbd0ab0322afb8dd9a2fb9039d16b51def835d53bbbc6e78"
+  },
+  "inputSha256": "901bc434dd7779d6792e792943ffbad8874933cdaa73a0aa805681d2fe5316b9",
+  "sourceSha256": "00df585b84726f9798be7fcbb753e28072975fa49694f347f1400a1bec1539dc",
+  "reviewCards": []
+}

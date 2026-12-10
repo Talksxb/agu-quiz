@@ -16,7 +16,7 @@ const R=p.resolve(__dirname,'..'),u=require(p.join(R,'tests/aud-ux-browser-utils
    });
   }
   await pg.goto(s.base+'livros-agu.html');const card=pg.locator('[data-book="'+v+'"]');
-  await card.waitFor();A.deepEqual(await pg.locator('#cards [data-book^="pc-volume-"]:not([data-book="pc-volume-5"])').evaluateAll(xs=>xs.map(x=>x.dataset.book)),['pc-volume-1','pc-volume-3',v]);
+  await card.waitFor();A.deepEqual(await pg.locator('#cards [data-book^="pc-volume-"]:not([data-book="pc-volume-2"]):not([data-book="pc-volume-5"])').evaluateAll(xs=>xs.map(x=>x.dataset.book)),['pc-volume-1','pc-volume-3',v]);
   if(w<=430)await card.tap();else await card.press('Enter');
   const read=pg.locator('#read-full');await pg.waitForFunction(()=>document.querySelector('#read-full')?.querySelectorAll('[data-source-section]').length===5);
   const ls=read.locator('a[href^="livros/respostas/pc-volume-4.html"]');A.deepEqual(await ls.evaluateAll(x=>x.map(l=>l.getAttribute('href'))),ids.map(id=>a.slice(1)+'#r-'+id.toLowerCase()));
