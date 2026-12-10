@@ -7,7 +7,7 @@ function notice(message){$('method-status').textContent=message}
 function safeDB(){try{const value=JSON.parse(localStorage.getItem(KEY)||'{}');return value&&typeof value==='object'&&!Array.isArray(value)?value:null}catch{return null}}
 function record(){const r=safeDB()?.[current?.id]||{};return current&&root.AGUMethodProgress.validate({[current.id]:r})?root.AGUMethodProgress.active(r,current.edition):{}}
 function patch(change){if(!current)return false;const db=safeDB();if(!db||!root.AGUMethodProgress.validate(db)){notice('O registro local está inválido. Os dados anteriores foram preservados; a leitura continua disponível.');return false}try{const previous=root.AGUMethodProgress.prepare(db[current.id]||{},current.edition);db[current.id]={...previous,...change};if(!root.AGUMethodProgress.validate(db))throw Error('Registro incompatível');localStorage.setItem(KEY,JSON.stringify(db));return true}catch{notice('Não foi possível guardar neste navegador. O registro anterior foi preservado.');return false}}
-const pcBooks=Object.freeze(['pc-volume-1','pc-volume-3','pc-volume-4','pc-volume-5']);
+const pcBooks=Object.freeze(['pc-volume-1','pc-volume-2','pc-volume-3','pc-volume-4','pc-volume-5']);
 const eleBooks=Object.freeze(['ele-volume-1','ele-volume-2']);
 const supplementalKnown=id=>pcBooks.includes(id)||eleBooks.includes(id)||id==='esp-ia-01'||id==='con-v4'||id==='con-v5'||id==='con-v2'||id==='con-v3';
 async function getJSON(p){if(!/^livros\/[a-z0-9/.-]+\.json$/.test(p)||p.includes('..'))throw Error('Caminho editorial inválido');const r=await fetch(p,{cache:'no-cache'});if(!r.ok)throw Error('HTTP '+r.status);return r.json()}

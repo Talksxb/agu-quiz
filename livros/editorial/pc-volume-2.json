@@ -1,0 +1,215 @@
+{
+  "schema": "agu-chapter-v1",
+  "id": "pc-volume-2",
+  "editorialId": "LIVRO-PC-VOLUME-II",
+  "title": "Volume II · Atos, tutela provisória e processo de conhecimento",
+  "discipline": {
+    "id": "PC",
+    "name": "Direito Processual Civil"
+  },
+  "edition": "0.3",
+  "metadataVersion": "1.0",
+  "canonical": "livros/fontes/pc-volume-2.md",
+  "readerPath": "livros/pc-volume-2.json",
+  "reader": {
+    "id": "pc-volume-2",
+    "title": "Volume II · Atos, tutela provisória e processo de conhecimento",
+    "category": "Direito Processual Civil",
+    "curricular_id": "PC-11",
+    "edition": "Volume II · v0.3",
+    "source": "Edição jurídico-editorial revisada",
+    "source_format": "markdown",
+    "verification": "Conferência no recorte declarado, sem certificação curricular integral",
+    "transcription_note": "Respostas no caderno separado."
+  },
+  "curricularIds": [
+    "PC-11",
+    "PC-12",
+    "PC-13",
+    "PC-14",
+    "PC-15",
+    "PC-16",
+    "PC-17",
+    "PC-18",
+    "PC-20",
+    "PC-32"
+  ],
+  "dates": {
+    "edition": "2026-12-10",
+    "legalConsultation": "Cotejo pontual dos manuscritos e fontes do parecer de conjunto",
+    "auditCutoff": "2026-11-04"
+  },
+  "sections": [
+    {
+      "id": "pc-volume-2-abertura",
+      "marker": "01",
+      "title": "Abertura e sumário"
+    },
+    {
+      "id": "pc-volume-2-pc-11-12",
+      "marker": "02",
+      "title": "O relógio e a forma do processo: o que a lei fixa e o que pode ser pactuado"
+    },
+    {
+      "id": "pc-volume-2-pc-13",
+      "marker": "03",
+      "title": "Comunicação dos atos processuais"
+    },
+    {
+      "id": "pc-volume-2-pc-14",
+      "marker": "04",
+      "title": "Invalidades processuais"
+    },
+    {
+      "id": "pc-volume-2-pc-15",
+      "marker": "05",
+      "title": "Distribuição, registro e valor da causa"
+    },
+    {
+      "id": "pc-volume-2-pc-16",
+      "marker": "06",
+      "title": "Tutela provisória e Fazenda Pública"
+    },
+    {
+      "id": "pc-volume-2-pc-17",
+      "marker": "07",
+      "title": "Formação, suspensão e extinção do processo"
+    },
+    {
+      "id": "pc-volume-2-pc-18",
+      "marker": "08",
+      "title": "Processo de conhecimento e procedimento comum"
+    },
+    {
+      "id": "pc-volume-2-pc-20",
+      "marker": "09",
+      "title": "Coisa julgada: o que a decisão tornou definitivo?"
+    },
+    {
+      "id": "pc-volume-2-pc-32",
+      "marker": "10",
+      "title": "Suspensão de segurança e de decisões com eficácia imediata"
+    }
+  ],
+  "coverage": [
+    {
+      "curricularId": "PC-11",
+      "subitem": "Forma, tempo e lugar dos atos",
+      "sections": [
+        "pc-volume-2-pc-11-12"
+      ],
+      "status": "delimitado"
+    },
+    {
+      "curricularId": "PC-12",
+      "subitem": "Convenções processuais e protocolos institucionais",
+      "sections": [
+        "pc-volume-2-pc-11-12"
+      ],
+      "status": "delimitado"
+    },
+    {
+      "curricularId": "PC-13",
+      "subitem": "Comunicação dos atos processuais",
+      "sections": [
+        "pc-volume-2-pc-13"
+      ],
+      "status": "delimitado"
+    },
+    {
+      "curricularId": "PC-14",
+      "subitem": "Invalidades processuais",
+      "sections": [
+        "pc-volume-2-pc-14"
+      ],
+      "status": "delimitado"
+    },
+    {
+      "curricularId": "PC-15",
+      "subitem": "Distribuição, registro e valor da causa",
+      "sections": [
+        "pc-volume-2-pc-15"
+      ],
+      "status": "delimitado"
+    },
+    {
+      "curricularId": "PC-16",
+      "subitem": "Tutela provisória e Fazenda Pública",
+      "sections": [
+        "pc-volume-2-pc-16"
+      ],
+      "status": "delimitado"
+    },
+    {
+      "curricularId": "PC-17",
+      "subitem": "Formação, suspensão e extinção do processo",
+      "sections": [
+        "pc-volume-2-pc-17"
+      ],
+      "status": "delimitado"
+    },
+    {
+      "curricularId": "PC-18",
+      "subitem": "Processo de conhecimento e procedimento comum",
+      "sections": [
+        "pc-volume-2-pc-18"
+      ],
+      "status": "delimitado"
+    },
+    {
+      "curricularId": "PC-20",
+      "subitem": "Coisa julgada: o que a decisão tornou definitivo?",
+      "sections": [
+        "pc-volume-2-pc-20"
+      ],
+      "status": "delimitado"
+    },
+    {
+      "curricularId": "PC-32",
+      "subitem": "Suspensão de segurança e de decisões com eficácia imediata",
+      "sections": [
+        "pc-volume-2-pc-32"
+      ],
+      "status": "delimitado"
+    }
+  ],
+  "sources": [
+    {
+      "id": "edital-43",
+      "url": "https://cdn.cebraspe.org.br/concursos/agu_22_advogado/arquivos/ED_1_2022_AGU_ADVOGADO_ABERTURA.PDF#page=43",
+      "locator": "Edital 1/2022, item 17.2.1, p. 43",
+      "consultedAt": "2026-12-09",
+      "status": "confirmado_pontualmente",
+      "scope": "Remissão ao recorte histórico do programa, sem inferência para concurso futuro."
+    },
+    {
+      "id": "edital-44",
+      "url": "https://cdn.cebraspe.org.br/concursos/agu_22_advogado/arquivos/ED_1_2022_AGU_ADVOGADO_ABERTURA.PDF#page=44",
+      "locator": "Edital 1/2022, item 17.2.1, p. 44",
+      "consultedAt": "2026-12-09",
+      "status": "confirmado_pontualmente",
+      "scope": "Remissão ao recorte histórico do programa, sem inferência para concurso futuro."
+    }
+  ],
+  "activities": [],
+  "resources": [],
+  "propositions": [],
+  "verification": {
+    "status": "revisado_pontualmente",
+    "gaps": [
+      "Sem certificação curricular integral. Exercícios somente na leitura, com as respostas separadas."
+    ]
+  },
+  "approval": {
+    "status": "aprovado",
+    "inputSha256": "901bc434dd7779d6792e792943ffbad8874933cdaa73a0aa805681d2fe5316b9",
+    "record": "Parecer jurídico-editorial distinto de conjunto v1.0 vincula a leitura projetada v0.3, o caderno preservado e a prova do delta; publicação sujeita a gates.",
+    "readerSha256": "17812fdc66bf9aa54e7574bb65f63f72b4633c810fa9dfb750db38ddbf43d39a",
+    "answersSha256": "79a32b865c0c3c76798b11bf633f10e54d8b0c9e67a608ed57b8dd1a82d10fb8",
+    "editorialManifestSha256": "03f36e9d9583b4923c7d70a26a343205f7a3bfcfdf153a4ac0169179219ab4be",
+    "baseReaderSha256": "59e87f65f3a01459f08e325a35544bc062da1416069c19770da0ddf0d4bbe0fb",
+    "differentialSha256": "bc7ba9aaed4f16a0ad124469bcc238317b299da0091201666f1d02729761b052",
+    "differentialProofSha256": "0afe166a20e0a101e942da20c0dc0c51383432c9e40c2e6ba11c6b475186d563",
+    "evidenceSha256": "2709c63a67ba2d52cbd0ab0322afb8dd9a2fb9039d16b51def835d53bbbc6e78"
+  }
+}

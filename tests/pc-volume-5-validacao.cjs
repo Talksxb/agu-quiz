@@ -30,6 +30,6 @@ const html=read(ans);A.doesNotMatch(html,/<(?:script|iframe|img|link|base|object
 A.equal(hash(html),'cbd6e3055ca55f66ac88f571e0ba33b6f14d3287f71fe46367b660d835bef506');
 for(const c of ids){const k=c.toLowerCase();A.equal(html.split('id="r-'+k+'"').length,2);A.equal(html.split('livro='+v+'&amp;secao='+v+'-'+k+'"').length,2);}
 const catalog=j('livros/catalogo-processo-civil.json').disciplines[0].chapters;
-A.deepEqual(catalog.map(x=>x.id),['pc-volume-1','pc-volume-3','pc-volume-4',v]);
+A.deepEqual(catalog.map(x=>x.id),['pc-volume-1','pc-volume-2','pc-volume-3','pc-volume-4',v]);
 A.deepEqual(catalog.at(-1).curricularIds,ids);
 console.log('PC_VOLUME_V_VALIDACAO_OK',ids.join(' '));

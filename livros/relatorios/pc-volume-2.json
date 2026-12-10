@@ -1,0 +1,61 @@
+{
+  "id": "pc-volume-2",
+  "edition": "0.3",
+  "sourceSha256": "00df585b84726f9798be7fcbb753e28072975fa49694f347f1400a1bec1539dc",
+  "inputSha256": "901bc434dd7779d6792e792943ffbad8874933cdaa73a0aa805681d2fe5316b9",
+  "sections": [
+    {
+      "id": "pc-volume-2-abertura",
+      "sha256": "ce67be5578572ecd1133968e000bdd7c07b3eb7ac6c89a5a70525ae23ba44303",
+      "characters": 3006
+    },
+    {
+      "id": "pc-volume-2-pc-11-12",
+      "sha256": "67506baa6f24111fece906f9e59ff12a598301d220f91c5119123dfe62934bd7",
+      "characters": 13263
+    },
+    {
+      "id": "pc-volume-2-pc-13",
+      "sha256": "bd1052aefba98c9c542358ef042db9829400d27ac27ce74302f46c6044a7a6d0",
+      "characters": 10833
+    },
+    {
+      "id": "pc-volume-2-pc-14",
+      "sha256": "ded1f34e5982671c07a20a1de2e9611ece6fe650ceb3dd670187a9f93bc87cf8",
+      "characters": 11117
+    },
+    {
+      "id": "pc-volume-2-pc-15",
+      "sha256": "a453c4e20316324b49f6021c33a2733ffda9542ffa291a83b7124849159f068b",
+      "characters": 14084
+    },
+    {
+      "id": "pc-volume-2-pc-16",
+      "sha256": "983ee9974a439220253aebd09472e0a2b39ffd9fb65f24db8412c88f0e105ddd",
+      "characters": 26323
+    },
+    {
+      "id": "pc-volume-2-pc-17",
+      "sha256": "430bc422ca0483f4cf3e520596cd07d21aca0e191f4f65af8b4f3d023e63c039",
+      "characters": 10954
+    },
+    {
+      "id": "pc-volume-2-pc-18",
+      "sha256": "e599a996f6b71ae75eeaea9928fd39aef993fc6d72e04ec08b5f5c251b7cecbd",
+      "characters": 42432
+    },
+    {
+      "id": "pc-volume-2-pc-20",
+      "sha256": "1e6d75d1394f32a1b05b535c395c7030876a88eab2afb46f1884a1846441e8da",
+      "characters": 18574
+    },
+    {
+      "id": "pc-volume-2-pc-32",
+      "sha256": "25cb5cf4f9daf10195993c09b991ad3b6815715f1f44f4064bbf80aa420dbec5",
+      "characters": 16454
+    }
+  ],
+  "textualLosses": [],
+  "visualDifferences": [],
+  "resources": []
+}
