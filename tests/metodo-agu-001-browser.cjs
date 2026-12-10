@@ -68,6 +68,15 @@ async function main(){fs.mkdirSync(OUT,{recursive:true});if(server)await new Pro
   await page.waitForFunction(n=>document.querySelectorAll('[data-source-section]').length===n,biodiversity.pages.length);
   assert.equal(biodiversity.pages.length,20);assert.equal(await page.locator('#book').getAttribute('data-chapter-id'),'amb-08');
   assert.match(await page.locator('#book-status').innerText(),/edição pública 1\.1/);
+  // A apresentação do quadro AMB-08 deve conservar cada par da obra, sem separadores Markdown.
+  const quadro=page.locator('#amb08-s15'),expectedPairs=biodiversity.pages[15].text.split('\n')
+    .filter(line=>line.startsWith('| ')).slice(1).map(line=>line.slice(2,-2).split(' | '));
+  const actualPairs=await quadro.locator('ol.amb08-review > li').evaluateAll(rows=>rows.map(row=>[...row.querySelectorAll('p')]
+    .map(p=>p.lastChild.textContent)));
+  assert.equal(expectedPairs.length,10);
+  assert.deepEqual(actualPairs,expectedPairs);
+  assert.equal(await quadro.locator('.raw-block,table').count(),0);
+  assert.equal(await page.locator('#read-full .amb08-review').count(),1);
   const beforeNew=await page.evaluate(k=>localStorage.getItem(k),REVIEW);
   await scan('amb-08 estudar');await page.getByRole('button',{name:'Aplicar',exact:true}).click();
   assert.equal(await page.locator('.method-answer:visible').count(),0);await scan('amb-08 aplicar');

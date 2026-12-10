@@ -40,6 +40,11 @@ select,input{width:100%;background:white;border:1px solid #bdd0d7;padding:10px;b
 .scroll-table{overflow-x:auto;max-width:100%;margin:15px 0}.scroll-table table{border-collapse:collapse;font-size:14px;min-width:460px;width:100%}.scroll-table td,.scroll-table th{border:1px solid #dce6e8;padding:7px;text-align:left}
 .scroll-table.md-table table{table-layout:fixed}.scroll-table.md-table :is(td,th){overflow-wrap:anywhere}
 .reader .raw-block{white-space:pre-line;overflow-wrap:anywhere}
+.reader .amb08-review{margin:.55em 0 1.2em;padding-inline-start:1.55em}
+.amb08-review > li{margin:0 0 .9em;padding:.55em .75em;border:1px solid var(--ux-line,#e0d9df);border-inline-start:.2em solid var(--ux-accent,#633c69);border-radius:.45em;background:#fcf8fc;overflow-wrap:anywhere}
+.amb08-review > li::marker{font-weight:700;color:var(--ux-accent,#633c69)}
+.reader .amb08-review p{margin:0;line-height:1.55}.reader .amb08-review p+p{margin-top:.45em}
+.focus.amb08-guided{white-space:pre-line}
 .focus{font-family:Georgia,"Times New Roman",serif;font-size:clamp(21px,3vw,29px);line-height:1.7;min-height:180px;overflow-wrap:anywhere}
 .controls-footer{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:15px}
 .controls-footer button{flex:0 1 auto}
@@ -284,8 +289,32 @@ function anchoredMarkdown(root,markdown){
   }
  }
 }
+// Apresentação editorial restrita ao quadro canônico de AMB-08, sem alterar seu texto ou os hashes.
+function amb08ReviewPairs(text){
+ if(book?.id!=='amb-08'||text!==book.pages[15]?.text)return null;
+ const [title,columns,separator,...rows]=text.trim().split(/\r?\n/).filter(line=>line.trim());
+ if(title!=='## 15. Quadro final de relações e contraexemplos de prova'||columns!=='| Afirmação tentadora | Análise correta |'||separator!=='|---|---|'||rows.length!==10)return null;
+ const pairs=rows.map(line=>line.match(/^\| (.+?) \| (.+?) \|$/)?.slice(1));
+ if(pairs.some(row=>!row||row.some(cell=>cell.includes('|'))))return null;
+ return {title:title.slice(3),labels:['Afirmação tentadora','Análise correta'],pairs};
+}
+function renderAmb08Review(root,review){
+ const heading=document.createElement('h3'),list=document.createElement('ol');
+ heading.textContent=review.title;list.className='amb08-review';
+ for(const pair of review.pairs){
+  const item=document.createElement('li');
+  pair.forEach((text,i)=>{
+   const line=document.createElement('p'),label=document.createElement('strong');
+   label.textContent=review.labels[i]+': ';line.append(label,document.createTextNode(text));item.appendChild(line);
+  });
+  list.appendChild(item);
+ }
+ root.replaceChildren(heading,list);
+}
 function renderText(root,text){
  if(book.source_format!=='markdown')return renderPdfText(root,text);
+ const review=['amb08-s15','read-full','guided-full'].includes(root.id)?amb08ReviewPairs(text):null;
+ if(review)return renderAmb08Review(root,review);
  // Detect the explicit anchored format across the entire book; legacy Markdown stays byte-for-byte in its renderer.
  const enhanced=book.pages.some(p=>/^<a id="[a-z][a-z0-9-]{0,63}"><\/a>$/m.test(p.text));
  return enhanced?anchoredMarkdown(root,text):renderMarkdown(root,text);
@@ -317,7 +346,9 @@ function renderCurrent(){
  stop();block=0;
  $('page').value=String(index);$('prev').disabled=index===0;$('next').textContent=index===book.pages.length-1?'Concluir último trecho':'Concluir trecho e avançar';
  const content=book.pages[index].text;renderText($('read-full'),content);renderText($('guided-full'),content);
- blocks=segment(content);showBlock();
+ const review=amb08ReviewPairs(content);
+ $('guided-block').classList.toggle('amb08-guided',Boolean(review));
+ blocks=review?review.pairs.map(pair=>pair.map((text,i)=>review.labels[i]+': '+text).join('\n\n')):segment(content);showBlock();
  $('read-guided').hidden=$('mode').value!=='guided';$('read-full').hidden=$('mode').value==='guided';
  setProgress();notify('Trecho '+(index+1)+' de '+book.pages.length+'. Inicie o cronômetro quando começar a ler.');
  focusHeading();window.AGUMethod?.resetRendering();window.AGUMethod?.decorate(book,index);$('book').dataset.chapterId=book.id;$('method-backup').href='./?abrir=backup&retorno=metodo&livro='+encodeURIComponent(book.id);
