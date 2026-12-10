@@ -18,7 +18,26 @@ async function main(){fs.mkdirSync(OUT,{recursive:true});if(server)await new Pro
   await scan('catalogo');
   for(const bid of ['lgpd-adm64b','adm-53','adm-54','amb-03']){
    const book=JSON.parse(fs.readFileSync(path.join(ROOT,'livros',bid+'.json')));await page.locator('[data-book="'+bid+'"]').click();await page.locator('#method-tabs').waitFor();await page.waitForFunction(([id,n])=>document.querySelector('#book').dataset.chapterId===id&&document.querySelectorAll('[data-source-section]').length===n,[bid,book.pages.length]);
-   const dom=await page.locator('[data-source-section]').allInnerTexts();for(let i=0;i<book.pages.length;i++)assert.ok(squeeze(dom[i]).startsWith(expected(book.pages[i].text,book.source_format)),bid+' fidelidade DOM seção '+i);
+   const dom=await page.locator('[data-source-section]').allInnerTexts();
+   for(let i=0;i<book.pages.length;i++){
+    const canonical=book.pages[i].text;
+    let shown=canonical;
+    if(bid==='adm-54'&&i===9){
+     const frozen=fs.readFileSync(path.join(ROOT,'livros/recursos/adm-54-s10-errata-20261210.md'),'utf8');
+     const sha=s=>require('node:crypto').createHash('sha256').update(s).digest('hex');
+     const replaced=canonical.split('\n\n').filter(p=>p.startsWith('**Atualização legislativa relevante:**'));
+     assert.equal(sha(canonical),'ef6e314849e12b935eea4908fca5e6654936bdb7e13242ececfdbe698f39300b','trecho canônico intocado');
+     assert.equal(replaced.length,1);
+     assert.equal(sha(replaced[0]),'c537f9b4ad8277cabef45ae04de0092ecdec60480822a9bb2a21a3fd832cf576','parágrafo antigo exato');
+     assert.equal(sha(frozen),'f09f4620b629c2d32526ac66a0ee74168d455af0eb76d4edfc1273f35eb808c9','errata revisada exata');
+     shown=canonical.replace(replaced[0],()=>frozen.trimEnd());
+     assert.ok(!squeeze(dom[i]).includes(expected(replaced[0],book.source_format)),'parágrafo antigo não é exibido');
+     const section=page.locator('#read-full [data-source-section="9"]');
+     assert.equal(await section.getByText('Errata de 10/12/2026 · edição 1.0.',{exact:true}).count(),1);
+     assert.equal(await section.getByRole('link',{name:'Lei 13.530/2017',exact:true}).getAttribute('href'),'https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2017/lei/l13530.htm');
+    }
+    assert.ok(squeeze(dom[i]).startsWith(expected(shown,book.source_format)),bid+' fidelidade DOM seção '+i);
+   }
    if(bid==='amb-03'){
     const captions=await page.evaluate(async()=>{
      const boxes=[...document.querySelectorAll('.method-table')],out=[];
