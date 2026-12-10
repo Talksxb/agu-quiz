@@ -303,7 +303,7 @@
       "marker": "06",
       "title": "Capítulo 5 — Limitações constitucionais ao poder de tributar",
       "page": 5,
-      "sha256": "7660fd1db23e0debca6e65081b48c477b020adf5f12dff4da3d9fb43365ca346",
+      "sha256": "1d4dc2ead4e590efbac494cbf1205ecc5402442c358e3320114cc2d5bd9aa1b0",
       "headings": [
         {
           "id": "con-v2-cap-05-h1",
@@ -334,6 +334,36 @@
           "id": "con-v2-cap-05-h6",
           "level": 2,
           "title": "5.5. Imunidade, isenção e não incidência"
+        },
+        {
+          "id": "con-v2-cap-05-con52-h1",
+          "level": 3,
+          "title": "5.5.1. A imunidade dos livros digitais"
+        },
+        {
+          "id": "con-v2-cap-05-con52-h2",
+          "level": 4,
+          "title": "Quando falta poder para cobrar?"
+        },
+        {
+          "id": "con-v2-cap-05-con52-h3",
+          "level": 4,
+          "title": "O objeto da cobrança e a espécie tributária"
+        },
+        {
+          "id": "con-v2-cap-05-con52-h4",
+          "level": 4,
+          "title": "Onde o STF traçou a linha?"
+        },
+        {
+          "id": "con-v2-cap-05-con52-h5",
+          "level": 4,
+          "title": "Fluxograma: o que a cobrança atinge?"
+        },
+        {
+          "id": "con-v2-cap-05-con52-h6",
+          "level": 4,
+          "title": "Caso autoral · Parecer em seis linhas"
         },
         {
           "id": "con-v2-cap-05-h7",
@@ -704,16 +734,31 @@
   "verification": {
     "status": "revisado_pontualmente",
     "gaps": [
-      "Sem certificação integral do currículo."
+      "Sem certificação integral do currículo.",
+      "A revisão diferencial de CON-52 cobre apenas o recorte de imunidade editorial; não muda a conferência dos demais capítulos."
     ]
+  },
+  "sourceSha256": "10a27335fb6a124e348330f1f2fef832cdc8079e642c71077f68806bd21f22e3",
+  "editorialRevision": {
+    "scope": "CON-52 § 5.5.1",
+    "revision": "0.2",
+    "status": "revisado_pontualmente",
+    "progressEdition": "1.0"
   },
   "approval": {
     "status": "aprovado",
-    "editorialReviewSha256": "790d27ca35983c28362cfd005c6bf9dddcf1bdc1e4044ae57451e5123d05e37d",
-    "sourceReviewSha256": "5efcaf88c5d04426c3425980ef2dccf993865abc8bae7fbd564df8d86414161f",
-    "differentialCovers": "Delta da edição-base, não certificação integral."
-  },
-  "inputSha256": "b7a3b67a70d77ce441f03a4ec687f6beb42f452e20a98741347a248d9b4e536e",
-  "answersInputSha256": "a6938b7473e86c6f675149322dd47148c5e09a866d31423b59582228b7ef181b",
-  "sourceSha256": "9786194443e431a8fd65bfe7af8f85a93dff89cdf200e952df7240f2be1d9f27"
+    "differentialCovers": "Exclusivamente o recorte de imunidade editorial de CON-52. Sem certificação do capítulo ou volume.",
+    "prior": {
+      "status": "aprovado",
+      "editorialReviewSha256": "790d27ca35983c28362cfd005c6bf9dddcf1bdc1e4044ae57451e5123d05e37d",
+      "sourceReviewSha256": "5efcaf88c5d04426c3425980ef2dccf993865abc8bae7fbd564df8d86414161f",
+      "differentialCovers": "Delta da edição-base, não certificação integral.",
+      "inputSha256": "b7a3b67a70d77ce441f03a4ec687f6beb42f452e20a98741347a248d9b4e536e",
+      "answersInputSha256": "a6938b7473e86c6f675149322dd47148c5e09a866d31423b59582228b7ef181b"
+    },
+    "inputSha256": "26cdd2133dc29b2782bc4ec507ab2a6dfca92aa4dff17c197b33d2486cfd9a0d",
+    "answersInputSha256": "3b34d66d46175706fb3aeed86804d658d3851d403f4f0cf1a8b69da6fe504c98",
+    "figureInputSha256": "7ee826821b135336463f474dc495940050bdaccd8b339117ef2c8c6cb7f56843",
+    "independentReviewSha256": "75607ec91e2a4acc3e2d09692711e51451df751f08c67271bde8afae7fd0c8a0"
+  }
 }
