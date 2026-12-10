@@ -428,9 +428,62 @@ A imunidade delimita a competência a partir da Constituição. O legislador ord
 
 O art. 150, VI, apresenta imunidades de impostos. A recíproca (a) protege patrimônio, renda e serviços entre entes federativos; estende-se nas condições do § 2º a autarquias, fundações públicas e à empresa pública prestadora de serviço postal no texto após EC 132. A proteção não é genérica para qualquer empresa estatal: o § 3º e a jurisprudência exigem distinção entre atividade econômica concorrencial, serviço público e patrimônio ligado às finalidades essenciais. Não se deve concluir que toda pessoa jurídica pública ou toda estatal está imune a qualquer espécie tributária.
 
-A imunidade religiosa (b), ampliada textualmente pela EC 132 a entidades religiosas e templos de qualquer culto, inclusive suas organizações assistenciais e beneficentes, protege liberdade religiosa e neutralidade estatal. As imunidades de partidos, fundações partidárias, sindicatos de trabalhadores e instituições de educação e assistência social sem fins lucrativos (c) obedecem requisitos legais e vínculo finalístico, inclusive art. 150, § 4º. Não abrangem automaticamente sindicatos patronais. A imunidade de livros, jornais, periódicos e papel destinado à impressão (d) protege circulação de ideias; a jurisprudência reconhece alcance sobre livros eletrônicos e suportes exclusivos de leitura (SV 57, referência histórica a reconferir). A imunidade de fonogramas e videofonogramas musicais brasileiros (e) tem condições expressas e exceção relativa à replicação industrial de mídias ópticas de leitura a laser. Cada alínea tem finalidade e requisitos; não basta invocar cultura, religião ou ausência de lucro de modo genérico.
+A imunidade religiosa (b), ampliada textualmente pela EC 132 a entidades religiosas e templos de qualquer culto, inclusive suas organizações assistenciais e beneficentes, protege liberdade religiosa e neutralidade estatal. As imunidades de partidos, fundações partidárias, sindicatos de trabalhadores e instituições de educação e assistência social sem fins lucrativos (c) obedecem requisitos legais e vínculo finalístico, inclusive art. 150, § 4º. Não abrangem automaticamente sindicatos patronais. A alínea d, sobre livros e outros bens editoriais, é examinada em seguida com seus limites. A imunidade de fonogramas e videofonogramas musicais brasileiros (e) tem condições expressas e exceção relativa à replicação industrial de mídias ópticas de leitura a laser. Cada alínea tem finalidade e requisitos; não basta invocar cultura, religião ou ausência de lucro de modo genérico.
 
 A Constituição contém imunidades além do art. 150: por exemplo, art. 195, § 7º, relativamente a entidades beneficentes de assistência social atendidos os requisitos legais, apesar do vocábulo constitucional “isentas”; exportações recebem regras específicas em tributos distintos. A natureza constitucional da proteção não depende do nome usado. A EC 132 determina tratamento compartilhado de imunidades para IBS e CBS no art. 149-B, inclusive referência às imunidades do art. 150, VI. O regime não autoriza concluir que toda imunidade historicamente aplicável a impostos alcance automaticamente toda contribuição anterior.
+
+<a id="con52-imunidade-editorial"></a>
+### 5.5.1. A imunidade dos livros digitais
+
+**Trecho revisado:** suas marcas anteriores de leitura do Volume II continuam valendo como histórico. Elas não indicam que você já leu esta revisão de CON-52.
+
+**Constituição Federal, art. 150, VI, d — redação literal do recorte:**
+
+> VI - instituir impostos sobre:  
+> […]  
+> d) livros, jornais, periódicos e o papel destinado a sua impressão.
+
+O caput dirige a vedação a todos os entes federativos. As demais alíneas do inciso foram omitidas neste recorte. [Leia o art. 150 inteiro no STF](https://portal.stf.jus.br/constituicao-supremo/artigo.asp?abrirArtigo=150&abrirBase=CF).
+
+#### Quando falta poder para cobrar?
+
+Um livro em EPUB é aberto em dois aparelhos: um leitor dedicado e um tablet com câmera e jogos. O arquivo é idêntico. A resposta muda quando a cobrança recai sobre o aparelho, e não sobre a obra. Por isso, leia primeiro o que está sendo cobrado: **a operação com a obra, o aparelho ou outra coisa?**
+
+A Constituição autoriza a União a instituir imposto sobre a importação. A autorização já nasce delimitada: ela não se estende, por exemplo, à importação de livros impressos protegidos pelo art. 150, VI, d. A União não precisou conceder um benefício para afastar o imposto; a Constituição já retirou esse campo de sua competência. Uma lei ordinária que pretenda tributá-lo não supera o limite. Essa é a **imunidade**, também chamada de não incidência constitucionalmente qualificada. [CF, arts. 150, VI, d, e 153, I](https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm).
+
+Na **isenção**, a Constituição permite a cobrança, mas a lei específica dispensa o pagamento nas condições que ela própria define. O CTN a classifica como exclusão do crédito tributário. Imagine uma lei que isente certo insumo gráfico não protegido pela Constituição: a desoneração viria dessa lei, não da imunidade do livro. Na **não incidência simples**, falta enquadramento na hipótese legal: uma gráfica produzir um exemplar no Brasil não é importá-lo, logo esse fato já está fora do imposto de importação. E na **alíquota zero**, a operação está no regime de incidência, mas a alíquota faz o valor a pagar ser zero. Nos quatro casos, o valor a pagar pode ser zero. O que muda é quem pode mudar esse resultado: nem uma nova lei ordinária pode tributar o que a Constituição protege, mas é possível mudar a regra legal de uma isenção, respeitados os limites aplicáveis. [CF, art. 150, § 6º](https://portal.stf.jus.br/constituicao-supremo/artigo.asp?abrirArtigo=150&abrirBase=CF) · [CTN, arts. 175–178](https://www.planalto.gov.br/ccivil_03/leis/l5172compilado.htm).
+
+#### O objeto da cobrança e a espécie tributária
+
+A imunidade é **objetiva**: protege bens e operações por causa do objeto, não por causa da identidade de quem edita ou vende. Sua finalidade é resguardar a circulação de ideias, a liberdade de expressão e o acesso à informação e à cultura. Uma editora comercial pode vender livro imune; isso não exonera, por si só, seu lucro do IRPJ. Ali, o fato tributado é a renda da empresa, não a importação ou circulação do livro. No papel em branco, o que importa é a destinação à impressão dos bens protegidos, não a profissão do comprador. [CF, art. 150, VI, d: julgados reunidos pelo STF](https://portal.stf.jus.br/constituicao-supremo/artigo.asp?abrirArtigo=150&abrirBase=CF).
+
+O inciso VI diz **impostos**, não tributos em geral. A alínea d, sozinha, não afasta taxas nem contribuições. Mas há uma remissão expressa: o art. 149-B, parágrafo único, manda observar as imunidades do art. 150, VI, no **IBS** (imposto) e na **CBS** (contribuição). O art. 9º, IV, da LC 214/2025 concretiza a proteção para o fornecimento dos bens editoriais ali enumerados. Portanto, “a alínea d afasta qualquer contribuição” e “a CBS nunca recebe essa imunidade porque é contribuição” erram por motivos opostos. [CF, art. 149-B](https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm#art149b) · [LC 214/2025, art. 9º, IV](https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm).
+
+#### Onde o STF traçou a linha?
+
+**Impressão: Súmula 657 do STF (não vinculante).** O verbete inclui “filmes e papéis fotográficos necessários à publicação de jornais e periódicos”. É um entendimento sobre materiais assimiláveis ao papel no contexto da publicação, não uma dispensa para todos os custos da impressão. A tinta usada para imprimir jornal, por exemplo, não ganha imunidade só por ser indispensável ao processo; esse argumento foi rejeitado no RE 273.308. [Súmula 657 e precedentes oficiais](https://portal.stf.jus.br/jurisprudencia/sumariosumulas.asp?base=30&sumula=2147) · [STF, RE 595.676, p. 23 do acórdão, sobre os precedentes de insumos](https://portal.stf.jus.br/jurisprudencia/obterInteiroTeor.asp?idDocumento=14217116#page=23).
+
+**Digital: Tema 593 da repercussão geral (RE 330.817, Pleno do STF, 8/3/2017).** O caso envolvia uma enciclopédia jurídica em CD-ROM. O Tribunal entendeu que o papel não define a obra: a mudança do suporte não apaga a função de difundir ideias. Por isso, estendeu a imunidade ao e-book e ao suporte dedicado exclusivamente a fixá-lo. Um leitor feito para livros não deixa de sê-lo por ter dicionário, marcadores ou ajuste de fonte: esses recursos servem à leitura. Já um tablet que roda jogos e aplicativos de vídeo tem funções autônomas; o hábito do comprador de usá-lo só para ler não muda o que o aparelho é. O livro lido no tablet continua protegido. Se a livraria vende o mesmo arquivo separadamente, a compra do e-book não muda de natureza porque o leitor vai usá-lo em um aparelho comum. Em sentido inverso, um tributo que recai sobre a compra do tablet não desaparece porque a obra veio instalada. Separe os dois objetos antes de aplicar a tese; identificar a operação não resolve, por si só, questões de preço ou de base de cálculo. [Tema 593: tese e processo no STF](https://portal.stf.jus.br/jurisprudenciaRepercussao/tema.asp?num=593) · [Ementa do RE 330.817 reproduzida em acórdão do STF, p. 12](https://portal.stf.jus.br/jurisprudencia/obterInteiroTeor.asp?idDocumento=780165952#page=12).
+
+**Súmula Vinculante 57.** O enunciado alcança a importação e a venda no mercado interno do e-book e de suportes de uso exclusivo, como leitores digitais dedicados, mesmo com funções acessórias. A exclusividade diz respeito à finalidade do suporte, não à ausência de todo recurso adicional. Dar o nome de “leitor” a um tablet ou pré-instalar um livro não transforma o aparelho em suporte exclusivo. [SV 57: enunciado e precedentes no STF](https://portal.stf.jus.br/jurisprudencia/sumariosumulas.asp?base=26&sumula=5966).
+
+#### Fluxograma: o que a cobrança atinge?
+
+**Comece pela espécie tributária.** Para impostos, teste o art. 150, VI, d. Para IBS e CBS, confira a remissão constitucional. Para outra taxa ou contribuição, procure fundamento próprio.
+
+- **Sobre a própria obra ou material de impressão?** Livro impresso ou e-book: protegidos. Papel: confira a destinação. Filmes e papéis fotográficos: confira a Súmula 657.
+- **Sobre um aparelho?** Se é dedicado à leitura, recursos acessórios como anotar não o descaracterizam: confira a SV 57. Se é de uso geral, o aparelho fica fora dessa imunidade, mesmo com livro instalado.
+- **Sobre outro objeto, como o lucro da editora?** A imunidade editorial não alcança esse fato só porque a empresa vende livros.
+
+#### Caso autoral · Parecer em seis linhas
+
+Uma editora impugna o **Imposto de Importação** sobre quatro itens declarados separadamente: (1) uma enciclopédia em CD-ROM gravado exclusivamente com a obra; (2) leitores sem loja de apps, com dicionário e função de anotar e exportar trechos marcados; (3) tablets com a mesma enciclopédia de fábrica, câmera, jogos e aplicativos de vídeo; e (4) filmes fotográficos necessários para publicar seu jornal, além da tinta da tiragem. A empresa alega que tudo difunde conteúdo editorial e, por isso, pede também imunidade de **IRPJ sobre seu lucro**.
+
+**Que parcelas você excluiria do lançamento? Qual é o melhor argumento para os tablets e por que ele falha? O pedido sobre o IRPJ segue a mesma lógica?**
+
+*O caso é hipotético; não depende de julgar questões de valoração aduaneira.*
+
+[Conferir resposta comentada do caso de imunidade editorial](livros/respostas/con-v2.html#q-con52-imunidade-editorial)
 
 ## 5.6. Reforma tributária: Constituição permanente, lei complementar e transição
 

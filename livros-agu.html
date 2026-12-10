@@ -52,6 +52,17 @@ textarea{width:100%;min-height:110px;border:1px solid #bed1d5;border-radius:9px;
 [hidden]{display:none!important}
 @media(max-width:590px){.grid{grid-template-columns:1fr}.wrap{padding:12px 10px 44px}.controls-footer button{flex:1}.book{min-height:123px}.card{padding:14px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.con52-flow{margin:.8rem 0 1.4rem;min-width:0;padding:.9rem;border:1px solid #d2c0d2;border-radius:12px;background:#fcf8fc}
+.con52-flow figcaption{margin:0 0 .5rem;font-weight:800;color:#3f2542}
+.con52-flow p{margin:.2rem 0 0;font-size:inherit;line-height:1.5}
+.con52-flow .fluxo-gate{background:#f0e7f1;padding:.7rem;border-radius:8px}
+.con52-flow .arrow{text-align:center;font-weight:800;color:#673b6c;margin:.1rem 0}
+.con52-flow .fork-title{font-weight:700;margin:0 0 .45rem}
+.con52-flow .lanes{padding-left:1.5rem;margin:0;display:grid;gap:.55rem}
+.con52-flow .lanes li{border-left:3px solid #95659b;padding:.4rem .55rem;background:#fff;overflow-wrap:anywhere}
+.con52-flow .branches{display:grid;gap:.4rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr));margin-top:.45rem}
+.con52-flow .branches div{padding:.4rem;background:#f2e8f3;min-width:0}
 </style>
 <link rel="stylesheet" href="simulados-agu.css">
 </head>
@@ -218,10 +229,10 @@ function anchoredMarkdown(root,markdown){
  const anchorPattern=/^<a id="([a-z][a-z0-9-]{0,63})"><\/a>$/;
  const canonical=root.hasAttribute('data-source-section');
  function rich(parent,s){
-  const tokens=/(\*\*[^*]+\*\*|`[^`]+`|\[[^\]]+\]\((?:https?:\/\/[^)]+|#[a-z][a-z0-9-]{0,63}|livros\/respostas\/(?:pc-volume-5\.html#r-pc-(?:19|29|30|31|33|35|36|37)|pc-volume-4\.html#r-pc-2[4-7]|pc-volume-3\.html#r-(?:21|22|23|28|transferencia)|pc-volume-1\.html(?:#r-(?:cap-0[1-6]|0[3-9]|10))?|ele-volume-[12]\.html(?:#r-cap-[1-6])?|con-v[45]\.html#(?:questoes|recuperacao|pratica)|con-v[23]\.html#[qr]-cap-0[1-9]))\))/g;let at=0,m;
+  const tokens=/(\*\*[^*]+\*\*|`[^`]+`|\[[^\]]+\]\((?:https?:\/\/[^)]+|#[a-z][a-z0-9-]{0,63}|livros\/respostas\/(?:pc-volume-5\.html#r-pc-(?:19|29|30|31|33|35|36|37)|pc-volume-4\.html#r-pc-2[4-7]|pc-volume-3\.html#r-(?:21|22|23|28|transferencia)|pc-volume-1\.html(?:#r-(?:cap-0[1-6]|0[3-9]|10))?|ele-volume-[12]\.html(?:#r-cap-[1-6])?|con-v[45]\.html#(?:questoes|recuperacao|pratica)|con-v2\.html#q-con52-imunidade-editorial|con-v[23]\.html#[qr]-cap-0[1-9]))\))/g;let at=0,m;
   while((m=tokens.exec(s))){appendText(parent,s.slice(at,m.index));const a=m[0].match(/^\[([^\]]+)\]\(#([a-z][a-z0-9-]{0,63})\)$/);
-   const safeAnswer=book?.id==='pc-volume-5'?m[0].match(/^\[([^\]]+)\]\((livros\/respostas\/pc-volume-5\.html#r-pc-(?:19|29|30|31|33|35|36|37))\)$/):book?.id==='pc-volume-4'?m[0].match(/^\[([^\]]+)\]\((livros\/respostas\/pc-volume-4\.html#r-pc-2[4-7])\)$/):book?.id==='pc-volume-3'?m[0].match(/^\[([^\]]+)\]\((livros\/respostas\/pc-volume-3\.html#r-(?:21|22|23|28|transferencia))\)$/):book?.id==='pc-volume-1'?m[0].match(/^\[([^\]]+)\]\((livros\/respostas\/pc-volume-1\.html(?:#r-(?:cap-0[1-6]|0[3-9]|10))?)\)$/):['con-v2','con-v3'].includes(book?.id)?m[0].match(/^\[([^\]]+)\]\((livros\/respostas\/(con-v[23])\.html#[qr]-cap-0[1-9])\)$/):['con-v4','con-v5'].includes(book?.id)?m[0].match(/^\[([^\]]+)\]\((livros\/respostas\/(con-v[45])\.html#(?:questoes|recuperacao|pratica))\)$/):m[0].match(/^\[([^\]]+)\]\((livros\/respostas\/(ele-volume-[12])\.html(?:#r-cap-[1-6])?)\)$/);
-   if(safeAnswer&&(!safeAnswer[3]||safeAnswer[3]===book?.id)){const link=document.createElement('a');link.textContent=safeAnswer[1];link.href=safeAnswer[2];parent.appendChild(link);at=m.index+m[0].length;continue;}
+   const safeAnswer=book?.id==='pc-volume-5'?m[0].match(/^\[([^\]]+)\]\((livros\/respostas\/pc-volume-5\.html#r-pc-(?:19|29|30|31|33|35|36|37))\)$/):book?.id==='pc-volume-4'?m[0].match(/^\[([^\]]+)\]\((livros\/respostas\/pc-volume-4\.html#r-pc-2[4-7])\)$/):book?.id==='pc-volume-3'?m[0].match(/^\[([^\]]+)\]\((livros\/respostas\/pc-volume-3\.html#r-(?:21|22|23|28|transferencia))\)$/):book?.id==='pc-volume-1'?m[0].match(/^\[([^\]]+)\]\((livros\/respostas\/pc-volume-1\.html(?:#r-(?:cap-0[1-6]|0[3-9]|10))?)\)$/):['con-v2','con-v3'].includes(book?.id)?m[0].match(/^\[([^\]]+)\]\((livros\/respostas\/(con-v[23])\.html#(?:[qr]-cap-0[1-9]|q-con52-imunidade-editorial))\)$/):['con-v4','con-v5'].includes(book?.id)?m[0].match(/^\[([^\]]+)\]\((livros\/respostas\/(con-v[45])\.html#(?:questoes|recuperacao|pratica))\)$/):m[0].match(/^\[([^\]]+)\]\((livros\/respostas\/(ele-volume-[12])\.html(?:#r-cap-[1-6])?)\)$/);
+   if(safeAnswer&&(!safeAnswer[3]||safeAnswer[3]===book?.id)&&(!safeAnswer[2].endsWith('#q-con52-imunidade-editorial')||book?.id==='con-v2')){const link=document.createElement('a');link.textContent=safeAnswer[1];link.href=safeAnswer[2];parent.appendChild(link);at=m.index+m[0].length;continue;}
    if(a){const link=document.createElement('a');link.textContent=a[1];link.href='#agu-md-'+a[2];link.dataset.mdLink=a[2];parent.appendChild(link)}else inline(parent,m[0]);at=m.index+m[0].length}
   appendText(parent,s.slice(at));
  }
@@ -229,6 +240,7 @@ function anchoredMarkdown(root,markdown){
  function cells(s){return s.startsWith('|')&&s.endsWith('|')&&!s.includes('\\|')?s.slice(1,-1).split('|').map(x=>x.trim()):null}
  for(let i=0;i<lines.length;i++){
   const s=lines[i].trim();if(!s){flush();continue}
+  if(book?.id==='con-v2'&&markdown.includes('<a id="con52-imunidade-editorial"></a>')&&s.startsWith('> ')){flush();const quote=document.createElement('blockquote');while(i<lines.length&&lines[i].trim().startsWith('> ')){const line=document.createElement('p');rich(line,lines[i].trim().slice(2));quote.appendChild(line);i++}i--;root.appendChild(quote);continue}
   const anchor=s.match(anchorPattern);
   if(anchor){flush();const marker=document.createElement('span');marker.dataset.mdAnchor=anchor[1];const id='agu-md-'+anchor[1];if(canonical&&!document.getElementById(id)&&!root.querySelector('#'+id)){marker.id=id;marker.tabIndex=-1}root.appendChild(marker);continue}
   const h=s.match(/^(#{1,6})\s+(.+)/);
@@ -246,6 +258,14 @@ function anchoredMarkdown(root,markdown){
   if(bullet){if(!items){flush();items=document.createElement('ul');root.appendChild(items)}const li=document.createElement('li');rich(li,bullet[1]);items.appendChild(li);continue}
   paragraph.push(s);
  }flush();
+ if(canonical&&book?.id==='con-v2'&&root.dataset.sourceSection==='5'){
+  const heading=[...root.children].find(n=>n.tagName==='H5'&&n.textContent==='Fluxograma: o que a cobrança atinge?');
+  const first=heading?.nextElementSibling,second=first?.nextElementSibling;
+  if(first?.tagName==='P'&&first.textContent.startsWith('Comece pela espécie tributária.')&&second?.tagName==='UL'&&second.children.length===3){
+   const chart=$('con52-flow-template')?.content.firstElementChild;
+   if(chart){first.replaceWith(chart.cloneNode(true));second.remove();}
+  }
+ }
 }
 function renderText(root,text){
  if(book.source_format!=='markdown')return renderPdfText(root,text);
@@ -303,7 +323,11 @@ async function openBook(id){
  renderCurrent();
  if(requestedIndex>=0&&query.get('atividade')==='aplicar'&&window.AGUMethod?.openSectionPractice?.(requestedSection)){
   const href=new URL(location.href);href.searchParams.set('atividade','aplicar');history.replaceState(null,'',href);
- }else if(requestedIndex>=0)document.getElementById(requestedSection)?.focus({preventScroll:true});
+ }else if(requestedIndex>=0){
+  const marker=book.id==='con-v2'&&requestedSection==='con-v2-cap-05'&&location.hash==='#agu-md-con52-imunidade-editorial'?document.getElementById('agu-md-con52-imunidade-editorial'):null;
+  if(marker?.nextElementSibling?.matches('h2,h3,h4,h5,h6')){const heading=marker.nextElementSibling;heading.tabIndex=-1;heading.scrollIntoView({block:'start'});heading.focus({preventScroll:true})}
+  else document.getElementById(requestedSection)?.focus({preventScroll:true});
+ }
  }catch(err){$('book-title').textContent='Livro indisponível';notify('Não foi possível carregar o livro: '+err.message)}
 }
 function closeBook(){if(running)pause();book=null;$('book').hidden=true;$('catalog').hidden=false;history.replaceState(null,'',location.pathname);$('method-backup').href='./?abrir=backup&retorno=metodo';$('catalog-title').focus?.();window.AGUMethod?.renderCatalog()}
@@ -336,6 +360,20 @@ const requested=new URLSearchParams(location.search).get('livro');
 window.AGUMethod.init(manifest).then(()=>{if(requested&&manifest[requested])openBook(requested)});
 })();
 </script>
+<template id="con52-flow-template"><figure class="con52-flow" aria-labelledby="fluxo-titulo">
+<figcaption id="fluxo-titulo">O que está sendo tributado?</figcaption>
+<div class="fluxo-gate"><strong>Primeiro, identifique o tributo.</strong> Imposto: art. 150, VI, d. IBS ou CBS: art. 149-B. Para outra taxa ou contribuição, procure fundamento próprio.</div>
+<div class="arrow" aria-hidden="true">↓</div>
+<div class="fork-title">Se a imunidade editorial for aplicável em tese, separe os objetos:</div>
+<ol class="lanes">
+<li><strong>A obra ou o material de impressão</strong><p>Livro impresso ou digital: protegido. Papel: depende da destinação. Filmes e papéis fotográficos: ver Súmula 657.</p></li>
+<li class="lane-aparelho"><strong>O aparelho</strong><p>É dedicado à leitura, ainda que tenha funções acessórias?</p><div class="branches">
+<div><b>Sim ↓</b><p>Leitor dedicado. Recursos de leitura não tiram a proteção.</p></div>
+<div><b>Não ↓</b><p>Não se enquadra como leitor dedicado. Um tablet de uso geral não ganha imunidade por vir com um livro.</p></div>
+</div></li>
+<li><strong>Outro fato, como o lucro</strong><p>A imunidade da obra não protege, por si só, o lucro da editora.</p></li>
+</ol>
+</figure></template>
 <script src="simulados-agu.js"></script>
 <script src="simulados-agu-ui.js"></script>
 </body>
