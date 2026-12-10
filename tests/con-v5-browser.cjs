@@ -9,7 +9,10 @@ assert.equal(reader.pages.length,12);
 assert.deepEqual(catalog.chapters.find(c=>c.id==="con-v5").curricularIds,method.coverage.map(x=>x.curricularId));
 assert.equal(sha(reader.pages.map(x=>x.text).join('')),method.sourceSha256);
 for(const [i,x] of method.sections.entries())assert.equal(sha(reader.pages[i].text),x.sha256);
-assert.equal(reader.pages.filter(x=>x.text.includes('livros/respostas/con-v5.html')).length,3);
+const links=[...reader.pages.entries()].flatMap(([i,p])=>[...p.text.matchAll(/livros\/respostas\/con-v5\.html#([a-z0-9-]+)/g)].map(m=>[i,m[1]]));
+assert.deepEqual(links.filter(([,f])=>['questoes','recuperacao','pratica'].includes(f)),[[8,'questoes'],[9,'recuperacao'],[10,'pratica']]);
+assert.deepEqual(links,[[6,'r-con50-sapiens'],[8,'questoes'],[9,'recuperacao'],[10,'pratica']]);
+assert.equal([...reader.pages[6].text.matchAll(/^\*\*Caso AGU resolvido\.\*\* /gm)].length,1);
 assert.equal([...reader.pages.find(x=>x.label.includes('Questões autorais')).text.matchAll(/^\| \d+ \|/gm)].length,14);
 assert.equal(sha(fs.readFileSync(path.join(root,'livros/con-v1.json'))),'779c3cebdca02b7869e92b414165b61078abd80013cf991782e49287618a13fb');
 (async()=>{
@@ -39,6 +42,24 @@ assert.equal(sha(fs.readFileSync(path.join(root,'livros/con-v1.json'))),'779c3ce
    await p.locator('#con-v5-'+k).waitFor();
   }
   assert.equal(opened.length,3);assert.deepEqual(errors,[]);
+  // Caso do próprio capítulo: solução só por ação e retorno ao enunciado.
+  const state=await p.evaluate(()=>localStorage.getItem('agu_livros_reader_v1'));
+  await p.goto(url+'?livro=con-v5&secao=con-v5-cap-14');
+  await p.locator('#book[data-chapter-id="con-v5"]').waitFor();
+  const recorte=p.locator('#con-v5-cap-14');
+  assert.equal(await recorte.getByText('O ACT não autoriza outra contratação',{exact:false}).count(),0);
+  const optional=recorte.locator('a[href="livros/respostas/con-v5.html#r-con50-sapiens"]');
+  assert.equal(await optional.count(),1);
+  assert.equal(opened.length,3);
+  await optional.focus();await p.keyboard.press('Enter');
+  await p.waitForURL('**/livros/respostas/con-v5.html#r-con50-sapiens');
+  await p.getByRole('link',{name:'Voltar ao caso no capítulo 14'}).click();
+  await p.waitForURL('**/livros-agu.html?livro=con-v5&secao=con-v5-cap-14#agu-md-con50-caso-sapiens');
+  const source=recorte.locator('#agu-md-con50-caso-sapiens + p:focus');
+  await source.waitFor();await p.reload();await source.waitFor();
+  assert.equal(await p.evaluate(()=>localStorage.getItem('agu_livros_reader_v1')),state);
+  assert.equal(opened.length,4);assert.deepEqual(errors,[]);
+
   assert.deepEqual(await p.evaluate(()=>JSON.parse(localStorage.getItem('agu_livros_reader_v1')||'{}')['con-v1']??null),old);
   console.log('CONV5_BROWSER_PREFLIGHT_OK',width);
   await p.close();

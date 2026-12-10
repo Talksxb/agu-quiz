@@ -242,7 +242,7 @@
       "marker": "07",
       "title": "Capítulo 14 — Advocacia-Geral da União e PGFN",
       "page": 6,
-      "sha256": "b26efab95b2550c2a43cc9226c3c02e8c13e80e4924b8a3b25a768a0fd94e75f",
+      "sha256": "675815c4b7598dbcade32ee03213afa9f6bdbc82fe3466cc972353c7bab12a47",
       "headings": [
         {
           "id": "con-v5-cap-14-h1",
@@ -508,13 +508,34 @@
   ],
   "approval": {
     "status": "aprovado",
-    "record": "Revisão distinta, confirmação diferencial e fechamento em 08/12/2026; integração condicionada aos testes.",
-    "reviewSha256": "dbdb09cbf7ad861e91864c6c88bb98ca6969e3b4a0e71aba8daf26c5b8270910",
-    "readerInputSha256": "3314c1ddf7a93086766a48d5b6c468331a718ab0ad6b459fe7199025784420e0",
-    "answersInputSha256": "93fddbde1b0a88208000ed657b99ea9ea3edf2338c7749695b04df9c4b199364"
+    "record": "Confirmação diferencial independente de 10/12/2026 circunscrita à revisão de CON-50. A aprovação editorial original é preservada abaixo.",
+    "reviewSha256": "e07f50a7a2d229bb88ef34150cf6151f3c1e0085c40b305cfc992d2e69508857",
+    "inputSha256": "204580bfbac4d617f15b2183ec0c7a54eb4edba0704d1085949e481b6ce62aa0",
+    "readerInputSha256": "fdd161d3e707cea433b484682a971eb78be4a55af5f43a1b0de844e0fdb3984a",
+    "answersInputSha256": "839e5269e158093c4c6a7208b95437025477f3749963e3e47ea91a5bcfb9386d",
+    "inputsRevisados": {
+      "manifesto": "80f90b820f8ce83ae769d0bad37cad3a1236de9dd6073a8d50b0aaa896af5f2f",
+      "capitulo": "204580bfbac4d617f15b2183ec0c7a54eb4edba0704d1085949e481b6ce62aa0",
+      "resposta": "e9677f0b65218eda8ccea453198a060df0e36b96b583edd1b9fca10c324c902d"
+    },
+    "parecerInicialSha256": "ebe0491e50da2544a77dcde6e8d67a7bbfe97ae878e89675bddf9442f375dbb3",
+    "prior": {
+      "status": "aprovado",
+      "record": "Revisão distinta, confirmação diferencial e fechamento em 08/12/2026; integração condicionada aos testes.",
+      "reviewSha256": "dbdb09cbf7ad861e91864c6c88bb98ca6969e3b4a0e71aba8daf26c5b8270910",
+      "readerInputSha256": "3314c1ddf7a93086766a48d5b6c468331a718ab0ad6b459fe7199025784420e0",
+      "answersInputSha256": "93fddbde1b0a88208000ed657b99ea9ea3edf2338c7749695b04df9c4b199364",
+      "inputSha256": "3314c1ddf7a93086766a48d5b6c468331a718ab0ad6b459fe7199025784420e0"
+    }
   },
-  "inputSha256": "3314c1ddf7a93086766a48d5b6c468331a718ab0ad6b459fe7199025784420e0",
-  "answersInputSha256": "93fddbde1b0a88208000ed657b99ea9ea3edf2338c7749695b04df9c4b199364",
-  "sourceSha256": "f69d6c7e61d9fcc06d8c777717d6bb76566c246a8329bb2dcb990fd3aa5649c6",
-  "reviewCards": []
+  "inputSha256": "204580bfbac4d617f15b2183ec0c7a54eb4edba0704d1085949e481b6ce62aa0",
+  "answersInputSha256": "e9677f0b65218eda8ccea453198a060df0e36b96b583edd1b9fca10c324c902d",
+  "sourceSha256": "f42bc9f92efb8adfff45b674c62e5efc14bce9a0ef4fc4d6cb42520dfc13d21a",
+  "reviewCards": [],
+  "editorialRevision": {
+    "scope": "CON-50, capítulo 14",
+    "revision": "0.3",
+    "status": "aprovado",
+    "progressEdition": "1.0"
+  }
 }

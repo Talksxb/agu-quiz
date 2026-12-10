@@ -325,7 +325,7 @@
       "marker": "09",
       "title": "Capítulo 8 — Advogado-Geral da União no controle de constitucionalidade",
       "page": 8,
-      "sha256": "4af209abdf7cd5662e3e468f76c1adb48e7859432e7e2c0f80c74e1f5d45366e",
+      "sha256": "a3fbff56159d5e971a2db85a88626d7cb92cbb841bd370b88efcbeb5abe77bca",
       "headings": [
         {
           "id": "con-v4-cap-08-h1",
@@ -546,14 +546,35 @@
   "visualDifferences": [
     "Caderno separado."
   ],
+  "sourceSha256": "647c177135f51f4fcc0423d18ddeab63f2223c6065bd27c1d7166ab93464bd60",
+  "reviewCards": [],
+  "editorialRevision": {
+    "scope": "CON-12: capítulo 8",
+    "revision": "0.2",
+    "progressEdition": "1.0",
+    "status": "aprovado"
+  },
+  "inputSha256": "31d16100301233d36cc84ef546705d2dafb86e753e8f61e1d03e9accfe6afa65",
   "approval": {
     "status": "aprovado",
-    "record": "Revisão distinta e confirmação diferencial de 08/12/2026; integração condicionada aos testes.",
-    "reviewSha256": "73278af9b8c33a556fd7d4e527c444e551f5680902752f2778c754993f614943",
-    "readerInputSha256": "47f0ca1a956fc801f9ed9a00cac41115e2c0a1a5bacd6ba41f19c9b941e12f40",
-    "answersInputSha256": "d8bb60676cd2b5385df70d614cbfc754493329055aedd2961d399f46f1ee70be"
-  },
-  "inputSha256": "71adef459bfc5a123b0c39575772dcd79b30e01004afa9217a72750a27fe366d",
-  "sourceSha256": "fdc96bb399588e882fa3f92dbf4ce243c166da3075201bdd7ad1c9fb54d4e192",
-  "reviewCards": []
+    "record": "Confirmação diferencial independente de 10/12/2026 circunscrita à revisão de CON-12. A aprovação editorial original é preservada abaixo.",
+    "reviewSha256": "85d076bf9fe23844cecba551e29a17bb116c447942613c7695f7da9ed48f6aa6",
+    "inputSha256": "31d16100301233d36cc84ef546705d2dafb86e753e8f61e1d03e9accfe6afa65",
+    "readerInputSha256": "2c2ebfa8e478b723ac478e7cb4800082844779678a2289a9c9205112d25743ce",
+    "answersInputSha256": "9430f89394460a7d72929c1a938b7c0df51fd1c3d044bdb65df559123f8ba95d",
+    "inputsRevisados": {
+      "manifesto": "a329277e5bd1e23677628c5140b21ac630bbabb40fe63d8f4631878df0f47988",
+      "capitulo": "a3fbff56159d5e971a2db85a88626d7cb92cbb841bd370b88efcbeb5abe77bca",
+      "fragmentoResposta": "2f870d5ba8c704fea9bf0a9378da674971fc00b2118de6e38bcda8db2ea65a5e"
+    },
+    "parecerInicialSha256": "eaf7f1df4f57df92ceec7bb8a5ad901caf9a0b3d0a036be31dcda62cd7f7a407",
+    "prior": {
+      "status": "aprovado",
+      "record": "Revisão distinta e confirmação diferencial de 08/12/2026; integração condicionada aos testes.",
+      "reviewSha256": "73278af9b8c33a556fd7d4e527c444e551f5680902752f2778c754993f614943",
+      "readerInputSha256": "47f0ca1a956fc801f9ed9a00cac41115e2c0a1a5bacd6ba41f19c9b941e12f40",
+      "answersInputSha256": "d8bb60676cd2b5385df70d614cbfc754493329055aedd2961d399f46f1ee70be",
+      "inputSha256": "71adef459bfc5a123b0c39575772dcd79b30e01004afa9217a72750a27fe366d"
+    }
+  }
 }
