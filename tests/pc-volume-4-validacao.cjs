@@ -22,5 +22,5 @@ A.equal(hash(restored),m.approval.readerSha256);
 A.equal(m.approval.answersSha256,'9d2e8dff57317ca65611f9447dcff6f286d3fcb5b384596413b9ff8084e3bd30');
 const html=read(ans);A.doesNotMatch(html,/<(?:script|iframe|img|link|base|object)\b|\son[a-z]+=/i);
 for(const i of ids){const k=i.toLowerCase();A.equal(html.split('id="r-'+k+'"').length,2);A.equal(html.split('livro=pc-volume-4&amp;secao=pc-volume-4-'+k+'"').length,2);}
-A.deepEqual(j('livros/catalogo-processo-civil.json').disciplines[0].chapters.map(x=>x.id),['pc-volume-1','pc-volume-3',id]);
+A.deepEqual(j('livros/catalogo-processo-civil.json').disciplines[0].chapters.filter(x=>x.id!=='pc-volume-5').map(x=>x.id),['pc-volume-1','pc-volume-3',id]);
 console.log('PC_VOLUME_IV_VALIDACAO_OK',ids.join(' '));

@@ -1,0 +1,8 @@
+# Processo Civil · Volume V (edição 0.4)
+
+Vias especiais, tutela coletiva e transformação da Justiça. Reúne PC-19, PC-29, PC-30, PC-31, PC-33, PC-35, PC-36 e PC-37 no leitor que já existe, com 40 exercícios autorais (10 abertos, 21 C/E, 9 A–E), cinco transferências e caderno separado. Esses exercícios não entram no banco Praticar; questões, flashcards, histórico e acervo anteriores não mudam.
+
+- Base jurídico-editorial v0.3: leitura `06923947a05d1402d74a4154055136c81d3973e45abd2be8cab0f6a65f5cf6f4`; manifesto `8395cb60b9304092bf1037fe7ce1ffac71678ed2d6f33b494b33025329015bd3`; parecer de conjunto `6621721653b88797886a383dcbc0253fc09834cbc7351f9702795e9907f2a585`.
+- Leitura v0.4: `ae5f6ce59b268b1ed7ca64b412d9e60d426c199de607579ac528691a931ed137`; caderno preservado byte a byte `ae6d2fed826246b6cb6822c00cc961504d0625ac6500e8ed71dcbbd51e71fc30`; parecer diferencial `7dee30e22488682e9167bfa9f37dc4cc5b44aec3654df6351c9c7451352bac85`. O delta de PC-35 acrescenta trecho literal vinculado à norma e torna vertical o quadro comparativo; as 40 questões e os gabaritos mantêm a redação revista.
+- Restauração dos 11 links do leitor para seus destinos no manuscrito recupera integralmente a leitura aprovada. Oito links do caderno voltam às seções correspondentes; somente as oito âncoras conhecidas desta obra podem produzir os links relativos para o seu caderno.
+- Gate local de navegador checa 320/390/430/1280, alternativa sem tabela em PC-35, ida explícita ao gabarito, retorno/resumo da leitura, preservação de progresso sintético e rotas anteriores. Emulação não equivale a teste em aparelho físico, conformidade integral ou conferência no Pages.

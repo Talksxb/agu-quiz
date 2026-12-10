@@ -1,0 +1,733 @@
+{
+  "schema": "agu-chapter-v1",
+  "id": "pc-volume-5",
+  "editorialId": "LIVRO-PC-VOLUME-V",
+  "title": "Volume V · Vias especiais, tutela coletiva e transformação da Justiça",
+  "discipline": {
+    "id": "PC",
+    "name": "Direito Processual Civil"
+  },
+  "edition": "0.4",
+  "metadataVersion": "1.0",
+  "canonical": "livros/fontes/pc-volume-5.md",
+  "readerPath": "livros/pc-volume-5.json",
+  "reader": {
+    "id": "pc-volume-5",
+    "title": "Volume V · Vias especiais, tutela coletiva e transformação da Justiça",
+    "category": "Direito Processual Civil",
+    "curricular_id": "PC-19",
+    "edition": "Volume V · v0.4",
+    "source": "Edição jurídico-editorial revisada",
+    "source_format": "markdown",
+    "verification": "Conferência no recorte declarado, sem certificação curricular integral",
+    "transcription_note": "Respostas no caderno separado."
+  },
+  "curricularIds": [
+    "PC-19",
+    "PC-29",
+    "PC-30",
+    "PC-31",
+    "PC-33",
+    "PC-35",
+    "PC-36",
+    "PC-37"
+  ],
+  "dates": {
+    "edition": "2026-12-10",
+    "legalConsultation": "Cotejo pontual dos manuscritos",
+    "auditCutoff": "2026-11-04"
+  },
+  "sections": [
+    {
+      "id": "pc-volume-5-abertura",
+      "marker": "01",
+      "title": "Abertura e sumário",
+      "page": 0,
+      "sha256": "5e1e74a1bd644d34ec8e49e628d29026dc2a66db89270d8d44fc13ab9cea5658",
+      "headings": [
+        {
+          "id": "pc-volume-5-abertura-h1",
+          "level": 1,
+          "title": "Processo Civil · Volume V"
+        },
+        {
+          "id": "pc-volume-5-abertura-h2",
+          "level": 2,
+          "title": "Vias especiais, tutela coletiva e transformação da Justiça"
+        },
+        {
+          "id": "pc-volume-5-abertura-h3",
+          "level": 2,
+          "title": "Sumário"
+        }
+      ]
+    },
+    {
+      "id": "pc-volume-5-pc-19",
+      "marker": "02",
+      "title": "Procedimentos especiais: escolha pela tutela que falta",
+      "page": 1,
+      "sha256": "0d6f8bac77f31e82d4409f77e9928b4abcebc12a8ae9e575b456729292a2c8f7",
+      "headings": [
+        {
+          "id": "pc-volume-5-pc-19-h1",
+          "level": 2,
+          "title": "PC-19 · Procedimentos especiais: escolha pela tutela que falta"
+        },
+        {
+          "id": "pc-volume-5-pc-19-h2",
+          "level": 3,
+          "title": "1. O caso dos equipamentos do laboratório"
+        },
+        {
+          "id": "pc-volume-5-pc-19-h3",
+          "level": 3,
+          "title": "2. Ação monitória: da prova escrita ao título"
+        },
+        {
+          "id": "pc-volume-5-pc-19-h4",
+          "level": 3,
+          "title": "3. Consignação: pagar sem escolher o credor por conta própria"
+        },
+        {
+          "id": "pc-volume-5-pc-19-h5",
+          "level": 3,
+          "title": "4. Exigir contas: primeiro o dever de informar, depois o saldo"
+        },
+        {
+          "id": "pc-volume-5-pc-19-h6",
+          "level": 3,
+          "title": "5. Terceiro com bem atingido não é terceiro que quer o próprio objeto da lide"
+        },
+        {
+          "id": "pc-volume-5-pc-19-h7",
+          "level": 3,
+          "title": "6. Recuperação sem consulta"
+        },
+        {
+          "id": "pc-volume-5-pc-19-h8",
+          "level": 3,
+          "title": "Fontes oficiais · 02/12/2026"
+        }
+      ]
+    },
+    {
+      "id": "pc-volume-5-pc-29",
+      "marker": "03",
+      "title": "Processo coletivo: da escolha da tutela aos limites do título",
+      "page": 2,
+      "sha256": "20d24ddc3397d84f9a06d5dc9fbadaba573ab82c2885a2eea32cb1d014cd65f7",
+      "headings": [
+        {
+          "id": "pc-volume-5-pc-29-h1",
+          "level": 2,
+          "title": "PC-29 · Processo coletivo: da escolha da tutela aos limites do título"
+        },
+        {
+          "id": "pc-volume-5-pc-29-h2",
+          "level": 3,
+          "title": "1. A demanda coletiva começa pela lesão, não pelo número de autores"
+        },
+        {
+          "id": "pc-volume-5-pc-29-h3",
+          "level": 3,
+          "title": "2. Ações do microssistema e por que não são intercambiáveis"
+        },
+        {
+          "id": "pc-volume-5-pc-29-h4",
+          "level": 3,
+          "title": "3. Legitimidade, competência e autocomposição"
+        },
+        {
+          "id": "pc-volume-5-pc-29-h5",
+          "level": 3,
+          "title": "4. Pedido, coordenação entre processos e sentença"
+        },
+        {
+          "id": "pc-volume-5-pc-29-h6",
+          "level": 3,
+          "title": "5. Caso AGU resolvido"
+        },
+        {
+          "id": "pc-volume-5-pc-29-h7",
+          "level": 3,
+          "title": "6. Recuperação ativa"
+        }
+      ]
+    },
+    {
+      "id": "pc-volume-5-pc-30",
+      "marker": "04",
+      "title": "Processo estrutural e judicialização de políticas públicas",
+      "page": 3,
+      "sha256": "3baad2b3bc689881d825dc12bdd4cb78478dd9ebc8bce85bc814552c6c402f91",
+      "headings": [
+        {
+          "id": "pc-volume-5-pc-30-h1",
+          "level": 2,
+          "title": "PC-30 · Processo estrutural e judicialização de políticas públicas"
+        },
+        {
+          "id": "pc-volume-5-pc-30-h2",
+          "level": 3,
+          "title": "1. A pergunta que muda o processo"
+        },
+        {
+          "id": "pc-volume-5-pc-30-h3",
+          "level": 3,
+          "title": "2. Diagnóstico, finalidade, plano e acompanhamento"
+        },
+        {
+          "id": "pc-volume-5-pc-30-h4",
+          "level": 3,
+          "title": "3. Quando o controle judicial ultrapassa o controle de um ato isolado"
+        },
+        {
+          "id": "pc-volume-5-pc-30-h5",
+          "level": 3,
+          "title": "4. Caso resolvido: o que pedir e o que a Fazenda deve demonstrar"
+        },
+        {
+          "id": "pc-volume-5-pc-30-h6",
+          "level": 3,
+          "title": "5. Autoavaliação"
+        }
+      ]
+    },
+    {
+      "id": "pc-volume-5-pc-31",
+      "marker": "05",
+      "title": "Juizado Especial Federal: o teto não responde sozinho",
+      "page": 4,
+      "sha256": "3b198c554a1e6e34ee3ad16c01474e5a37d787bb374b860d1e9520a1957763e0",
+      "headings": [
+        {
+          "id": "pc-volume-5-pc-31-h1",
+          "level": 2,
+          "title": "PC-31 · Juizado Especial Federal: o teto não responde sozinho"
+        },
+        {
+          "id": "pc-volume-5-pc-31-h2",
+          "level": 3,
+          "title": "1. Um caso com três respostas possíveis"
+        },
+        {
+          "id": "pc-volume-5-pc-31-h3",
+          "level": 3,
+          "title": "2. Quem pode demandar, sobre o quê e por quanto"
+        },
+        {
+          "id": "pc-volume-5-pc-31-h4",
+          "level": 3,
+          "title": "3. Fazenda em juízo: simplificação não é ausência de garantias"
+        },
+        {
+          "id": "pc-volume-5-pc-31-h5",
+          "level": 3,
+          "title": "4. O destino da impugnação depende do que se discute"
+        },
+        {
+          "id": "pc-volume-5-pc-31-h6",
+          "level": 3,
+          "title": "5. Cumprimento: mesmos 60, perguntas diferentes"
+        },
+        {
+          "id": "pc-volume-5-pc-31-h7",
+          "level": 3,
+          "title": "6. Estabilização do julgado: a exceção não vira regra"
+        },
+        {
+          "id": "pc-volume-5-pc-31-h8",
+          "level": 3,
+          "title": "7. Exercícios autorais"
+        }
+      ]
+    },
+    {
+      "id": "pc-volume-5-pc-33",
+      "marker": "06",
+      "title": "Ações constitucionais: escolher a via antes de formular o pedido",
+      "page": 5,
+      "sha256": "6bc54a9391153f1662c3073e0fdeeddf3ca7429eec1a3a137852618403ba2a26",
+      "headings": [
+        {
+          "id": "pc-volume-5-pc-33-h1",
+          "level": 2,
+          "title": "PC-33 · Ações constitucionais: escolher a via antes de formular o pedido"
+        },
+        {
+          "id": "pc-volume-5-pc-33-h2",
+          "level": 3,
+          "title": "1. Uma autarquia, quatro problemas diferentes"
+        },
+        {
+          "id": "pc-volume-5-pc-33-h3",
+          "level": 3,
+          "title": "2. Mandado de segurança: prova pronta, não direito incontroverso"
+        },
+        {
+          "id": "pc-volume-5-pc-33-h4",
+          "level": 3,
+          "title": "3. Habeas data: acesso pessoal, retificação ou anotação"
+        },
+        {
+          "id": "pc-volume-5-pc-33-h5",
+          "level": 3,
+          "title": "4. Mandado de injunção: o que falta é norma, não prova ou deferimento"
+        },
+        {
+          "id": "pc-volume-5-pc-33-h6",
+          "level": 3,
+          "title": "5. Controle concentrado: objeto e finalidade governam o rito"
+        },
+        {
+          "id": "pc-volume-5-pc-33-h7",
+          "level": 3,
+          "title": "6. Ação civil originária: é a Constituição que abre a porta"
+        },
+        {
+          "id": "pc-volume-5-pc-33-h8",
+          "level": 3,
+          "title": "7. Caso AGU resolvido e retomada"
+        },
+        {
+          "id": "pc-volume-5-pc-33-h9",
+          "level": 3,
+          "title": "Questões autorais"
+        }
+      ]
+    },
+    {
+      "id": "pc-volume-5-pc-35",
+      "marker": "07",
+      "title": "LINDB em juízo: motivar, corrigir e proteger a confiança",
+      "page": 6,
+      "sha256": "a78df3703e523a0d36180d352ffdffd1758febcf3b5edd3927b714d2e1be0285",
+      "headings": [
+        {
+          "id": "pc-volume-5-pc-35-h1",
+          "level": 2,
+          "title": "PC-35 · LINDB em juízo: motivar, corrigir e proteger a confiança"
+        },
+        {
+          "id": "pc-volume-5-pc-35-h2",
+          "level": 3,
+          "title": "1. A União deve defender o bloqueio do cadastro ou o direito à fiscalização?"
+        },
+        {
+          "id": "pc-volume-5-pc-35-h3",
+          "level": 3,
+          "title": "2. A fundamentação precisa mostrar o caminho, não só o destino"
+        },
+        {
+          "id": "pc-volume-5-pc-35-h4",
+          "level": 3,
+          "title": "3. O fato de ontem e o dever de amanhã"
+        },
+        {
+          "id": "pc-volume-5-pc-35-h5",
+          "level": 3,
+          "title": "4. As outras ferramentas da LINDB: o que cabe dentro e fora do processo"
+        },
+        {
+          "id": "pc-volume-5-pc-35-h6",
+          "level": 3,
+          "title": "5. Quatro proteções temporais que se parecem em prova"
+        },
+        {
+          "id": "pc-volume-5-pc-35-h7",
+          "level": 4,
+          "title": "Quadro de decisão: o que mudou?"
+        },
+        {
+          "id": "pc-volume-5-pc-35-h8",
+          "level": 3,
+          "title": "6. Caso resolvido: a manifestação da AGU"
+        },
+        {
+          "id": "pc-volume-5-pc-35-h9",
+          "level": 3,
+          "title": "7. Síntese e recuperação"
+        },
+        {
+          "id": "pc-volume-5-pc-35-h10",
+          "level": 3,
+          "title": "Fontes e limites da conferência"
+        },
+        {
+          "id": "pc-volume-5-pc-35-h11",
+          "level": 3,
+          "title": "Questões autorais"
+        },
+        {
+          "id": "pc-volume-5-pc-35-h12",
+          "level": 4,
+          "title": "PC35-Q01 | A–E"
+        },
+        {
+          "id": "pc-volume-5-pc-35-h13",
+          "level": 4,
+          "title": "PC35-Q02 | C/E"
+        },
+        {
+          "id": "pc-volume-5-pc-35-h14",
+          "level": 4,
+          "title": "PC35-Q03 | C/E"
+        },
+        {
+          "id": "pc-volume-5-pc-35-h15",
+          "level": 4,
+          "title": "PC35-Q04 | A–E"
+        },
+        {
+          "id": "pc-volume-5-pc-35-h16",
+          "level": 4,
+          "title": "PC35-Q05 | C/E"
+        },
+        {
+          "id": "pc-volume-5-pc-35-h17",
+          "level": 3,
+          "title": "Exercício de transferência"
+        },
+        {
+          "id": "pc-volume-5-pc-35-h18",
+          "level": 4,
+          "title": "Minimanifestação contenciosa"
+        }
+      ]
+    },
+    {
+      "id": "pc-volume-5-pc-36",
+      "marker": "08",
+      "title": "Liberdade econômica e análise econômica do processo civil",
+      "page": 7,
+      "sha256": "65e8abf9d289f1838143c8c202a16bb5c05624c2475f97716146a5344df01b40",
+      "headings": [
+        {
+          "id": "pc-volume-5-pc-36-h1",
+          "level": 2,
+          "title": "PC-36 · Liberdade econômica e análise econômica do processo civil"
+        },
+        {
+          "id": "pc-volume-5-pc-36-h2",
+          "level": 3,
+          "title": "1. Quando o custo de demorar entra no processo"
+        },
+        {
+          "id": "pc-volume-5-pc-36-h3",
+          "level": 3,
+          "title": "2. Liberdade econômica: o efeito que chega ao juízo e a regra que o juízo aplica"
+        },
+        {
+          "id": "pc-volume-5-pc-36-h4",
+          "level": 4,
+          "title": "Interpretação, boa-fé e regulação"
+        },
+        {
+          "id": "pc-volume-5-pc-36-h5",
+          "level": 4,
+          "title": "Não precisar de ato e obter ato por decurso de prazo são situações diferentes"
+        },
+        {
+          "id": "pc-volume-5-pc-36-h6",
+          "level": 4,
+          "title": "Três exemplos que costumam confundir mérito e procedimento"
+        },
+        {
+          "id": "pc-volume-5-pc-36-h7",
+          "level": 3,
+          "title": "3. O efeito processual expresso: a escolha de litigar e a representação federal"
+        },
+        {
+          "id": "pc-volume-5-pc-36-h8",
+          "level": 3,
+          "title": "4. Análise econômica: como comparar alternativas sem trocar direito por preço"
+        },
+        {
+          "id": "pc-volume-5-pc-36-h9",
+          "level": 3,
+          "title": "5. Cinco efeitos verificáveis no CPC"
+        },
+        {
+          "id": "pc-volume-5-pc-36-h10",
+          "level": 3,
+          "title": "6. Caso real: execução fiscal de baixo valor e limites da eficiência"
+        },
+        {
+          "id": "pc-volume-5-pc-36-h11",
+          "level": 3,
+          "title": "7. Volta ao caso: manifestação da Advocacia Pública"
+        },
+        {
+          "id": "pc-volume-5-pc-36-h12",
+          "level": 3,
+          "title": "8. Síntese e recuperação"
+        },
+        {
+          "id": "pc-volume-5-pc-36-h13",
+          "level": 3,
+          "title": "9. Fontes e atualização"
+        },
+        {
+          "id": "pc-volume-5-pc-36-h14",
+          "level": 3,
+          "title": "Questões autorais"
+        },
+        {
+          "id": "pc-volume-5-pc-36-h15",
+          "level": 4,
+          "title": "PC36-Q01 (A–E)"
+        },
+        {
+          "id": "pc-volume-5-pc-36-h16",
+          "level": 4,
+          "title": "PC36-Q02 (A–E)"
+        },
+        {
+          "id": "pc-volume-5-pc-36-h17",
+          "level": 4,
+          "title": "PC36-Q03 (C/E)"
+        },
+        {
+          "id": "pc-volume-5-pc-36-h18",
+          "level": 4,
+          "title": "PC36-Q04 (C/E)"
+        },
+        {
+          "id": "pc-volume-5-pc-36-h19",
+          "level": 4,
+          "title": "PC36-Q05 (C/E)"
+        },
+        {
+          "id": "pc-volume-5-pc-36-h20",
+          "level": 4,
+          "title": "Registro das respostas"
+        }
+      ]
+    },
+    {
+      "id": "pc-volume-5-pc-37",
+      "marker": "09",
+      "title": "Virtualização da Justiça: quando o meio eletrônico muda o modo de participar",
+      "page": 8,
+      "sha256": "2890489c0b9a24371a8bab6b1846fd36de0fe914ee18876a65edc3e01f17e398",
+      "headings": [
+        {
+          "id": "pc-volume-5-pc-37-h1",
+          "level": 2,
+          "title": "PC-37 · Virtualização da Justiça: quando o meio eletrônico muda o modo de participar"
+        },
+        {
+          "id": "pc-volume-5-pc-37-h2",
+          "level": 3,
+          "title": "1. A mesma tela, cinco atos diferentes"
+        },
+        {
+          "id": "pc-volume-5-pc-37-h3",
+          "level": 3,
+          "title": "2. Autos eletrônicos e prática dos atos: acesso, prova e prazo"
+        },
+        {
+          "id": "pc-volume-5-pc-37-h4",
+          "level": 3,
+          "title": "3. Audiência e sessão síncronas: participar é diferente de assistir"
+        },
+        {
+          "id": "pc-volume-5-pc-37-h5",
+          "level": 3,
+          "title": "4. Sessão virtual assíncrona: deliberação, sustentação e destaque"
+        },
+        {
+          "id": "pc-volume-5-pc-37-h6",
+          "level": 3,
+          "title": "5. Publicidade e transmissão: acompanhar não é obter cópia de tudo"
+        },
+        {
+          "id": "pc-volume-5-pc-37-h7",
+          "level": 3,
+          "title": "6. IA judiciária: auxílio, risco, transparência e controle do caso"
+        },
+        {
+          "id": "pc-volume-5-pc-37-h8",
+          "level": 3,
+          "title": "7. Comparação para revisar depois da leitura"
+        },
+        {
+          "id": "pc-volume-5-pc-37-h9",
+          "level": 3,
+          "title": "8. Caso AGU resolvido: o agravo da fila de atendimento"
+        },
+        {
+          "id": "pc-volume-5-pc-37-h10",
+          "level": 3,
+          "title": "9. Síntese e recuperação"
+        },
+        {
+          "id": "pc-volume-5-pc-37-h11",
+          "level": 3,
+          "title": "10. Fontes e limites desta edição"
+        },
+        {
+          "id": "pc-volume-5-pc-37-h12",
+          "level": 3,
+          "title": "Questões autorais"
+        },
+        {
+          "id": "pc-volume-5-pc-37-h13",
+          "level": 4,
+          "title": "PC37-Q01 | Alternativas"
+        },
+        {
+          "id": "pc-volume-5-pc-37-h14",
+          "level": 4,
+          "title": "PC37-Q02 | Certo ou errado"
+        },
+        {
+          "id": "pc-volume-5-pc-37-h15",
+          "level": 4,
+          "title": "PC37-Q03 | Certo ou errado"
+        },
+        {
+          "id": "pc-volume-5-pc-37-h16",
+          "level": 4,
+          "title": "PC37-Q04 | Certo ou errado"
+        },
+        {
+          "id": "pc-volume-5-pc-37-h17",
+          "level": 4,
+          "title": "PC37-Q05 | Alternativas"
+        },
+        {
+          "id": "pc-volume-5-pc-37-h18",
+          "level": 3,
+          "title": "Exercício de transferência"
+        },
+        {
+          "id": "pc-volume-5-pc-37-h19",
+          "level": 4,
+          "title": "Caso: o mapa que virou voto"
+        },
+        {
+          "id": "pc-volume-5-pc-37-h20",
+          "level": 5,
+          "title": "Rodada 1"
+        },
+        {
+          "id": "pc-volume-5-pc-37-h21",
+          "level": 5,
+          "title": "Rodada 2: fato que muda a análise"
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "curricularId": "PC-19",
+      "subitem": "Procedimentos especiais: escolha pela tutela que falta",
+      "sections": [
+        "pc-volume-5-pc-19"
+      ],
+      "status": "delimitado"
+    },
+    {
+      "curricularId": "PC-29",
+      "subitem": "Processo coletivo: da escolha da tutela aos limites do título",
+      "sections": [
+        "pc-volume-5-pc-29"
+      ],
+      "status": "delimitado"
+    },
+    {
+      "curricularId": "PC-30",
+      "subitem": "Processo estrutural e judicialização de políticas públicas",
+      "sections": [
+        "pc-volume-5-pc-30"
+      ],
+      "status": "delimitado"
+    },
+    {
+      "curricularId": "PC-31",
+      "subitem": "Juizado Especial Federal: o teto não responde sozinho",
+      "sections": [
+        "pc-volume-5-pc-31"
+      ],
+      "status": "delimitado"
+    },
+    {
+      "curricularId": "PC-33",
+      "subitem": "Ações constitucionais: escolher a via antes de formular o pedido",
+      "sections": [
+        "pc-volume-5-pc-33"
+      ],
+      "status": "delimitado"
+    },
+    {
+      "curricularId": "PC-35",
+      "subitem": "LINDB em juízo: motivar, corrigir e proteger a confiança",
+      "sections": [
+        "pc-volume-5-pc-35"
+      ],
+      "status": "delimitado"
+    },
+    {
+      "curricularId": "PC-36",
+      "subitem": "Liberdade econômica e análise econômica do processo civil",
+      "sections": [
+        "pc-volume-5-pc-36"
+      ],
+      "status": "delimitado"
+    },
+    {
+      "curricularId": "PC-37",
+      "subitem": "Virtualização da Justiça: quando o meio eletrônico muda o modo de participar",
+      "sections": [
+        "pc-volume-5-pc-37"
+      ],
+      "status": "delimitado"
+    }
+  ],
+  "sources": [
+    {
+      "id": "edital-43",
+      "url": "https://cdn.cebraspe.org.br/concursos/agu_22_advogado/arquivos/ED_1_2022_AGU_ADVOGADO_ABERTURA.PDF#page=43",
+      "locator": "Edital 1/2022, item 17.2.1, p. 43",
+      "consultedAt": "2026-12-09",
+      "status": "confirmado_pontualmente",
+      "scope": "Oito tópicos deste volume no programa histórico; subtópicos delimitados nos capítulos."
+    },
+    {
+      "id": "edital-44",
+      "url": "https://cdn.cebraspe.org.br/concursos/agu_22_advogado/arquivos/ED_1_2022_AGU_ADVOGADO_ABERTURA.PDF#page=44",
+      "locator": "Edital 1/2022, item 17.2.1, p. 44",
+      "consultedAt": "2026-12-09",
+      "status": "confirmado_pontualmente",
+      "scope": "Oito tópicos deste volume no programa histórico; subtópicos delimitados nos capítulos."
+    }
+  ],
+  "activities": [],
+  "resources": [],
+  "propositions": [],
+  "verification": {
+    "status": "revisado_pontualmente",
+    "gaps": [
+      "Sem certificação curricular integral. Nenhum exercício integra a aba Praticar."
+    ]
+  },
+  "approval": {
+    "status": "aprovado",
+    "inputSha256": "8548a6559752db5e30928f69bb2db201b4fb0dd5b068a79d2a475c4bfdb6616d",
+    "record": "Parecer jurídico-editorial de conjunto para a v0.3 e parecer diferencial do recorte PC-35 na v0.4; a publicação depende dos gates técnicos.",
+    "readerSha256": "ae5f6ce59b268b1ed7ca64b412d9e60d426c199de607579ac528691a931ed137",
+    "answersSha256": "ae6d2fed826246b6cb6822c00cc961504d0625ac6500e8ed71dcbbd51e71fc30",
+    "editorialManifestSha256": "8395cb60b9304092bf1037fe7ce1ffac71678ed2d6f33b494b33025329015bd3",
+    "deltaProofSha256": "43b90443492c2fddd9d150bb2f6df3aea8ab395ff00db737c52c4dbab099d094",
+    "evidenceSha256": "6621721653b88797886a383dcbc0253fc09834cbc7351f9702795e9907f2a585",
+    "baseReaderSha256": "06923947a05d1402d74a4154055136c81d3973e45abd2be8cab0f6a65f5cf6f4",
+    "differentialSha256": "fe341bd14c05d7bb1daf7c0d4704b66d128d2a41c690ea30162b6a5e68dbedc1",
+    "differentialProofSha256": "c7d037f74a2cbbf8635a16dd8dda6dd1eb743241484a79c64986cd5bbbd92788",
+    "differentialEvidenceSha256": "7dee30e22488682e9167bfa9f37dc4cc5b44aec3654df6351c9c7451352bac85"
+  },
+  "inputSha256": "8548a6559752db5e30928f69bb2db201b4fb0dd5b068a79d2a475c4bfdb6616d",
+  "sourceSha256": "8335d2b2d739f20baaca606499b46667ba604ca8c73fdd21d71fc9f7a02dc6d2",
+  "reviewCards": []
+}

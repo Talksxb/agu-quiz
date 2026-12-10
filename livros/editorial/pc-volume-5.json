@@ -1,0 +1,194 @@
+{
+  "schema": "agu-chapter-v1",
+  "id": "pc-volume-5",
+  "editorialId": "LIVRO-PC-VOLUME-V",
+  "title": "Volume V · Vias especiais, tutela coletiva e transformação da Justiça",
+  "discipline": {
+    "id": "PC",
+    "name": "Direito Processual Civil"
+  },
+  "edition": "0.4",
+  "metadataVersion": "1.0",
+  "canonical": "livros/fontes/pc-volume-5.md",
+  "readerPath": "livros/pc-volume-5.json",
+  "reader": {
+    "id": "pc-volume-5",
+    "title": "Volume V · Vias especiais, tutela coletiva e transformação da Justiça",
+    "category": "Direito Processual Civil",
+    "curricular_id": "PC-19",
+    "edition": "Volume V · v0.4",
+    "source": "Edição jurídico-editorial revisada",
+    "source_format": "markdown",
+    "verification": "Conferência no recorte declarado, sem certificação curricular integral",
+    "transcription_note": "Respostas no caderno separado."
+  },
+  "curricularIds": [
+    "PC-19",
+    "PC-29",
+    "PC-30",
+    "PC-31",
+    "PC-33",
+    "PC-35",
+    "PC-36",
+    "PC-37"
+  ],
+  "dates": {
+    "edition": "2026-12-10",
+    "legalConsultation": "Cotejo pontual dos manuscritos",
+    "auditCutoff": "2026-11-04"
+  },
+  "sections": [
+    {
+      "id": "pc-volume-5-abertura",
+      "marker": "01",
+      "title": "Abertura e sumário"
+    },
+    {
+      "id": "pc-volume-5-pc-19",
+      "marker": "02",
+      "title": "Procedimentos especiais: escolha pela tutela que falta"
+    },
+    {
+      "id": "pc-volume-5-pc-29",
+      "marker": "03",
+      "title": "Processo coletivo: da escolha da tutela aos limites do título"
+    },
+    {
+      "id": "pc-volume-5-pc-30",
+      "marker": "04",
+      "title": "Processo estrutural e judicialização de políticas públicas"
+    },
+    {
+      "id": "pc-volume-5-pc-31",
+      "marker": "05",
+      "title": "Juizado Especial Federal: o teto não responde sozinho"
+    },
+    {
+      "id": "pc-volume-5-pc-33",
+      "marker": "06",
+      "title": "Ações constitucionais: escolher a via antes de formular o pedido"
+    },
+    {
+      "id": "pc-volume-5-pc-35",
+      "marker": "07",
+      "title": "LINDB em juízo: motivar, corrigir e proteger a confiança"
+    },
+    {
+      "id": "pc-volume-5-pc-36",
+      "marker": "08",
+      "title": "Liberdade econômica e análise econômica do processo civil"
+    },
+    {
+      "id": "pc-volume-5-pc-37",
+      "marker": "09",
+      "title": "Virtualização da Justiça: quando o meio eletrônico muda o modo de participar"
+    }
+  ],
+  "coverage": [
+    {
+      "curricularId": "PC-19",
+      "subitem": "Procedimentos especiais: escolha pela tutela que falta",
+      "sections": [
+        "pc-volume-5-pc-19"
+      ],
+      "status": "delimitado"
+    },
+    {
+      "curricularId": "PC-29",
+      "subitem": "Processo coletivo: da escolha da tutela aos limites do título",
+      "sections": [
+        "pc-volume-5-pc-29"
+      ],
+      "status": "delimitado"
+    },
+    {
+      "curricularId": "PC-30",
+      "subitem": "Processo estrutural e judicialização de políticas públicas",
+      "sections": [
+        "pc-volume-5-pc-30"
+      ],
+      "status": "delimitado"
+    },
+    {
+      "curricularId": "PC-31",
+      "subitem": "Juizado Especial Federal: o teto não responde sozinho",
+      "sections": [
+        "pc-volume-5-pc-31"
+      ],
+      "status": "delimitado"
+    },
+    {
+      "curricularId": "PC-33",
+      "subitem": "Ações constitucionais: escolher a via antes de formular o pedido",
+      "sections": [
+        "pc-volume-5-pc-33"
+      ],
+      "status": "delimitado"
+    },
+    {
+      "curricularId": "PC-35",
+      "subitem": "LINDB em juízo: motivar, corrigir e proteger a confiança",
+      "sections": [
+        "pc-volume-5-pc-35"
+      ],
+      "status": "delimitado"
+    },
+    {
+      "curricularId": "PC-36",
+      "subitem": "Liberdade econômica e análise econômica do processo civil",
+      "sections": [
+        "pc-volume-5-pc-36"
+      ],
+      "status": "delimitado"
+    },
+    {
+      "curricularId": "PC-37",
+      "subitem": "Virtualização da Justiça: quando o meio eletrônico muda o modo de participar",
+      "sections": [
+        "pc-volume-5-pc-37"
+      ],
+      "status": "delimitado"
+    }
+  ],
+  "sources": [
+    {
+      "id": "edital-43",
+      "url": "https://cdn.cebraspe.org.br/concursos/agu_22_advogado/arquivos/ED_1_2022_AGU_ADVOGADO_ABERTURA.PDF#page=43",
+      "locator": "Edital 1/2022, item 17.2.1, p. 43",
+      "consultedAt": "2026-12-09",
+      "status": "confirmado_pontualmente",
+      "scope": "Oito tópicos deste volume no programa histórico; subtópicos delimitados nos capítulos."
+    },
+    {
+      "id": "edital-44",
+      "url": "https://cdn.cebraspe.org.br/concursos/agu_22_advogado/arquivos/ED_1_2022_AGU_ADVOGADO_ABERTURA.PDF#page=44",
+      "locator": "Edital 1/2022, item 17.2.1, p. 44",
+      "consultedAt": "2026-12-09",
+      "status": "confirmado_pontualmente",
+      "scope": "Oito tópicos deste volume no programa histórico; subtópicos delimitados nos capítulos."
+    }
+  ],
+  "activities": [],
+  "resources": [],
+  "propositions": [],
+  "verification": {
+    "status": "revisado_pontualmente",
+    "gaps": [
+      "Sem certificação curricular integral. Nenhum exercício integra a aba Praticar."
+    ]
+  },
+  "approval": {
+    "status": "aprovado",
+    "inputSha256": "8548a6559752db5e30928f69bb2db201b4fb0dd5b068a79d2a475c4bfdb6616d",
+    "record": "Parecer jurídico-editorial de conjunto para a v0.3 e parecer diferencial do recorte PC-35 na v0.4; a publicação depende dos gates técnicos.",
+    "readerSha256": "ae5f6ce59b268b1ed7ca64b412d9e60d426c199de607579ac528691a931ed137",
+    "answersSha256": "ae6d2fed826246b6cb6822c00cc961504d0625ac6500e8ed71dcbbd51e71fc30",
+    "editorialManifestSha256": "8395cb60b9304092bf1037fe7ce1ffac71678ed2d6f33b494b33025329015bd3",
+    "deltaProofSha256": "43b90443492c2fddd9d150bb2f6df3aea8ab395ff00db737c52c4dbab099d094",
+    "evidenceSha256": "6621721653b88797886a383dcbc0253fc09834cbc7351f9702795e9907f2a585",
+    "baseReaderSha256": "06923947a05d1402d74a4154055136c81d3973e45abd2be8cab0f6a65f5cf6f4",
+    "differentialSha256": "fe341bd14c05d7bb1daf7c0d4704b66d128d2a41c690ea30162b6a5e68dbedc1",
+    "differentialProofSha256": "c7d037f74a2cbbf8635a16dd8dda6dd1eb743241484a79c64986cd5bbbd92788",
+    "differentialEvidenceSha256": "7dee30e22488682e9167bfa9f37dc4cc5b44aec3654df6351c9c7451352bac85"
+  }
+}
