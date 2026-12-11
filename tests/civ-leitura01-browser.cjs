@@ -34,15 +34,16 @@ async function run(){
  if(process.env.AGU_CIV_TEST_URL){
   assert.equal(new URL(base).protocol,'https:');assert.equal(new URL(base).hostname,'talksxb.github.io');
   const versions=require('./fixtures/civ-leitura01-projection.json');
+  const theme=require('./fixtures/ux-tema-001-projection.json');
   let err;
   for(let i=0;i<16;i++){
    try{
     const crypto=require('node:crypto');
     await Promise.all(Object.entries(versions).map(async ([file,meta])=>{
-     const remote=new URL(file,base);remote.searchParams.set('civ',meta.after.slice(0,12));
+     const remote=new URL(file,base);const sha=theme[file]?.after||meta.after;remote.searchParams.set('civ',sha.slice(0,12));
      const r=await fetch(remote,{cache:'no-store',signal:AbortSignal.timeout(10000)});
      assert.equal(r.status,200,file);
-     assert.equal(crypto.createHash('sha256').update(Buffer.from(await r.arrayBuffer())).digest('hex'),meta.after,file);
+     assert.equal(crypto.createHash('sha256').update(Buffer.from(await r.arrayBuffer())).digest('hex'),sha,file);
     }));err=undefined;break;
    }catch(e){err=e;await new Promise(r=>setTimeout(r,3500));}
   }
