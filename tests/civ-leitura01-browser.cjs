@@ -35,6 +35,7 @@ async function run(){
   assert.equal(new URL(base).protocol,'https:');assert.equal(new URL(base).hostname,'talksxb.github.io');
   const versions=require('./fixtures/civ-leitura01-projection.json');
   const theme=require('./fixtures/ux-tema-001-projection.json');
+  const df=require('./fixtures/tjdft-df001-projection.json');
   const focus=require('./fixtures/ux-figura-foco01.json');
   const colors=require('./fixtures/ux-controles01.json');
   let err;
@@ -42,7 +43,7 @@ async function run(){
    try{
     const crypto=require('node:crypto');
     await Promise.all(Object.entries(versions).map(async ([file,meta])=>{
-     const remote=new URL(file,base);const sha=colors.files[file]||(file==='metodo-agu.js'?focus.after:null)||theme[file]?.after||meta.after;remote.searchParams.set('civ',sha.slice(0,12));
+     const remote=new URL(file,base);const sha=df.assets[file]||colors.files[file]||(file==='metodo-agu.js'?focus.after:null)||theme[file]?.after||meta.after;remote.searchParams.set('civ',sha.slice(0,12));
      const r=await fetch(remote,{cache:'no-store',signal:AbortSignal.timeout(10000)});
      assert.equal(r.status,200,file);
      assert.equal(crypto.createHash('sha256').update(Buffer.from(await r.arrayBuffer())).digest('hex'),sha,file);

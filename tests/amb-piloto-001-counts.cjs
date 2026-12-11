@@ -16,10 +16,11 @@ const adm=html.includes('<script src="dados/questoes-autorais-adm-spr01.js"></sc
 const tg=Object.freeze({questions:html.includes('<script src="dados/questoes-autorais-enap-tgpfh02.js"></script>')?10:0,cards:html.includes('<script src="dados/flashcards-enap-tgpfh02.js"></script>')?8:0,decks:html.includes('<script src="dados/flashcards-enap-tgpfh02.js"></script>')?1:0});
 const fcActive=html.includes('<script src="dados/flashcards-fc-acelerado-001.js"></script>');
 const fc001=Object.freeze({cards:fcActive?49:0,decks:fcActive?6:0});
+const df=html.includes('<script src="dados/flashcards-tjdft-df001.js"></script>')?{cards:9,decks:7}:{cards:0,decks:0};
 const civ=Object.freeze({cards:html.includes('<script src="dados/flashcards-civ-mora-leitura.js"></script>')?8:0});
 const piso=require('./enap-piso-validacao.cjs').rows.length;
 const aut240=require('./aut240-lote02-validacao.cjs').rows.length;
-const withEle=x=>({questions:x.questions+(ele?12+(enapQ?10:0):0)+esp.questions+esp01a.questions+adm+tg.questions+piso+aut240,cards:x.cards+(ele?12+(enap?8:0):0)+esp.cards+esp01a.cards+tg.cards+fc001.cards+civ.cards,decks:x.decks+(ele?6+(enap?1:0):0)+esp.decks+esp01a.decks+tg.decks+fc001.decks});
+const withEle=x=>({questions:x.questions+(ele?12+(enapQ?10:0):0)+esp.questions+esp01a.questions+adm+tg.questions+piso+aut240,cards:x.cards+(ele?12+(enap?8:0):0)+esp.cards+esp01a.cards+tg.cards+fc001.cards+civ.cards+df.cards,decks:x.decks+(ele?6+(enap?1:0):0)+esp.decks+esp01a.decks+tg.decks+fc001.decks+df.decks});
 const hasPC16=html.includes('<script src="dados/questoes-autorais-pc16.js"></script>');
 const pilot=process.env.AGU_AMB_HISTORICAL_PROJECTION!=='1';
 const baseline=Object.freeze({questions:84,cards:109,decks:31});

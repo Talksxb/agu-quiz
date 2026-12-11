@@ -2,17 +2,18 @@
 const A=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),http=require('node:http');
 const {chromium}=require('playwright');
 const restore=require('./ux-tema-001-historico.cjs'),fixture=require('./fixtures/ux-tema-001-projection.json');
+const dfRestore=require('./tjdft-df001-historico.cjs'),df=require('./fixtures/tjdft-df001-projection.json');
 const root=path.resolve(__dirname,'..');
 const types={'.html':'text/html','.css':'text/css','.js':'text/javascript','.json':'application/json','.svg':'image/svg+xml'};
 const server=http.createServer((req,res)=>{
  try{
   const route=new URL(req.url,'http://127.0.0.1').pathname;
-  const m=route.match(/^\/(atual|anterior)\/(.*)$/);
+  const m=route.match(/^\/(atual|anterior|pre-df001)\/(.*)$/);
   if(!m)return res.writeHead(404).end();
   const f=path.resolve(root,decodeURIComponent(m[2]||'index.html')),rel=path.relative(root,f);
   if(!f.startsWith(root+path.sep)||rel.split(path.sep).some(x=>x.startsWith('.'))||!types[path.extname(f)]||!fs.existsSync(f)||!fs.statSync(f).isFile())return res.writeHead(404).end();
   const b=fs.readFileSync(f);
-  const data=m[1]==='anterior'&&fixture[rel]?restore(b.toString('utf8'),rel):b;
+  const data=m[1]==='atual'?b:m[1]==='anterior'&&fixture[rel]?restore(b.toString('utf8'),rel):df.files[rel]?dfRestore(b.toString('utf8'),rel):b;
   res.writeHead(200,{'Content-Type':types[path.extname(f)],'Cache-Control':'no-store'});
   res.end(data);
  }catch(err){res.writeHead(500).end(err.message);}
@@ -58,8 +59,8 @@ async function run(){
      try{
       await old.goto(local+'anterior/');
       const prior=await old.evaluate(()=>AGUReview.page());
-      await p.goto(base);
-      A.equal(await p.evaluate(()=>AGUReview.page()),prior,'catálogo geral idêntico byte a byte ao predecessor autenticado');
+      await p.goto(local+'pre-df001/');
+      A.equal(await p.evaluate(()=>AGUReview.page()),prior,'catálogo pré-DF001 idêntico byte a byte ao predecessor autenticado do UX-TEMA-001');
      }finally{await old.close();}
     }
     A.deepEqual(errors,[]);

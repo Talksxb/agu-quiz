@@ -71,10 +71,11 @@ select,input{max-width:100%}
 <script src="dados/questoes-auditadas-s18.js?v=20261112-s18a"></script>
 <script src="dados/questoes-auditadas-s19.js?v=20261112-s19a"></script>
 <script src="dados/flashcards-fc-acelerado-001.js"></script>
-<script src="catalogo-disciplinas.js?v=20261208-fc-acelerado001"></script>
+<script src="dados/flashcards-tjdft-df001.js"></script>
+<script src="catalogo-disciplinas.js?v=20261211-df001"></script>
 <script src="dados/flashcards-editoriais.js"></script>
 <script src="dados/flashcards-civ-mora-leitura.js"></script>
-<script src="revisao-inteligente.js?v=20261211-ux-tema-001"></script>
+<script src="revisao-inteligente.js?v=20261211-df001"></script>
 <script src="planejamento-semanal.js?v=20261113-s35a"></script>
 <script src="dados/legislacao-s13.js?v=20261114-leg06"></script>
 <script src="dados/codigos-cc-cpc.js?v=20261115-codigos01"></script>
@@ -547,7 +548,7 @@ document.querySelectorAll('.nav').forEach(x=>x.onclick=()=>{setView(x.dataset.vi
   }
  } else if(route.get('abrir')==='baralhos'){
   const deck=route.get('tema');
-  if(['PC-16','ENAP-TGPFH-01','ESP-IA-01','ESP-IA-01A','CON-09','ELE-04'].includes(deck)&&window.AGUReview?.deckList().some(d=>d.code===deck)){
+  if(['PC-16','ENAP-TGPFH-01','ESP-IA-01','ESP-IA-01A','CON-09','ELE-04',"AGU-10","CIV-19","CIV-33","CIV-34","CON-20","EMP-06","PC-23","TRIB-09"].includes(deck)&&window.AGUReview?.deckList().some(d=>d.code===deck)){
    // Apenas abre a biblioteca com filtro: não inicia, importa ou substitui sessão.
    view='review';
    openedDeckRoute=window.AGUReview.deckFilter('topic',deck,false);
