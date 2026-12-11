@@ -78,7 +78,20 @@ const result=[];
       if(id==='sessao'){
        const nav=p.getByRole('navigation',{name:'Caminhos de estudo'});
        A.equal(await nav.getByRole('link').count(),4);
-       if(w<=430){A.ok(m.top>=0&&m.bottom<=h,'a ação principal da sessão aparece sem rolar');}
+       if(w<=430){
+        const view=await action.evaluate(el=>{
+         const d=el.getBoundingClientRect(),v=visualViewport;
+         return {top:d.top,bottom:d.bottom,screenTop:v.offsetTop,screenBottom:v.offsetTop+v.height,y:scrollY,hit:el.contains(document.elementFromPoint(d.left+d.width/2,d.top+d.height/2))};
+        });
+        A.ok(view.top>=view.screenTop&&view.bottom<=Math.min(h,view.screenBottom)&&view.y===0&&view.hit,'ação principal na primeira tela, sem sobreposição: '+JSON.stringify({w,h,...view}));
+       }
+       const practice=require('../dados/evo-sessoes-enap.json').find(x=>x.slug==='sessao-enap-pc16');
+       A.equal(await p.locator('#hipotese p.study-case').innerText(),practice.case);
+       A.equal(await p.locator('main > p.study-case').count(),0);
+       await action.press('Enter');
+       A.equal(new URL(p.url()).hash,'#hipotese');
+       A.ok(await p.locator('#hipotese').evaluate(el=>document.activeElement===el),'foco após saltar para o enunciado');
+       A.deepEqual(await p.evaluate(safe),before,'abrir caso não grava histórico');
        const topics=p.getByRole('navigation',{name:'Matérias'});
        A.equal(await topics.getByRole('link').count(),4);
        A.equal(await topics.locator('[aria-current=page]').innerText(),'Processo Civil');

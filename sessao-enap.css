@@ -25,3 +25,8 @@ details{border-top:1px solid var(--agu-study-line,#e0d9df);padding-top:1rem}summ
 .study-nav>a:first-child:hover,.links a.cta:hover{background:var(--agu-study-action-hover,#4e3054);color:#fff}
 h1,h2{overflow-wrap:anywhere}
 @media(min-width:650px){.topic-nav{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* O enunciado integral acompanha a hipótese, após a ação de início. */
+.study-case{padding-inline-start:.8rem;border-inline-start:3px solid var(--agu-study-control-line,#8b7c8e)}
+.steps>li:focus-visible{outline:3px solid var(--agu-study-focus,#87531e);outline-offset:3px}
+@media(max-width:380px){.study-nav{grid-template-columns:minmax(0,1fr)}}
