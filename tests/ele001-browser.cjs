@@ -4,6 +4,12 @@ const root=path.resolve(__dirname,'..'),zip={AGU_AUTHORED_BACKLOG:[]};zip.window
 for(const f of Object.keys(require('./fixtures/ele001-release.json')))vm.runInNewContext(fs.readFileSync(path.join(root,f),'utf8'),zip);
 const piso=require('./enap-piso-validacao.cjs').rows,pisoIds=new Set(piso.map(x=>x.id));
 const aut240=require('./aut240-lote02-validacao.cjs').rows,autIds=new Set(aut240.map(x=>x.id));
+const {esp01a,esp01aFiles}=require('./amb-piloto-001-counts.cjs');
+const complement={AGU_AUTHORED_BACKLOG:[]};complement.window=complement;
+if(esp01a.questions)for(const file of esp01aFiles)vm.runInNewContext(fs.readFileSync(path.join(root,file),'utf8'),complement);
+const compQs=JSON.parse(JSON.stringify(complement.AGU_AUTHORED_BACKLOG)),compFs=JSON.parse(JSON.stringify(complement.AGU_ESP_IA01A_CARDS||[]));
+const compQIds=new Set(compQs.map(x=>x.id)),compFIds=new Set(compFs.map(x=>x.id));
+A.equal(compQIds.size,esp01a.questions);A.equal(compFIds.size,esp01a.cards);
 const q=zip.AGU_AUTHORED_BACKLOG,f=zip.AGU_ELE001_CARDS;
 const snapshot=()=>({q:Array.from(Q),c:AGUReview.searchCards(),d:AGUReview.deckList().map(x=>x.code)});
 (async()=>{
@@ -35,7 +41,8 @@ const snapshot=()=>({q:Array.from(Q),c:AGUReview.searchCards(),d:AGUReview.deckL
    A.deepEqual(now.q.filter(x=>tgQ.has(x.id)),tg.qs);
    A.deepEqual(now.q.filter(x=>pisoIds.has(x.id)),piso);
    A.deepEqual(now.q.filter(x=>autIds.has(x.id)),aut240);
-   A.deepEqual(now.q.filter(x=>!autIds.has(x.id)&&!pisoIds.has(x.id)&&!tgQ.has(x.id)&&!x.id.startsWith('ELE-LIV-')&&!qIds.has(x.id)&&!espQ.has(x.id)&&!admIds.has(x.id)),base.q);
+   A.deepEqual(now.q.filter(x=>compQIds.has(x.id)),compQs);
+   A.deepEqual(now.q.filter(x=>!compQIds.has(x.id)&&!autIds.has(x.id)&&!pisoIds.has(x.id)&&!tgQ.has(x.id)&&!x.id.startsWith('ELE-LIV-')&&!qIds.has(x.id)&&!espQ.has(x.id)&&!admIds.has(x.id)),base.q);
    // A projeção histórica restitui também o lote ENAP posterior. Validar separadamente o delta exato, sem relaxar a comparação dos registros antigos.
    const enapFile=path.join(root,'dados/flashcards-enap-tgpfh01.js');
    const enapActive=fs.readFileSync(path.join(root,'index.html'),'utf8').includes('<script src="dados/flashcards-enap-tgpfh01.js"></script>');
@@ -46,14 +53,15 @@ const snapshot=()=>({q:Array.from(Q),c:AGUReview.searchCards(),d:AGUReview.deckL
    A.deepEqual(now.c.filter(x=>enapIds.has(x.id)).map(x=>({id:x.id,code:x.code,front:x.front,back:x.back,source:x.source,validation:x.validation,origin:x.origin})),enap.map(x=>({id:x.id,code:x.code,front:x.front,back:x.back,source:x.source,validation:x.validation,origin:x.origin})));
    const fields=x=>({id:x.id,code:x.code,front:x.front,back:x.back,source:x.source,validation:x.validation,origin:x.origin});
    A.deepEqual(now.c.filter(x=>espF.has(x.id)).map(fields),esp.cards.map(fields));
+   A.deepEqual(now.c.filter(x=>compFIds.has(x.id)).map(fields),compFs.map(fields));
    A.deepEqual(now.c.filter(x=>tgF.has(x.id)).map(fields),tg.cs.map(fields));
    const fcActive=fs.readFileSync(path.join(root,'index.html'),'utf8').includes('<script src="dados/flashcards-fc-acelerado-001.js"></script>');
    const fc=fcActive?require('./fc-acelerado001-validacao.cjs'):{cards:[],decks:{}};
    const fcIds=new Set(fc.cards.map(x=>x.id)),fcDecks=new Set(Object.keys(fc.decks));
    A.deepEqual(now.c.filter(x=>fcIds.has(x.id)).map(fields),fc.cards.map(fields));
-   A.deepEqual(now.c.filter(x=>!fcIds.has(x.id)&&!tgF.has(x.id)&&!x.id.startsWith('ELE-LIV-')&&!enapIds.has(x.id)&&!espF.has(x.id)),base.c);
-   A.deepEqual(now.d.filter(x=>!fcDecks.has(x)&&!/^ELE-0[1-6]$/.test(x)&&!(enapActive&&x==='ENAP-TGPFH-01')&&!(espF.size&&x==='ESP-IA-01')&&!(tgF.size&&x==='ENAP-TGPFH-02')),base.d);
-   A.equal(now.q.length-base.q.length,12+qIds.size+espQ.size+admIds.size+tgQ.size+pisoIds.size+autIds.size);A.equal(now.c.length-base.c.length,12+enapIds.size+espF.size+tgF.size+fcIds.size);A.equal(now.d.length-base.d.length,6+(enapActive?1:0)+(espF.size?1:0)+(tgF.size?1:0)+fcDecks.size);
+   A.deepEqual(now.c.filter(x=>!compFIds.has(x.id)&&!fcIds.has(x.id)&&!tgF.has(x.id)&&!x.id.startsWith('ELE-LIV-')&&!enapIds.has(x.id)&&!espF.has(x.id)),base.c);
+   A.deepEqual(now.d.filter(x=>!(esp01a.decks&&x==='ESP-IA-01A')&&!fcDecks.has(x)&&!/^ELE-0[1-6]$/.test(x)&&!(enapActive&&x==='ENAP-TGPFH-01')&&!(espF.size&&x==='ESP-IA-01')&&!(tgF.size&&x==='ENAP-TGPFH-02')),base.d);
+   A.equal(now.q.length-base.q.length,12+qIds.size+espQ.size+admIds.size+tgQ.size+pisoIds.size+autIds.size+compQIds.size);A.equal(now.c.length-base.c.length,12+enapIds.size+espF.size+tgF.size+fcIds.size+compFIds.size);A.equal(now.d.length-base.d.length,6+(enapActive?1:0)+(espF.size?1:0)+(tgF.size?1:0)+fcDecks.size+esp01a.decks);
    for(const item of q){
     await p.evaluate(()=>setView('curriculum'));
     await p.locator('#agu-curricular-discipline').selectOption('ELE');

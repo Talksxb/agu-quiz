@@ -2,7 +2,12 @@
 const a=require('node:assert/strict'),fs=require('node:fs'),P=require('node:path'),vm=require('node:vm');
 const u=require('./aud-ux-browser-utils.cjs'),{chromium}=require('playwright');
 const R=P.resolve(__dirname,'..'),{rows,activeFiles,evidence}=require('./enap-piso-validacao.cjs');
+const {esp01a,esp01aFiles}=require('./amb-piloto-001-counts.cjs');
 const aut240=require('./aut240-lote02-validacao.cjs'),aut240Ids=new Set(aut240.rows.map(q=>q.id));
+const complementIds=(k,n)=>Array.from({length:n},(_,i)=>'ESP-IA-01A-'+k+String(i+1).padStart(2,'0'));
+const compQ=complementIds('Q',esp01a.questions),compF=complementIds('F',esp01a.cards);
+const isActualCompQ=q=>q.id.startsWith('ESP-IA-01A-')||q.reviewCode==='ESP-IA-01A';
+const isActualCompF=x=>x.id.startsWith('ESP-IA-01A-')||x.code==='ESP-IA-01A';
 const known=new Set(rows.map(q=>q.id)),label={CIV:'Direito Civil',DIG:'Direito Digital',DH:'Direitos Humanos',PP:'Políticas Públicas',FH:'Formação Humanística',CON:'Direito Constitucional'};
 const norm=s=>s.normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^a-z0-9]/g,'');
 (async()=>{
@@ -12,19 +17,28 @@ const norm=s=>s.normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replace(/[
  const safe=async p=>await p.evaluate(()=>({Q,store:localStorage.getItem('agu_quiz_mvp1_2026'),decks:AGUReview.deckList(),cards:AGUReview.searchCards(),count:AGUReview.deck().flashcards}));
  try{
   const base=await browser.newPage({ignoreHTTPSErrors:!!live});
-  if(live)for(const asset of ['index.html',...activeFiles]){
+  if(live)for(const asset of ['index.html',...activeFiles,...aut240.activeFiles,...(esp01a.questions?esp01aFiles:[])]){
    const target=new URL(asset,host.base);target.searchParams.set('checkPiso',Date.now());
    const r=await base.request.get(target.href);a.equal(r.status(),200,asset);a.deepEqual(await r.body(),fs.readFileSync(P.join(R,asset)),asset);
   }
   for(const file of [...activeFiles,...aut240.activeFiles])await base.route('**/'+file,r=>r.fulfill({status:200,contentType:'application/javascript',body:''}));
-  await base.goto(url);const orig=await safe(base);a.equal(orig.Q.length,168);a.equal(orig.count,228);await base.close();
+  await base.goto(url);const orig=await safe(base);
+  const aQ=orig.Q.filter(isActualCompQ),aF=orig.cards.filter(isActualCompF);
+  a.deepEqual(aQ.map(q=>q.id),compQ);a.deepEqual(aF.map(c=>c.id),compF);
+  a.ok(aQ.every(q=>q.complementary===true&&q.notOfficial===true&&q.curricularIds.length===0));
+  a.ok(aF.every(c=>c.code==='ESP-IA-01A'));
+  a.equal(orig.Q.filter(q=>!isActualCompQ(q)).length,168);
+  a.equal(orig.cards.filter(c=>!isActualCompF(c)).length,228);
+  a.equal(orig.count,228+esp01a.cards);
+  a.equal(orig.decks.filter(d=>d.code==='ESP-IA-01A').length,esp01a.decks);
+  await base.close();
   a.equal(new Set(rows.map(q=>norm(q.stem))).size,rows.length);
   a.equal(rows.filter(q=>orig.Q.some(o=>norm(o.stem)===norm(q.stem))).length,0,'sem sombra literal no banco publicado');
   for(const width of [320,390,1280]){
    const p=await browser.newPage({viewport:{width,height:810},hasTouch:width<=430,isMobile:width<=430,ignoreHTTPSErrors:!!live}); p.setDefaultTimeout(10000);
    const errors=[];p.on('pageerror',e=>errors.push(e.message));
    await p.goto(url);
-   const actual=await safe(p);a.equal(actual.Q.length,168+rows.length+aut240.rows.length);a.deepEqual(actual.Q.filter(q=>aut240Ids.has(q.id)),aut240.rows);a.deepEqual(actual.Q.filter(q=>!known.has(q.id)&&!aut240Ids.has(q.id)),orig.Q);a.deepEqual(actual.decks,orig.decks);a.deepEqual(actual.cards,orig.cards);a.equal(actual.count,orig.count);a.equal(actual.store,orig.store);
+   const actual=await safe(p);a.equal(actual.Q.length,168+rows.length+esp01a.questions+aut240.rows.length);a.deepEqual(actual.Q.filter(q=>aut240Ids.has(q.id)),aut240.rows);a.deepEqual(actual.Q.filter(q=>!known.has(q.id)&&!aut240Ids.has(q.id)),orig.Q);a.deepEqual(actual.decks,orig.decks);a.deepEqual(actual.cards,orig.cards);a.equal(actual.count,orig.count);a.equal(actual.store,orig.store);
    a.equal(new Set(actual.Q.map(q=>q.id)).size,actual.Q.length);
    await p.evaluate(()=>AGUReview.deckStart('CON-06'));
    const legacyReview=await p.evaluate(()=>AGUReview.deckSession());a.equal(legacyReview.code,'CON-06');
@@ -64,7 +78,7 @@ const norm=s=>s.normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replace(/[
    a.deepEqual(saved.answers[0],first);a.equal(saved.answers.length,1+tested);
    a.deepEqual(await p.evaluate(()=>AGUReview.deckSession()),legacyReview);a.deepEqual(after.cards,orig.cards);a.equal(after.count,orig.count);
    a.deepEqual(errors,[]);a.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
-   console.log('ENAP_PISO_BROWSER_OK',width,'tested',tested,'bank',after.Q.length,'cards',228);
+   console.log('ENAP_PISO_BROWSER_OK',width,'tested',tested,'bank',after.Q.length,'cards',228+esp01a.cards);
    await p.close();
   }
  }finally{await browser.close();host.close();}

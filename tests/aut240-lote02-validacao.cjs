@@ -21,10 +21,13 @@ for(const layer of d.layers){
  rows.push(...qs);activeFiles.push(layer.path);
 }
 if(require.main===module){
- a.equal(sha(index),d.candidateIndexSha);
- a.equal(sha(project(index,'index.html')),d.baseIndexSha);
- a.throws(()=>project(index+'\n','index.html'));
- a.throws(()=>project(index.replace(d.layers.at(-1).path,d.layers.at(-1).path+' '),'index.html'));
+ const esp=require('./enap-tgpfh-cards-historico.cjs').restoreEspIa01a;
+ const atAut=esp(index,'index.html');
+ if(atAut!==index)a.throws(()=>esp(index+'\n','index.html'),/produto exato/);
+ a.equal(sha(atAut),d.candidateIndexSha);
+ a.equal(sha(project(atAut,'index.html')),d.baseIndexSha);
+ a.throws(()=>project(atAut+'\n','index.html'));
+ a.throws(()=>project(atAut.replace(d.layers.at(-1).path,d.layers.at(-1).path+' '),'index.html'));
  a.equal(rows.length,d.count);
  a.equal(new Set(rows.map(q=>q.id)).size,rows.length);
  a.equal(project(index,'dados/x.js'),index);

@@ -2,7 +2,7 @@
 const A=require('node:assert/strict'),{chromium}=require('playwright'),u=require('./aud-ux-browser-utils.cjs');
 const fs=require('node:fs'),vm=require('node:vm'),crypto=require('node:crypto'),P=require('node:path'),ROOT=P.resolve(__dirname,'..');
 const z={AGU_AUTHORED_BACKLOG:[]};z.window=z;vm.runInNewContext(fs.readFileSync(P.join(ROOT,'dados/questoes-autorais-acervo004-pen05.js'),'utf8'),z);
-const {esp,adm,tg,fc001,piso,aut240}=require('./amb-piloto-001-counts.cjs');
+const {esp,esp01a,adm,tg,fc001,piso,aut240}=require('./amb-piloto-001-counts.cjs');
 const CORE='agu_quiz_mvp1_2026',SRS='agu_quiz_revisao_inteligente_v1',PEN='PEN-05',PREFIX='acv004-pen05-';
 const rec=(p,k)=>p.evaluate(k=>JSON.parse(localStorage.getItem(k)),k);
 (async()=>{
@@ -23,11 +23,11 @@ const rec=(p,k)=>p.evaluate(k=>JSON.parse(localStorage.getItem(k)),k);
  try{
   // O predecessor sintético desativa apenas os dois módulos novos; nenhuma resposta HTTP da jornada real é projetada.
   const old=await browser.newPage();await old.route('**/dados/*acervo004-pen05.js',r=>r.fulfill({status:200,contentType:'application/javascript',body:''}));await old.goto(s.base);
-  const legacy=await old.evaluate(all);A.deepEqual(legacy.map(x=>x.length),(add?[110+enapQ,139+fc,42+decks]:[98,127,36]).map((n,i)=>n+[esp.questions+adm+tg.questions+piso+aut240,esp.cards+tg.cards+fc001.cards,esp.decks+tg.decks+fc001.decks][i]));await old.close();
+  const legacy=await old.evaluate(all);A.deepEqual(legacy.map(x=>x.length),(add?[110+enapQ,139+fc,42+decks]:[98,127,36]).map((n,i)=>n+[esp.questions+esp01a.questions+adm+tg.questions+piso+aut240,esp.cards+esp01a.cards+tg.cards+fc001.cards,esp.decks+esp01a.decks+tg.decks+fc001.decks][i]));await old.close();
   for(const width of [320,390,1280]){
    const ctx=await browser.newContext({viewport:{width,height:900},hasTouch:width<500,acceptDownloads:true,reducedMotion:'reduce'}),p=await ctx.newPage(),errors=[];p.on('pageerror',e=>errors.push(e.message));
    A.equal((await p.goto(s.base)).status(),200);
-   const active=await p.evaluate(all);A.deepEqual(active.map(x=>x.length),(add?[120+enapQ,146+fc,43+decks]:[108,134,37]).map((n,i)=>n+[esp.questions+adm+tg.questions+piso+aut240,esp.cards+tg.cards+fc001.cards,esp.decks+tg.decks+fc001.decks][i]));
+   const active=await p.evaluate(all);A.deepEqual(active.map(x=>x.length),(add?[120+enapQ,146+fc,43+decks]:[108,134,37]).map((n,i)=>n+[esp.questions+esp01a.questions+adm+tg.questions+piso+aut240,esp.cards+esp01a.cards+tg.cards+fc001.cards,esp.decks+esp01a.decks+tg.decks+fc001.decks][i]));
    A.deepEqual(active.map((rows,i)=>rows.filter(x=>i===2?x.code!==PEN:!x.id.startsWith(PREFIX))),legacy);
    A.deepEqual(await p.evaluate(()=>[AGUReview.exactDeck('PEN-03').count,AGUReview.exactDeck('PEN-04').count,AGUReview.exactDeck('PEN-05').count,AGUReview.exactDeck('PEN-050')]),[8,8,7,null]);
    A.equal(await p.evaluate(()=>AGUAuthoredQuestions.forCode('PEN-05').length),10);

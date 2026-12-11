@@ -29,8 +29,10 @@ for(const f of ['index.html','revisao-inteligente.js']){
  A.throws(()=>amb.history(f,actual+'\n'),/produto exato/);
  A.equal(amb.history(f,live),amb.history(f,prev),'PC-16 e PEN-05 autenticados antes de AMB');
  const focus=require('./leitor-foco-historico.cjs');
- const atPractice=require('./aut240-lote02-historico.cjs')(live,f);
- if(atPractice!==live)A.throws(()=>amb.history(f,live+'\n'),/edição AUT240/);
+ const atAut=require('./enap-tgpfh-cards-historico.cjs').restoreEspIa01a(live,f);
+ if(atAut!==live)A.throws(()=>amb.history(f,live+'\n'),/produto exato/);
+ const atPractice=require('./aut240-lote02-historico.cjs')(atAut,f);
+ if(atPractice!==atAut)A.throws(()=>amb.history(f,atAut+'\n'),/edição AUT240/);
  const prePractice=require('./praticar-agu-historico.cjs')(atPractice,f);
  if(prePractice!==atPractice)A.throws(()=>amb.history(f,atPractice+'\n'),/Praticar/);
  if(focus(prePractice,f)!==prePractice)A.throws(()=>amb.history(f,prePractice+'\n'),/Leitor Foco/);
