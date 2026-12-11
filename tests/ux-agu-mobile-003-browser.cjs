@@ -1,5 +1,10 @@
 /* UX-AGU-MOBILE-003 — regressão em navegador, dados sintéticos e CSS de comparação. */
 'use strict';
+async function openHomeTools(page){
+ const panel=page.locator('#agu-home-tools');
+ if(await panel.count() && await panel.getAttribute('open')===null)await panel.locator('summary').click();
+}
+
 const {chromium}=require('playwright'),axe=require('axe-core'),assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),crypto=require('node:crypto');
 const strictAxe=require('./ux-agu-aud-001-axe-recheck.cjs');
@@ -30,7 +35,7 @@ async function main(){
    assert.deepEqual(checked.unresolved,[],label+' inconclusivos '+width);scans.push({label,targets:checked.targets,passed:checked.passed,unresolved:checked.unresolved.length});
   };
   const zoom=async fn=>{const n=await p.evaluate(()=>parseFloat(getComputedStyle(document.documentElement).fontSize)),style=await p.addStyleTag({content:':root{font-size:200% !important}'});try{assert.ok(await p.evaluate(()=>parseFloat(getComputedStyle(document.documentElement).fontSize))>=n*1.99);await fn()}finally{await style.evaluate(e=>e.remove())}};
-  await p.goto(base);await p.locator('.today-summary').waitFor();
+  await p.goto(base);await openHomeTools(p);await p.locator('.today-summary').waitFor();
   const home=await p.locator('.today-summary').evaluate(e=>({height:e.getBoundingClientRect().height,labels:[...e.querySelectorAll('p')].map(x=>x.innerText.replace(/\s+/g,' ')),font:parseFloat(getComputedStyle(e.querySelector('p')).fontSize)}));
   assert.equal(home.labels.length,3);await shot('home','.today-summary');
   await scan('home','#main');if(!baseline)await zoom(()=>scan('home-200','#main'));

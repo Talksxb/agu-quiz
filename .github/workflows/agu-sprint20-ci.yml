@@ -384,6 +384,8 @@ jobs:
         run: node tests/sprint33-browser.cjs
       - name: WORK 01 — continuar estudo, responder e retomar em cinco viewports
         run: node tests/work01-browser.cjs
+      - name: Jornada simples — atalhos diretos, retomada e foco
+        run: node tests/jornada01-browser.cjs
       - name: Sprint 34 — foco de retorno e tarefas em cinco viewports
         run: node tests/sprint34-browser.cjs
       - name: Sprint 35 — ações secundárias e foco em cinco viewports

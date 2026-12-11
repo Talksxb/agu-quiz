@@ -3,6 +3,7 @@ const a=require('node:assert/strict'),c=require('node:crypto');
 const d=require('./fixtures/aut240-lote02-projection.json');
 const sha=s=>c.createHash('sha256').update(s).digest('hex');
 module.exports=(s,f)=>{
+ s=require('./jornada01-historico.cjs')(s,f);
  if(f!=='index.html')return s;
  for(const e of [...d.layers].reverse()){
   if(!s.includes(e.path))continue;

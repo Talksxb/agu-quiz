@@ -1,5 +1,10 @@
 /* UX05 — Chromium isolado: histórico longo, LEG11/12 e limites sem Android físico. */
 'use strict';
+async function openHomeTools(page){
+ const panel=page.locator('#agu-home-tools');
+ if(await panel.count() && await panel.getAttribute('open')===null)await panel.locator('summary').click();
+}
+
 async function advanced(p){if(!await p.locator('#agu-deck-filter-status').isVisible())await p.locator('#agu-deck-options > summary').click()}
 const {chromium}=require('playwright');
 const axe=require('axe-core');
@@ -40,6 +45,7 @@ async function main(){
    localStorage.setItem(plan,JSON.stringify({schema:1,settings:{dailyMinutes:[130,130,130,130,130,130,0]},weeks:{},created:'2026-11-10T10:00:00Z'}));
   },{review:REVIEW,reader:READER,plan:PLAN});
   await p.goto(origin,{waitUntil:'load'});
+  await openHomeTools(p);
   assert.match(await p.locator('#agu-home-notebook-count').innerText(),/2 marcações pendentes/);
   await p.getByRole('button',{name:'Biblioteca Inteligente',exact:true}).click();
   await p.getByRole('button',{name:'Flashcards e revisões',exact:true}).click();
@@ -116,7 +122,9 @@ async function main(){
   await isolated.close();
   await p.evaluate(()=>setView('dashboard'));
   const reviewBeforeHome=await p.evaluate(key=>localStorage.getItem(key),REVIEW);
+  await openHomeTools(p);
   assert.match(await p.locator('#agu-home-notebook-count').innerText(),/3 marcações pendentes/);
+  await openHomeTools(p);
   await p.locator('#agu-home-notebook-open').press('Enter');
   assert.equal(await p.locator('#agu-caderno-list').count(),1);
   await p.locator('#agu-home-notebook-return').press('Enter');

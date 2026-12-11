@@ -1,5 +1,10 @@
 /* Regressão do vazio vertical e do reflow. Perfis novos; nenhum dado pessoal. */
 'use strict';
+async function openHomeTools(page){
+ const panel=page.locator('#agu-home-tools');
+ if(await panel.count() && await panel.getAttribute('open')===null)await panel.locator('summary').click();
+}
+
 const {chromium} = require('playwright');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -81,7 +86,7 @@ async function main() {
         const lum=x=>rgb(x).map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0);
         const ratio=(a,b)=>(Math.max(lum(a),lum(b))+.05)/(Math.min(lum(a),lum(b))+.05);
         const button=document.querySelector('#continue-study'),cs=getComputedStyle(button);
-        const target=[...document.querySelectorAll('.today-links .secondary')].map(e=>{const r=e.getBoundingClientRect();return {w:r.width,h:r.height}});
+        const target=[...document.querySelectorAll('.today-links .secondary')].filter(e=>e.getClientRects().length).map(e=>{const r=e.getBoundingClientRect();return {w:r.width,h:r.height}});
         return {accent:token('accent'),ctaBackground:cs.backgroundColor,ctaContrast:ratio(cs.color,cs.backgroundColor),target,pairs:[
           ['text/surface','ink','surface',4.5],['muted/canvas','muted','canvas',4.5],['accent/white','accent','surface',4.5],['selected','accent-text','accent-soft',4.5],
           ['success','success','success-bg',4.5],['review','review','review-bg',4.5],['error','error','error-bg',4.5],['control border','control-line','surface',3],['focus','focus','canvas',3]
@@ -115,6 +120,7 @@ async function main() {
         const reflow = await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth}));
         assert.ok(reflow.scroll <= reflow.width + 1, 'reflow com texto a 200%');
         if (width === 320) {
+          await openHomeTools(page);
           const flow = await page.evaluate(()=>({navRows:new Set([...document.querySelectorAll('.side .nav')].map(e=>e.getBoundingClientRect().y)).size,summaryColumns:getComputedStyle(document.querySelector('.today-summary')).gridTemplateColumns.split(' ').length,linkColumns:getComputedStyle(document.querySelector('.today-links')).gridTemplateColumns.split(' ').length}));
           assert.deepEqual(flow,{navRows:2,summaryColumns:1,linkColumns:1},'texto ampliado reorganiza os grupos');
         }
