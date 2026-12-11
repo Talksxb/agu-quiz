@@ -42,5 +42,60 @@
       }
     ],
     "marker": "agu_livros_display_v1"
+  },
+  "backup-local-s20.js": {
+    "before": "11a29920f5d20c03af9b32f77b1f94ef84a613119ba0b34783d98c1f2b807ed8",
+    "after": "2b2b87025ec11ed5f6f0861915c866819696ea0d1804c066cd80ac059319ad88",
+    "changes": [
+      {
+        "at": 129,
+        "current": "// UX-AA-01: extensão opcional do backup v1, fora das categorias históricas.\nconst BOOK_DISPLAY='agu_livros_display_v1';\nfunction validBookDisplay(p){\n return isObj(p)&&Object.keys(p).length===2&&Object.hasOwn(p,'size')&&Object.hasOwn(p,'height')&&\n  Number.isInteger(p.size)&&p.size>=18&&p.size<=28&&typeof p.height==='number'&&p.height>=1.5&&p.height<=2.3;\n}\n",
+        "previous": "",
+        "lines": 6
+      },
+      {
+        "at": 146,
+        "current": " const rawDisplay=localStorage.getItem(BOOK_DISPLAY);\n if(rawDisplay&&rawDisplay.length<=128){\n  let p;try{p=JSON.parse(rawDisplay)}catch{}\n  if(validBookDisplay(p))bundle.bookDisplay={size:p.size,height:p.height};\n }\n",
+        "previous": "",
+        "lines": 5
+      },
+      {
+        "at": 159,
+        "current": " if(Object.hasOwn(b,'bookDisplay')&&!validBookDisplay(b.bookDisplay))throw Error('Ajuste de leitura inválido.');\n",
+        "previous": "",
+        "lines": 1
+      },
+      {
+        "at": 190,
+        "current": " }\n if(Object.hasOwn(b,'bookDisplay')){\n  const previous=localStorage.getItem(BOOK_DISPLAY);expected[BOOK_DISPLAY]=previous;\n  categories.push({key:BOOK_DISPLAY,label:'Ajustes de leitura',action:previous===null?'adicionar':'preservar'});\n  if(previous===null)operations.push({key:BOOK_DISPLAY,previous,value:JSON.stringify({size:b.bookDisplay.size,height:b.bookDisplay.height})});\n",
+        "previous": "",
+        "lines": 5
+      },
+      {
+        "at": 235,
+        "current": " if(Object.hasOwn(b,'bookDisplay')&&localStorage.getItem(BOOK_DISPLAY)===null)missing.push(BOOK_DISPLAY);\n",
+        "previous": "",
+        "lines": 1
+      },
+      {
+        "at": 248,
+        "current": " const intro=make('p','Seus dados ficam neste navegador. A restauração não substitui capítulos, rascunhos nem outros registros locais.');\n",
+        "previous": " const intro=make('p','Seus dados continuam locais. As nove categorias anteriores só são adicionadas quando ausentes. Capítulos existentes serão preservados por inteiro, inclusive seus rascunhos, edições e campos adicionais.');\n",
+        "lines": 1
+      },
+      {
+        "at": 257,
+        "current": "   detail.textContent=plan.books.added.length+' a adicionar · '+plan.books.kept.length+' a manter · '+plan.books.skipped.length+' a ignorar (capítulos).';\n",
+        "previous": "   detail.textContent=plan.books.added.length+' capítulo(s) a adicionar; '+plan.books.kept.length+' registro(s) local(is) preservado(s); '+plan.books.skipped.length+' registro(s) do arquivo não aplicado(s). Nenhum registro existente será substituído.';\n",
+        "lines": 1
+      },
+      {
+        "at": 260,
+        "current": "   for(const r of plan.books.references){if(!r.known)warnings.appendChild(make('li',r.id+': capítulo fora do catálogo. O registro não conta como estudo.'));else if(r.mismatch)warnings.appendChild(make('li',r.title+': registro da edição '+r.edition+'; edição atual '+r.currentEdition+'. O histórico será preservado e não marcará a edição atual como lida.'));else if(r.legacy)warnings.appendChild(make('li',r.title+': registro antigo sem edição identificada. Confira a posição ao retomar.'));}\n",
+        "previous": "   for(const r of plan.books.references){if(!r.known)warnings.appendChild(make('li',r.id+': capítulo fora do catálogo atual. A restauração não abre conteúdo nem atribui aprendizagem.'));else if(r.mismatch)warnings.appendChild(make('li',r.title+': registro da edição '+r.edition+'; edição atual '+r.currentEdition+'. O histórico será preservado e não marcará a edição atual como lida.'));else if(r.legacy)warnings.appendChild(make('li',r.title+': registro antigo sem edição identificada. Confira a posição ao retomar.'));}\n",
+        "lines": 1
+      }
+    ],
+    "marker": "const BOOK_DISPLAY="
   }
 }

@@ -127,6 +127,12 @@ function validateRecord(key,obj){
  default:return false;
  }
 }
+// UX-AA-01: extensão opcional do backup v1, fora das categorias históricas.
+const BOOK_DISPLAY='agu_livros_display_v1';
+function validBookDisplay(p){
+ return isObj(p)&&Object.keys(p).length===2&&Object.hasOwn(p,'size')&&Object.hasOwn(p,'height')&&
+  Number.isInteger(p.size)&&p.size>=18&&p.size<=28&&typeof p.height==='number'&&p.height>=1.5&&p.height<=2.3;
+}
 function capture(){
  const items={};
  for(const [key] of entries){
@@ -138,6 +144,11 @@ function capture(){
   items[key]=value;
  }
  const bundle={schema:'agu-portable-local-s20-v1',version:1,createdAt:new Date().toISOString(),items};
+ const rawDisplay=localStorage.getItem(BOOK_DISPLAY);
+ if(rawDisplay&&rawDisplay.length<=128){
+  let p;try{p=JSON.parse(rawDisplay)}catch{}
+  if(validBookDisplay(p))bundle.bookDisplay={size:p.size,height:p.height};
+ }
  if(fileBytes(JSON.stringify(bundle))>MAX)throw Error('Backup completo excede 12 MB; preserve os dados e verifique os limites de cada módulo.');
  return bundle;
 }
@@ -146,6 +157,7 @@ function validateBundle(raw){
  const b=typeof raw==='string'?JSON.parse(raw):raw;
  if(!isObj(b)||b.schema!=='agu-portable-local-s20-v1'||b.version!==1||!isObj(b.items)||Object.keys(b.items).length>keys.size)throw Error('Formato de backup local incompatível.');
  if(['__proto__','prototype','constructor'].some(k=>Object.hasOwn(b,k)||Object.hasOwn(b.items,k)))throw Error('Chave perigosa no formato de backup.');
+ if(Object.hasOwn(b,'bookDisplay')&&!validBookDisplay(b.bookDisplay))throw Error('Ajuste de leitura inválido.');
  for(const [key,value] of Object.entries(b.items)){
   if(!keys.has(key)||typeof value!=='string'||fileBytes(value)>MAX)throw Error('Categoria não autorizada ou excedendo limite.');
   let obj;try{obj=JSON.parse(value)}catch(_){throw Error('JSON inválido na categoria '+key)}
@@ -176,6 +188,11 @@ function previewRestore(raw,{mergeBooks=false}={}){
    const value=JSON.stringify(merged);if(fileBytes(value)>MAX)throw Error('Percurso combinado excede 12 MB; nenhum dado foi alterado.');
    operations.push({key,previous,value});categories[categories.length-1].action='adicionar capítulos ausentes';
   }
+ }
+ if(Object.hasOwn(b,'bookDisplay')){
+  const previous=localStorage.getItem(BOOK_DISPLAY);expected[BOOK_DISPLAY]=previous;
+  categories.push({key:BOOK_DISPLAY,label:'Ajustes de leitura',action:previous===null?'adicionar':'preservar'});
+  if(previous===null)operations.push({key:BOOK_DISPLAY,previous,value:JSON.stringify({size:b.bookDisplay.size,height:b.bookDisplay.height})});
  }
  // Somente livros podem modificar uma categoria existente, e sempre na última escrita.
  operations.sort((a,b)=>Number(a.previous!==null)-Number(b.previous!==null));
@@ -216,6 +233,7 @@ async function readFile(input){
   if(file.size>MAX)throw Error('Arquivo maior que 12 MB.');
   const raw=typeof TextDecoder==='function'&&typeof file.arrayBuffer==='function'?new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer()):await file.text();if(raw.length>MAX)throw Error('Arquivo maior que 12 MB.');
   const b=validateBundle(raw),missing=Object.keys(b.items).filter(k=>localStorage.getItem(k)===null);
+ if(Object.hasOwn(b,'bookDisplay')&&localStorage.getItem(BOOK_DISPLAY)===null)missing.push(BOOK_DISPLAY);
   if(Object.hasOwn(b.items,BOOKS)){showPreview(raw);return;}
   if(!confirm('Restaurar '+missing.length+' categoria(s) ausente(s)? Nenhum dado atual será substituído. O aplicativo precisará recarregar.'))return;
   const out=importMissing(raw);
@@ -228,7 +246,7 @@ function showPreview(raw){
  document.getElementById('agu-backup-preview')?.remove();
  const dialog=make('dialog');dialog.id='agu-backup-preview';dialog.className='agu-backup-preview';dialog.setAttribute('aria-labelledby','agu-backup-preview-title');
  const title=make('h2','Conferir restauração');title.id='agu-backup-preview-title';title.tabIndex=-1;
- const intro=make('p','Seus dados continuam locais. As nove categorias anteriores só são adicionadas quando ausentes. Capítulos existentes serão preservados por inteiro, inclusive seus rascunhos, edições e campos adicionais.');
+ const intro=make('p','Seus dados ficam neste navegador. A restauração não substitui capítulos, rascunhos nem outros registros locais.');
  const label=make('label'),merge=make('input');merge.type='checkbox';merge.id='agu-backup-merge-books';label.htmlFor=merge.id;label.hidden=localStorage.getItem(BOOKS)===null;label.append(merge,document.createTextNode(' Adicionar também capítulos ausentes no percurso já existente'));
  const list=make('ul'),detail=make('p'),warnings=make('ul'),error=make('p'),row=make('div'),cancel=make('button','Cancelar'),apply=make('button','Confirmar restauração');
  error.setAttribute('role','alert');error.tabIndex=-1;detail.setAttribute('role','status');row.className='btnrow';cancel.type=apply.type='button';cancel.className=apply.className='secondary';
@@ -237,10 +255,10 @@ function showPreview(raw){
   error.textContent='';detail.textContent='';list.replaceChildren();warnings.replaceChildren();
   try{plan=previewRestore(raw,{mergeBooks:merge.checked});apply.disabled=false;
    for(const c of plan.categories)list.appendChild(make('li',c.label+': '+c.action+'.'));
-   detail.textContent=plan.books.added.length+' capítulo(s) a adicionar; '+plan.books.kept.length+' registro(s) local(is) preservado(s); '+plan.books.skipped.length+' registro(s) do arquivo não aplicado(s). Nenhum registro existente será substituído.';
+   detail.textContent=plan.books.added.length+' a adicionar · '+plan.books.kept.length+' a manter · '+plan.books.skipped.length+' a ignorar (capítulos).';
    for(const id of plan.books.kept)warnings.appendChild(make('li',id+': registro atual preservado; a cópia do arquivo não será aplicada.'));
    for(const id of plan.books.skipped)warnings.appendChild(make('li',id+': não será importado; o percurso local será mantido como está.'));
-   for(const r of plan.books.references){if(!r.known)warnings.appendChild(make('li',r.id+': capítulo fora do catálogo atual. A restauração não abre conteúdo nem atribui aprendizagem.'));else if(r.mismatch)warnings.appendChild(make('li',r.title+': registro da edição '+r.edition+'; edição atual '+r.currentEdition+'. O histórico será preservado e não marcará a edição atual como lida.'));else if(r.legacy)warnings.appendChild(make('li',r.title+': registro antigo sem edição identificada. Confira a posição ao retomar.'));}
+   for(const r of plan.books.references){if(!r.known)warnings.appendChild(make('li',r.id+': capítulo fora do catálogo. O registro não conta como estudo.'));else if(r.mismatch)warnings.appendChild(make('li',r.title+': registro da edição '+r.edition+'; edição atual '+r.currentEdition+'. O histórico será preservado e não marcará a edição atual como lida.'));else if(r.legacy)warnings.appendChild(make('li',r.title+': registro antigo sem edição identificada. Confira a posição ao retomar.'));}
   }catch(e){apply.disabled=true;plan=null;error.textContent=e.message;}
  }
  merge.addEventListener('change',refresh);cancel.addEventListener('click',()=>dialog.close());
