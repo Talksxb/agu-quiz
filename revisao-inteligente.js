@@ -1269,8 +1269,8 @@ function page(){
  // Modo legado: tentativa importada conta como avaliação histórica, nunca como vencimento.
  const priorCount=active?historicalCount(active.id):0;
  const legacyDue=active?(stat(active.id).due?'próxima '+esc(stat(active.id).due):priorCount>0?'sem agenda local':'ainda inédito'):'';
- const route=new URLSearchParams(global.location?.search||'');
- const compact=currentMode==='auto'&&route.get('abrir')==='baralhos'&&!!deckFilters.topic&&
+ const route=global.location?.search&&typeof URLSearchParams==='function'?new URLSearchParams(global.location.search):null;
+ const compact=currentMode==='auto'&&route?.get('abrir')==='baralhos'&&!!deckFilters.topic&&
   route.get('tema')===deckFilters.topic&&deckFilters.discipline==='todos'&&deckFilters.difficulty==='todas'&&deckFilters.status==='todos';
  // O tema já tem título próprio no baralho; não intercalar cabeçalhos genéricos na abertura direta.
  const header=compact?'<div class="top"><div><h1>Flashcards do tema</h1></div></div>':
