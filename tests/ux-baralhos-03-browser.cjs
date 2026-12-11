@@ -44,8 +44,18 @@ async function main(){
   await page.locator('#agu-deck-filter-topic').fill('CON-02');await page.locator('#agu-deck-filter-topic').press('Tab');
   await advanced(page);await page.locator('#agu-deck-filter-status').selectOption('sem_data');
   assert.match(await page.locator('.agu-deck-filter-result').innerText(),/1 baralho · 1 cartão selecionável/);
-  await page.locator('.agu-deck-filter-result + details > summary').click();
-  assert.match(await page.locator('.agu-deck-help').first().innerText(),/importadas/);
+  // A busca por código exato move o cartão para antes dos filtros. Abra e
+  // verifique a ajuda do filtro, não a primeira ajuda na ordem do DOM.
+  const ajuda=page.locator('.agu-deck-filter-result + details');
+  const resumo=ajuda.getByText('Como funcionam revisão e progresso',{exact:true});
+  const texto=ajuda.locator('.agu-deck-help');
+  assert.equal(await ajuda.count(),1);
+  assert.equal(await ajuda.evaluate(el=>el.open),false);
+  assert.equal(await texto.innerText(),'');
+  await resumo.click();
+  await page.locator('.agu-deck-filter-result + details[open] > .agu-deck-help').waitFor({state:'visible'});
+  assert.equal(await ajuda.evaluate(el=>el.open),true);
+  assert.match(await texto.innerText(),/tentativas importadas sem agenda local/);
   await page.locator('.agu-deck-grid article').getByRole('button',{name:'Estudar baralho (1)'}).click();
   assert.match(await page.locator('.agu-deck-study-state').innerText(),/Histórico importado · sem agendamento local/);
   assert.match(await page.locator('.agu-deck-study-state').innerText(),/1 avaliação\(ões\) anteriores/);
