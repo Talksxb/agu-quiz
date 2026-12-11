@@ -19,6 +19,8 @@
 :focus-visible{outline:2px solid #267e83;outline-offset:2px}
 .daily-mission{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:19px 22px;border:1px solid #cddfdf;border-radius:14px;background:#fbfefe;margin:14px 0 18px}.daily-mission h2{font-size:22px;margin:7px 0}.daily-mission p{margin:0}.daily-mission .primary{white-space:nowrap;min-height:46px}.daily-mission .muted{letter-spacing:.7px;font-size:11px}@media(max-width:530px){.daily-mission{display:block;padding:17px}.daily-mission .primary{width:100%;margin-top:14px}}.agu-catalog{padding:12px 0}.agu-catalog summary,.agu-card-detail summary{cursor:pointer;font-weight:600;color:#284f60}.agu-catalog label{display:block;margin-top:12px}.agu-catalog select{display:block;width:100%;margin:8px 0 10px}.agu-card-detail{padding:10px 0;border-bottom:1px solid #e0e8eb}.agu-card-detail p{margin:9px 0}.agu-catalog .small{margin-top:10px}.secondary-more{position:relative;flex:0 0 auto}.secondary-more summary{cursor:pointer;list-style:none;min-height:43px;display:flex;align-items:center;padding:0 12px;font-size:13px;color:#496270}.secondary-more-list{position:fixed;z-index:60;background:white;border:1px solid #dce5e8;box-shadow:0 12px 20px #132d3c14;border-radius:10px;padding:8px;min-width:165px;display:grid}.secondary-more-list button{padding:11px;text-align:left;border-radius:7px;background:transparent;color:#284655}.secondary-more-list button:hover{background:#e8f1f2}@media(max-width:530px){.secondary-more summary{padding:0 9px}}/* Sprint 21 — textos auxiliares de baixo contraste corrigidos para WCAG AA (4.5:1) em fundos claros. */
 #main .agu-muted{color:#536d7a}
+/* Abertura temática: manter a hierarquia de títulos sem mudar o visual do baralho. */
+.agu-deck-tile>.agu-deck-topic-title{font-size:20px;line-height:1.35;color:inherit;margin:0;overflow-wrap:anywhere}
 /* Sprint 21 — correção reproduzida: select oficial tinha largura intrínseca de 509px em viewport 320px. */
 .card .split > label[for="officialselect"]{min-width:0;flex:1 1 160px;max-width:100%}
 #officialselect{display:block;width:100%;max-width:100%;min-width:0}
@@ -72,7 +74,7 @@ select,input{max-width:100%}
 <script src="catalogo-disciplinas.js?v=20261208-fc-acelerado001"></script>
 <script src="dados/flashcards-editoriais.js"></script>
 <script src="dados/flashcards-civ-mora-leitura.js"></script>
-<script src="revisao-inteligente.js?v=20261211-civ-trilha-piloto"></script>
+<script src="revisao-inteligente.js?v=20261211-ux-tema-001"></script>
 <script src="planejamento-semanal.js?v=20261113-s35a"></script>
 <script src="dados/legislacao-s13.js?v=20261114-leg06"></script>
 <script src="dados/codigos-cc-cpc.js?v=20261115-codigos01"></script>
@@ -530,6 +532,7 @@ document.addEventListener('focusin',event=>{
 });
 document.querySelectorAll('.nav').forEach(x=>x.onclick=()=>{setView(x.dataset.view);window.scrollTo({top:0,left:0,behavior:'auto'})});{
  const route=new URLSearchParams(window.location.search);
+ let openedDeckRoute=false;
  if(route.get('abrir')==='praticar'){
   view='quiz';
   const requested=route.get('tema');
@@ -547,9 +550,17 @@ document.querySelectorAll('.nav').forEach(x=>x.onclick=()=>{setView(x.dataset.vi
   if(['PC-16','ENAP-TGPFH-01','ESP-IA-01','ESP-IA-01A','CON-09','ELE-04'].includes(deck)&&window.AGUReview?.deckList().some(d=>d.code===deck)){
    // Apenas abre a biblioteca com filtro: não inicia, importa ou substitui sessão.
    view='review';
-   window.AGUReview.deckFilter('topic',deck);
+   openedDeckRoute=window.AGUReview.deckFilter('topic',deck,false);
   }
  }
-}if(new URLSearchParams(window.location.search).get('abrir')==='backup'){view='settings';render();document.getElementById('agu-s20-backup-title')?.focus();document.getElementById('agu-s20-backup-title')?.scrollIntoView({block:'start'});}else if(new URLSearchParams(window.location.search).get('abrir')==='questao'){view='review';window.AGUReview.go('official')}else if(new URLSearchParams(window.location.search).get('abrir')==='lei'){const p=new URLSearchParams(window.location.search),law=p.get('norma')||'L9784',device=p.get('dispositivo');view='legal';AGULegal.openLaw(law,false);if(device&&device.startsWith(law+':'))AGULegal.unit(device);if(p.get('painel')==='texto'||(AGULegal.peek().mobile!=='text'&&window.performance?.getEntriesByType?.('navigation')?.[0]?.type==='navigate'))AGULegal.mobile('text',false);render()}else{render()}
+if(new URLSearchParams(window.location.search).get('abrir')==='backup'){view='settings';render();document.getElementById('agu-s20-backup-title')?.focus();document.getElementById('agu-s20-backup-title')?.scrollIntoView({block:'start'});}else if(new URLSearchParams(window.location.search).get('abrir')==='questao'){view='review';window.AGUReview.go('official')}else if(new URLSearchParams(window.location.search).get('abrir')==='lei'){const p=new URLSearchParams(window.location.search),law=p.get('norma')||'L9784',device=p.get('dispositivo');view='legal';AGULegal.openLaw(law,false);if(device&&device.startsWith(law+':'))AGULegal.unit(device);if(p.get('painel')==='texto'||(AGULegal.peek().mobile!=='text'&&window.performance?.getEntriesByType?.('navigation')?.[0]?.type==='navigate'))AGULegal.mobile('text',false);render()}else{
+ render();
+ if(openedDeckRoute){
+  // Anunciar a página após o render final sem arrastar o viewport até o campo de filtro.
+  const title=$('#main h1');
+  if(title){title.tabIndex=-1;title.focus({preventScroll:true});}
+ }
+}
+}
 </script></body></html>
 

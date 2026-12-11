@@ -27,6 +27,8 @@ jobs:
           node-version: '22'
       - name: CIV Leitura 01 — fontes, IDs, escopo e restituição exata
         run: node tests/civ-leitura01-historico.cjs
+      - name: UX-TEMA-001 — restituição exata e cenário de adulteração
+        run: node tests/ux-tema-001-historico.cjs
       - name: AUT240 lote 02 — fidelidade, IDs e restituição histórica
         run: node tests/aut240-lote02-validacao.cjs
       - name: ENAP — revisão, fontes e IDs autorizados
@@ -390,6 +392,8 @@ jobs:
         run: node tests/civ-leitura01-browser.cjs
       - name: Jornada simples — atalhos diretos, retomada e foco
         run: node tests/jornada01-browser.cjs
+      - name: UX-TEMA-001 — abertura móvel do baralho, toque e foco
+        run: node tests/ux-tema-001-browser.cjs
       - name: Sprint 34 — foco de retorno e tarefas em cinco viewports
         run: node tests/sprint34-browser.cjs
       - name: Sprint 35 — ações secundárias e foco em cinco viewports
@@ -572,6 +576,10 @@ jobs:
         env:
           AGU_CIV_TEST_URL: https://talksxb.github.io/agu-quiz/
         run: node tests/civ-leitura01-browser.cjs
+      - name: UX-TEMA-001 — CTA, foco e catálogo no Pages
+        env:
+          AGU_UX_TEMA_URL: https://talksxb.github.io/agu-quiz/
+        run: node tests/ux-tema-001-browser.cjs
       - name: ENAP-TGPFH-02 — hashes HTTP e jornada publicada
         env:
           AGU_TGPFH02_URL: https://talksxb.github.io/agu-quiz/

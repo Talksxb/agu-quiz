@@ -22,8 +22,10 @@ for(const layer of d.layers){
 }
 if(require.main===module){
  const esp=require('./enap-tgpfh-cards-historico.cjs').restoreEspIa01a;
- const preCiv=require('./civ-leitura01-historico.cjs')(index,'index.html');
- if(preCiv!==index)a.throws(()=>esp(index+'\n','index.html'),/entrada exata CIV-LEITURA-01/);
+ const preTheme=require('./ux-tema-001-historico.cjs')(index,'index.html');
+ if(preTheme!==index)a.throws(()=>esp(index+'\n','index.html'),/entrada exata UX-TEMA-001/);
+ const preCiv=require('./civ-leitura01-historico.cjs')(preTheme,'index.html');
+ if(preCiv!==preTheme)a.throws(()=>esp(preTheme+'\n','index.html'),/entrada exata CIV-LEITURA-01/);
  const atJornada=require('./jornada01-historico.cjs')(preCiv,'index.html');
  if(atJornada!==preCiv)a.throws(()=>esp(preCiv+'\n','index.html'),/entrada exata Jornada01/);
  const atAut=esp(atJornada,'index.html');
