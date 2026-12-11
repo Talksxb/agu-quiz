@@ -2,6 +2,7 @@
 const A=require('node:assert/strict'),C=require('node:crypto'),fs=require('node:fs'),path=require('node:path');
 const {chromium}=require('playwright'),u=require('./aud-ux-browser-utils.cjs');
 const fixture=require('./fixtures/ux-correcao01-projection.json');
+const project=require('./ux-correcao02-historico.cjs');
 const root=path.resolve(__dirname,'..'),live=process.env.AGU_UX_CORRECAO_URL,id='AUT240-ADM-001';
 const topic='ADM/Processo administrativo',source='https://www.planalto.gov.br/ccivil_03/leis/l9784.htm';
 const capture=process.env.AGU_UX_CORRECAO_SCREENSHOTS;
@@ -12,12 +13,15 @@ const state=p=>p.evaluate(()=>({
  review:localStorage.getItem('agu_quiz_revisao_inteligente_v1')
 }));
 (async()=>{
- A.equal(sha(fs.readFileSync(path.join(root,'index.html'))),fixture.after);
+ const current=fs.readFileSync(path.join(root,'index.html'));
+ A.equal(sha(project(current.toString('utf8'),'index.html')),fixture.after);
  const srv=live?{base:live,close(){}}:await u.server(root);
  if(live){
   A.equal(live,'https://talksxb.github.io/agu-quiz/');
-  const r=await fetch(new URL('index.html?ux_correcao01='+fixture.after.slice(0,20),live),{cache:'no-store',signal:AbortSignal.timeout(12000)});
-  A.equal(r.status,200);A.equal(sha(Buffer.from(await r.arrayBuffer())),fixture.after);
+  const r=await fetch(new URL('index.html?ux_correcao01='+sha(current).slice(0,20),live),{cache:'no-store',signal:AbortSignal.timeout(12000)});
+  A.equal(r.status,200);const remote=await r.text();
+  A.equal(sha(remote),sha(current));
+  A.equal(sha(project(remote,'index.html')),fixture.after);
   console.log('UX_CORRECAO01_PAGES_BYTES_OK');
  }
  const b=await chromium.launch({executablePath:process.env.AGU_CHROMIUM_BIN,args:['--no-sandbox']});
@@ -33,7 +37,7 @@ const state=p=>p.evaluate(()=>({
    A.equal(await p.evaluate(()=>AGUAuthoredQuestions.open('AUT240-ADM-002')),true);
    await p.locator('.option').nth(1).click();
    await p.getByRole('button',{name:'Conferir resposta'}).click();
-   A.equal(await p.locator('#praticar-fato-decisivo').count(),0);
+   A.equal(await p.getByText('Veja o que mudaria no caso',{exact:true}).count(),0);
    A.ok(await p.locator('.feedback p').first().isVisible());
    const before=await state(p);A.equal(before.data.at(-1).question,'AUT240-ADM-002');
    await p.goto(url.href);
