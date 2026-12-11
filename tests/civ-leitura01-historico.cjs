@@ -1,9 +1,10 @@
 'use strict';
 const A=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
 const records=require('./fixtures/civ-leitura01-projection.json'),theme=require('./ux-tema-001-historico.cjs');
+const focus=require('./ux-figura-foco01-historico.cjs');
 const sha=s=>crypto.createHash('sha256').update(s).digest('hex');
 function previous(s,file){
- s=theme(s,file);
+ s=theme(focus(s,file),file);
  const r=records[file];if(!r?.before||sha(s)===r.before)return s;
  const markers={
   'index.html':['dados/flashcards-civ-mora-leitura.js','20261211-civ-trilha-piloto'],
@@ -42,10 +43,14 @@ if(require.main===module){
  A(fresh.every(o=>o.publicavel===true&&o.code==='CIV-18'&&o.notOfficial===true&&o.reviewedCandidateSha256==='9b7e0177c72e65fb71a77d12356a0c3a0f19a0ec6320c3ffeb47bbddba21d004'));
  A(Object.keys(records).every(f=>!/(?:DIAG|GABARITO|respostas)/i.test(f)));
  for(const [f,r] of Object.entries(records)){
-  const s=theme(read(f),f);A.equal(sha(s),r.after,f);
+  const s=theme(focus(read(f),f),f);A.equal(sha(s),r.after,f);
   if(r.before){const b=previous(s,f);A.equal(sha(b),r.before);A.equal(previous(b,f),b);
    A.throws(()=>previous(s+'\n',f),/entrada exata CIV-LEITURA-01/);
   }
  }
+ const changed=read('metodo-agu.js'),fix=require('./fixtures/ux-figura-foco01.json');
+ A.equal(sha(changed),fix.after);
+ A.equal(sha(focus(changed,'metodo-agu.js')),fix.before);
+ A.throws(()=>focus(changed+'\n','metodo-agu.js'),/entrada exata UX-FIGURA-FOCO01/);
  console.log('CIV_LEITURA_01_DADOS_OK',fresh.length,prior.length,raw.pages.length);
 }

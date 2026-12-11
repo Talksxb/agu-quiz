@@ -137,7 +137,13 @@ async function init(manifest){try{catalog=await getJSON('livros/catalogo.json');
   setActivity(b.dataset.methodActivity,true);
  });
  for(const control of ['reading-size','reading-height'])$(control).addEventListener('input',()=>{patch({preferences:{size:Number($('reading-size').value),height:Number($('reading-height').value)}});preferences()});
- $('figure-close').addEventListener('click',()=>$('figure-dialog').close());$('figure-dialog').addEventListener('close',()=>zoomTrigger?.focus());$('figure-scale').addEventListener('input',resizeFigure);$('figure-orientation').addEventListener('change',resizeFigure);
+ $('figure-close').addEventListener('click',()=>$('figure-dialog').close());$('figure-dialog').addEventListener('close',()=>{
+  const dialog=$('figure-dialog'),active=document.activeElement;
+  // O navegador normalmente já devolveu o foco. Uma navegação iniciada depois
+  // do fechamento não deve perder o foco quando chega o evento close enfileirado.
+  if(dialog.open||!zoomTrigger?.isConnected)return;
+  if(!active||active===document.body||active===document.documentElement||dialog.contains(active))zoomTrigger.focus({preventScroll:true});
+ });$('figure-scale').addEventListener('input',resizeFigure);$('figure-orientation').addEventListener('change',resizeFigure);
  return catalog;
 }
 function openSectionPractice(sectionId){
