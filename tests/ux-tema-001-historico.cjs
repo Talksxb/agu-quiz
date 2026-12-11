@@ -3,6 +3,7 @@ const A=require('node:assert/strict'),crypto=require('node:crypto');
 const manifest=require('./fixtures/ux-tema-001-projection.json');
 const sha=s=>crypto.createHash('sha256').update(s).digest('hex');
 function restore(s,file){
+ s=require('./tjdft-df001-historico.cjs')(s,file);
  const record=manifest[file];
  if(!record||!record.markers.some(marker=>s.includes(marker)))return s;
  A.equal(sha(s),record.after,'entrada exata UX-TEMA-001 '+file);
@@ -20,7 +21,7 @@ if(require.main===module){
  const j=require('./fixtures/jornada01-projection.json'),esp=require('./fixtures/esp-ia-01a-projection.json'),aut=require('./fixtures/aut240-lote02-projection.json');
  A.deepEqual(Object.keys(manifest).sort(),['index.html','revisao-inteligente.js']);
  for(const [file,x] of Object.entries(manifest)){
-  const s=fs.readFileSync(path.join(root,file),'utf8');
+  const s=require('./tjdft-df001-historico.cjs')(fs.readFileSync(path.join(root,file),'utf8'),file);
   A.equal(sha(s),x.after,'ativo nativo '+file);
   A(x.markers.every(m=>s.split(m).length===2),'marcadores únicos '+file);
   const before=restore(s,file);

@@ -29,8 +29,10 @@ for(const f of ['index.html','revisao-inteligente.js']){
  A.throws(()=>amb.history(f,actual+'\n'),/produto exato/);
  A.equal(amb.history(f,live),amb.history(f,prev),'PC-16 e PEN-05 autenticados antes de AMB');
  const focus=require('./leitor-foco-historico.cjs');
- const preTheme=require('./ux-tema-001-historico.cjs')(live,f);
- if(preTheme!==live)A.throws(()=>amb.history(f,live+'\n'),/entrada exata UX-TEMA-001/);
+ const preDf001=require('./tjdft-df001-historico.cjs')(live,f);
+ if(preDf001!==live)A.throws(()=>amb.history(f,live+'\n'),/entrada exata TJDFT-DF001/);
+ const preTheme=require('./ux-tema-001-historico.cjs')(preDf001,f);
+ if(preTheme!==preDf001)A.throws(()=>amb.history(f,preDf001+'\n'),/entrada exata UX-TEMA-001/);
  const preCiv=require('./civ-leitura01-historico.cjs')(preTheme,f);
  if(preCiv!==preTheme)A.throws(()=>amb.history(f,preTheme+'\n'),/entrada exata CIV-LEITURA-01/);
  const atJornada=require('./jornada01-historico.cjs')(preCiv,f);

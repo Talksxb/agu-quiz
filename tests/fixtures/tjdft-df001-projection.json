@@ -1,0 +1,81 @@
+{
+  "assets": {
+    "dados/flashcards-tjdft-df001.js": "c4c6b4f38c6b19a4254116b39994fe12843a2d25620f5106e035df6620ef2d8a",
+    "catalogo-disciplinas.js": "30dfebe6127954203cf64c4e7c67e087ea17e5d5013a66e1ab22b218c62a36a3",
+    "index.html": "12837d0e756c15f06afe83455220bcc4bb7f17cf9d708a744bfebb0d767e404e",
+    "revisao-inteligente.js": "9638296e5e18ead8f6f67d18d1f15b2c3895d491d49d5f485998f145b66c2d35"
+  },
+  "files": {
+    "catalogo-disciplinas.js": {
+      "before": "c788dd62912f9bf1eda454c7f107038ffb226dc14862c8956c74046544c04c48",
+      "after": "30dfebe6127954203cf64c4e7c67e087ea17e5d5013a66e1ab22b218c62a36a3",
+      "changes": [
+        {
+          "source": "const catalogue=Object.freeze(rows.map",
+          "current": "if(root.AGU_DF001_CARDS?.length===9)rows.splice(rows.length-1,0,['AGU','Legislação da AGU, Gestão de Conflito e Governança','#175e77','#e6f3f7','#a7deed','#173943']);\nconst catalogue=Object.freeze(rows.map"
+        }
+      ]
+    },
+    "index.html": {
+      "before": "48bd72b785ce1a4daa0133877241b69ef835edae7d6e0afff2a91733ee84dd7b",
+      "after": "12837d0e756c15f06afe83455220bcc4bb7f17cf9d708a744bfebb0d767e404e",
+      "changes": [
+        {
+          "source": "<script src=\"catalogo-disciplinas.js?v=20261208-fc-acelerado001\"></script>",
+          "current": "<script src=\"dados/flashcards-tjdft-df001.js\"></script>\n<script src=\"catalogo-disciplinas.js?v=20261211-df001\"></script>"
+        },
+        {
+          "source": "<script src=\"revisao-inteligente.js?v=20261211-ux-tema-001\"></script>",
+          "current": "<script src=\"revisao-inteligente.js?v=20261211-df001\"></script>"
+        },
+        {
+          "source": "'CON-09','ELE-04'].includes(deck)",
+          "current": "'CON-09','ELE-04',\"AGU-10\",\"CIV-19\",\"CIV-33\",\"CIV-34\",\"CON-20\",\"EMP-06\",\"PC-23\",\"TRIB-09\"].includes(deck)"
+        }
+      ]
+    },
+    "revisao-inteligente.js": {
+      "before": "31ec77a8001ffa21cf236e43d844d62c1257be26ab58617993ec42a24796c409",
+      "after": "9638296e5e18ead8f6f67d18d1f15b2c3895d491d49d5f485998f145b66c2d35",
+      "changes": [
+        {
+          "source": "const ALL=[...CIV_MORA_CARDS,",
+          "current": "const DF001_CODES=Object.freeze({\"tjdft-df-cand-01\":\"CIV-33\",\"tjdft-df-cand-02\":\"CON-20\",\"tjdft-df-cand-03\":\"CIV-19\",\"tjdft-df-cand-04\":\"CIV-34\",\"tjdft-df-cand-05\":\"CIV-19\",\"tjdft-df-cand-06\":\"PC-23\",\"tjdft-df-cand-07\":\"TRIB-09\",\"tjdft-df-cand-08\":\"EMP-06\",\"tjdft-df-cand-09\":\"AGU-10\"});\nconst DF001_CARDS=(Array.isArray(global.AGU_DF001_CARDS)?global.AGU_DF001_CARDS:[]).filter(x=>x?.kind===\"flashcard\"&&x.publicavel===true&&x.notOfficial===true&&x.reviewedCandidateSha256===\"2494cffc27fe8ffb1779e603b5a4b321d21a1827ea50a82a4e444837ff132784\"&&Object.hasOwn(DF001_CODES,x.id)&&DF001_CODES[x.id]===x.code);\nconst ALL=[...CIV_MORA_CARDS,"
+        },
+        {
+          "source": "...ELE001_CARDS,...OFFICIAL,...S18_ITEMS];",
+          "current": "...ELE001_CARDS,...DF001_CARDS,...OFFICIAL,...S18_ITEMS];"
+        },
+        {
+          "source": "deck:()=>({flashcards:CIV_MORA_CARDS.length+",
+          "current": "deck:()=>({flashcards:DF001_CARDS.length+CIV_MORA_CARDS.length+"
+        },
+        {
+          "source": "const DECK_TITLES=Object.freeze({",
+          "current": "const DECK_TITLES=Object.freeze({\n\"CIV-33\":\"Responsabilidade civil e nexo causal\",\n\"CIV-19\":\"Teoria dos contratos: arras e vícios redibitórios\",\n\"CIV-34\":\"Responsabilidade pelo fato do produto ou serviço\",\n\"PC-23\":\"Processo de execução e Fazenda Pública\",\n\"TRIB-09\":\"Crédito tributário: garantias\",\n\"EMP-06\":\"Desconsideração da personalidade jurídica\",\n\"AGU-10\":\"Termo de ajustamento de conduta\",\n"
+        },
+        {
+          "source": "</p>')+'<p>Cartão de recuperação ativa.",
+          "current": "</p>')+(DF001_CARDS.includes(x)&&x.curatorialSource?'<p>Proveniência temática, não fundamento jurídico: <a href=\"'+esc(x.curatorialSource.url)+'\" target=\"_blank\" rel=\"noopener noreferrer\">'+esc(x.curatorialSource.label)+'</a></p>':'')+'<p>Cartão de recuperação ativa."
+        }
+      ]
+    }
+  },
+  "ids": {
+    "tjdft-df-cand-01": "CIV-33",
+    "tjdft-df-cand-02": "CON-20",
+    "tjdft-df-cand-03": "CIV-19",
+    "tjdft-df-cand-04": "CIV-34",
+    "tjdft-df-cand-05": "CIV-19",
+    "tjdft-df-cand-06": "PC-23",
+    "tjdft-df-cand-07": "TRIB-09",
+    "tjdft-df-cand-08": "EMP-06",
+    "tjdft-df-cand-09": "AGU-10"
+  },
+  "candidate": "2494cffc27fe8ffb1779e603b5a4b321d21a1827ea50a82a4e444837ff132784",
+  "baseline": {
+    "cards": 244,
+    "deltaCards": 9,
+    "deltaDecks": 7
+  }
+}
