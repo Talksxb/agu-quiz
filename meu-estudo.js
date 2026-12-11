@@ -67,7 +67,7 @@ function notebookReturnPanel(){
 function returnFromNotebook(){
  notebookFromHome=false;notebookWarning='';root.setView?.('dashboard');
  const origin=root.document?.querySelector('#agu-home-notebook-open');
- const details=origin?.closest('details');if(details)details.open=true;
+ const details=origin?.closest?.('details');if(details)details.open=true;
  origin?.focus({preventScroll:false});
 }
 function continueStudy(){

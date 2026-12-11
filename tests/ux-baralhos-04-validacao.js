@@ -62,7 +62,7 @@ check('deltas antigos intactos e novo delta encadeado',()=>{
  const leg13=JSON.parse(read('tests/fixtures/leg13-deltas.json'));assert.equal(leg13.htmlBeforeSha256,leg12.htmlAfterSha256);
  assert.equal(leg13.htmlAfterSha256,cards.htmlBeforeSha256);
  assert.equal(nextCards('index.html',afterCodigos('index.html',cards.htmlAfterSha256)),legacyIndexDigest());
- assert.equal(leg12.homeAfterSha256,sha('meu-estudo.js'));
+ assert.equal(leg12.homeAfterSha256,crypto.createHash('sha256').update(require('./enap-tgpfh-cards-historico.cjs').restoreJornada01(read('meu-estudo.js'),'meu-estudo.js')).digest('hex'));
  for(const [file,hash] of Object.entries(delta.unchanged))if(file!=='meu-estudo.js')assert.equal(sha(file),afterCodigos(file,hash),file);
 });
 console.log('UX_BARALHOS_04_VALIDACAO_OK',JSON.stringify({checks,cardCount:36,deckCount:6,backupCategories:9}));

@@ -115,7 +115,7 @@ check('hashes encadeados UX03→UX04→LEG12 e módulos fora da Home intocados',
  const leg13=JSON.parse(read('tests/fixtures/leg13-deltas.json'));assert.equal(leg13.htmlBeforeSha256,now.htmlAfterSha256);
  const cards=JSON.parse(read('tests/fixtures/cartoes-aud-01-delta.json'));
  assert.equal(leg13.htmlAfterSha256,cards.htmlBeforeSha256);
- const next=require('./hash-chain-cartoes-aud-02.cjs');assert.equal(legacyIndexDigest(),next('index.html',afterCodigos('index.html',cards.htmlAfterSha256)));assert.equal(sha('meu-estudo.js'),now.homeAfterSha256);
+ const next=require('./hash-chain-cartoes-aud-02.cjs');assert.equal(legacyIndexDigest(),next('index.html',afterCodigos('index.html',cards.htmlAfterSha256)));assert.equal(crypto.createHash('sha256').update(require('./enap-tgpfh-cards-historico.cjs').restoreJornada01(read('meu-estudo.js'),'meu-estudo.js')).digest('hex'),now.homeAfterSha256);
  for(const [file,hash] of Object.entries(now.unchanged)){
   if(file==='revisao-inteligente.js'){assert.equal(hash,cards.reviewBeforeSha256);assert.equal(sha(file),next(file,cards.reviewAfterSha256));continue}
   assert.equal(sha(file),afterCodigos(file,hash),file);
