@@ -26,6 +26,8 @@ async function main(){
  const esp=home.toString('utf8').includes('<script src="dados/flashcards-esp-ia01.js"></script>');
  const fcFile='dados/flashcards-fc-acelerado-001.js',fcTag='<script src="'+fcFile+'"></script>';
  const fc=home.toString('utf8').includes(fcTag);
+ const dfFile='dados/flashcards-tjdft-df001.js',dfTag='<script src="'+dfFile+'"></script>';
+ const df=home.toString('utf8').includes(dfTag);
  const homeVersion=home.toString('utf8').match(/meu-estudo\.js\?v=(20261115-leg12|20261211-jornada01)"/)?.[1];
  assert.ok(homeVersion,'Checkout sem uma versão reconhecida da Home');
  const civ=home.toString('utf8').includes('<script src="dados/flashcards-civ-mora-leitura.js"></script>');
@@ -45,10 +47,16 @@ async function main(){
    for(const script of scripts){
     const m=markup.match(new RegExp('<script src="'+script.replaceAll('.','\\.')+'\\?v=([^"]+)"'));
     assert.ok(m,'script não listado '+script);
-    assert.equal(m[1],tema&&script==='revisao-inteligente.js'?'20261211-ux-tema-001':civ&&script==='revisao-inteligente.js'?'20261211-civ-trilha-piloto':fc&&(script==='revisao-inteligente.js'||script==='catalogo-disciplinas.js')?'20261208-fc-acelerado001':(script==='revisao-inteligente.js'||script==='catalogo-disciplinas.js')&&esp?'20261207-esp-ia01':(script==='revisao-inteligente.js'||script==='catalogo-disciplinas.js')&&enap?'20261205-enap-fc01':(script==='revisao-inteligente.js'||script==='catalogo-disciplinas.js')&&home.toString().includes('questoes-autorais-ele001.js')?'20261203-ele001':script==='revisao-inteligente.js'||script==='dados/flashcards-aud02-2015-atualizados-lote03.js'?'20261116-cards-aud03':script==='dados/flashcards-aud02-2015-atualizados-lote02.js'?'20261115-cards-aud02':script==='dados/flashcards-aud02-2015-atualizados-lote01.js'?'20261115-cards-aud01':script==='leitor-juridico.js'?'20261204-remissoes':script==='dados/legislacao-oficial-bloco02.js'?'20261203-oficial02':script==='dados/legislacao-oficial-bloco01.js'?'20261203-oficial01':script==='dados/legislacao-lei001.js'?'20261203-lei001':script==='dados/codigos-cc-cpc.js'?'20261115-codigos01':script==='backup-local-s20.js'?'20261123-metodo03':script==='catalogo-disciplinas.js'?'20261115-ux01':script==='meu-estudo.js'?homeVersion:script==='estudo-integrado.js'?'20261115-leg09':script==='leitor-consolidacao.js'?'20261113-leg02':script==='dados/legislacao-s13.js'?'20261114-leg06':'20261113-s35a','versão de cache '+script);
+    assert.equal(m[1],df&&(script==='revisao-inteligente.js'||script==='catalogo-disciplinas.js')?'20261211-df001':tema&&script==='revisao-inteligente.js'?'20261211-ux-tema-001':civ&&script==='revisao-inteligente.js'?'20261211-civ-trilha-piloto':fc&&(script==='revisao-inteligente.js'||script==='catalogo-disciplinas.js')?'20261208-fc-acelerado001':(script==='revisao-inteligente.js'||script==='catalogo-disciplinas.js')&&esp?'20261207-esp-ia01':(script==='revisao-inteligente.js'||script==='catalogo-disciplinas.js')&&enap?'20261205-enap-fc01':(script==='revisao-inteligente.js'||script==='catalogo-disciplinas.js')&&home.toString().includes('questoes-autorais-ele001.js')?'20261203-ele001':script==='revisao-inteligente.js'||script==='dados/flashcards-aud02-2015-atualizados-lote03.js'?'20261116-cards-aud03':script==='dados/flashcards-aud02-2015-atualizados-lote02.js'?'20261115-cards-aud02':script==='dados/flashcards-aud02-2015-atualizados-lote01.js'?'20261115-cards-aud01':script==='leitor-juridico.js'?'20261204-remissoes':script==='dados/legislacao-oficial-bloco02.js'?'20261203-oficial02':script==='dados/legislacao-oficial-bloco01.js'?'20261203-oficial01':script==='dados/legislacao-lei001.js'?'20261203-lei001':script==='dados/codigos-cc-cpc.js'?'20261115-codigos01':script==='backup-local-s20.js'?'20261123-metodo03':script==='catalogo-disciplinas.js'?'20261115-ux01':script==='meu-estudo.js'?homeVersion:script==='estudo-integrado.js'?'20261115-leg09':script==='leitor-consolidacao.js'?'20261113-leg02':script==='dados/legislacao-s13.js'?'20261114-leg06':'20261113-s35a','versão de cache '+script);
     const remoteJs=await get(BASE+script+'?v='+m[1]);
     const local=fs.readFileSync(path.join(__dirname,'..',script));
     assert.equal(sha(remoteJs),sha(local),'hash do asset diverge '+script);
+   }
+   if(df){
+    assert.ok(markup.includes(dfTag),'carregamento explícito dos nove cartões DF001');
+    const checksum=require('./fixtures/tjdft-df001-projection.json').assets[dfFile];
+    assert.equal(sha(fs.readFileSync(path.join(__dirname,'..',dfFile))),checksum,'SHA congelado DF001');
+    assert.equal(sha(await get(BASE+dfFile)),checksum,'hash do lote DF001 diverge');
    }
    if(fc){
     assert.ok(markup.includes(fcTag),'carregamento explícito do lote de 49 cartões');

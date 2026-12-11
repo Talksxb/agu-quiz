@@ -12,7 +12,7 @@ const choice=(q,i)=>q.type==='mc'?String.fromCharCode(65+i)+'. '+q.opts[i]:q.opt
 const ele=fs.existsSync(P.join(ROOT,'dados/questoes-autorais-ele001.js'));
 const enap=fs.readFileSync(P.join(ROOT,'index.html'),'utf8').includes('flashcards-enap-tgpfh01.js');
 const enapQ=fs.readFileSync(P.join(ROOT,'index.html'),'utf8').includes('questoes-autorais-enap-tgpfh01.js')?10:0;
-const {civ,esp,esp01a,adm,tg,fc001,piso,aut240}=require('./amb-piloto-001-counts.cjs'),plusLaterLots=xs=>xs.map((n,i)=>n+[esp.questions+esp01a.questions+adm+tg.questions+piso+aut240,esp.cards+esp01a.cards+tg.cards+fc001.cards+civ.cards,esp.decks+esp01a.decks+tg.decks+fc001.decks][i]);
+const {civ,esp,esp01a,adm,tg,fc001,df,piso,aut240}=require('./amb-piloto-001-counts.cjs'),plusLaterLots=xs=>xs.map((n,i)=>n+[esp.questions+esp01a.questions+adm+tg.questions+piso+aut240,esp.cards+esp01a.cards+tg.cards+fc001.cards+civ.cards+df.cards,esp.decks+esp01a.decks+tg.decks+fc001.decks+df.decks][i]);
 const rootCount=plusLaterLots(ele?[120+enapQ,146+(enap?8:0),43+(enap?1:0)]:[108,134,37]),priorCount=plusLaterLots(ele?[112+enapQ,136+(enap?8:0),42+(enap?1:0)]:[100,124,36]);
 async function curriculum(p){
  await p.getByRole('button',{name:'Biblioteca Inteligente',exact:true}).press('Enter');
@@ -32,7 +32,7 @@ async function curriculum(p){
  const browser=await chromium.launch({headless:true,args:['--no-sandbox'],executablePath:process.env.AGU_CHROMIUM_BIN||undefined});
  try{
   const old=await browser.newPage();await old.route('**/dados/*-pc16.js',r=>r.fulfill({status:200,contentType:'application/javascript',body:''}));await old.goto(s.base);
-  const legacy=await old.evaluate(all);A.deepEqual(legacy.map(a=>a.length),priorCount);await old.close();
+  const legacy=await old.evaluate(all);A.deepEqual(legacy[1].filter(c=>c.id.startsWith('tjdft-df-cand-')).map(c=>c.id),df.ids);A.deepEqual(legacy.map(a=>a.length),priorCount);await old.close();
   for(const width of [320,390,1280]){
    const cfg={viewport:{width,height:900},hasTouch:width<430,acceptDownloads:true,reducedMotion:'reduce'};
    const ctx=await browser.newContext(cfg),p=await ctx.newPage(),errors=[];
