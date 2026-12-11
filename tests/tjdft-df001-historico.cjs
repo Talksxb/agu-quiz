@@ -22,7 +22,10 @@ if(require.main===module){
   A.equal(sha(before),e.before);
   A.equal(restore(before,f),before);
   const active=require('./aut240-adm03-historico.cjs')(read(f),f);
-  if(active!==read(f))A.throws(()=>restore(read(f)+'\n',f),/entrada exata AUT240-ADM03/);
+  if(active!==read(f)){
+   const beforePilot=require('./ux-correcao01-historico.cjs')(read(f),f);
+   A.throws(()=>restore(beforePilot+'\n',f),/entrada exata AUT240-ADM03/);
+  }
   A.throws(()=>restore(active+'\n',f),/entrada exata TJDFT-DF001/);
  }
  const w={};vm.runInNewContext(read('dados/flashcards-tjdft-df001.js'),{window:w});

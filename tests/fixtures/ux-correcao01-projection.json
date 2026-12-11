@@ -1,0 +1,24 @@
+{
+  "file": "index.html",
+  "marker": "function practiceCorrectionPilot(q){",
+  "before": "8a02d45cb1843bb01522d755a68a33a73f70546d5e88032cad1370f35d9f9d1a",
+  "after": "d8cbd4a309416598b52c2187cc0378fadb665a046917a458bbce42e1b313e587",
+  "changes": [
+    {
+      "old": "function quiz(){let h=heading('Treino estilo Cebraspe'",
+      "new": "function practiceCorrectionPilot(q){\n if(q?.id!=='AUT240-ADM-001'||q.topic!=='ADM/Processo administrativo'||q.type!=='mc'||q.publicavel!==true||q.notOfficial!==true||q.reviewCode!=='AUT240-ADM03'||q.source?.url!=='https://www.planalto.gov.br/ccivil_03/leis/l9784.htm')return null;\n const contrasts=new Map(q.why.split('\\n').filter(line=>/^[A-E]: /.test(line)).map(line=>[line[0],line.slice(3)]));\n return {contrasts,turn:q.why.split('\\n').find(line=>line.startsWith('Se Brisa '))};\n}\nfunction renderPracticeCorrection(q,result,choice){\n const pilot=practiceCorrectionPilot(q);\n if(!pilot)return `<b>${esc(result.title)}</b><p>${esc(result.text)}</p>${evidencePanel(q)}`;\n const chosen=choice===q.right?'A':String.fromCharCode(65+choice),contrast=pilot.contrasts.get(chosen);\n return `<h3 id=\"praticar-fato-decisivo\" tabindex=\"-1\" style=\"margin:0\">${result.correct?'Você acertou.':'Resposta incorreta.'} A correta é ${String.fromCharCode(65+q.right)}.</h3><p><b>Fato decisivo:</b> ${esc(q.evidence.basis)}</p>`+\n  (contrast?`<p><b>Por que ${esc(chosen)} não funciona:</b> ${esc(contrast)}</p>`:'')+\n  (pilot.turn?`<details><summary>Veja o que mudaria no caso</summary><p>${esc(pilot.turn)}</p></details>`:'')+\n  `<p class=\"small\"><a href=\"${esc(q.source.url)}\" target=\"_blank\" rel=\"noopener noreferrer\">Conferir a Lei 9.784/1999</a></p><details><summary>Ver comentário completo e fonte</summary><p>${esc(result.text)}</p>${evidencePanel(q)}</details>`;\n}\nfunction quiz(){let h=heading('Treino estilo Cebraspe'"
+    },
+    {
+      "old": "><b>${esc(feedback.title)}</b><p>${esc(feedback.text)}</p>${evidencePanel(current)}</div>`;if(feedback.askWhy)",
+      "new": ">${renderPracticeCorrection(current,feedback,selected)}</div>`;if(feedback.askWhy)"
+    },
+    {
+      "old": "graded:false}}persist();render()}\nfunction saveJustification",
+      "new": "graded:false}}persist();render();const pilot=practiceCorrectionPilot(q)&&$('#praticar-fato-decisivo');if(pilot){pilot.focus({preventScroll:true});pilot.scrollIntoView({block:'start',behavior:'instant'})}}\nfunction saveJustification"
+    },
+    {
+      "old": "  const candidate=exact||(requested?questionFor(requested,'all'):null);",
+      "new": "  const pilot=requested==='ADM/Processo administrativo'&&question==='AUT240-ADM-001'\n    ?Q.find(q=>q.id===question&&practiceCorrectionPilot(q)):null;\n  const candidate=exact||pilot||(requested?questionFor(requested,'all'):null);"
+    }
+  ]
+}

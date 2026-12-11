@@ -20,8 +20,9 @@ if(active){
 if(require.main===module){
  A.equal(active,true);A.equal(index.split(d.tag).length,2);
  A.equal(sha(restore(index,'index.html')),d.index.before);
- A.throws(()=>restore(index+'\n','index.html'),/entrada exata AUT240-ADM03/);
- A.throws(()=>restore(index.replace(d.tag,d.tag+d.tag),'index.html'),/entrada exata AUT240-ADM03/);
+ const prior=require('./ux-correcao01-historico.cjs')(index,'index.html');
+ A.throws(()=>restore(prior+'\n','index.html'),/entrada exata AUT240-ADM03/);
+ A.throws(()=>restore(prior.replace(d.tag,d.tag+d.tag),'index.html'),/entrada exata AUT240-ADM03/);
  console.log('AUT240_ADM03_DADOS_OK',rows.length,d.candidate);
 }
 module.exports={rows,activeFiles:active?[d.path]:[],d};
