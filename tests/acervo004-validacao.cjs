@@ -31,8 +31,10 @@ for(const f of ['index.html','revisao-inteligente.js']){
  const focus=require('./leitor-foco-historico.cjs');
  const atJornada=require('./jornada01-historico.cjs')(live,f);
  if(atJornada!==live)A.throws(()=>amb.history(f,live+'\n'),/entrada exata Jornada01/);
- const atPractice=require('./aut240-lote02-historico.cjs')(atJornada,f);
- if(atPractice!==atJornada)A.throws(()=>amb.history(f,atJornada+'\n'),/edição AUT240/);
+ const atAut=require('./enap-tgpfh-cards-historico.cjs').restoreEspIa01a(atJornada,f);
+ if(atAut!==atJornada)A.throws(()=>amb.history(f,atJornada+'\n'),/produto exato/);
+ const atPractice=require('./aut240-lote02-historico.cjs')(atAut,f);
+ if(atPractice!==atAut)A.throws(()=>amb.history(f,atAut+'\n'),/edição AUT240/);
  const prePractice=require('./praticar-agu-historico.cjs')(atPractice,f);
  if(prePractice!==atPractice)A.throws(()=>amb.history(f,atPractice+'\n'),/Praticar/);
  if(focus(prePractice,f)!==prePractice)A.throws(()=>amb.history(f,prePractice+'\n'),/Leitor Foco/);

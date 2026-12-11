@@ -34,7 +34,7 @@ const politicasFC=Object.freeze({code:'PP',name:'Políticas Públicas',light:'#4
 function forTopic(topic){
  if(topic==='ENAP-DH-03')return byCode.get('DH');
  if(topic==='ENAP-DIG-05'||topic==='ENAP-DIG-08')return digitalFC;
- if(topic==='ENAP-TGPFH-06')return politicasFC;if(topic==='ESP-IA-01'||topic==='ESP-IA')return complementaryIA;return byCode.get(['ENAP-TGPFH-01','ENAP-TGPFH-02'].includes(topic)?'TGPFH':String(topic||'').split('-')[0])||fallback}
+ if(topic==='ENAP-TGPFH-06')return politicasFC;if(topic==='ESP-IA-01'||topic==='ESP-IA-01A'||topic==='ESP-IA')return complementaryIA;return byCode.get(['ENAP-TGPFH-01','ENAP-TGPFH-02'].includes(topic)?'TGPFH':String(topic||'').split('-')[0])||fallback}
 function cssVars(topic){const d=forTopic(topic);return `--deck-accent:${d.light};--deck-soft:${d.lightBg};--deck-dark-accent:${d.dark};--deck-dark-soft:${d.darkBg}`}
 // Contrato opcional futuro: sem estatística validada, a resposta é null.
 // Não introduz ranqueamento, fonte remota nem prioridade presumida.
