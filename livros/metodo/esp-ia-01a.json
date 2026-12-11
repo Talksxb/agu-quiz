@@ -1,0 +1,389 @@
+{
+  "schema": "agu-method-chapter-v1",
+  "id": "esp-ia-01a",
+  "editorialId": "ESP-IA-01A",
+  "title": "Inteligência recursiva, raciocínio e autoaperfeiçoamento",
+  "discipline": {
+    "id": "ESP-IA",
+    "name": "Especializações · Inteligência Artificial e Contratos"
+  },
+  "edition": "0.2",
+  "metadataVersion": "1.0",
+  "canonical": "livros/esp-ia-01a/CAPITULO.md",
+  "readerPath": "livros/esp-ia-01a.json",
+  "reader": {
+    "id": "esp-ia-01a",
+    "category": "Especializações · Inteligência Artificial e Contratos",
+    "curricular_id": "ESP-IA-01A (complementar, não oficial)",
+    "title": "Inteligência recursiva, raciocínio e autoaperfeiçoamento",
+    "edition": "0.2",
+    "source": "CAPITULO.md",
+    "source_format": "markdown",
+    "verification": "Revisão independente no recorte · material complementar · sem equivalência oficial"
+  },
+  "curricularIds": [
+    "ESP-IA-01A"
+  ],
+  "complementary": true,
+  "officialCurricularIds": [],
+  "dates": {
+    "edition": "2026-12-07",
+    "auditCutoff": null,
+    "legalConsultation": "2026-12-07"
+  },
+  "verification": {
+    "status": "revisao_independente_delimitada",
+    "gaps": [
+      "Sem equivalência curricular oficial."
+    ]
+  },
+  "sections": [
+    {
+      "id": "esp-ia-01a-s00",
+      "marker": "01",
+      "title": "Inteligência recursiva, raciocínio e autoaperfeiçoamento",
+      "page": 0,
+      "sha256": "9ecaa05fbdfe81237e6427c50653f68e3acef1f3e2e08e03e32c50074c3368a1",
+      "headings": [
+        {
+          "id": "esp-ia-01a-s00-h1",
+          "title": "Inteligência recursiva, raciocínio e autoaperfeiçoamento"
+        }
+      ]
+    },
+    {
+      "id": "esp-ia-01a-s01",
+      "marker": "02",
+      "title": "1. O problema: uma inteligência que melhora sozinha?",
+      "page": 1,
+      "sha256": "06e3cc713b9bad9a3836a781172b7a3a001907a256446f43ff01a56169a8b8ed",
+      "headings": [
+        {
+          "id": "esp-ia-01a-s01-h1",
+          "title": "1. O problema: uma inteligência que melhora sozinha?"
+        }
+      ]
+    },
+    {
+      "id": "esp-ia-01a-s02",
+      "marker": "03",
+      "title": "2. Anatomia de um sistema que muda: estado, parâmetros e ambiente",
+      "page": 2,
+      "sha256": "2578b273e3207e15a3c9f62bba109b515f8af398a9f75f70633c777e03af30b6",
+      "headings": [
+        {
+          "id": "esp-ia-01a-s02-h1",
+          "title": "2. Anatomia de um sistema que muda: estado, parâmetros e ambiente"
+        }
+      ]
+    },
+    {
+      "id": "esp-ia-01a-s03",
+      "marker": "04",
+      "title": "3. Recursão, iteração e busca: o vocabulário computacional",
+      "page": 3,
+      "sha256": "595a0584f54fe4a38ba3f9338bfd5879d3ad3cb7daefdc0c9ede4fcbfa871c57",
+      "headings": [
+        {
+          "id": "esp-ia-01a-s03-h1",
+          "title": "3. Recursão, iteração e busca: o vocabulário computacional"
+        }
+      ]
+    },
+    {
+      "id": "esp-ia-01a-s04",
+      "marker": "05",
+      "title": "4. Raciocínio na inferência e test-time compute",
+      "page": 4,
+      "sha256": "7ea457d9d8cd478330fdca617a018daeb087120dfe3fe94e433cf025baf4749a",
+      "headings": [
+        {
+          "id": "esp-ia-01a-s04-h1",
+          "title": "4. Raciocínio na inferência e test-time compute"
+        },
+        {
+          "id": "esp-ia-01a-s04-h2",
+          "title": "4.1 Uma conta de custo que muda a negociação"
+        }
+      ]
+    },
+    {
+      "id": "esp-ia-01a-s05",
+      "marker": "06",
+      "title": "5. Self-Refine, Reflexion e RISE: três modos de corrigir erros",
+      "page": 5,
+      "sha256": "c7f3c2cf8c05fd54856ae0e25bd33c027cd6c4a22a330bcbd6e3f17f13ff58a6",
+      "headings": [
+        {
+          "id": "esp-ia-01a-s05-h1",
+          "title": "5. Self-Refine, Reflexion e RISE: três modos de corrigir erros"
+        }
+      ]
+    },
+    {
+      "id": "esp-ia-01a-s06",
+      "marker": "07",
+      "title": "6. Recursive Language Models: decompor contextos extensos",
+      "page": 6,
+      "sha256": "cfbbcb31d891370bf90a67a6a0bf6759d31f844a01d0ba6ae9543bea9e5ad1c2",
+      "headings": [
+        {
+          "id": "esp-ia-01a-s06-h1",
+          "title": "6. Recursive Language Models: decompor contextos extensos"
+        },
+        {
+          "id": "esp-ia-01a-s06-h2",
+          "title": "6.1 RLM versus RAG e context engineering"
+        },
+        {
+          "id": "esp-ia-01a-s06-h3",
+          "title": "6.2 Segurança e rastreabilidade da decomposição"
+        }
+      ]
+    },
+    {
+      "id": "esp-ia-01a-s07",
+      "marker": "08",
+      "title": "7. Agentic AI: quando raciocínio se transforma em ação",
+      "page": 7,
+      "sha256": "3b78d1995eede5eab6ba8fd866e53df85c272f61ed3248a1305140f2cfa6cdb1",
+      "headings": [
+        {
+          "id": "esp-ia-01a-s07-h1",
+          "title": "7. Agentic AI: quando raciocínio se transforma em ação"
+        }
+      ]
+    },
+    {
+      "id": "esp-ia-01a-s08",
+      "marker": "09",
+      "title": "8. Aprendizado contínuo, melhorias persistentes e modelos sucessores",
+      "page": 8,
+      "sha256": "c339fd66433fe19d4c408d52ebea31f456d2195664e6a79a4291d9afc1ae7150",
+      "headings": [
+        {
+          "id": "esp-ia-01a-s08-h1",
+          "title": "8. Aprendizado contínuo, melhorias persistentes e modelos sucessores"
+        }
+      ]
+    },
+    {
+      "id": "esp-ia-01a-s09",
+      "marker": "10",
+      "title": "9. Recursive self-improvement (RSI) e descoberta algorítmica",
+      "page": 9,
+      "sha256": "4866f39d5177a6ff0130e95baca7ed095a3834bd119d5e5eb7b82f9296b66967",
+      "headings": [
+        {
+          "id": "esp-ia-01a-s09-h1",
+          "title": "9. Recursive self-improvement (RSI) e descoberta algorítmica"
+        }
+      ]
+    },
+    {
+      "id": "esp-ia-01a-s10",
+      "marker": "11",
+      "title": "10. Laboratório computacional: três experimentos locais",
+      "page": 10,
+      "sha256": "56741e3539ca086d93d55613aa2f4e84db061d1a195d0c63f5c1c0e863e0e07b",
+      "headings": [
+        {
+          "id": "esp-ia-01a-s10-h1",
+          "title": "10. Laboratório computacional: três experimentos locais"
+        }
+      ]
+    },
+    {
+      "id": "esp-ia-01a-s11",
+      "marker": "12",
+      "title": "11. Da engenharia à negociação: ativos, preço e controle",
+      "page": 11,
+      "sha256": "0c9f996b6a29238922014fdafbc901680671c383e4921d3ba3d0375428cc617a",
+      "headings": [
+        {
+          "id": "esp-ia-01a-s11-h1",
+          "title": "11. Da engenharia à negociação: ativos, preço e controle"
+        },
+        {
+          "id": "esp-ia-01a-s11-h2",
+          "title": "11.1 Roteiro de diligência técnica"
+        },
+        {
+          "id": "esp-ia-01a-s11-h3",
+          "title": "11.2 Minuta de cláusulas bilíngues — propostas didáticas"
+        }
+      ]
+    },
+    {
+      "id": "esp-ia-01a-s12",
+      "marker": "13",
+      "title": "12. Direito positivo e caso resolvido de Advocacia Pública",
+      "page": 12,
+      "sha256": "34b57f4d94678d3913eaccc714c52f67b316303dc52df7efae81d13a860b31b6",
+      "headings": [
+        {
+          "id": "esp-ia-01a-s12-h1",
+          "title": "12. Direito positivo e caso resolvido de Advocacia Pública"
+        },
+        {
+          "id": "esp-ia-01a-s12-h2",
+          "title": "12.1 Caso resolvido C01 — triagem de requerimentos em autarquia federal"
+        }
+      ]
+    },
+    {
+      "id": "esp-ia-01a-s13",
+      "marker": "14",
+      "title": "13. Síntese, recuperação ativa e próximos passos",
+      "page": 13,
+      "sha256": "159951d8c3d022ea8d2f081aa5c50c166655f2624df7618321a38cf598d411d2",
+      "headings": [
+        {
+          "id": "esp-ia-01a-s13-h1",
+          "title": "13. Síntese, recuperação ativa e próximos passos"
+        },
+        {
+          "id": "esp-ia-01a-s13-h2",
+          "title": "Perguntas de recuperação (sem respostas nesta apostila)"
+        },
+        {
+          "id": "esp-ia-01a-s13-h3",
+          "title": "Caso autônomo C02 — aquisição de um sistema de melhorias"
+        },
+        {
+          "id": "esp-ia-01a-s13-h4",
+          "title": "Mapa de cobertura"
+        }
+      ]
+    },
+    {
+      "id": "esp-ia-01a-s14",
+      "marker": "15",
+      "title": "Glossário avançado bilíngue",
+      "page": 14,
+      "sha256": "a4a1d1dbeb53ac198dec847cf338913bf58ce8038e9299b615bc5437c4224972",
+      "headings": [
+        {
+          "id": "esp-ia-01a-s14-h1",
+          "title": "Glossário avançado bilíngue"
+        }
+      ]
+    },
+    {
+      "id": "esp-ia-01a-s15",
+      "marker": "16",
+      "title": "Referências primárias e alcance da conferência",
+      "page": 15,
+      "sha256": "dd03e6c6f9ca3cf57e5191d21f02451c11781703a00d41f6dc2032df8a1ef029",
+      "headings": [
+        {
+          "id": "esp-ia-01a-s15-h1",
+          "title": "Referências primárias e alcance da conferência"
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "curricularId": "ESP-IA-01A",
+      "subitem": "Inteligência recursiva e conexões contratuais complementares",
+      "sections": [
+        "esp-ia-01a-s00",
+        "esp-ia-01a-s01",
+        "esp-ia-01a-s02",
+        "esp-ia-01a-s03",
+        "esp-ia-01a-s04",
+        "esp-ia-01a-s05",
+        "esp-ia-01a-s06",
+        "esp-ia-01a-s07",
+        "esp-ia-01a-s08",
+        "esp-ia-01a-s09",
+        "esp-ia-01a-s10",
+        "esp-ia-01a-s11",
+        "esp-ia-01a-s12",
+        "esp-ia-01a-s13"
+      ],
+      "status": "delimitado"
+    }
+  ],
+  "sources": [],
+  "resources": [
+    {
+      "id": "esp-ia-01a-camadas",
+      "sectionId": "esp-ia-01a-s02",
+      "type": "figure",
+      "title": "Estado do sistema",
+      "src": "livros/esp-ia-01a/CAMADAS.svg",
+      "alt": "Contexto reúne prompts; memória guarda registros; orquestração define políticas; parâmetros são pesos, vieses e adaptadores; ambiente reúne fontes, ferramentas e avaliações. Alterar contexto ou memória não implica atualizar parâmetros.",
+      "orientation": "horizontal"
+    },
+    {
+      "id": "esp-ia-01a-recursao",
+      "sectionId": "esp-ia-01a-s03",
+      "type": "figure",
+      "title": "Expansão de subchamadas",
+      "src": "livros/esp-ia-01a/RECURSAO.svg",
+      "alt": "A raiz se divide em três subtarefas que se dividem em outras três. Os três níveis ilustrados somam respectivamente 1, 3 e 9 nós. Ramificação e profundidade elevam o total.",
+      "orientation": "horizontal"
+    },
+    {
+      "id": "esp-ia-01a-rlm",
+      "sectionId": "esp-ia-01a-s06",
+      "type": "figure",
+      "title": "Contexto externo e subchamadas",
+      "src": "livros/esp-ia-01a/RLM.svg",
+      "alt": "O ambiente mantém a entrada extensa; o modelo raiz inspeciona partes e organiza subchamadas com trechos mais curtos, depois agrega resultados. A janela de cada chamada continua limitada.",
+      "orientation": "horizontal"
+    }
+  ],
+  "activities": [],
+  "propositions": [],
+  "approval": {
+    "status": "autorizado_para_publicacao",
+    "inputSha256": "4c56f6886cd039fbcf648ea88654e2d26c3c1e53ecde5a72940f194678dd7b31",
+    "reviewSha256": "7ded18d53f75a44a670ae4fee71187adbe79b435cb50e6411699059a162ea048",
+    "record": "Revisão independente do recorte, edição 0.2. Integração condicionada à validação técnica."
+  },
+  "reviewCards": [
+    {
+      "cardId": "ESP-IA-01A-F01",
+      "status": "aprovado",
+      "label": "Especialização complementar · revisão independente"
+    },
+    {
+      "cardId": "ESP-IA-01A-F02",
+      "status": "aprovado",
+      "label": "Especialização complementar · revisão independente"
+    },
+    {
+      "cardId": "ESP-IA-01A-F03",
+      "status": "aprovado",
+      "label": "Especialização complementar · revisão independente"
+    },
+    {
+      "cardId": "ESP-IA-01A-F04",
+      "status": "aprovado",
+      "label": "Especialização complementar · revisão independente"
+    },
+    {
+      "cardId": "ESP-IA-01A-F05",
+      "status": "aprovado",
+      "label": "Especialização complementar · revisão independente"
+    },
+    {
+      "cardId": "ESP-IA-01A-F06",
+      "status": "aprovado",
+      "label": "Especialização complementar · revisão independente"
+    },
+    {
+      "cardId": "ESP-IA-01A-F07",
+      "status": "aprovado",
+      "label": "Especialização complementar · revisão independente"
+    },
+    {
+      "cardId": "ESP-IA-01A-F08",
+      "status": "aprovado",
+      "label": "Especialização complementar · revisão independente"
+    }
+  ]
+}
