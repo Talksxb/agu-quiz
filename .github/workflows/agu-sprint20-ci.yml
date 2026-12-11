@@ -25,6 +25,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: UX CORRECAO02 — restituição exata sem tocar no banco
+        run: node tests/ux-correcao02-historico.cjs
       - name: UX CORRECAO01 — escopo e restituição exata
         run: node tests/ux-correcao01-historico.cjs
       - name: UX AA01 — preferências de apresentação e restauração do leitor
@@ -251,6 +253,8 @@ jobs:
         run: node tests/evo-ele04-local.cjs
       - name: Flashcards ENAP — oito cartões de Teoria Geral e histórico
         run: node tests/enap-tgpfh-cards-browser.cjs
+      - name: UX CORRECAO02 — matéria, formato, retorno e histórico
+        run: node tests/ux-correcao02-browser.cjs
       - name: UX CORRECAO01 — resposta, foco e preservação do histórico
         run: node tests/ux-correcao01-browser.cjs
       - name: Praticar — matéria, formato, resposta e caso com retorno
@@ -591,6 +595,10 @@ jobs:
           node -e "fetch('https://talksxb.github.io/agu-quiz/laboratorio-leitura.html').then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.text()}).then(t=>{if(!t.includes('Laboratório de Leitura Jurídica'))throw Error('Conteúdo divergente'); console.log('LAB_PUBLICADO_OK')}).catch(e=>{console.error(e);process.exit(1)})"
       - name: Instalar navegador para validar a URL publicada
         run: npm install --no-save playwright axe-core && npx playwright install --with-deps chromium
+      - name: UX CORRECAO02 — cobertura, foco e bytes em produção
+        env:
+          AGU_UX_CORRECAO02_URL: https://talksxb.github.io/agu-quiz/
+        run: node tests/ux-correcao02-browser.cjs
       - name: UX CORRECAO01 — caminho real, foco e bytes no Pages
         env:
           AGU_UX_CORRECAO_URL: https://talksxb.github.io/agu-quiz/

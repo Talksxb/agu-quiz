@@ -1,0 +1,87 @@
+'use strict';
+const A=require('node:assert/strict'),C=require('node:crypto'),fs=require('node:fs'),path=require('node:path');
+const {chromium}=require('playwright'),u=require('./aud-ux-browser-utils.cjs');
+const project=require('./ux-correcao02-historico.cjs');
+const fixture=require('./fixtures/ux-correcao02-projection.json');
+const root=path.resolve(__dirname,'..'),live=process.env.AGU_UX_CORRECAO02_URL;
+const sha=b=>C.createHash('sha256').update(b).digest('hex');
+const records=p=>p.evaluate(()=>({
+ attempts:JSON.parse(localStorage.getItem('agu_quiz_mvp1_2026')||'{}').answers||[],
+ srs:localStorage.getItem('agu_quiz_revisao_inteligente_v1')
+}));
+const banks=p=>p.evaluate(()=>({practice:Q,official:AGUCurrentQuestions.items,cards:AGUReview.searchCards()}));
+(async()=>{
+ const html=fs.readFileSync(path.join(root,'index.html'),'utf8'),before=project(html,'index.html');
+ A.equal(sha(before),fixture.before);A.equal(sha(html),fixture.after);
+ const srv=live?{base:live,close(){}}:await u.server(root);
+ if(live){
+  A.equal(live,'https://talksxb.github.io/agu-quiz/');
+  const url=new URL('index.html?ux_correcao02='+fixture.after.slice(0,20),live);
+  const r=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(12000)});
+  A.equal(r.status,200);A.equal(sha(Buffer.from(await r.arrayBuffer())),fixture.after);
+  console.log('UX_CORRECAO02_PAGES_BYTES_OK');
+ }
+ const b=await chromium.launch({executablePath:process.env.AGU_CHROMIUM_BIN,args:['--no-sandbox']});
+ try{
+  const url=new URL('index.html?abrir=praticar',srv.base).href;
+  const old=await b.newPage();
+  await old.route('**/index.html?abrir=praticar',r=>r.fulfill({body:before,contentType:'text/html;charset=utf-8'}));
+  await old.goto(url);
+  const baseline=await banks(old);await old.close();
+  const widths=[320,390,430,1280];
+  for(const width of widths){
+   const p=await b.newPage({viewport:{width,height:width===320?568:820},isMobile:width<=430,hasTouch:width<=430});
+   const errors=[];p.on('pageerror',e=>errors.push(e.message));
+   await p.goto(url);
+   A.deepEqual(await banks(p),baseline);
+   const evidence=await p.evaluate(()=>AGUPractice.catalog(Q,D).map(({code,items})=>({
+    code,
+    count:items.filter(q=>q.type==='ce'||q.type==='mc').length,
+    eligible:items.filter(isPracticeObjective).length,
+    sample:items.filter(q=>q.type==='mc'||q.type==='ce').find(q=>q.id!=='AUT240-ADM-001')
+   })));
+   A.equal(evidence.length,17);A.ok(evidence.every(e=>e.count>0&&e.count===e.eligible&&e.sample));
+   const allSamples=evidence.map(x=>x.sample);
+   const optional=baseline.practice.find(x=>x.id==='AUT240-ADM-002');
+   const samples=width===390?allSamples.concat(optional):[allSamples.find(x=>x.type==='ce'),optional];
+   const count=evidence.reduce((n,e)=>n+e.count,0);
+   await p.evaluate(()=>AGUReview.deckStart('CON-06'));
+   const beforeRecords=await records(p);
+   for(const q of samples){
+    A.equal(await p.evaluate(({topic,id})=>{startQuiz(topic,id);return current.id},{topic:q.topic,id:q.id}),q.id);
+    A.equal(await p.locator('.feedback').count(),0);
+    const chosen=q===optional?0:(width===1280?q.right:(q.right+1)%q.opts.length);
+    const button=p.locator('.options button').nth(chosen);
+    if(width<=430)await button.tap();else await button.press('Space');
+    A.equal(await p.locator('.feedback').count(),0);
+    await p.getByRole('button',{name:'Conferir resposta'}).press('Enter');
+    const result=p.locator('#praticar-fato-decisivo'), text=await result.innerText();
+    const key=q.type==='mc'?'A correta é '+String.fromCharCode(65+q.right)+'.':'Gabarito: '+q.opts[q.right]+'.';
+    A.equal(text,(chosen===q.right?'Você acertou. ':'Resposta incorreta. ')+key);
+    A.equal(await result.evaluate(e=>document.activeElement===e),true);
+    A.ok(await result.evaluate(e=>{const r=e.getBoundingClientRect();return r.top>=-1&&r.bottom<innerHeight&&e.contains(document.elementFromPoint(r.left+4,r.top+r.height/2))}));
+    A.ok(await p.locator('.feedback').getByText(q.why,{exact:true}).first().isVisible());
+    if(q===optional)A.ok(await p.getByText('Por que A não funciona:',{exact:true}).isVisible());
+    if(q.type==='ce')A.equal(await p.locator('.feedback').getByText(/^Por que [A-E] não funciona:/).count(),0);
+    const now=await records(p),last=now.attempts.at(-1);
+    A.deepEqual([last.question,last.selected,last.correct],[q.id,chosen,chosen===q.right]);
+    A.equal(now.srs,beforeRecords.srs);
+   }
+   const withAttempts=await records(p);
+   const draft=baseline.practice.find(q=>q.type==='open'&&!q.opts);
+   A.ok(draft);
+   await p.evaluate(({id,topic})=>startQuiz(topic,id),draft);
+   await p.locator('#openAnswer').fill('Uma resposta aberta para conferir o fluxo sintético de estudo.');
+   await p.getByRole('button',{name:'Guardar rascunho sem pontuar'}).click();
+   A.equal(await p.locator('#praticar-fato-decisivo').count(),0);
+   const after=await records(p);
+   A.equal(after.attempts.at(-1).correct,null);
+   A.deepEqual(after.attempts.slice(0,-1),withAttempts.attempts);
+   A.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+   await p.reload();A.deepEqual(await records(p),after);
+   A.deepEqual(errors,[]);
+   console.log('UX_CORRECAO02_BROWSER_OK',width,evidence.length,count,samples.length,'sem alteração do banco ou histórico');
+   await p.close();
+  }
+ }finally{await b.close();srv.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});
