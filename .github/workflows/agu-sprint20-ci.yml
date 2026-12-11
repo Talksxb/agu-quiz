@@ -35,6 +35,8 @@ jobs:
         run: node tests/ux-tema-001-historico.cjs
       - name: UX CONTROLES 01 — escopo, nove ativos e projeção do leitor
         run: node tests/ux-controles01-historico.cjs
+      - name: AUT240 ADM03 — seis questões e restituição histórica
+        run: node tests/aut240-adm03-validacao.cjs
       - name: AUT240 lote 02 — fidelidade, IDs e restituição histórica
         run: node tests/aut240-lote02-validacao.cjs
       - name: ENAP — revisão, fontes e IDs autorizados
@@ -199,6 +201,7 @@ jobs:
       - run: npm install --no-save playwright axe-core && npx playwright install --with-deps chromium
       - run: node tests/enap-piso-browser.cjs
       - run: node tests/aut240-lote02-browser.cjs
+      - run: node tests/aut240-adm03-browser.cjs
   exportacao-editorial:
     runs-on: ubuntu-latest
     timeout-minutes: 8
@@ -584,6 +587,10 @@ jobs:
           node -e "fetch('https://talksxb.github.io/agu-quiz/laboratorio-leitura.html').then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.text()}).then(t=>{if(!t.includes('Laboratório de Leitura Jurídica'))throw Error('Conteúdo divergente'); console.log('LAB_PUBLICADO_OK')}).catch(e=>{console.error(e);process.exit(1)})"
       - name: Instalar navegador para validar a URL publicada
         run: npm install --no-save playwright axe-core && npx playwright install --with-deps chromium
+      - name: AUT240 ADM03 — questões, gabaritos e histórico no Pages
+        env:
+          AGU_AUT240_ADM03_URL: https://talksxb.github.io/agu-quiz/
+        run: node tests/aut240-adm03-browser.cjs
       - name: TJDFT DF-001 — bytes, cartões e fontes no Pages
         env:
           AGU_TJDFT_DF001_URL: https://talksxb.github.io/agu-quiz/

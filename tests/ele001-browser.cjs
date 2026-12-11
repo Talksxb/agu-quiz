@@ -3,7 +3,7 @@ const A=require('node:assert/strict'),{chromium}=require('playwright'),u=require
 const root=path.resolve(__dirname,'..'),zip={AGU_AUTHORED_BACKLOG:[]};zip.window=zip;
 for(const f of Object.keys(require('./fixtures/ele001-release.json')))vm.runInNewContext(fs.readFileSync(path.join(root,f),'utf8'),zip);
 const piso=require('./enap-piso-validacao.cjs').rows,pisoIds=new Set(piso.map(x=>x.id));
-const aut240=require('./aut240-lote02-validacao.cjs').rows,autIds=new Set(aut240.map(x=>x.id));
+const aut240=[...require('./aut240-lote02-validacao.cjs').rows,...require('./aut240-adm03-validacao.cjs').rows],autIds=new Set(aut240.map(x=>x.id));
 const {civ,df,esp01a,esp01aFiles}=require('./amb-piloto-001-counts.cjs');
 const complement={AGU_AUTHORED_BACKLOG:[]};complement.window=complement;
 if(esp01a.questions)for(const file of esp01aFiles)vm.runInNewContext(fs.readFileSync(path.join(root,file),'utf8'),complement);

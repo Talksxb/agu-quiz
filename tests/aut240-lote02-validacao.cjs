@@ -22,8 +22,10 @@ for(const layer of d.layers){
 }
 if(require.main===module){
  const esp=require('./enap-tgpfh-cards-historico.cjs').restoreEspIa01a;
- const preDf001=require('./tjdft-df001-historico.cjs')(index,'index.html');
- if(preDf001!==index)a.throws(()=>esp(index+'\n','index.html'),/entrada exata TJDFT-DF001/);
+ const preAdm=require('./aut240-adm03-historico.cjs')(index,'index.html');
+ if(preAdm!==index)a.throws(()=>esp(index+'\n','index.html'),/entrada exata AUT240-ADM03/);
+ const preDf001=require('./tjdft-df001-historico.cjs')(preAdm,'index.html');
+ if(preDf001!==preAdm)a.throws(()=>esp(preAdm+'\n','index.html'),/entrada exata TJDFT-DF001/);
  const preTheme=require('./ux-tema-001-historico.cjs')(preDf001,'index.html');
  if(preTheme!==preDf001)a.throws(()=>esp(preDf001+'\n','index.html'),/entrada exata UX-TEMA-001/);
  const preCiv=require('./civ-leitura01-historico.cjs')(preTheme,'index.html');

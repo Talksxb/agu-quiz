@@ -1,0 +1,40 @@
+{
+  "base": "d881b6faf285da2a6f49ab07b7f8340806f003ba",
+  "path": "dados/questoes-autorais-aut240-adm03.js",
+  "tag": "<script src=\"dados/questoes-autorais-aut240-adm03.js\"></script>",
+  "index": {
+    "before": "12837d0e756c15f06afe83455220bcc4bb7f17cf9d708a744bfebb0d767e404e",
+    "after": "8a02d45cb1843bb01522d755a68a33a73f70546d5e88032cad1370f35d9f9d1a",
+    "old": "<script src=\"dados/questoes-autorais-adm-spr01.js\"></script>",
+    "replacement": "<script src=\"dados/questoes-autorais-adm-spr01.js\"></script>\n<script src=\"dados/questoes-autorais-aut240-adm03.js\"></script>"
+  },
+  "scriptSha256": "f0d3f3552ae5e4f731bfde575aa502b1890ce479c1f369fb6f0484611cf1c087",
+  "rowsSha256": "76d551b3fee0b8cb4dd0753c198cc66c75a10c4c547e0e0732627b276c10eaa7",
+  "candidate": "9948e83ca127bc7ec483906ce3b337920257a9d719546b408995810e0c3d14ca",
+  "review": "0ebf30d719d182babdaad6be4e970c570ac71b82c2c413eb713f208dce6f327f",
+  "keys": [
+    3,
+    1,
+    2,
+    4,
+    0,
+    1
+  ],
+  "curricularIds": {
+    "AUT240-ADM-001": "ADM-66",
+    "AUT240-ADM-002": "ADM-06",
+    "AUT240-ADM-003": "ADM-66",
+    "AUT240-ADM-004": "ADM-66",
+    "AUT240-ADM-005": "ADM-66",
+    "AUT240-ADM-006": "ADM-66"
+  },
+  "material": {
+    "AUT240-ADM-001": "9fef9c28bc5e2b8536a092e1a7217f7bcff8ec18534456727a7fdc2fbb458756",
+    "AUT240-ADM-002": "d6cc15c9526cee82cc715cc800670fe369d34a8069a4e68034179362fe98ecfa",
+    "AUT240-ADM-003": "183680b75b662b2aa939813ac3cff8e8e6b7b6838e5cdc686e5898b9bb1c75e3",
+    "AUT240-ADM-004": "b6c3f615312869b9870843e20264ec95d81d212f5244ce3161d09b5b595eb112",
+    "AUT240-ADM-005": "9bcc06d00a279cb1966513a135d8bd9332c79918bdbd8d7b154b9fb3019191e1",
+    "AUT240-ADM-006": "bb6d0626ca1803746b30f7b6e25495041df2afc8f2600c0d9369b523b7965693"
+  },
+  "topic": "ADM/Processo administrativo"
+}
