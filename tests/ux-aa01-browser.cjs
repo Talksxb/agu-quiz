@@ -55,8 +55,19 @@ const take=page=>page.evaluate(([n,p,r])=>({
     A.deepEqual([conBefore.size,conBefore.height,start.size,start.height],[24,1.65,22,1.95]);
     A.equal(start.pref,null);
     const aa=page.locator('#ux-book-aa');
-    if(after)A.equal(await page.getByRole('button',{name:'Aa · Ajustar leitura',exact:true}).count(),1);
-    else A.equal(await page.getByRole('button',{name:'Aa',exact:true}).count(),1);
+    const label=after?'Aa: ajustar leitura':'Aa';
+    A.equal(await page.getByRole('button',{name:label,exact:true}).count(),1);
+    A.equal(await aa.innerText(),label,'o texto visível também dá nome ao botão');
+    const tap=await aa.boundingBox();
+    A.ok(tap&&tap.width>=44&&tap.height>=44,'alvo de toque de 44 px');
+    if(after){
+     await page.addScriptTag({path:require.resolve('axe-core/axe.min.js')});
+     const check=await page.evaluate(async()=>{
+      const r=await axe.run('#ux-book-aa',{runOnly:['label-content-name-mismatch','button-name']});
+      return {violations:r.violations.map(v=>v.id),incomplete:r.incomplete.map(v=>v.id),namePassed:r.passes.some(v=>v.id==='button-name')};
+     });
+     A.deepEqual(check,{violations:[],incomplete:[],namePassed:true},'nome de botão sem divergências ou revisão manual pendente');
+    }
     if(mobile)await aa.tap();else await aa.press('Enter');
     await page.locator('#reading-size').waitFor({state:'visible'});
     A.ok(await page.locator('#reading-size').evaluate(e=>document.activeElement===e));

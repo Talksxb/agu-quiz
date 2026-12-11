@@ -218,7 +218,7 @@ function init(){
  const metrics=document.createElement('details');metrics.id='ux-book-metrics';metrics.open=true;const ms=document.createElement('summary');ms.textContent='Tempo e progresso';metrics.append(ms);stats.before(metrics);metrics.append(stats,progress);
  const tools=document.createElement('div');tools.className='ux-book-tools';tools.setAttribute('role','group');tools.setAttribute('aria-label','Ferramentas da leitura');
  const mode=button('ux-book-immersive','Modo imersivo',()=>setImmersive(!immersive));mode.setAttribute('aria-pressed','false');
- const aa=button('ux-book-aa','Aa',()=>{settings.open=true;$('reading-size').focus()});aa.setAttribute('aria-label','Aa · Ajustar leitura');
+ const aa=button('ux-book-aa','Aa: ajustar leitura',()=>{settings.open=true;$('reading-size').focus()});
  const ix=button('ux-book-show-index','Índice',()=>{index.open=true;$('page').focus()});
  const next=button('ux-book-next','Próxima seção (sem concluir)',()=>{const sel=$('page'),i=Number(sel.value);if(i<sel.options.length-1)root.AGULivros?.move(i+1)});
  tools.append(mode,aa,ix,next);study.prepend(tools);
