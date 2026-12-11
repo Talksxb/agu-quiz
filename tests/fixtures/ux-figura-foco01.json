@@ -1,0 +1,6 @@
+{
+  "before": "640a8f648d98a184cf45818cb497bebc843c54d1ec6b28101e6c93522f6b9eca",
+  "after": "ff0fcc540000f105d0a802bb18237052a8a9038f296d63b66bb75d084a02a752",
+  "previous": "$('figure-dialog').addEventListener('close',()=>zoomTrigger?.focus());",
+  "current": "$('figure-dialog').addEventListener('close',()=>{\n  const dialog=$('figure-dialog'),active=document.activeElement;\n  // O navegador normalmente já devolveu o foco. Uma navegação iniciada depois\n  // do fechamento não deve perder o foco quando chega o evento close enfileirado.\n  if(dialog.open||!zoomTrigger?.isConnected)return;\n  if(!active||active===document.body||active===document.documentElement||dialog.contains(active))zoomTrigger.focus({preventScroll:true});\n });"
+}

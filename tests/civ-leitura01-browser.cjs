@@ -35,12 +35,13 @@ async function run(){
   assert.equal(new URL(base).protocol,'https:');assert.equal(new URL(base).hostname,'talksxb.github.io');
   const versions=require('./fixtures/civ-leitura01-projection.json');
   const theme=require('./fixtures/ux-tema-001-projection.json');
+  const focus=require('./fixtures/ux-figura-foco01.json');
   let err;
   for(let i=0;i<16;i++){
    try{
     const crypto=require('node:crypto');
     await Promise.all(Object.entries(versions).map(async ([file,meta])=>{
-     const remote=new URL(file,base);const sha=theme[file]?.after||meta.after;remote.searchParams.set('civ',sha.slice(0,12));
+     const remote=new URL(file,base);const sha=(file==='metodo-agu.js'?focus.after:null)||theme[file]?.after||meta.after;remote.searchParams.set('civ',sha.slice(0,12));
      const r=await fetch(remote,{cache:'no-store',signal:AbortSignal.timeout(10000)});
      assert.equal(r.status,200,file);
      assert.equal(crypto.createHash('sha256').update(Buffer.from(await r.arrayBuffer())).digest('hex'),sha,file);
@@ -74,10 +75,27 @@ async function run(){
      const launch=ancestor.getByRole('button',{name:'Ampliar: '+f.title});
      await launch.press('Enter');
      assert.equal(await p.locator('#figure-dialog').isVisible(),true);
+     assert.equal(await p.locator('#figure-title').innerText(),f.title,'a figura aberta deve pertencer ao botão acionado');
      await p.waitForFunction(()=>{const i=document.getElementById('figure-image');return i?.complete&&i.naturalWidth>0});
      await p.locator('#figure-close').click();
      await p.waitForFunction(({section,title})=>{const e=document.querySelector('#'+section+' .method-figure button');return e&&(e.getAttribute('aria-label')||e.textContent)==='Ampliar: '+title&&document.activeElement===e},{section:f.sectionId,title:f.title});
     }
+    const [first,second]=editorial.resources;
+    await p.locator('#'+first.sectionId+' .method-figure button').press('Enter');
+    assert.equal(await p.locator('#figure-title').innerText(),first.title);
+    const regression=await p.evaluate(section=>new Promise(resolve=>{
+     const dialog=document.getElementById('figure-dialog');
+     const next=document.querySelector('#'+section+' .method-figure button');
+     dialog.addEventListener('close',()=>resolve({closed:!dialog.open,retained:document.activeElement===next}),{once:true});
+     document.getElementById('figure-close').click();
+     next.focus();
+    }),second.sectionId);
+    assert.deepEqual(regression,{closed:true,retained:true},'close enfileirado não deve devolver foco à figura anterior');
+    await p.keyboard.press('Enter');
+    assert.equal(await p.locator('#figure-title').innerText(),second.title,'o segundo botão conserva o foco e recebe Enter');
+    await p.keyboard.press('Escape');
+    await p.waitForFunction(section=>!document.querySelector('#figure-dialog')?.open&&document.activeElement===document.querySelector('#'+section+' .method-figure button'),second.sectionId);
+    console.log('UX_FIGURA_FOCO01_OK',width);
     for(let j=1;j<=2;j++){
      await p.goto(url(base,pageSection[j]));
      const target=p.locator('#'+pageSection[j]);
