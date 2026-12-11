@@ -23,7 +23,10 @@ const state=p=>p.evaluate(()=>({
     for(const [file,expected] of [['index.html',d.index.after],[d.path,d.scriptSha256]]){
      const target=new URL(file,live);target.searchParams.set('adm03',expected.slice(0,15));
      const r=await fetch(target,{cache:'no-store',signal:AbortSignal.timeout(12000)});
-     A.equal(r.status,200,file);A.equal(sha(Buffer.from(await r.arrayBuffer())),expected,file);
+     A.equal(r.status,200,file);
+     const body=Buffer.from(await r.arrayBuffer());
+     const projected=file==='index.html'?require('./ux-correcao01-historico.cjs')(body.toString('utf8'),file):body;
+     A.equal(sha(projected),expected,file);
     }
     err=null;break;
    }catch(e){err=e;await new Promise(r=>setTimeout(r,2500));}
@@ -69,7 +72,13 @@ const state=p=>p.evaluate(()=>({
     if(width<=430)await sel.tap();else await sel.press('Space');
     A.equal(await p.locator('.feedback').count(),0);
     await p.getByRole('button',{name:'Conferir resposta'}).press('Enter');
-    A.ok(await p.locator('.feedback').getByText(q.why,{exact:true}).first().isVisible());
+    const comment=p.locator('.feedback').getByText(q.why,{exact:true}).first();
+    const full=p.locator('.feedback').getByText('Ver comentário completo e fonte',{exact:true});
+    if(q.id==='AUT240-ADM-001'&&await full.isVisible()){
+     A.equal(await comment.isVisible(),false);
+     await full.click();
+    }
+    A.ok(await comment.isVisible());
     const last=(await state(p)).history.at(-1);
     A.deepEqual([last.question,last.selected,last.correct],[q.id,chosen,chosen===q.right]);
     A.ok((await p.locator('.feedback a').evaluateAll(xs=>xs.map(e=>e.getAttribute('href')))).includes(q.source.url));
