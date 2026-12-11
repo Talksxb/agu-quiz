@@ -25,6 +25,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: AUT240 lote 02 — fidelidade, IDs e restituição histórica
+        run: node tests/aut240-lote02-validacao.cjs
       - name: ENAP — revisão, fontes e IDs autorizados
         run: node tests/enap-piso-validacao.cjs
       - name: ENAP-TGPFH-02 — revisão, fidelidade e 18 IDs novos
@@ -186,6 +188,7 @@ jobs:
           node-version: '22'
       - run: npm install --no-save playwright axe-core && npx playwright install --with-deps chromium
       - run: node tests/enap-piso-browser.cjs
+      - run: node tests/aut240-lote02-browser.cjs
   exportacao-editorial:
     runs-on: ubuntu-latest
     timeout-minutes: 8
