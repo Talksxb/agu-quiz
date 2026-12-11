@@ -3,6 +3,7 @@ const {chromium}=require('playwright'),A=require('node:assert/strict'),fs=requir
 const root=p.resolve(__dirname,'..'),types={'.js':'application/javascript','.css':'text/css','.json':'application/json','.html':'text/html; charset=UTF-8'};
 const espCount=Number(fs.existsSync(p.join(root,'livros/catalogo-esp-ia.json')));
 const esp01aCount=Number(fs.existsSync(p.join(root,'livros/esp-ia-01a.json')));
+const civCount=Number(fs.existsSync(p.join(root,'livros/catalogo-civil.json')));
 const server=http.createServer((req,res)=>{const file=p.resolve(root,'.'+new URL(req.url,'http://localhost').pathname);if(!file.startsWith(root+'/'))return res.writeHead(404).end();fs.readFile(file,(error,bytes)=>res.writeHead(error?404:200,{'Content-Type':types[p.extname(file)]||'application/octet-stream'}).end(bytes))});
 (async()=>{await new Promise(r=>server.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+server.address().port+'/';
 const browser=await chromium.launch({executablePath:process.env.AGU_CHROMIUM_BIN||undefined,args:['--no-sandbox']});
@@ -15,7 +16,8 @@ try{
    await page.goto(base+'livros-agu.html');
    const card=page.locator('#discipline-ELE + div [data-book="'+id+'"]');await card.waitFor();
    A.equal(await page.locator('#cards button[data-book="esp-ia-01"]').count(),espCount);A.equal(await page.locator('#cards button[data-book="esp-ia-01a"]').count(),esp01aCount);
-   A.equal(await page.locator('#cards button[data-book]:not([data-book="esp-ia-01"]):not([data-book="esp-ia-01a"]):not([data-book="con-v4"]):not([data-book="con-v5"]):not([data-book="con-v2"]):not([data-book="con-v3"]):not([data-book="pc-volume-4"]):not([data-book="pc-volume-2"]):not([data-book="pc-volume-5"])').count(),17);
+ A.equal(await page.locator('#cards button[data-book="civ-volume-3"]').count(),civCount);
+   A.equal(await page.locator('#cards button[data-book]:not([data-book="esp-ia-01"]):not([data-book="esp-ia-01a"]):not([data-book="con-v4"]):not([data-book="con-v5"]):not([data-book="con-v2"]):not([data-book="con-v3"]):not([data-book="pc-volume-4"]):not([data-book="pc-volume-2"]):not([data-book="pc-volume-5"]):not([data-book="civ-volume-3"])').count(),17);
    A.equal(await page.locator('#discipline-PC + div button:not([data-book="pc-volume-4"]):not([data-book="pc-volume-2"]):not([data-book="pc-volume-5"])').count(),2);
    A.equal(await page.locator('#discipline-AMB + div button').count(),9);
    if(width<768)await card.tap();else{await card.focus();await page.keyboard.press('Enter')}
@@ -38,5 +40,6 @@ try{
   A.deepEqual(errors,[]);console.log('Eleitoral navegador PASS',width);await c.close();
  }
  const fallback=await browser.newPage();await fallback.route('**/livros/catalogo-eleitoral.json',r=>r.abort());await fallback.goto(base+'livros-agu.html');
- await fallback.locator('[data-book="pc-volume-1"]').waitFor();A.equal(await fallback.locator('#cards button[data-book="esp-ia-01"]').count(),espCount);A.equal(await fallback.locator('#cards button[data-book="esp-ia-01a"]').count(),esp01aCount);A.equal(await fallback.locator('#cards button[data-book]:not([data-book="esp-ia-01"]):not([data-book="esp-ia-01a"]):not([data-book="con-v4"]):not([data-book="con-v5"]):not([data-book="con-v2"]):not([data-book="con-v3"]):not([data-book="pc-volume-4"]):not([data-book="pc-volume-2"]):not([data-book="pc-volume-5"])').count(),15);
+ await fallback.locator('[data-book="pc-volume-1"]').waitFor();A.equal(await fallback.locator('#cards button[data-book="esp-ia-01"]').count(),espCount);A.equal(await fallback.locator('#cards button[data-book="esp-ia-01a"]').count(),esp01aCount);
+ A.equal(await fallback.locator('#cards button[data-book="civ-volume-3"]').count(),civCount);A.equal(await fallback.locator('#cards button[data-book]:not([data-book="esp-ia-01"]):not([data-book="esp-ia-01a"]):not([data-book="con-v4"]):not([data-book="con-v5"]):not([data-book="con-v2"]):not([data-book="con-v3"]):not([data-book="pc-volume-4"]):not([data-book="pc-volume-2"]):not([data-book="pc-volume-5"]):not([data-book="civ-volume-3"])').count(),15);
 }finally{await browser.close();server.close()}})().catch(e=>{console.error(e);server.close();process.exitCode=1});
