@@ -1,0 +1,25 @@
+{
+  "schema": "agu-reader-section-delta-v1",
+  "chapterId": "pc-volume-3",
+  "sectionId": "pc-volume-3-pc-22",
+  "pageIndex": 2,
+  "edition": "0.4",
+  "legalReviewDate": "2026-12-11",
+  "reviewScope": "Quatro passos, art. 15 republicado e rótulo. Não estende a aprovação da edição anterior.",
+  "beforeSha256": "963fe963d401a55f55e09b9b652a8b0e9be655a2dcb088bed0773bf2fee15dec",
+  "afterSha256": "4d90e52475dd60f8c639dcffd9046dbd3126a9e5ce9f927dabd55a852950fbe1",
+  "delta": [
+    {
+      "before": "**Piloto de Leitura AGU · v0.2 · 2 de dezembro de 2026 · não publicado.**",
+      "after": "**Recorte de leitura AGU · v0.2 · conferência de 2 de dezembro de 2026.**"
+    },
+    {
+      "before": "[Resolução CJF 995/2026, de 6 de outubro, referendada em 19 de outubro](https://www.cjf.jus.br/cjf/noticias/2026/outubro/conselho-referenda-norma-que-reforca-controle-sobre-precatorios)",
+      "after": "[Resolução CJF 995/2026, de 6 de outubro, referendada em 19 de outubro](https://www.cjf.jus.br/cjf/noticias/2026/outubro/conselho-referenda-norma-que-reforca-controle-sobre-precatorios), com redação republicada no [DOU de 23/10/2026, p. 119](https://pesquisa.in.gov.br/imprensa/jsp/visualiza/index.jsp?data=23/10/2026&jornal=515&pagina=119) e [p. 120](https://pesquisa.in.gov.br/imprensa/jsp/visualiza/index.jsp?data=23/10/2026&jornal=515&pagina=120)"
+    },
+    {
+      "before": "| Distinção | Teste decisivo |",
+      "after": "**Mapa de decisão · quando requisitar e por qual via?**\n\n- **Passo 1. O que já pode ser exigido?** Compare o título com a conta. Na Justiça Federal, confira se o direito e, quando necessária, a liquidação ficaram definitivos. Na execução, confirme se o prazo para impugnar passou sem oposição ou se a decisão sobre a impugnação ficou definitiva. Isso não obriga a esperar pela parte que continua em disputa quando a parcela a requisitar já atende ao passo seguinte.\n- **Passo 2. Só uma parte está pronta?** Ela pode seguir se for autônoma e efetivamente incontroversa: deve continuar devida mesmo que a Fazenda vença no restante. Na Justiça Federal, verifique se não houve impugnação sobre a parcela ou se ela ficou definitivamente decidida ou preclusa. Se a impugnação ou os embargos contestam a existência, a validade, a liquidez ou a exigibilidade do título ou da obrigação quanto à parcela, a cifra indicada só por cautela não a torna incontroversa. Se houver recurso pendente sobre a parcela, ela não é incontroversa só porque o recurso não suspende a execução. A exceção é o juízo da execução certificar, em decisão própria, que houve preclusão ou que não há insurgência processualmente válida sobre essa parcela.\n- **Passo 3. Qual é o total considerado para o teto?** Compare o total executado por beneficiário com o limite do ente devedor, não apenas a parte que já pode seguir. **Até o teto: RPV. Acima: precatório**, inclusive para a parcela que pode ser requisitada agora. Se houver renúncia expressa e válida ao excedente, a comparação usa o crédito inteiro que sobrou. O valor renunciado não fica reservado para outro requisitório.\n- **Passo 4. O crédito é alimentar e tem superpreferência?** Isso pode antecipar o pagamento de uma parcela dentro do regime do precatório, nos limites constitucionais. Não transforma essa parcela em RPV.\n\nNo caso da abertura, anote dois valores antes de ler a solução: o que já pode ser requisitado e o que entra na comparação com o teto. Se forem diferentes, explique por quê.\n\n| Distinção | Teste decisivo |"
+    }
+  ]
+}

@@ -5,12 +5,21 @@ const root=path.resolve(__dirname,'..'),read=p=>fs.readFileSync(path.join(root,p
 const id='pc-volume-3', ids=['PC-21','PC-22','PC-23','PC-28'],recipient='livros/respostas/pc-volume-3.html';
 const m=json('livros/editorial/'+id+'.json'),runtime=compile(root,m),reader=json(m.readerPath),method=json('livros/metodo/'+id+'.json');
 assert.deepEqual(m.curricularIds,ids);
-assert.deepEqual(runtime.reader,reader);
-assert.deepEqual({...runtime.data,reviewCards:[]},method);
+// O acervo originalmente aprovado é recompilado e testado sem alterar seus hashes.
+const delta=json('livros/erratas/pc-volume-3-pc22-mapa.json'), before=runtime.reader.pages[2].text;
+assert.deepEqual([delta.schema,delta.chapterId,delta.sectionId,delta.pageIndex,delta.edition],['agu-reader-section-delta-v1',id,'pc-volume-3-pc-22',2,m.edition]);
+assert.equal(hash(before),delta.beforeSha256);
+assert.equal(delta.delta.length,3);
+let after=before;
+for(const d of delta.delta){assert.equal(after.split(d.before).length,2,'trecho exato a substituir');after=after.replace(d.before,()=>d.after);}
+assert.equal(hash(after),delta.afterSha256);
+assert.equal(after.split('### 4. A data')[1],before.split('### 4. A data')[1],'preserva calendário, caso e recuperação');
+assert.deepEqual({...runtime.reader,pages:runtime.reader.pages.map((p,i)=>i===2?{...p,text:after}:p)},reader);
+assert.deepEqual({...runtime.data,sections:runtime.data.sections.map(s=>s.id===delta.sectionId?{...s,sha256:delta.afterSha256}:s),reviewCards:[]},method);
 assert.deepEqual(runtime.fidelity,json('livros/relatorios/'+id+'.json'));
 assert.deepEqual(method.activities,[]);assert.deepEqual(runtime.candidates,[]);
 assert.equal(reader.pages.length,8);assert.equal(m.coverage.length,12);
-const restored=reader.pages.map(p=>p.text).join('').replaceAll(recipient,'LIVRO-PC_VOLUME-III_RESPOSTAS_v0.4.md');
+const restored=runtime.reader.pages.map(p=>p.text).join('').replaceAll(recipient,'LIVRO-PC_VOLUME-III_RESPOSTAS_v0.4.md');
 assert.equal(hash(restored),m.approval.readerSha256);
 assert.equal(m.approval.readerSha256,'d1224ff0d50f8a59d50d5d0f1a24df8446538c0367575fd791bcd29a7e7418ed');
 assert.equal(m.approval.answersSha256,'2d451dfa498f5efb17eec9d355da7f8f0004a8bd548cc12a8291c782eb89d5e1');
