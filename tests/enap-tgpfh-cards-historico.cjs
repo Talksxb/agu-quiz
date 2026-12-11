@@ -10,7 +10,8 @@ function revert(s,f,manifest){
  }
  A.equal(sha(s),e.before,'restituição literal ENAP '+f);return s;
 }
-const restorePiso=(s,f)=>['con-reuso','dh-pp-fh','civ-dig'].reduce((x,m)=>revert(x,f,require('./fixtures/enap-piso-'+m+'-projection.json')),s);
+const restoreJornada01=(s,f)=>revert(s,f,require('./fixtures/jornada01-projection.json'));
+const restorePiso=(s,f)=>['con-reuso','dh-pp-fh','civ-dig'].reduce((x,m)=>revert(x,f,require('./fixtures/enap-piso-'+m+'-projection.json')),restoreJornada01(s,f));
 const restoreGarfoEle04=(s,f)=>revert(restorePiso(s,f),f,require('./fixtures/garfo-ele04-projection.json'));
 const restoreFcAcelerado001=(s,f)=>revert(restoreGarfoEle04(s,f),f,require('./fixtures/fc-acelerado001-projection.json'));
 const restoreTgpfh02=(s,f)=>revert(restoreFcAcelerado001(s,f),f,require('./fixtures/enap-tgpfh02-projection.json'));
@@ -27,3 +28,4 @@ module.exports.restoreTgpfh02=restoreTgpfh02;
 module.exports.restoreFcAcelerado001=restoreFcAcelerado001;
 module.exports.restoreGarfoEle04=restoreGarfoEle04;
 module.exports.restorePiso=restorePiso;
+module.exports.restoreJornada01=restoreJornada01;

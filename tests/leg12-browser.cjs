@@ -1,5 +1,10 @@
 /* LEG12 — jornada sintética na Home, única lista forNotebook, retorno e backup. */
 'use strict';
+async function openHomeTools(page){
+ const panel=page.locator('#agu-home-tools');
+ if(await panel.count() && await panel.getAttribute('open')===null)await panel.locator('summary').click();
+}
+
 const {chromium}=require('playwright'),axe=require('axe-core'),assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http');
 const ROOT=path.resolve(__dirname,'..'),OUT=path.join(ROOT,'tests','artifacts-leg12');
@@ -29,11 +34,13 @@ async function main(){
    ]}));
   });
   await p.goto(origin,{waitUntil:'load'});
+  await openHomeTools(p);
   assert.match(await p.locator('#agu-home-notebook-count').innerText(),/2 marcações pendentes/);
   const original=await p.evaluate(()=>({reader:AGULegal.peek(),review:localStorage.getItem('agu_quiz_revisao_inteligente_v1'),plan:localStorage.getItem('agu_quiz_planejamento_semanal_v1'),study:localStorage.getItem('agu_estudo_integrado_s16_v1')}));
   // Estudo e revisão podem estar ativos; consultar a Home não os conclui nem altera.
   await p.evaluate(()=>{AGUStudy.start('L9784:art12:caput');AGUReview.deckStart('ADM-06');setView('dashboard')});
   const sessions=await p.evaluate(()=>({study:AGUStudy.peek(),deck:AGUReview.deckSession(),review:localStorage.getItem('agu_quiz_revisao_inteligente_v1')}));
+  await openHomeTools(p);
   const home=p.locator('#agu-home-notebook-open');
   if(width===390)await home.tap();else await home.press(width===360||width===1280?'Space':'Enter');
   assert.ok(await p.locator('#agu-caderno-list').isVisible());
@@ -82,7 +89,7 @@ async function main(){
    await p.locator('#agu-home-notebook-return').click();
   }
   await p.screenshot({path:path.join(OUT,'home-caderno-'+width+'.png')});
-  await p.reload();assert.match(await p.locator('#agu-home-notebook-count').innerText(),/2 marcações pendentes/);
+  await p.reload();await openHomeTools(p);assert.match(await p.locator('#agu-home-notebook-count').innerText(),/2 marcações pendentes/);
   assert.equal(await p.evaluate(()=>AGULegal.peek().forNotebook.length),4);
   assert.equal(await p.evaluate(()=>AGULegal.peek().notes['L4717:art2:pu:e']),'Nota sintética prévia');
   // O backup S20 deve importar só categoria ausente, sem substituir uma já existente.

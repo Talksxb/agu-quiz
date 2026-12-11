@@ -1,0 +1,24 @@
+{
+  "index.html": {
+    "before": "4da634b29c1046b021b86665573fd82f4c2917745e247efdc91b52ae639f8762",
+    "after": "61653dc772631c174f81d113f46317a549b2c42e0511b5587624b8a22dbbe58b",
+    "changes": [
+      {
+        "before": "meu-estudo.js?v=20261115-leg12",
+        "after": "meu-estudo.js?v=20261211-jornada01"
+      },
+      {
+        "before": "function study(){\n return heading('Estudar','Retome sua atividade ou consulte o roteiro')+window.AGUHome.panel()+\n '<div class=\"hub-tiles\">'+[\n ['explore','Explorar disciplinas','Escolher outro assunto para praticar'],\n ['planner','Planejamento','Roteiro de estudo e disponibilidade semanal']\n ].map(([v,t,sub])=>'<button class=\"hub-entry\" onclick=\"setView(\\''+v+'\\')\"><b>'+t+'</b><span>'+sub+'</span></button>').join('')+'</div>';\n}",
+        "after": "function study(){\n return heading('Estudar','Retome o estudo ou escolha uma atividade acima')+window.AGUHome.panel({study:true});\n}"
+      },
+      {
+        "before": "${window.AGUHome.panel()}<details class=\"hub-details\"><summary>Ver indicadores e registros detalhados</summary>",
+        "after": "${window.AGUHome.panel({detailsContent:`"
+      },
+      {
+        "before": "${timeUI()}</div></details>`}",
+        "after": "${timeUI()}</div>`})}`}"
+      }
+    ]
+  }
+}

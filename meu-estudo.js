@@ -66,7 +66,9 @@ function notebookReturnPanel(){
 }
 function returnFromNotebook(){
  notebookFromHome=false;notebookWarning='';root.setView?.('dashboard');
- root.document?.querySelector('#agu-home-notebook-open')?.focus({preventScroll:false});
+ const origin=root.document?.querySelector('#agu-home-notebook-open');
+ const details=origin?.closest('details');if(details)details.open=true;
+ origin?.focus({preventScroll:false});
 }
 function continueStudy(){
  const item=next();
@@ -80,21 +82,24 @@ function continueStudy(){
   focusTitle();
  }catch(e){root.alert('Não foi possível continuar: '+e.message+' Preserve seu histórico e consulte Dados e backup.');}
 }
-function panel(){
+function panel({study=false,detailsContent=''}={}){
  notebookFromHome=false;notebookWarning='';
  const item=next(),ctx=context(),review=ctx.demo?{}:root.AGUReview?.summary?.()||{};
  const attempts=ctx.demo?[]:root.AGUReview?.attemptsInfo?.()||[];
  const notes=ctx.demo?[]:root.AGUCaderno?.peek?.().records||[];
  const time=Number(ctx.weekMinutes)||0;
- const minutes=Number.isInteger(item.minutes)?item.minutes+' min previstos no plano':'Tempo livre · duração não estimada';
+ const minutes=Number.isInteger(item.minutes)?' · '+item.minutes+' min previstos':'';
  const pending=ctx.demo?null:notebookPending();
  const notebookInfo=ctx.demo?'Contagem não exibida na simulação.':pending===null?'Contagem indisponível; preserve os dados locais.':pending===0?'Nenhuma marcação pendente.':pending+' marcaç'+(pending===1?'ão pendente.':'ões pendentes.');
- return '<section class="daily-mission" aria-labelledby="today-title"><div><span class="muted">'+(ctx.demo?'MISSÃO SIMULADA':'MEU ESTUDO DE HOJE')+'</span><h2 id="today-title">'+esc(item.title)+'</h2>'+
- (item.discipline?'<p class="today-discipline">'+esc(item.discipline)+'</p>':'')+'<p>'+esc(item.activity)+'</p><p class="today-detail">'+esc(item.reason)+'<br>'+esc(minutes)+'</p></div>'+
- '<button id="continue-study" class="primary" onclick="AGUHome.continueStudy()">Continuar estudando</button></section>'+
+ const kicker=ctx.demo?'MISSÃO SIMULADA':item.kind==='session'?'RETOME DE ONDE PAROU':item.reason.startsWith('Sugestão inicial')?'SUGESTÃO PARA COMEÇAR':'PRÓXIMA ATIVIDADE';
+ const quick=study?'':'<div class="btnrow today-links" role="group" aria-label="Atalhos de estudo"><button type="button" class="secondary" onclick="setView(\'quiz\')">Praticar</button><button type="button" class="secondary" onclick="setView(\'review\')">Flashcards e revisões</button></div>';
+ return '<section class="daily-mission" aria-labelledby="today-title"><div><span class="muted">'+kicker+'</span><h2 id="today-title">'+esc(item.title)+'</h2>'+
+ (item.discipline?'<p class="today-discipline">'+esc(item.discipline)+'</p>':'')+'<p>'+esc(item.activity+minutes)+'</p></div>'+
+ '<button id="continue-study" class="primary" onclick="AGUHome.continueStudy()">Continuar estudando</button></section>'+quick+
+ '<details class="hub-details today-tools" id="agu-home-tools"><summary>Plano, caderno e progresso</summary><p class="small muted today-detail">'+esc(item.reason)+'</p>'+
+ '<div class="btnrow today-links"><button type="button" class="secondary" onclick="setView(\'legal\')">'+(ctx.readerSaved&&!ctx.demo?'Retomar ponto salvo no leitor':'Consultar fontes jurídicas')+'</button><button type="button" class="secondary" onclick="setView(\'planner\')">Ver meu plano</button><button id="agu-home-notebook-open" type="button" class="secondary" onclick="AGUHome.openNotebook()"'+(ctx.demo?' disabled':'')+'>Para meu caderno</button></div><p class="small muted" id="agu-home-notebook-count" role="status">'+esc(notebookInfo)+'</p>'+
  '<div class="today-summary" role="region" aria-label="Atividade registrada neste navegador"><p><b>'+Number(review.due||0)+'</b> revisões pendentes no motor de revisão</p><p><b>'+Number(ctx.legacyDue||0)+'</b> revisões do treino autoral</p><p><b>'+time+'</b> min confirmados nesta semana</p></div>'+
- '<div class="btnrow today-links"><button class="secondary" onclick="setView(\'review\')">Abrir revisões</button><button class="secondary" onclick="setView(\'legal\')">'+(ctx.readerSaved&&!ctx.demo?'Retomar ponto salvo no leitor':'Consultar fontes jurídicas')+'</button><button class="secondary" onclick="setView(\'planner\')">Ver meu plano</button><button id="agu-home-notebook-open" type="button" class="secondary" onclick="AGUHome.openNotebook()"'+(ctx.demo?' disabled':'')+'>Para meu caderno</button></div><p class="small muted" id="agu-home-notebook-count" role="status">'+esc(notebookInfo)+'</p>'+
- '<p class="small muted">'+(ctx.demo?'Simulação isolada do histórico real.':attempts.length+' avaliações no motor de revisão · '+notes.length+' notas contextuais. Atividade registrada não equivale a domínio ou certificação jurídica.')+'</p>';
+ '<p class="small muted">'+(ctx.demo?'Simulação isolada do histórico real.':attempts.length+' avaliações no motor de revisão · '+notes.length+' notas contextuais. Atividade registrada não equivale a domínio ou certificação jurídica.')+'</p>'+detailsContent+'</details>';
 }
 root.AGUHome={panel,next,continueStudy,notebookPending,openNotebook,notebookReturnPanel,returnFromNotebook};
 })(window);
