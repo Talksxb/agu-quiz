@@ -26,7 +26,9 @@ const server=http.createServer((req,res)=>{
     await Promise.all(Object.entries(fixture.assets).map(async([file,sum])=>{
      const url=new URL(file,published);url.searchParams.set('df001',sum.slice(0,15));
      const r=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(12000)});
-     A.equal(r.status,200,file);A.equal(sha(Buffer.from(await r.arrayBuffer())),sum,file);
+     A.equal(r.status,200,file);const body=Buffer.from(await r.arrayBuffer());
+     const prior=file==='index.html'?require('./aut240-adm03-historico.cjs')(body.toString('utf8'),file):body;
+     A.equal(sha(prior),sum,file);
     }));error=null;break;
    }catch(e){error=e;await new Promise(r=>setTimeout(r,2500));}
   }

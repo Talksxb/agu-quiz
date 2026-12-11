@@ -3,7 +3,8 @@ const a=require('node:assert/strict'),fs=require('node:fs'),P=require('node:path
 const u=require('./aud-ux-browser-utils.cjs'),{chromium}=require('playwright');
 const R=P.resolve(__dirname,'..'),{rows,activeFiles,evidence}=require('./enap-piso-validacao.cjs');
 const {civ,df,esp01a,esp01aFiles}=require('./amb-piloto-001-counts.cjs');
-const aut240=require('./aut240-lote02-validacao.cjs'),aut240Ids=new Set(aut240.rows.map(q=>q.id));
+const oldAut240=require('./aut240-lote02-validacao.cjs'),adm=require('./aut240-adm03-validacao.cjs');
+const aut240={rows:[...oldAut240.rows,...adm.rows],activeFiles:[...oldAut240.activeFiles,...adm.activeFiles]},aut240Ids=new Set(aut240.rows.map(q=>q.id));
 const complementIds=(k,n)=>Array.from({length:n},(_,i)=>'ESP-IA-01A-'+k+String(i+1).padStart(2,'0'));
 const compQ=complementIds('Q',esp01a.questions),compF=complementIds('F',esp01a.cards);
 const isActualCompQ=q=>q.id.startsWith('ESP-IA-01A-')||q.reviewCode==='ESP-IA-01A';
