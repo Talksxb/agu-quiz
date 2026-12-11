@@ -16,7 +16,9 @@ const adm=html.includes('<script src="dados/questoes-autorais-adm-spr01.js"></sc
 const tg=Object.freeze({questions:html.includes('<script src="dados/questoes-autorais-enap-tgpfh02.js"></script>')?10:0,cards:html.includes('<script src="dados/flashcards-enap-tgpfh02.js"></script>')?8:0,decks:html.includes('<script src="dados/flashcards-enap-tgpfh02.js"></script>')?1:0});
 const fcActive=html.includes('<script src="dados/flashcards-fc-acelerado-001.js"></script>');
 const fc001=Object.freeze({cards:fcActive?49:0,decks:fcActive?6:0});
-const df=html.includes('<script src="dados/flashcards-tjdft-df001.js"></script>')?{cards:9,decks:7}:{cards:0,decks:0};
+const dfActive=html.includes('<script src="dados/flashcards-tjdft-df001.js"></script>');
+const dfFixture=require('./fixtures/tjdft-df001-projection.json');
+const df=Object.freeze({cards:dfActive?dfFixture.baseline.deltaCards:0,decks:dfActive?dfFixture.baseline.deltaDecks:0,ids:dfActive?Object.keys(dfFixture.ids):[]});
 const civ=Object.freeze({cards:html.includes('<script src="dados/flashcards-civ-mora-leitura.js"></script>')?8:0});
 const piso=require('./enap-piso-validacao.cjs').rows.length;
 const aut240=require('./aut240-lote02-validacao.cjs').rows.length;
@@ -31,4 +33,4 @@ const activatedPEN05=Object.freeze(hasPC16?{questions:108,cards:134,decks:37}:{q
 const baselineWithPEN05=Object.freeze(hasPC16?{questions:102,cards:126,decks:33}:{questions:94,cards:116,decks:32});
 const pen05=process.env.AGU_PEN05_HISTORICAL_PROJECTION!=='1';
 const expected=pilot?(pen05?withEle(activatedPEN05):withEle(active)):baseline;
-module.exports={civ,esp,esp01a,esp01aFiles,adm,tg,fc001,piso,aut240,baseline,active,expected,activatedPEN05:withEle(activatedPEN05),baselineWithPEN05:withEle(baselineWithPEN05),deckLabel:new RegExp(expected.cards+' cartões · '+expected.decks+' baralhos')};
+module.exports={civ,df,esp,esp01a,esp01aFiles,adm,tg,fc001,piso,aut240,baseline,active,expected,activatedPEN05:withEle(activatedPEN05),baselineWithPEN05:withEle(baselineWithPEN05),deckLabel:new RegExp(expected.cards+' cartões · '+expected.decks+' baralhos')};
