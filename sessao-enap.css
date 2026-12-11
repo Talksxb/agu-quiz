@@ -1,8 +1,32 @@
-:root{color-scheme:light;--ink:#172236;--muted:#46546a;--bg:#f4f7fb;--accent:#19477d}
+:root{color-scheme:light;--ink:var(--agu-study-ink,#29262d);--muted:var(--agu-study-muted,#5d535e);--bg:var(--agu-study-canvas,#f8f6f2);--accent:var(--agu-study-action,#633c69)}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 system-ui,sans-serif}
 main{max-width:43rem;margin:auto;padding:clamp(1rem,5vw,2rem)}
 h1,h2{line-height:1.16;margin:.35em 0} h1{font-size:clamp(1.8rem,6vw,2.65rem)} h2{font-size:1.2rem}
-p{margin:.7rem 0}a{color:var(--accent);text-underline-offset:.16em}a:focus-visible,summary:focus-visible{outline:3px solid #143966;outline-offset:4px}
-.eyebrow{color:var(--muted);font-size:.87rem;font-weight:700;letter-spacing:.035em}.steps{padding-left:0;list-style:none;counter-reset:passo}.steps>li{counter-increment:passo;background:#fff;border:1px solid #d3dbe8;border-radius:1rem;margin:.8rem 0;padding:1rem 1.15rem}.steps>li h2::before{content:counter(passo) " · ";color:var(--accent)}small{color:var(--muted)}
-details{border-top:1px solid #d3dbe8;padding-top:1rem}summary{cursor:pointer}.cta{display:inline-block;padding:.48rem .72rem;border-radius:.55rem;color:#fff;background:var(--accent);font-weight:650}.links a{display:inline-block;margin:.15rem .6rem .15rem 0}
-.topic-nav,.study-nav{display:flex;flex-wrap:wrap;gap:.5rem 1rem}.topic-nav a,.study-nav a{display:inline-flex;align-items:center;min-height:44px}.topic-nav a[aria-current=page]{font-weight:750;text-decoration-thickness:.18em}.study-choice{border:1px solid #d3dbe8;border-radius:.8rem;background:#fff;padding:.65rem 1rem;margin:1rem 0}.study-choice p{margin:.4rem 0}.steps li{scroll-margin-top:1rem}a:focus-visible,summary:focus-visible{outline-offset:3px}.skip{position:absolute;top:0;left:1rem;transform:translateY(-120%);background:white}.skip:focus{transform:none}
+p{margin:.7rem 0}a{color:var(--accent);text-underline-offset:.16em}a:focus-visible,summary:focus-visible{outline:3px solid var(--agu-study-focus,#87531e);outline-offset:4px}
+.eyebrow{color:var(--muted);font-size:.87rem;font-weight:700;letter-spacing:.035em}.steps{padding-left:0;list-style:none;counter-reset:passo}.steps>li{counter-increment:passo;background:#fff;border:1px solid var(--agu-study-line,#e0d9df);border-radius:1rem;margin:.8rem 0;padding:1rem 1.15rem}.steps>li h2::before{content:counter(passo) " · ";color:var(--accent)}small{color:var(--muted)}
+details{border-top:1px solid var(--agu-study-line,#e0d9df);padding-top:1rem}summary{cursor:pointer}.cta{display:inline-block;padding:.48rem .72rem;border-radius:.55rem;color:#fff;background:var(--accent);font-weight:650}.links a{display:inline-block;margin:.15rem .6rem .15rem 0}
+.topic-nav,.study-nav{display:flex;flex-wrap:wrap;gap:.5rem 1rem}.topic-nav a,.study-nav a{display:inline-flex;align-items:center;min-height:44px}.topic-nav a[aria-current=page]{font-weight:750;text-decoration-thickness:.18em}.study-choice{border:1px solid var(--agu-study-line,#e0d9df);border-radius:.8rem;background:#fff;padding:.65rem 1rem;margin:1rem 0}.study-choice p{margin:.4rem 0}.steps li{scroll-margin-top:1rem}a:focus-visible,summary:focus-visible{outline-offset:3px}.skip{position:absolute;top:0;left:1rem;transform:translateY(-120%);background:white}.skip:focus{transform:none}
+
+/* Troca de matéria compacta, sem esconder destinos. Os atalhos de estudo
+   têm hierarquia previsível e mantêm o mesmo foco e os mesmos links. */
+.topic-nav,.study-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.35rem .5rem}
+.topic-nav{margin:.45rem 0 .7rem}
+.study-nav{gap:.5rem;margin-top:.65rem}
+:where(.topic-nav,.study-nav) a,.links a.cta{
+ display:inline-flex;align-items:center;min-width:0;max-width:100%;min-height:var(--agu-study-touch,44px);
+ border:1px solid var(--agu-study-control-line,#8b7c8e);border-radius:var(--agu-study-control-radius,10px);
+ padding:.45rem .625rem;text-decoration:none;font-weight:650;line-height:1.35;overflow-wrap:anywhere;
+}
+.topic-nav a,.study-nav a{background:var(--agu-study-surface,#fff);color:var(--agu-study-action-text,#543358)}
+.topic-nav a{font-size:.9rem;border-color:var(--agu-study-line,#e0d9df)}
+.topic-nav a[aria-current=page]{background:var(--agu-study-action-soft,#f1e8f3);border-color:var(--accent);color:var(--agu-study-action-text,#543358);font-weight:750}
+.study-nav>a:first-child,.links a.cta{background:var(--accent);border-color:var(--accent);color:#fff}
+.topic-nav a:hover,.study-nav a:hover{background:var(--agu-study-action-soft,#f1e8f3)}
+.study-nav>a:first-child:hover,.links a.cta:hover{background:var(--agu-study-action-hover,#4e3054);color:#fff}
+h1,h2{overflow-wrap:anywhere}
+@media(min-width:650px){.topic-nav{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* O enunciado integral acompanha a hipótese, após a ação de início. */
+.study-case{padding-inline-start:.8rem;border-inline-start:3px solid var(--agu-study-control-line,#8b7c8e)}
+.steps>li:focus-visible{outline:3px solid var(--agu-study-focus,#87531e);outline-offset:3px}
+@media(max-width:380px){.study-nav{grid-template-columns:minmax(0,1fr)}}

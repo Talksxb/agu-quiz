@@ -1,0 +1,17 @@
+/* Paleta de ação do AGU Quiz, adotada pelo leitor e pelas sessões guiadas.
+   Mantém a referência do Início, da revisão e de Praticar. */
+:root {
+  --agu-study-action: #633c69;
+  --agu-study-action-hover: #4e3054;
+  --agu-study-action-text: #543358;
+  --agu-study-action-soft: #f1e8f3;
+  --agu-study-focus: #87531e;
+  --agu-study-ink: #29262d;
+  --agu-study-muted: #5d535e;
+  --agu-study-line: #e0d9df;
+  --agu-study-control-line: #8b7c8e;
+  --agu-study-canvas: #f8f6f2;
+  --agu-study-surface: #fff;
+  --agu-study-control-radius: 10px;
+  --agu-study-touch: 44px;
+}

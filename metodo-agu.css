@@ -36,7 +36,7 @@ dialog.method-zoom::backdrop{background:#132f40bb}.zoom-scroll{height:calc(100% 
 @media(max-width:590px){.method-tools{padding:.7rem}.method-tabs{gap:.4rem}.method-tabs button{flex-basis:43%;padding:.6rem}.method-zoom .controls>*{flex:1 1 110px}}
 
 /* UX-AGU-005: identidade ameixa/marfim e camada visual da leitura imersiva. */
-:root{--ux-accent:#633c69;--ux-paper:#f8f6f2;--ux-ink:#29262d;--ux-muted:#5d535e;--ux-line:#e0d9df}
+:root{--ux-accent:var(--agu-study-action,#633c69);--ux-paper:var(--agu-study-canvas,#f8f6f2);--ux-ink:var(--agu-study-ink,#29262d);--ux-muted:var(--agu-study-muted,#5d535e);--ux-line:var(--agu-study-line,#e0d9df)}
 .ux-book-search{background:#fff;border:1px solid var(--ux-line);border-radius:12px;padding:12px;margin:12px 0}
 .ux-book-search label{display:block;color:var(--ux-ink);font-weight:650}
 .ux-book-search input{width:100%;min-height:44px;margin-top:6px;border:1px solid #8b7c8e;border-radius:8px;padding:8px}
@@ -61,10 +61,20 @@ body:has(#catalog){background:#f8f6f2;color:#29262d}
 .wrap .book span,.wrap .muted{color:var(--ux-muted)}
 .wrap a{color:var(--ux-accent)}
 .wrap .tag{background:#f1e8f3;color:#543358}
-.wrap button.primary,.wrap .method-tabs [aria-pressed=true]{background:var(--ux-accent);border-color:var(--ux-accent);color:white}
-.wrap button:not(.primary):not([aria-pressed=true]):not(:disabled){border-color:#8b7c8e;color:#543358}
+.wrap :is(button.primary,button.method-primary),.wrap .method-tabs [aria-pressed=true]{background:var(--ux-accent);border-color:var(--ux-accent);color:white}
+.wrap button:not(.primary):not(.method-primary):not([aria-pressed=true]):not(:disabled){border-color:#8b7c8e;color:#543358}
 .wrap .reader{font-size:var(--ux-reading-size,1.25rem);color:var(--ux-ink)}
 .wrap .reader h2{font-size:1.375rem}.wrap .reader h3{font-size:1.1875rem}
 .wrap .metric{color:var(--ux-accent)}.wrap .progress div{background:var(--ux-accent)}
 .wrap .method-tools{background:#f1e8f3}
 .wrap .book[disabled]{color:#5d535e}
+
+/* O botão vem da interface, ainda que esteja inserido no texto em serifa. */
+.wrap button.method-primary {
+ font-family: Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+ font-size:1rem;line-height:1.4;font-weight:650;min-height:var(--agu-study-touch,44px);
+ border-radius:var(--agu-study-control-radius,10px);max-width:100%;white-space:normal;overflow-wrap:anywhere;
+}
+.wrap button.method-primary:hover:not(:disabled){background:var(--agu-study-action-hover,#4e3054);border-color:var(--agu-study-action-hover,#4e3054);filter:none}
+.wrap button.method-primary:focus-visible,
+.wrap #civ-review-return:focus-visible{outline:3px solid var(--agu-study-focus,#87531e);outline-offset:3px}

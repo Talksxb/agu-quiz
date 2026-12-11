@@ -29,6 +29,8 @@ jobs:
         run: node tests/civ-leitura01-historico.cjs
       - name: UX-TEMA-001 — restituição exata e cenário de adulteração
         run: node tests/ux-tema-001-historico.cjs
+      - name: UX CONTROLES 01 — escopo, nove ativos e projeção do leitor
+        run: node tests/ux-controles01-historico.cjs
       - name: AUT240 lote 02 — fidelidade, IDs e restituição histórica
         run: node tests/aut240-lote02-validacao.cjs
       - name: ENAP — revisão, fontes e IDs autorizados
@@ -390,6 +392,8 @@ jobs:
         run: node tests/work01-browser.cjs
       - name: CIV Leitura 01 — leitura, cartões e backup no Chromium
         run: node tests/civ-leitura01-browser.cjs
+      - name: UX CONTROLES 01 — ação e contraste em quatro larguras
+        run: node tests/ux-controles01-browser.cjs
       - name: Jornada simples — atalhos diretos, retomada e foco
         run: node tests/jornada01-browser.cjs
       - name: UX-TEMA-001 — abertura móvel do baralho, toque e foco
@@ -557,7 +561,7 @@ jobs:
   pages-publicado:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 16
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -584,6 +588,10 @@ jobs:
         env:
           AGU_TGPFH02_URL: https://talksxb.github.io/agu-quiz/
         run: node tests/enap-tgpfh02-browser.cjs
+      - name: UX CONTROLES 01 — visual e navegação no site publicado
+        env:
+          AGU_UX_CONTROLES_URL: https://talksxb.github.io/agu-quiz/
+        run: node tests/ux-controles01-browser.cjs
       - name: PC-16 — hashes HTTP e 18 recursos autorais na URL publicada
         env:
           AGU_TEST_URL: https://talksxb.github.io/agu-quiz/
