@@ -1,0 +1,176 @@
+{
+  "dados/flashcards-civ-modalidades-leitura.js": {
+    "after": "278fac2921056b936476ef25dcb560b6d5bf8017ecf12d2b9ab25e1edc59292c"
+  },
+  "dados/flashcards-civ-mora-leitura.js": {
+    "after": "4a5494dc620d225c9c9d0f35f6e352bdec8e14a752fe2fd4455983e20920fda0"
+  },
+  "dados/metodo-agu-civil-referencias.js": {
+    "after": "4a476bef580a3b4843c34a5dea2a4a5887a02e8042eac958fabe1cbea3eb31f4"
+  },
+  "index.html": {
+    "before": "7ba684a41a1f05a35cf4753f772b93b480e3f3410da8c3806a781fbf26192549",
+    "after": "6ba6ca8591c31b86a91a45299b2c0845339b1ea4c08cbe7ee609eb3212b0fccd",
+    "ops": [
+      {
+        "start": 73,
+        "previous": "<script src=\"revisao-inteligente.js?v=20261208-fc-acelerado001\"></script>\n",
+        "current": "<script src=\"dados/flashcards-civ-mora-leitura.js\"></script>\n<script src=\"revisao-inteligente.js?v=20261211-civ-trilha-piloto\"></script>\n",
+        "size": 2
+      },
+      {
+        "start": 94,
+        "previous": "",
+        "current": "<script src=\"dados/metodo-agu-civil-referencias.js\"></script>\n",
+        "size": 1
+      }
+    ]
+  },
+  "livros/catalogo-civil.json": {
+    "after": "6394e88b0b9821a352d0bbe632b3e69e06fda1addcc925433889fd36d5f815f9"
+  },
+  "livros/civ-volume-3/CIV-PIL-001_MORA_v1.2.md": {
+    "after": "2fe27699d3e79ce8657f97558fa2288bbfee1337d2332add1d20c46fee48e5a5"
+  },
+  "livros/civ-volume-3/CIV-PIL-002_MODALIDADES_v0.2.md": {
+    "after": "6f99d118a1bd1fa17c01375fa9d0a2af38c2056834018443e47120789fa1317c"
+  },
+  "livros/civ-volume-3/figuras/FLUXO_MODALIDADES.svg": {
+    "after": "33e3c3bcec47e86c8cab6d6b5a70a1c598801ce612c91f3f2c6ec251785d4998"
+  },
+  "livros/civ-volume-3/figuras/FLUXO_MORA.svg": {
+    "after": "0f38a62af178098dd2735d6568cce6e0b46848746fd35fac9d2fe028e4ab499d"
+  },
+  "livros/civ-volume-3.json": {
+    "after": "140225ab0772a34602a6aa183ad9999bb35954e2e424a6538857f7504c9cbfaf"
+  },
+  "livros/metodo/civ-volume-3.json": {
+    "after": "c40cd3e30579110ed60b8e17231dc3b9afce733f9e4687340701e95a8d1b7ce4"
+  },
+  "livros-agu.html": {
+    "before": "575813c9dff31a39b5a696de2b344af263a04181257942b164b6beddf7d52de2",
+    "after": "0a1ebc45bf4dfea86005e0523a823294e371aea5617478fe54343769d9f1ca42",
+    "ops": [
+      {
+        "start": 165,
+        "previous": "<script src=\"revisao-inteligente.js\"></script>\n",
+        "current": "<script src=\"dados/flashcards-civ-modalidades-leitura.js\"></script>\n<script src=\"dados/flashcards-civ-mora-leitura.js\"></script>\n<script src=\"revisao-inteligente.js?v=20261211-civ-trilha-piloto\"></script>\n",
+        "size": 3
+      },
+      {
+        "start": 169,
+        "previous": "",
+        "current": "<script src=\"dados/metodo-agu-civil-referencias.js\"></script>\n",
+        "size": 1
+      },
+      {
+        "start": 171,
+        "previous": "<script src=\"metodo-agu.js\"></script>\n",
+        "current": "<script src=\"metodo-agu.js?v=20261211-civ-trilha-piloto\"></script>\n",
+        "size": 1
+      },
+      {
+        "start": 256,
+        "previous": "  if(book?.id==='con-v2'&&markdown.includes('<a id=\"con52-imunidade-editorial\"></a>')&&s.startsWith('> ')){flush();const quote=document.createElement('blockquote');while(i<lines.length&&lines[i].trim().startsWith('> ')){const line=document.createElement('p');rich(line,lines[i].trim().slice(2));quote.appendChild(line);i++}i--;root.appendChild(quote);continue}\n",
+        "current": "  if((book?.id==='civ-volume-3'||(book?.id==='con-v2'&&markdown.includes('<a id=\"con52-imunidade-editorial\"></a>')))&&s.startsWith('> ')){flush();const quote=document.createElement('blockquote');while(i<lines.length&&lines[i].trim().startsWith('> ')){const line=document.createElement('p');rich(line,lines[i].trim().slice(2));quote.appendChild(line);i++}i--;root.appendChild(quote);continue}\n  if(book?.id==='civ-volume-3'&&s==='---'){flush();root.appendChild(document.createElement('hr'));continue;}\n",
+        "size": 2
+      },
+      {
+        "start": 437,
+        "previous": "$('mode').addEventListener('change',()=>{if(!book)return;if(running)pause();$('read-guided').hidden=$('mode').value!=='guided';$('read-full').hidden=$('mode').value==='guided';if($('mode').value==='guided'){block=0;showBlock()}else window.AGUMethod?.decorate(book,index)});\n",
+        "current": "$('mode').addEventListener('change',()=>{if(!book)return;if(running)pause();$('read-guided').hidden=$('mode').value!=='guided';$('read-full').hidden=$('mode').value==='guided';if($('mode').value==='guided'){block=0;showBlock();window.AGUMethod?.decorateGuided?.(book,index)}else window.AGUMethod?.decorate(book,index)});\n",
+        "size": 1
+      }
+    ]
+  },
+  "metodo-agu.js": {
+    "before": "ea20e4e084650d5df82622e0056aa9847ca00e6911823bbadd911f8f24b36ef9",
+    "after": "640a8f648d98a184cf45818cb497bebc843c54d1ec6b28101e6c93522f6b9eca",
+    "ops": [
+      {
+        "start": 11,
+        "previous": "const supplementalKnown=id=>pcBooks.includes(id)||eleBooks.includes(id)||id==='esp-ia-01'||id==='esp-ia-01a'||id==='con-v4'||id==='con-v5'||id==='con-v2'||id==='con-v3';\n",
+        "current": "const civilBook='civ-volume-3';\nconst supplementalKnown=id=>id===civilBook||pcBooks.includes(id)||eleBooks.includes(id)||id==='esp-ia-01'||id==='esp-ia-01a'||id==='con-v4'||id==='con-v5'||id==='con-v2'||id==='con-v3';\n",
+        "size": 2
+      },
+      {
+        "start": 15,
+        "previous": "",
+        "current": "let reviewSection=null,reviewOrigin=null;\n",
+        "size": 1
+      },
+      {
+        "start": 20,
+        "previous": " if(['aplicar','recuperar'].includes(value))renderActivities(value,sectionId);if(value==='revisar')renderReview();if(focus)$(value==='estudar'?'book-title':value==='revisar'?'review-title':'activity-title').focus();\n",
+        "current": " if(['aplicar','recuperar'].includes(value))renderActivities(value,sectionId);if(value==='revisar'){if(current?.id===civilBook){const selected=sectionId||root.AGUMethod?.sectionId();reviewSection=current.sections.find(s=>s.id===selected)||current.sections[0];reviewOrigin=reviewSection?.id;selectedCardId=null;}renderReview()}if(focus)$(value==='estudar'?'book-title':value==='revisar'?'review-title':'activity-title').focus();\n",
+        "size": 1
+      },
+      {
+        "start": 39,
+        "previous": " for(const ref of (current?.reviewCards||[]).filter(c=>c.status==='aprovado')){const c=root.AGUReview?.notebookEligibleCard(ref.cardId);if(!c)continue;const group=el('div'),b=el('button',c.front),status=root.AGUReview.reviewInfo(c.id);b.type='button';b.dataset.cardId=c.id;b.addEventListener('click',()=>{selectedCardId=c.id;root.AGUReview.focusCard(c.id);renderReview();face.scrollIntoView({block:'start'});face.querySelector('button')?.focus()});group.append(b,el('p',ref.label+' · '+(status.due?'Próxima revisão: '+status.due:'Sem revisão agendada')+' · '+status.seen+' avaliação(ões)', 'small muted'));list.appendChild(group)}\n if(!list.children.length)list.appendChild(el('p','Ainda não há cartões aprovados vinculados a este capítulo. Candidatos editoriais aguardam conferência.'));\n",
+        "current": " $('review-title').textContent=current?.id===civilBook&&reviewSection?'Revisar · Capítulo '+reviewSection.chapter:'Revisar com cartões relacionados';\n if(current?.id===civilBook&&reviewOrigin){const back=el('button','Voltar à seção lida');back.id='civ-review-return';back.type='button';back.addEventListener('click',()=>{const origin=reviewOrigin;setActivity('estudar');const target=$('mode').value==='integral'?$(origin):$('book-title');if(target){target.scrollIntoView({block:'start'});target.focus({preventScroll:true})}});list.appendChild(back);}\n let found=0;\n for(const ref of (current?.reviewCards||[]).filter(c=>c.status==='aprovado')){if(current?.id===civilBook&&ref.chapter!==reviewSection?.chapter)continue;const c=root.AGUReview?.notebookEligibleCard(ref.cardId);if(!c)continue;found++;const group=el('div'),b=el('button',c.front),status=root.AGUReview.reviewInfo(c.id);b.type='button';b.dataset.cardId=c.id;b.addEventListener('click',()=>{selectedCardId=c.id;root.AGUReview.focusCard(c.id);renderReview();face.scrollIntoView({block:'start'});face.querySelector('button')?.focus()});group.append(b,el('p',ref.label+' · '+(status.due?'Próxima revisão: '+status.due:'Sem revisão agendada')+' · '+status.seen+' avaliação(ões)', 'small muted'));list.appendChild(group)}\n if(!found)list.appendChild(el('p','Ainda não há cartões aprovados vinculados a este capítulo. Candidatos editoriais aguardam conferência.'));\n",
+        "size": 5
+      },
+      {
+        "start": 52,
+        "previous": " if(renderedBook!==book.id){observer?.disconnect();const full=$('read-full');full.replaceChildren();book.pages.forEach((p,i)=>{const s=current.sections[i],section=el('section',undefined,'method-section');section.id=s.id;section.tabIndex=-1;section.dataset.sourceSection=String(i);root.AGULivros.renderText(section,p.text);section.querySelectorAll('h2,h3,h4,h5,h6').forEach((h,n)=>{h.id=s.headings[n]?.id||s.id+'-heading-'+n});addResources(section,s.id);full.appendChild(section)});renderedBook=book.id;\n",
+        "current": " if(renderedBook!==book.id){observer?.disconnect();const full=$('read-full');full.replaceChildren();book.pages.forEach((p,i)=>{const s=current.sections[i],section=el('section',undefined,'method-section');section.id=s.id;section.tabIndex=-1;section.dataset.sourceSection=String(i);root.AGULivros.renderText(section,p.text);section.querySelectorAll('h2,h3,h4,h5,h6').forEach((h,n)=>{h.id=s.headings[n]?.id||s.id+'-heading-'+n});addResources(section,s.id);if(current.id===civilBook&&current.chapterReviewCTAs?.[s.chapter]===s.id){const b=el('button','Revisar cartões deste capítulo');b.type='button';b.className='method-primary';b.addEventListener('click',()=>setActivity('revisar',true,s.id));section.appendChild(b)}full.appendChild(section)});renderedBook=book.id;\n",
+        "size": 1
+      },
+      {
+        "start": 55,
+        "previous": "",
+        "current": " decorateGuided(book,index);\n",
+        "size": 1
+      },
+      {
+        "start": 59,
+        "previous": "async function loadBook(book){const token=++loadToken;const entry=catalog?.disciplines.flatMap(d=>d.chapters).find(c=>c.id===book.id);current=null;renderedBook='';selectedCardId=null;if(!entry)return;const data=await getJSON(entry.method);if(token!==loadToken)return false;if(data.id!==book.id||data.sections.length!==book.pages.length)throw Error('Índice editorial diverge do capítulo');if(supplementalKnown(book.id)&&(data.edition!==entry.edition||JSON.stringify(data.curricularIds)!==JSON.stringify(entry.curricularIds)))throw Error('Identidade curricular do volume diverge do catálogo');if(supplementalKnown(book.id)&&root.AGU_METHOD_BOOK_REFERENCES?.chapters){root.AGU_METHOD_BOOK_REFERENCES.chapters[book.id]={title:data.title,edition:data.edition,curricularIds:data.curricularIds,sections:data.sections.map(s=>s.id),activities:data.activities.map(a=>a.id)}}current=data;preferences();$('method-tabs').hidden=false;const lab=$('method-lab');lab.href='laboratorio-leitura.html?livro='+encodeURIComponent(book.id);if(book.id==='esp-ia-01'){lab.href='index.html?abrir=praticar&tema='+encodeURIComponent('ESP-IA/Fundamentos de inteligência artificial');lab.textContent='Praticar 16 questões autorais';}else if(book.id==='esp-ia-01a'){lab.href='index.html?abrir=praticar&tema='+encodeURIComponent(\"ESP-IA/Inteligência recursiva, raciocínio e autoaperfeiçoamento\");lab.textContent='Praticar 8 questões autorais';}else if(['Praticar 16 questões autorais','Praticar 8 questões autorais'].includes(lab.textContent))lab.textContent='Laboratório de leitura';setActivity('estudar');const saved=safeDB()?.[book.id];notice(saved&&root.AGUMethodProgress.needsArchive(saved,data.edition)?'Seus registros de outra edição foram preservados. A edição atual começa sem marcações; rascunhos antigos não são respostas desta edição. Exporte o backup para conservar o histórico.':'');return true}\n",
+        "current": "async function loadBook(book){const token=++loadToken;const entry=catalog?.disciplines.flatMap(d=>d.chapters).find(c=>c.id===book.id);current=null;renderedBook='';selectedCardId=null;reviewSection=null;reviewOrigin=null;if(!entry)return;const data=await getJSON(entry.method);if(token!==loadToken)return false;if(data.id!==book.id||data.sections.length!==book.pages.length)throw Error('Índice editorial diverge do capítulo');if(supplementalKnown(book.id)&&(data.edition!==entry.edition||JSON.stringify(data.curricularIds)!==JSON.stringify(entry.curricularIds)))throw Error('Identidade curricular do volume diverge do catálogo');if(supplementalKnown(book.id)&&root.AGU_METHOD_BOOK_REFERENCES?.chapters){root.AGU_METHOD_BOOK_REFERENCES.chapters[book.id]={title:data.title,edition:data.edition,curricularIds:data.curricularIds,sections:data.sections.map(s=>s.id),activities:data.activities.map(a=>a.id)}}current=data;preferences();$('method-tabs').hidden=false;const lab=$('method-lab');lab.href='laboratorio-leitura.html?livro='+encodeURIComponent(book.id);if(book.id==='esp-ia-01'){lab.href='index.html?abrir=praticar&tema='+encodeURIComponent('ESP-IA/Fundamentos de inteligência artificial');lab.textContent='Praticar 16 questões autorais';}else if(book.id==='esp-ia-01a'){lab.href='index.html?abrir=praticar&tema='+encodeURIComponent(\"ESP-IA/Inteligência recursiva, raciocínio e autoaperfeiçoamento\");lab.textContent='Praticar 8 questões autorais';}else if(['Praticar 16 questões autorais','Praticar 8 questões autorais'].includes(lab.textContent))lab.textContent='Laboratório de leitura';setActivity('estudar');const saved=safeDB()?.[book.id];notice(saved&&root.AGUMethodProgress.needsArchive(saved,data.edition)?'Seus registros de outra edição foram preservados. A edição atual começa sem marcações; rascunhos antigos não são respostas desta edição. Exporte o backup para conservar o histórico.':'');return true}\n",
+        "size": 1
+      },
+      {
+        "start": 126,
+        "previous": "",
+        "current": " // CIV: suplemento opcional do Livro III, dois capítulos e um ID curricular.\n try{\n  const data=await getJSON('livros/catalogo-civil.json'),d=data.disciplines?.[0],item=d?.chapters?.[0];\n  if(data.schema!=='agu-method-catalog-v1'||data.disciplines?.length!==1||d?.id!=='CIV'||d.name!=='Direito Civil'||d.chapters?.length!==1||catalog.disciplines.some(x=>x.id==='CIV')||catalog.disciplines.flatMap(x=>x.chapters).some(c=>c.id===civilBook)||item?.id!==civilBook||item.edition!=='0.1-piloto'||typeof item.title!=='string'||JSON.stringify(item.curricularIds)!=='[\"CIV-18\"]'||item.reader!=='livros/'+civilBook+'.json'||item.method!=='livros/metodo/'+civilBook+'.json')throw Error('Suplemento Civil inválido');\n  catalog.disciplines.push(d);\n }catch{/* a indisponibilidade do piloto não afeta o catálogo anterior */}\n",
+        "size": 6
+      },
+      {
+        "start": 146,
+        "previous": "root.AGUMethod={openSectionPractice,init,loadBook,decorate,renderCatalog,renderReview,setActivity,resetRendering:()=>{renderedBook=''},sectionId:(index=Number($('page').value))=>current?.sections[index]?.id,indexForSectionId:id=>current?.sections.findIndex(s=>s.id===id)??-1,edition:()=>current?.edition,curricularIds:()=>current?.curricularIds??[]};\n",
+        "current": "function decorateGuided(book,index){if(current?.id!==civilBook||book?.id!==civilBook||$('mode').value!=='guided')return;const section=current.sections[index],full=$('guided-full');if(!section||!full)return;for(const f of full.querySelectorAll(':scope > .method-figure')) f.remove();addResources(full,section.id);}\nroot.AGUMethod={decorateGuided,openSectionPractice,init,loadBook,decorate,renderCatalog,renderReview,setActivity,resetRendering:()=>{renderedBook=''},sectionId:(index=Number($('page').value))=>current?.sections[index]?.id,indexForSectionId:id=>current?.sections.findIndex(s=>s.id===id)??-1,edition:()=>current?.edition,curricularIds:()=>current?.curricularIds??[]};\n",
+        "size": 2
+      }
+    ]
+  },
+  "revisao-inteligente.js": {
+    "before": "1c87833e5f9621030d6894b443cd0859791a9d46d1b1c14d380ae9b132714de0",
+    "after": "e7cad181a8af763660f27a2e885fcb9ce50ac70f21d6f41df19ed9bfcfa4412b",
+    "ops": [
+      {
+        "start": 135,
+        "previous": "const ALL=[...FC_ACELERADO_CARDS,...ENAP_TGPFH02_CARDS,...ESP_IA01_CARDS,...ESP_IA01A_CARDS,...ENAP_TGPFH01_CARDS,...EDITORIAL_CARDS,...CARDS,...AUD03_CARDS,...AUD02_2015_CARDS,...AUD02_2015_CARDS_02,...AUD02_2015_CARDS_03,...SEG001_CARDS,...TRAB001_CARDS,...TRAB002_CARDS,...ACERVO002_CARDS,...ACERVO003_CARDS,...ACERVO004_CARDS,...AMB_PILOTO_CARDS,...PC16_CARDS,...ELE001_CARDS,...OFFICIAL,...S18_ITEMS];\n",
+        "current": "const CIV_MORA_CARDS=(Array.isArray(global.AGU_CIV_MORA_CARDS)?global.AGU_CIV_MORA_CARDS:[]).filter(x=>x?.kind==='flashcard'&&/^fc-civ-mora-001-0[1-8]$/.test(x.id)&&x.code==='CIV-18'&&x.notOfficial===true&&x.publicavel===true&&x.editorialStatus==='aprovado'&&x.reviewedAt==='2026-12-11'&&x.reviewedCandidateSha256==='9b7e0177c72e65fb71a77d12356a0c3a0f19a0ec6320c3ffeb47bbddba21d004'&&typeof x.front==='string'&&typeof x.back==='string'&&typeof x.source==='string'&&x.link==='https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm');\nconst ALL=[...CIV_MORA_CARDS,...FC_ACELERADO_CARDS,...ENAP_TGPFH02_CARDS,...ESP_IA01_CARDS,...ESP_IA01A_CARDS,...ENAP_TGPFH01_CARDS,...EDITORIAL_CARDS,...CARDS,...AUD03_CARDS,...AUD02_2015_CARDS,...AUD02_2015_CARDS_02,...AUD02_2015_CARDS_03,...SEG001_CARDS,...TRAB001_CARDS,...TRAB002_CARDS,...ACERVO002_CARDS,...ACERVO003_CARDS,...ACERVO004_CARDS,...AMB_PILOTO_CARDS,...PC16_CARDS,...ELE001_CARDS,...OFFICIAL,...S18_ITEMS];\n",
+        "size": 2
+      },
+      {
+        "start": 166,
+        "previous": "function notebookHistoricCard(id){const x=INDEX.get(id);if(ESP_IA01_CARDS.includes(x)||ESP_IA01A_CARDS.includes(x))return {id:x.id,code:x.code,topic:null,label:'Flashcard complementar '+x.id};if(x?.editorialStatus)return {id:x.id,code:x.code,topic:null,label:'Flashcard editorial '+x.id};return typeof id==='string'&&Object.hasOwn(NOTEBOOK_CARD_HISTORY,id)?NOTEBOOK_CARD_HISTORY[id]:null}\n",
+        "current": "function notebookHistoricCard(id){const x=INDEX.get(id);if(x?.code==='CIV-18'&&/^fc-civ-001-(?:0[1-9]|1[0-4])$/.test(id)&&FC_ACELERADO_CARDS.includes(x))return {id:x.id,code:x.code,topic:null,label:'Flashcard ' + x.id + ' · CIV-18'};if(ESP_IA01_CARDS.includes(x)||ESP_IA01A_CARDS.includes(x))return {id:x.id,code:x.code,topic:null,label:'Flashcard complementar '+x.id};if(x?.editorialStatus)return {id:x.id,code:x.code,topic:null,label:'Flashcard editorial '+x.id};return typeof id==='string'&&Object.hasOwn(NOTEBOOK_CARD_HISTORY,id)?NOTEBOOK_CARD_HISTORY[id]:null}\n",
+        "size": 1
+      },
+      {
+        "start": 182,
+        "previous": " \"CIV-18\":\"Modalidades e transmissão das obrigações\",\n",
+        "current": " \"CIV-18\":CIV_MORA_CARDS.length===8?'Obrigações: mora, modalidades e transmissão':'Modalidades e transmissão das obrigações',\n",
+        "size": 1
+      },
+      {
+        "start": 1317,
+        "previous": "global.AGUReview={page,go,reviewNow,select,reveal,answer:chooseAnswer,rate:rating,exportData,importBackup,summary,disciplineMetrics,availableForTopic,focusCard,focusOfficial,focusedHTML,reviewInfo,attemptsInfo,searchCards,notebookDue,notebookStatus,notebookOrigin,notebookReturnPanel,returnFromNotebook,notebookHistoricCard,notebookEligibleCard,notebookSaveCard,notebookOpenCard,validateBackupObject,mergeBackupObject,deckStart,deckShortStart,deckDecide,deckRepeat,deckClearFilters,deckResume,deckPause,deckHide,contextStudy,deckMove,deckFilter,deckMore,deckSuggested,deckDifficulties,deckNotebook,deckList,exactDeck,deckSession:()=>savedSession(),deck:()=>({flashcards:FC_ACELERADO_CARDS.length+ENAP_TGPFH02_CARDS.length+ESP_IA01_CARDS.length+ESP_IA01A_CARDS.length+ENAP_TGPFH01_CARDS.length+EDITORIAL_CARDS.filter(editorialEligible).length+CARDS.length+AUD03_CARDS.length+AUD02_2015_CARDS.length+AUD02_2015_CARDS_02.length+AUD02_2015_CARDS_03.length+SEG001_CARDS.length+TRAB001_CARDS.length+TRAB002_CARDS.length+ACERVO002_CARDS.length+ACERVO003_CARDS.length+ACERVO004_CARDS.length+AMB_PILOTO_CARDS.length+PC16_CARDS.length+ELE001_CARDS.length,lotAud03:AUD03_CARDS.length,lotAud02_2015:AUD02_2015_CARDS.length,lotAud02_2015_02:AUD02_2015_CARDS_02.length,lotAud02_2015_03:AUD02_2015_CARDS_03.length,official:OFFICIAL.length+S18_ITEMS.length,annulled:ALL.filter(x=>x.kind==='official'&&x.status==='anulada').length})};\n",
+        "current": "global.AGUReview={page,go,reviewNow,select,reveal,answer:chooseAnswer,rate:rating,exportData,importBackup,summary,disciplineMetrics,availableForTopic,focusCard,focusOfficial,focusedHTML,reviewInfo,attemptsInfo,searchCards,notebookDue,notebookStatus,notebookOrigin,notebookReturnPanel,returnFromNotebook,notebookHistoricCard,notebookEligibleCard,notebookSaveCard,notebookOpenCard,validateBackupObject,mergeBackupObject,deckStart,deckShortStart,deckDecide,deckRepeat,deckClearFilters,deckResume,deckPause,deckHide,contextStudy,deckMove,deckFilter,deckMore,deckSuggested,deckDifficulties,deckNotebook,deckList,exactDeck,deckSession:()=>savedSession(),deck:()=>({flashcards:CIV_MORA_CARDS.length+FC_ACELERADO_CARDS.length+ENAP_TGPFH02_CARDS.length+ESP_IA01_CARDS.length+ESP_IA01A_CARDS.length+ENAP_TGPFH01_CARDS.length+EDITORIAL_CARDS.filter(editorialEligible).length+CARDS.length+AUD03_CARDS.length+AUD02_2015_CARDS.length+AUD02_2015_CARDS_02.length+AUD02_2015_CARDS_03.length+SEG001_CARDS.length+TRAB001_CARDS.length+TRAB002_CARDS.length+ACERVO002_CARDS.length+ACERVO003_CARDS.length+ACERVO004_CARDS.length+AMB_PILOTO_CARDS.length+PC16_CARDS.length+ELE001_CARDS.length,lotAud03:AUD03_CARDS.length,lotAud02_2015:AUD02_2015_CARDS.length,lotAud02_2015_02:AUD02_2015_CARDS_02.length,lotAud02_2015_03:AUD02_2015_CARDS_03.length,official:OFFICIAL.length+S18_ITEMS.length,annulled:ALL.filter(x=>x.kind==='official'&&x.status==='anulada').length})};\n",
+        "size": 1
+      }
+    ]
+  }
+}

@@ -163,10 +163,13 @@ Fontes: arquivos editoriais originais LIVRO-DIG-001 v2.0, LIVRO-PIL-001 v1.0 e L
 <script src="dados/flashcards-editoriais.js"></script>
 <script src="dados/flashcards-esp-ia01.js"></script>
 <script src="dados/flashcards-esp-ia01a.js"></script>
-<script src="revisao-inteligente.js"></script>
+<script src="dados/flashcards-civ-modalidades-leitura.js"></script>
+<script src="dados/flashcards-civ-mora-leitura.js"></script>
+<script src="revisao-inteligente.js?v=20261211-civ-trilha-piloto"></script>
 <script src="dados/metodo-agu-referencias.js"></script>
+<script src="dados/metodo-agu-civil-referencias.js"></script>
 <script src="metodo-agu-progresso.js"></script>
-<script src="metodo-agu.js"></script>
+<script src="metodo-agu.js?v=20261211-civ-trilha-piloto"></script>
 <script>
 (function(){
 'use strict';
@@ -251,7 +254,8 @@ function anchoredMarkdown(root,markdown){
  function cells(s){return s.startsWith('|')&&s.endsWith('|')&&!s.includes('\\|')?s.slice(1,-1).split('|').map(x=>x.trim()):null}
  for(let i=0;i<lines.length;i++){
   const s=lines[i].trim();if(!s){flush();continue}
-  if(book?.id==='con-v2'&&markdown.includes('<a id="con52-imunidade-editorial"></a>')&&s.startsWith('> ')){flush();const quote=document.createElement('blockquote');while(i<lines.length&&lines[i].trim().startsWith('> ')){const line=document.createElement('p');rich(line,lines[i].trim().slice(2));quote.appendChild(line);i++}i--;root.appendChild(quote);continue}
+  if((book?.id==='civ-volume-3'||(book?.id==='con-v2'&&markdown.includes('<a id="con52-imunidade-editorial"></a>')))&&s.startsWith('> ')){flush();const quote=document.createElement('blockquote');while(i<lines.length&&lines[i].trim().startsWith('> ')){const line=document.createElement('p');rich(line,lines[i].trim().slice(2));quote.appendChild(line);i++}i--;root.appendChild(quote);continue}
+  if(book?.id==='civ-volume-3'&&s==='---'){flush();root.appendChild(document.createElement('hr'));continue;}
   const anchor=s.match(anchorPattern);
   if(anchor){flush();const marker=document.createElement('span');marker.dataset.mdAnchor=anchor[1];const id='agu-md-'+anchor[1];if(canonical&&!document.getElementById(id)&&!root.querySelector('#'+id)){marker.id=id;marker.tabIndex=-1}root.appendChild(marker);continue}
   const h=s.match(/^(#{1,6})\s+(.+)/);
@@ -431,7 +435,7 @@ function finish(){
 $('cards').addEventListener('click',e=>{const btn=e.target.closest('button[data-book]');if(btn)openBook(btn.dataset.book)});
 $('back-catalog').addEventListener('click',closeBook);
 $('page').addEventListener('change',e=>move(Number(e.target.value)));
-$('mode').addEventListener('change',()=>{if(!book)return;if(running)pause();$('read-guided').hidden=$('mode').value!=='guided';$('read-full').hidden=$('mode').value==='guided';if($('mode').value==='guided'){block=0;showBlock()}else window.AGUMethod?.decorate(book,index)});
+$('mode').addEventListener('change',()=>{if(!book)return;if(running)pause();$('read-guided').hidden=$('mode').value!=='guided';$('read-full').hidden=$('mode').value==='guided';if($('mode').value==='guided'){block=0;showBlock();window.AGUMethod?.decorateGuided?.(book,index)}else window.AGUMethod?.decorate(book,index)});
 $('pace').addEventListener('change',()=>{const speed=Number($('pace').value);if(!Number.isFinite(speed)||speed<80||speed>350)$('pace').value='170';if(running)scheduleGuide()});
 $('pause').addEventListener('click',()=>running?pause():resume());
 $('prev').addEventListener('click',()=>move(index-1));
