@@ -25,6 +25,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: UX AA01 — preferências de apresentação e restauração do leitor
+        run: node tests/ux-aa01-historico.cjs
       - name: TJDFT DF-001 — nove cartões, fontes e restituição exata
         run: node tests/tjdft-df001-historico.cjs
       - name: CIV Leitura 01 — fontes, IDs, escopo e restituição exata
@@ -394,6 +396,8 @@ jobs:
         run: node tests/work01-browser.cjs
       - name: TJDFT DF-001 — navegação, fontes e retomada com dados sintéticos
         run: node tests/tjdft-df001-browser.cjs
+      - name: UX AA01 — troca de livros, teclado e preferências sem afetar progresso
+        run: node tests/ux-aa01-browser.cjs
       - name: CIV Leitura 01 — leitura, cartões e backup no Chromium
         run: node tests/civ-leitura01-browser.cjs
       - name: UX CONTROLES 01 — ação e contraste em quatro larguras
@@ -584,6 +588,10 @@ jobs:
         env:
           AGU_TJDFT_DF001_URL: https://talksxb.github.io/agu-quiz/
         run: node tests/tjdft-df001-browser.cjs
+      - name: UX AA01 — bytes e preferência na navegação publicada
+        env:
+          AGU_AA_URL: https://talksxb.github.io/agu-quiz/
+        run: node tests/ux-aa01-browser.cjs
       - name: CIV Leitura 01 — bytes e percurso publicados
         env:
           AGU_CIV_TEST_URL: https://talksxb.github.io/agu-quiz/

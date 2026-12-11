@@ -1,8 +1,10 @@
 'use strict';
 const A=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),C=require('node:crypto'),fixture=require('./fixtures/ux-controles01.json');
 const sha=s=>C.createHash('sha256').update(s).digest('hex');
-const read=f=>fs.readFileSync(path.join(__dirname,'..',f),'utf8');
+const aa=require('./ux-aa01-historico.cjs');
+const read=f=>aa(fs.readFileSync(path.join(__dirname,'..',f),'utf8'),f);
 function restore(s,file){
+ s=aa(s,file);
  const r=fixture.reader;
  if(file!=='livros-agu.html'||!s.includes(r.replacement))return s;
  A.equal(sha(s),r.after,'entrada exata UX-CONTROLES01 '+file);
