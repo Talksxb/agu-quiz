@@ -38,7 +38,9 @@ async function turn(p,width){const f=p.locator('#agu-deck-face');return width<=4
   A.deepEqual(now.cards.filter(c=>idset.has(c.id)).map(({id,code,front,back,source})=>({id,code,front,back,source})),cards.map(({id,code,front,back,source})=>({id,code,front,back,source})));
   await legacy.close();
   for(const [code,d] of Object.entries(decks)){
-   const c=await B.newContext(opts), q=await setup(c);await q.goto(S.base);await nav(q);
+   const c=await B.newContext(opts), q=await setup(c);
+   if(code==='CIV-18')await q.route('**/flashcards-civ-mora-leitura.js',r=>r.fulfill({status:200,contentType:'text/javascript',body:''}));
+   await q.goto(S.base);await nav(q);
    await q.locator('#agu-deck-filter-discipline').selectOption(d.discipline);
    const el=tile(q,d.title);A.match(await el.innerText(),new RegExp(d.count+' cartões'));
    await el.getByRole('button',{name:'Estudar baralho',exact:true}).click();

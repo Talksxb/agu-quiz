@@ -1,0 +1,612 @@
+{
+  "schema": "agu-method-book-v1",
+  "id": "civ-volume-3",
+  "editorialId": "LIVRO-CIV-003",
+  "title": "Livro III · Teoria das obrigações e dos contratos",
+  "discipline": "CIV",
+  "edition": "0.1-piloto",
+  "metadataVersion": "0.1",
+  "readerPath": "livros/civ-volume-3.json",
+  "curricularIds": [
+    "CIV-18"
+  ],
+  "verification": "recorte editorial e jurídico, sem certificação integral",
+  "sections": [
+    {
+      "id": "civ-volume-3-cap-01",
+      "marker": "01",
+      "title": "Mora, inadimplemento e alocação de riscos",
+      "page": 0,
+      "chapter": 1,
+      "sha256": "2ef1f145d32992cce6c6d085f89bc979d2a9a910c8ee19042f34227b019e4128",
+      "headings": [
+        {
+          "id": "civ-volume-3-cap-01-h0",
+          "title": "Mora, inadimplemento e alocação de riscos"
+        }
+      ]
+    },
+    {
+      "id": "civ-volume-3-cap-01-s01",
+      "marker": "02",
+      "title": "Quem suporta a perda e qual fato mudaria sua conclusão?",
+      "page": 1,
+      "chapter": 1,
+      "sha256": "ac1485ce2667f1022883048628dd172715ee152e76d10123ac3f048567eff52c",
+      "headings": [
+        {
+          "id": "civ-volume-3-cap-01-s01-h0",
+          "title": "Quem suporta a perda e qual fato mudaria sua conclusão?"
+        },
+        {
+          "id": "civ-volume-3-cap-01-s01-h1",
+          "title": "Escopo do capítulo"
+        }
+      ]
+    },
+    {
+      "id": "civ-volume-3-cap-01-s02",
+      "marker": "03",
+      "title": "1. A obrigação como relação jurídica dinâmica",
+      "page": 2,
+      "chapter": 1,
+      "sha256": "5c20901783815a87a2a2e16e56b872c8d389f0cdbb1993a4296dae569129ccba",
+      "headings": [
+        {
+          "id": "civ-volume-3-cap-01-s02-h0",
+          "title": "1. A obrigação como relação jurídica dinâmica"
+        }
+      ]
+    },
+    {
+      "id": "civ-volume-3-cap-01-s03",
+      "marker": "04",
+      "title": "2. A arquitetura do inadimplemento",
+      "page": 3,
+      "chapter": 1,
+      "sha256": "e40cc5544d66ca9293e2586b39dc0d4262ac1309076e7d0d8b28bb49a326564e",
+      "headings": [
+        {
+          "id": "civ-volume-3-cap-01-s03-h0",
+          "title": "2. A arquitetura do inadimplemento"
+        },
+        {
+          "id": "civ-volume-3-cap-01-s03-h1",
+          "title": "2.1. Inadimplemento relativo"
+        },
+        {
+          "id": "civ-volume-3-cap-01-s03-h2",
+          "title": "2.2. Inadimplemento definitivo"
+        }
+      ]
+    },
+    {
+      "id": "civ-volume-3-cap-01-s04",
+      "marker": "05",
+      "title": "3. A constituição da mora",
+      "page": 4,
+      "chapter": 1,
+      "sha256": "9d80451e572cd6b9c08098ceb40100aa94320c986732e6fd9bd5aa5f5a75bc84",
+      "headings": [
+        {
+          "id": "civ-volume-3-cap-01-s04-h0",
+          "title": "3. A constituição da mora"
+        },
+        {
+          "id": "civ-volume-3-cap-01-s04-h1",
+          "title": "3.1. A imputabilidade do atraso"
+        },
+        {
+          "id": "civ-volume-3-cap-01-s04-h2",
+          "title": "3.2. Mora ex re"
+        },
+        {
+          "id": "civ-volume-3-cap-01-s04-h3",
+          "title": "3.3. Mora ex persona"
+        },
+        {
+          "id": "civ-volume-3-cap-01-s04-h4",
+          "title": "3.4. A mora do credor"
+        },
+        {
+          "id": "civ-volume-3-cap-01-s04-h5",
+          "title": "A redação que decide a primeira parte do caso"
+        }
+      ]
+    },
+    {
+      "id": "civ-volume-3-cap-01-s05",
+      "marker": "06",
+      "title": "4. Os efeitos patrimoniais da mora",
+      "page": 5,
+      "chapter": 1,
+      "sha256": "258f1394caa0611f50b7e1a983a3e6d4e6b1d237b7756d0ed9adb944d08b3a98",
+      "headings": [
+        {
+          "id": "civ-volume-3-cap-01-s05-h0",
+          "title": "4. Os efeitos patrimoniais da mora"
+        },
+        {
+          "id": "civ-volume-3-cap-01-s05-h1",
+          "title": "4.1. Atualização monetária e juros legais"
+        }
+      ]
+    },
+    {
+      "id": "civ-volume-3-cap-01-s06",
+      "marker": "07",
+      "title": "5. Caso fortuito, força maior e risco obrigacional",
+      "page": 6,
+      "chapter": 1,
+      "sha256": "9021d236e901378f31306e502837e37a24cf01f49f9e5476362bf90fb31889be",
+      "headings": [
+        {
+          "id": "civ-volume-3-cap-01-s06-h0",
+          "title": "5. Caso fortuito, força maior e risco obrigacional"
+        },
+        {
+          "id": "civ-volume-3-cap-01-s06-h1",
+          "title": "5.1. A diferença entre risco e culpa"
+        },
+        {
+          "id": "civ-volume-3-cap-01-s06-h2",
+          "title": "5.2. O fortuito durante a mora"
+        },
+        {
+          "id": "civ-volume-3-cap-01-s06-h3",
+          "title": "5.3. A investigação contrafactual"
+        },
+        {
+          "id": "civ-volume-3-cap-01-s06-h4",
+          "title": "5.4. A natureza da prestação também interfere no risco"
+        }
+      ]
+    },
+    {
+      "id": "civ-volume-3-cap-01-s07",
+      "marker": "08",
+      "title": "6. A cláusula penal e a função da multa moratória",
+      "page": 7,
+      "chapter": 1,
+      "sha256": "51b85cd78e91418d56c79ce845f3fd6cbbc39747c07437f7e2db40605732239e",
+      "headings": [
+        {
+          "id": "civ-volume-3-cap-01-s07-h0",
+          "title": "6. A cláusula penal e a função da multa moratória"
+        },
+        {
+          "id": "civ-volume-3-cap-01-s07-h1",
+          "title": "6.1. Cláusula penal compensatória"
+        },
+        {
+          "id": "civ-volume-3-cap-01-s07-h2",
+          "title": "6.2. Cláusula penal moratória"
+        },
+        {
+          "id": "civ-volume-3-cap-01-s07-h3",
+          "title": "6.3. Prova do prejuízo e indenização suplementar"
+        },
+        {
+          "id": "civ-volume-3-cap-01-s07-h4",
+          "title": "6.4. Limites da cláusula penal"
+        }
+      ]
+    },
+    {
+      "id": "civ-volume-3-cap-01-s08",
+      "marker": "09",
+      "title": "7. A purgação da mora",
+      "page": 8,
+      "chapter": 1,
+      "sha256": "942671d9290bcb55e5538246555db562e1ad8c72ed94aeb1e07b62896ebec559",
+      "headings": [
+        {
+          "id": "civ-volume-3-cap-01-s08-h0",
+          "title": "7. A purgação da mora"
+        }
+      ]
+    },
+    {
+      "id": "civ-volume-3-cap-01-s09",
+      "marker": "10",
+      "title": "8. Conexão necessária com a teoria geral dos contratos",
+      "page": 9,
+      "chapter": 1,
+      "sha256": "c3b27bed1331794c43af833c0c22291b2b75a20cf64ea6246a5e5fce4143245c",
+      "headings": [
+        {
+          "id": "civ-volume-3-cap-01-s09-h0",
+          "title": "8. Conexão necessária com a teoria geral dos contratos"
+        }
+      ]
+    },
+    {
+      "id": "civ-volume-3-cap-01-s10",
+      "marker": "11",
+      "title": "9. Da teoria à atuação do Advogado da União",
+      "page": 10,
+      "chapter": 1,
+      "sha256": "6912e2265ea5802b38173366558d2c86920a891a634b2621a83951bb0c1ebcea",
+      "headings": [
+        {
+          "id": "civ-volume-3-cap-01-s10-h0",
+          "title": "9. Da teoria à atuação do Advogado da União"
+        },
+        {
+          "id": "civ-volume-3-cap-01-s10-h1",
+          "title": "9.1. Caso aplicado resolvido — mora do credor"
+        },
+        {
+          "id": "civ-volume-3-cap-01-s10-h2",
+          "title": "Exercício de contraste: atraso, finalidade e cláusula penal"
+        }
+      ]
+    },
+    {
+      "id": "civ-volume-3-cap-01-s11",
+      "marker": "12",
+      "title": "10. Síntese para consolidação",
+      "page": 11,
+      "chapter": 1,
+      "sha256": "3ac05c1212495f9a83b6a612245b5f02c18170bf28075c1db3b8bba949bc488d",
+      "headings": [
+        {
+          "id": "civ-volume-3-cap-01-s11-h0",
+          "title": "10. Síntese para consolidação"
+        }
+      ]
+    },
+    {
+      "id": "civ-volume-3-cap-01-s12",
+      "marker": "13",
+      "title": "11. Voltar ao que você quer treinar",
+      "page": 12,
+      "chapter": 1,
+      "sha256": "3c5989c2fe3987db545014f2b1442e5ec81459235691e79bda9b388124e9aa6c",
+      "headings": [
+        {
+          "id": "civ-volume-3-cap-01-s12-h0",
+          "title": "11. Voltar ao que você quer treinar"
+        }
+      ]
+    },
+    {
+      "id": "civ-volume-3-cap-01-s13",
+      "marker": "14",
+      "title": "12. Fontes e rastreabilidade",
+      "page": 13,
+      "chapter": 1,
+      "sha256": "d08aa2ba0bacf634c5ee8b1b7279e4707aed3b949ac1c73707f79e94f94161a6",
+      "headings": [
+        {
+          "id": "civ-volume-3-cap-01-s13-h0",
+          "title": "12. Fontes e rastreabilidade"
+        },
+        {
+          "id": "civ-volume-3-cap-01-s13-h1",
+          "title": "Fontes jurídicas oficiais"
+        }
+      ]
+    },
+    {
+      "id": "civ-volume-3-cap-02",
+      "marker": "15",
+      "title": "Estrutura, modalidades e transmissão das obrigações",
+      "page": 14,
+      "chapter": 2,
+      "sha256": "175b36af4ff73f801f6f188cefe1a7678918b1e2bd5c6f20ba2410bbed399f2e",
+      "headings": [
+        {
+          "id": "civ-volume-3-cap-02-h0",
+          "title": "Capítulo 2 | Estrutura, modalidades e transmissão das obrigações"
+        }
+      ]
+    },
+    {
+      "id": "civ-volume-3-cap-02-s01",
+      "marker": "16",
+      "title": "1. Um crédito mudou de mãos. E a prestação?",
+      "page": 15,
+      "chapter": 2,
+      "sha256": "f0a07e006e63eb66728998bd060305859c8fcfc521bdcd7558e69a5102487d11",
+      "headings": [
+        {
+          "id": "civ-volume-3-cap-02-s01-h0",
+          "title": "1. Um crédito mudou de mãos. E a prestação?"
+        }
+      ]
+    },
+    {
+      "id": "civ-volume-3-cap-02-s02",
+      "marker": "17",
+      "title": "2. Como desmontar o enunciado",
+      "page": 16,
+      "chapter": 2,
+      "sha256": "44e8abd143a01550eda62817c4cc27509f22fb8253b7239031e906c7e769405e",
+      "headings": [
+        {
+          "id": "civ-volume-3-cap-02-s02-h0",
+          "title": "2. Como desmontar o enunciado"
+        }
+      ]
+    },
+    {
+      "id": "civ-volume-3-cap-02-s03",
+      "marker": "18",
+      "title": "3. Dar coisa certa, dar coisa incerta e restituir",
+      "page": 17,
+      "chapter": 2,
+      "sha256": "da79b2299b93dcf232bda06467908b6a955ba9b357960461220ca972c8716f66",
+      "headings": [
+        {
+          "id": "civ-volume-3-cap-02-s03-h0",
+          "title": "3. Dar coisa certa, dar coisa incerta e restituir"
+        }
+      ]
+    },
+    {
+      "id": "civ-volume-3-cap-02-s04",
+      "marker": "19",
+      "title": "4. Fazer, não fazer e escolher uma prestação",
+      "page": 18,
+      "chapter": 2,
+      "sha256": "ba910a12947e760c0cf678cdc7a672415d6f7aa5e1434522b177755c722dcc2d",
+      "headings": [
+        {
+          "id": "civ-volume-3-cap-02-s04-h0",
+          "title": "4. Fazer, não fazer e escolher uma prestação"
+        },
+        {
+          "id": "civ-volume-3-cap-02-s04-h1",
+          "title": "Fazer: o resultado depende daquela pessoa?"
+        },
+        {
+          "id": "civ-volume-3-cap-02-s04-h2",
+          "title": "Não fazer: é possível desfazer?"
+        },
+        {
+          "id": "civ-volume-3-cap-02-s04-h3",
+          "title": "Alternativas: quem escolhe e o que se perdeu?"
+        }
+      ]
+    },
+    {
+      "id": "civ-volume-3-cap-02-s05",
+      "marker": "20",
+      "title": "5. Indivisibilidade não é solidariedade",
+      "page": 19,
+      "chapter": 2,
+      "sha256": "a397d78e7be9421577db2d5c391eca28791b59dd65dd89447acd1b307697711b",
+      "headings": [
+        {
+          "id": "civ-volume-3-cap-02-s05-h0",
+          "title": "5. Indivisibilidade não é solidariedade"
+        }
+      ]
+    },
+    {
+      "id": "civ-volume-3-cap-02-s06",
+      "marker": "21",
+      "title": "6. Cessão de crédito: mudou o credor",
+      "page": 20,
+      "chapter": 2,
+      "sha256": "952cf329e4f31d53bfcda13293b6ff9f84712f60bca1f6d3c13188a323e69511",
+      "headings": [
+        {
+          "id": "civ-volume-3-cap-02-s06-h0",
+          "title": "6. Cessão de crédito: mudou o credor"
+        }
+      ]
+    },
+    {
+      "id": "civ-volume-3-cap-02-s07",
+      "marker": "22",
+      "title": "7. Assunção de dívida: mudou o devedor",
+      "page": 21,
+      "chapter": 2,
+      "sha256": "a0cd83c67bea8c35b7523e551d0aff552e68a670a50b7471d6bb373eaac7683c",
+      "headings": [
+        {
+          "id": "civ-volume-3-cap-02-s07-h0",
+          "title": "7. Assunção de dívida: mudou o devedor"
+        }
+      ]
+    },
+    {
+      "id": "civ-volume-3-cap-02-s08",
+      "marker": "23",
+      "title": "8. Aplicação ao caso e próxima revisão",
+      "page": 22,
+      "chapter": 2,
+      "sha256": "4e3e5404cdb366392da5a32aa664b07cd49486d946dfbed8dbbfaf07fca70cbd",
+      "headings": [
+        {
+          "id": "civ-volume-3-cap-02-s08-h0",
+          "title": "8. Aplicação ao caso e próxima revisão"
+        }
+      ]
+    }
+  ],
+  "chapterReviewCTAs": {
+    "1": "civ-volume-3-cap-01-s12",
+    "2": "civ-volume-3-cap-02-s08"
+  },
+  "resources": [
+    {
+      "id": "civ-volume-3-cap-01-s06-fluxo",
+      "sectionId": "civ-volume-3-cap-01-s06",
+      "type": "figure",
+      "title": "Fluxo do fortuito durante a mora",
+      "alt": "Verifique a exigibilidade, o atraso imputável e o momento do evento. Se ocorreu durante a mora, pergunte se o dano também ocorreria com cumprimento tempestivo. Sem prova da exceção, o devedor responde pela impossibilidade nesse recorte. Antes da mora, examine a regra do fortuito e a eventual assunção do risco.",
+      "src": "livros/civ-volume-3/figuras/FLUXO_MORA.svg",
+      "orientation": "vertical"
+    },
+    {
+      "id": "civ-volume-3-cap-02-s02-fluxo",
+      "sectionId": "civ-volume-3-cap-02-s02",
+      "type": "figure",
+      "title": "Quatro perguntas sobre a obrigação",
+      "alt": "Identifique o objeto da prestação, quem detém a escolha, se há pluralidade de sujeitos, e se mudou o credor ou o devedor. Cada resposta aponta para uma regra própria.",
+      "src": "livros/civ-volume-3/figuras/FLUXO_MODALIDADES.svg",
+      "orientation": "vertical"
+    }
+  ],
+  "activities": [],
+  "propositions": [],
+  "reviewCards": [
+    {
+      "cardId": "fc-civ-mora-001-01",
+      "chapter": 1,
+      "sectionId": "civ-volume-3-cap-01",
+      "status": "aprovado",
+      "label": "Mora e inadimplemento · cartão 1"
+    },
+    {
+      "cardId": "fc-civ-mora-001-02",
+      "chapter": 1,
+      "sectionId": "civ-volume-3-cap-01",
+      "status": "aprovado",
+      "label": "Mora e inadimplemento · cartão 2"
+    },
+    {
+      "cardId": "fc-civ-mora-001-03",
+      "chapter": 1,
+      "sectionId": "civ-volume-3-cap-01",
+      "status": "aprovado",
+      "label": "Mora e inadimplemento · cartão 3"
+    },
+    {
+      "cardId": "fc-civ-mora-001-04",
+      "chapter": 1,
+      "sectionId": "civ-volume-3-cap-01",
+      "status": "aprovado",
+      "label": "Mora e inadimplemento · cartão 4"
+    },
+    {
+      "cardId": "fc-civ-mora-001-05",
+      "chapter": 1,
+      "sectionId": "civ-volume-3-cap-01",
+      "status": "aprovado",
+      "label": "Mora e inadimplemento · cartão 5"
+    },
+    {
+      "cardId": "fc-civ-mora-001-06",
+      "chapter": 1,
+      "sectionId": "civ-volume-3-cap-01",
+      "status": "aprovado",
+      "label": "Mora e inadimplemento · cartão 6"
+    },
+    {
+      "cardId": "fc-civ-mora-001-07",
+      "chapter": 1,
+      "sectionId": "civ-volume-3-cap-01",
+      "status": "aprovado",
+      "label": "Mora e inadimplemento · cartão 7"
+    },
+    {
+      "cardId": "fc-civ-mora-001-08",
+      "chapter": 1,
+      "sectionId": "civ-volume-3-cap-01",
+      "status": "aprovado",
+      "label": "Mora e inadimplemento · cartão 8"
+    },
+    {
+      "cardId": "fc-civ-001-01",
+      "chapter": 2,
+      "sectionId": "civ-volume-3-cap-02",
+      "status": "aprovado",
+      "label": "Modalidades · cartão 1"
+    },
+    {
+      "cardId": "fc-civ-001-02",
+      "chapter": 2,
+      "sectionId": "civ-volume-3-cap-02",
+      "status": "aprovado",
+      "label": "Modalidades · cartão 2"
+    },
+    {
+      "cardId": "fc-civ-001-03",
+      "chapter": 2,
+      "sectionId": "civ-volume-3-cap-02",
+      "status": "aprovado",
+      "label": "Modalidades · cartão 3"
+    },
+    {
+      "cardId": "fc-civ-001-04",
+      "chapter": 2,
+      "sectionId": "civ-volume-3-cap-02",
+      "status": "aprovado",
+      "label": "Modalidades · cartão 4"
+    },
+    {
+      "cardId": "fc-civ-001-05",
+      "chapter": 2,
+      "sectionId": "civ-volume-3-cap-02",
+      "status": "aprovado",
+      "label": "Modalidades · cartão 5"
+    },
+    {
+      "cardId": "fc-civ-001-06",
+      "chapter": 2,
+      "sectionId": "civ-volume-3-cap-02",
+      "status": "aprovado",
+      "label": "Modalidades · cartão 6"
+    },
+    {
+      "cardId": "fc-civ-001-07",
+      "chapter": 2,
+      "sectionId": "civ-volume-3-cap-02",
+      "status": "aprovado",
+      "label": "Modalidades · cartão 7"
+    },
+    {
+      "cardId": "fc-civ-001-08",
+      "chapter": 2,
+      "sectionId": "civ-volume-3-cap-02",
+      "status": "aprovado",
+      "label": "Modalidades · cartão 8"
+    },
+    {
+      "cardId": "fc-civ-001-09",
+      "chapter": 2,
+      "sectionId": "civ-volume-3-cap-02",
+      "status": "aprovado",
+      "label": "Modalidades · cartão 9"
+    },
+    {
+      "cardId": "fc-civ-001-10",
+      "chapter": 2,
+      "sectionId": "civ-volume-3-cap-02",
+      "status": "aprovado",
+      "label": "Transmissão · cartão 10"
+    },
+    {
+      "cardId": "fc-civ-001-11",
+      "chapter": 2,
+      "sectionId": "civ-volume-3-cap-02",
+      "status": "aprovado",
+      "label": "Transmissão · cartão 11"
+    },
+    {
+      "cardId": "fc-civ-001-12",
+      "chapter": 2,
+      "sectionId": "civ-volume-3-cap-02",
+      "status": "aprovado",
+      "label": "Transmissão · cartão 12"
+    },
+    {
+      "cardId": "fc-civ-001-13",
+      "chapter": 2,
+      "sectionId": "civ-volume-3-cap-02",
+      "status": "aprovado",
+      "label": "Transmissão · cartão 13"
+    },
+    {
+      "cardId": "fc-civ-001-14",
+      "chapter": 2,
+      "sectionId": "civ-volume-3-cap-02",
+      "status": "aprovado",
+      "label": "Transmissão · cartão 14"
+    }
+  ]
+}

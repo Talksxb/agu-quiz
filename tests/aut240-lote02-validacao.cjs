@@ -22,8 +22,10 @@ for(const layer of d.layers){
 }
 if(require.main===module){
  const esp=require('./enap-tgpfh-cards-historico.cjs').restoreEspIa01a;
- const atJornada=require('./jornada01-historico.cjs')(index,'index.html');
- if(atJornada!==index)a.throws(()=>esp(index+'\n','index.html'),/entrada exata Jornada01/);
+ const preCiv=require('./civ-leitura01-historico.cjs')(index,'index.html');
+ if(preCiv!==index)a.throws(()=>esp(index+'\n','index.html'),/entrada exata CIV-LEITURA-01/);
+ const atJornada=require('./jornada01-historico.cjs')(preCiv,'index.html');
+ if(atJornada!==preCiv)a.throws(()=>esp(preCiv+'\n','index.html'),/entrada exata Jornada01/);
  const atAut=esp(atJornada,'index.html');
  if(atAut!==atJornada)a.throws(()=>esp(atJornada+'\n','index.html'),/produto exato/);
  a.equal(sha(atAut),d.candidateIndexSha);

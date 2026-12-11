@@ -3,6 +3,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
 const R=path.resolve(__dirname,'..'),A='livros/respostas/pc-volume-3.html';
 const espCount=Number(fs.existsSync(path.join(R,'livros/catalogo-esp-ia.json')));
 const esp01aCount=Number(fs.existsSync(path.join(R,'livros/esp-ia-01a.json')));
+const civCount=Number(fs.existsSync(path.join(R,'livros/catalogo-civil.json')));
 const S=http.createServer((q,s)=>{const f=path.resolve(R,'.'+new URL(q.url,'http://localhost').pathname.replace(/\/$/,'/index.html'));if(!f.startsWith(R+'/'))return s.writeHead(403).end();fs.readFile(f,(e,b)=>s.writeHead(e?404:200,{'Content-Type':f.endsWith('.js')?'application/javascript':f.endsWith('.css')?'text/css':f.endsWith('.json')?'application/json':'text/html; charset=UTF-8'}).end(b))});
 (async()=>{await new Promise(r=>S.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+S.address().port+'/';const browser=await chromium.launch({executablePath:process.env.AGU_CHROMIUM_BIN||undefined,headless:true,args:['--no-sandbox']});
 try{for(const width of [320,390,768,1280]){
@@ -11,7 +12,8 @@ try{for(const width of [320,390,768,1280]){
  await p.goto(base+'livros-agu.html');
  const card=p.locator('[data-book="pc-volume-3"]');await card.waitFor();
  assert.equal(await p.locator('#cards button[data-book="esp-ia-01"]').count(),espCount);assert.equal(await p.locator('#cards button[data-book="esp-ia-01a"]').count(),esp01aCount);
- assert.equal(await p.locator('#cards button[data-book]:not([data-book^="ele-volume-"]):not([data-book="esp-ia-01"]):not([data-book="esp-ia-01a"]):not([data-book="con-v4"]):not([data-book="con-v5"]):not([data-book="con-v2"]):not([data-book="con-v3"]):not([data-book="pc-volume-4"]):not([data-book="pc-volume-2"]):not([data-book="pc-volume-5"])').count(),15);
+ assert.equal(await p.locator('#cards button[data-book="civ-volume-3"]').count(),civCount);
+ assert.equal(await p.locator('#cards button[data-book]:not([data-book^="ele-volume-"]):not([data-book="esp-ia-01"]):not([data-book="esp-ia-01a"]):not([data-book="con-v4"]):not([data-book="con-v5"]):not([data-book="con-v2"]):not([data-book="con-v3"]):not([data-book="pc-volume-4"]):not([data-book="pc-volume-2"]):not([data-book="pc-volume-5"]):not([data-book="civ-volume-3"])').count(),15);
  assert.equal(await p.locator('#discipline-AMB + div button').count(),9);
  if(width<768)await card.tap();else{await card.focus();await p.keyboard.press('Enter')}
  await p.waitForFunction(()=>document.getElementById('book')?.dataset.chapterId==='pc-volume-3'&&document.querySelectorAll('#read-full [data-source-section]').length===8);

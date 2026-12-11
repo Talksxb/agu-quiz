@@ -1,0 +1,21 @@
+{
+  "schema": "agu-method-catalog-v1",
+  "disciplines": [
+    {
+      "id": "CIV",
+      "name": "Direito Civil",
+      "chapters": [
+        {
+          "id": "civ-volume-3",
+          "title": "Livro III · Teoria das obrigações e dos contratos · capítulos 1 e 2",
+          "edition": "0.1-piloto",
+          "curricularIds": [
+            "CIV-18"
+          ],
+          "reader": "livros/civ-volume-3.json",
+          "method": "livros/metodo/civ-volume-3.json"
+        }
+      ]
+    }
+  ]
+}

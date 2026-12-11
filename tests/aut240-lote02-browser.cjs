@@ -4,7 +4,7 @@ const {chromium}=require('playwright'),u=require('./aud-ux-browser-utils.cjs');
 const {rows,activeFiles,d}=require('./aut240-lote02-validacao.cjs');
 const project=require('./aut240-lote02-historico.cjs');
 const esp=require('./enap-tgpfh-cards-historico.cjs').restoreEspIa01a;
-const {esp01a}=require('./amb-piloto-001-counts.cjs');
+const {civ,esp01a}=require('./amb-piloto-001-counts.cjs');
 const root=path.resolve(__dirname,'..'),norm=s=>s.normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^a-z0-9]/g,'');
 const index=fs.readFileSync(path.join(root,'index.html'),'utf8');
 const ids=new Set(rows.map(q=>q.id));
@@ -23,14 +23,14 @@ const get=p=>p.evaluate(()=>({
   a.equal(crypto.createHash('sha256').update(history).digest('hex'),d.baseIndexSha);
   for(const file of activeFiles)await legacy.route('**/'+file,r=>r.fulfill({status:200,contentType:'application/javascript',body:''}));
   await legacy.goto(url);await legacy.getByRole('heading',{name:'Treino estilo Cebraspe'}).waitFor();
-  const base=await get(legacy);a.equal(base.q.length,228+esp01a.questions);a.equal(base.count,228+esp01a.cards);
+  const base=await get(legacy);a.equal(base.q.length,228+esp01a.questions);a.equal(base.count,228+esp01a.cards+civ.cards);
   a.equal(base.q.filter(x=>ids.has(x.id)).length,0);a.equal(base.q.filter(x=>rows.some(y=>norm(y.stem)===norm(x.stem))).length,0);
   await legacy.close();
   for(const width of [320,390,430,1280]){
    const p=await b.newPage({viewport:{width,height:820},hasTouch:width<=430,isMobile:width<=430});
    p.setDefaultTimeout(12000);const errors=[];p.on('pageerror',e=>errors.push(e.message));
    await p.goto(url);
-   const before=await get(p);a.equal(before.q.length,228+rows.length+esp01a.questions);a.equal(before.count,228+esp01a.cards);
+   const before=await get(p);a.equal(before.q.length,228+rows.length+esp01a.questions);a.equal(before.count,228+esp01a.cards+civ.cards);
    a.deepEqual(before.q.filter(q=>!ids.has(q.id)),base.q);a.deepEqual(before.q.filter(q=>ids.has(q.id)),rows);
    a.deepEqual(before.cards,base.cards);a.deepEqual(before.decks,base.decks);a.equal(before.official,base.official);a.equal(before.progress,base.progress);
    a.equal(new Set(before.q.map(q=>q.id)).size,before.q.length);
@@ -82,7 +82,7 @@ const get=p=>p.evaluate(()=>({
    a.equal(tested,rows.length);
    a.deepEqual(saved.answers[0],first);a.equal(saved.answers.length,tested+1);
    a.equal(new Set(saved.answers.slice(1).map(x=>x.question)).size,tested);
-   a.deepEqual(after.cards,base.cards);a.deepEqual(after.decks,base.decks);a.equal(after.official,base.official);a.equal(after.count,228+esp01a.cards);
+   a.deepEqual(after.cards,base.cards);a.deepEqual(after.decks,base.decks);a.equal(after.official,base.official);a.equal(after.count,228+esp01a.cards+civ.cards);
    a.deepEqual(await p.evaluate(()=>AGUReview.deckSession()),legacyCards);
    a.deepEqual(errors,[]);console.log('AUT240_GATE_OK',width,'questoes',tested,'acervo',after.q.length,'base',base.q.length,'cartoes',after.count,'oficiais',crypto.createHash('sha256').update(after.official).digest('hex'));
    await p.close();
