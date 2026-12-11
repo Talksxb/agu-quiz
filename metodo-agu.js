@@ -12,7 +12,28 @@ const eleBooks=Object.freeze(['ele-volume-1','ele-volume-2']);
 const civilBook='civ-volume-3';
 const supplementalKnown=id=>id===civilBook||pcBooks.includes(id)||eleBooks.includes(id)||id==='esp-ia-01'||id==='esp-ia-01a'||id==='con-v4'||id==='con-v5'||id==='con-v2'||id==='con-v3';
 async function getJSON(p){if(!/^livros\/[a-z0-9/.-]+\.json$/.test(p)||p.includes('..'))throw Error('Caminho editorial inválido');const r=await fetch(p,{cache:'no-cache'});if(!r.ok)throw Error('HTTP '+r.status);return r.json()}
-function preferences(){const p=record().preferences||{},size=Number(p.size),height=Number(p.height);document.documentElement.style.setProperty('--reading-size',(size>=18&&size<=28?size:20)+'px');document.documentElement.style.setProperty('--reading-height',height>=1.5&&height<=2.3?height:1.85);$('reading-size').value=size>=18&&size<=28?size:20;$('reading-height').value=height>=1.5&&height<=2.3?height:1.85}
+// Modo de apresentação, separado de progresso, caderno e histórico de revisão.
+const DISPLAY_KEY='agu_livros_display_v1';let displayInTab=null;
+function validDisplay(p){
+ return p&&Number.isInteger(p.size)&&p.size>=18&&p.size<=28&&typeof p.height==='number'&&p.height>=1.5&&p.height<=2.3;
+}
+function readDisplay(){
+ if(displayInTab)return displayInTab;
+ try{const p=JSON.parse(localStorage.getItem(DISPLAY_KEY)||'null');return validDisplay(p)?p:null}catch{return null}
+}
+function preferences(){
+ const p=readDisplay()||record().preferences||{},sz=Number(p.size),lh=Number(p.height);
+ const size=sz>=18&&sz<=28?sz:20,height=lh>=1.5&&lh<=2.3?lh:1.85;
+ document.documentElement.style.setProperty('--reading-size',size+'px');document.documentElement.style.setProperty('--reading-height',height);
+ $('reading-size').value=size;$('reading-height').value=height;
+}
+function setDisplay(){
+ const p={size:Number($('reading-size').value),height:Number($('reading-height').value)};
+ if(!validDisplay(p))return;
+ try{localStorage.setItem(DISPLAY_KEY,JSON.stringify(p));displayInTab=null}
+ catch{displayInTab=p;notice('O ajuste de leitura vale nesta aba. O navegador não permitiu guardá-lo.')}
+ preferences();
+}
 let reviewSection=null,reviewOrigin=null;
 function setActivity(value,focus=false,sectionId=null){if(!['estudar','aplicar','recuperar','revisar'].includes(value))return;activity=value;
  for(const b of document.querySelectorAll('[data-method-activity]'))b.setAttribute('aria-pressed',String(b.dataset.methodActivity===value));
@@ -136,7 +157,7 @@ async function init(manifest){try{catalog=await getJSON('livros/catalogo.json');
   if(href.searchParams.has('atividade')){href.searchParams.delete('atividade');history.replaceState(null,'',href)}
   setActivity(b.dataset.methodActivity,true);
  });
- for(const control of ['reading-size','reading-height'])$(control).addEventListener('input',()=>{patch({preferences:{size:Number($('reading-size').value),height:Number($('reading-height').value)}});preferences()});
+ for(const control of ['reading-size','reading-height'])$(control).addEventListener('input',setDisplay);
  $('figure-close').addEventListener('click',()=>$('figure-dialog').close());$('figure-dialog').addEventListener('close',()=>{
   const dialog=$('figure-dialog'),active=document.activeElement;
   // O navegador normalmente já devolveu o foco. Uma navegação iniciada depois
@@ -197,7 +218,7 @@ function init(){
  const metrics=document.createElement('details');metrics.id='ux-book-metrics';metrics.open=true;const ms=document.createElement('summary');ms.textContent='Tempo e progresso';metrics.append(ms);stats.before(metrics);metrics.append(stats,progress);
  const tools=document.createElement('div');tools.className='ux-book-tools';tools.setAttribute('role','group');tools.setAttribute('aria-label','Ferramentas da leitura');
  const mode=button('ux-book-immersive','Modo imersivo',()=>setImmersive(!immersive));mode.setAttribute('aria-pressed','false');
- const aa=button('ux-book-aa','Aa',()=>{settings.open=true;$('reading-size').focus()});
+ const aa=button('ux-book-aa','Aa: ajustar leitura',()=>{settings.open=true;$('reading-size').focus()});
  const ix=button('ux-book-show-index','Índice',()=>{index.open=true;$('page').focus()});
  const next=button('ux-book-next','Próxima seção (sem concluir)',()=>{const sel=$('page'),i=Number(sel.value);if(i<sel.options.length-1)root.AGULivros?.move(i+1)});
  tools.append(mode,aa,ix,next);study.prepend(tools);

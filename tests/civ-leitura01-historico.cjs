@@ -1,10 +1,11 @@
 'use strict';
 const A=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
 const records=require('./fixtures/civ-leitura01-projection.json'),theme=require('./ux-tema-001-historico.cjs');
-const focus=require('./ux-figura-foco01-historico.cjs');
+const focus=require('./ux-figura-foco01-historico.cjs'),aa=require('./ux-aa01-historico.cjs');
 const controls=require('./ux-controles01-historico.cjs');
 const sha=s=>crypto.createHash('sha256').update(s).digest('hex');
 function previous(s,file){
+ s=aa(s,file);
  s=require('./tjdft-df001-historico.cjs')(s,file);
  s=controls(theme(focus(s,file),file),file);
  const r=records[file];if(!r?.before||sha(s)===r.before)return s;
@@ -27,7 +28,7 @@ function previous(s,file){
 }
 module.exports=previous;
 if(require.main===module){
- const root=path.resolve(__dirname,'..'),read=f=>fs.readFileSync(path.join(root,f),'utf8');
+ const root=path.resolve(__dirname,'..'),read=f=>aa(fs.readFileSync(path.join(root,f),'utf8'),f);
  const c=JSON.parse(read('livros/catalogo-civil.json')),book=c.disciplines[0].chapters[0],
   raw=JSON.parse(read(book.reader)),m=JSON.parse(read(book.method));
  A.equal(Object.keys(records).length,14);A.equal(c.disciplines.length,1);A.equal(c.disciplines[0].chapters.length,1);

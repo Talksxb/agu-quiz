@@ -23,11 +23,12 @@ const result=[];
  const base=process.env.AGU_UX_CONTROLES_URL||'http://127.0.0.1:'+server.address().port+'/';
  if(process.env.AGU_UX_CONTROLES_URL){
   A.equal(base,'https://talksxb.github.io/agu-quiz/');
-  const fixture=require('./fixtures/ux-controles01.json');
+  const fixture=require('./fixtures/ux-controles01.json'),aa=require('./fixtures/ux-aa01-projection.json');
   let err;
   for(let tries=0;tries<12;tries++){
    try{
-    await Promise.all(Object.entries(fixture.files).map(async ([file,want])=>{
+    await Promise.all(Object.entries(fixture.files).map(async ([file,original])=>{
+     const want=aa[file]?.after||original;
      const u=new URL(file,base);u.searchParams.set('uxControls',want.slice(0,14));
      const response=await fetch(u,{cache:'no-store',signal:AbortSignal.timeout(12000)});
      A.equal(response.status,200,file);const bytes=Buffer.from(await response.arrayBuffer());

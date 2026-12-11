@@ -15,6 +15,26 @@ test('captura o percurso sem alterar bytes, registros ou agendas',()=>{
  const raw=JSON.stringify({'adm-53':record()},null,2);db.set(KEY,raw);db.set(REVIEW,review);const b=B.capture();assert.equal(b.items[KEY],raw);assert.equal(b.items[REVIEW],review);assert.equal(db.get(KEY),raw);assert.equal(db.size,2);assert.equal(B.keys().length,10);
  assert.deepEqual(copy(B.keys()).slice(0,9).map(x=>x.key),['agu_quiz_mvp1_2026',REVIEW,'agu_quiz_planejamento_semanal_v1','agu_caderno_contextual_s15_v1','agu_estudo_integrado_s16_v1','agu_leitor_juridico_s13_v1','agu_consolidacao_s17_v1','agu_quiz_curriculo_repo_v1','agu_quiz_mapeamento_questoes_v1']);
 });
+test('apresentação opcional restaura sem alterar o percurso nem sobrescrever ajuste local',()=>{
+ const key='agu_livros_display_v1',raw=JSON.stringify({'adm-53':record()}),p={size:25,height:2.15};
+ db.set(KEY,raw);db.set(key,JSON.stringify(p));const b=B.capture();assert.deepEqual(copy(b.bookDisplay),p);assert.equal(b.items[KEY],raw);assert.equal(b.items[key],undefined);
+ db.clear();const preview=B.previewRestore(b);assert.equal(db.size,0);assert.equal(preview.expected[key],null);
+ B.restore(b,{expected:preview.expected});assert.equal(db.get(KEY),raw);assert.deepEqual(JSON.parse(db.get(key)),p);
+ const own=JSON.stringify({size:19,height:1.65});db.set(key,own);B.importMissing(b);assert.equal(db.get(key),own);
+ db.set(key,'malformado');assert.equal(B.capture().bookDisplay,undefined);assert.equal(db.get(key),'malformado');assert.equal(db.get(KEY),raw);
+});
+test('apresentação inválida não restaura percurso ou preferências',()=>{
+ const b=bookBundle({'adm-53':record()});
+ for(const bad of [null,[],{size:25,height:'1.9'},{size:29,height:1.9},{size:25,height:3},{size:25,height:1.9,extra:true}]){
+  assert.throws(()=>B.restore({...b,bookDisplay:bad}),/Ajuste de leitura inválido/);assert.equal(db.size,0);
+ }
+});
+test('falha no percurso desfaz a restauração do ajuste de tela',()=>{
+ const raw=JSON.stringify({'adm-53':record()}),key='agu_livros_display_v1';db.set(KEY,raw);
+ const b={...bookBundle({'adm-54':{page:1,done:[]}}),bookDisplay:{size:26,height:2.2}};
+ env.localStorage.setItem=(k,v)=>{if(k===KEY)throw Error('quota sintética');storage.setItem(k,v)};
+ assert.throws(()=>B.restore(b,{mergeBooks:true}),/revertida/);assert.equal(db.get(KEY),raw);assert.equal(db.has(key),false);
+});
 test('backup antigo sem livros não cria nem remove o percurso',()=>{
  const old=bundle({[REVIEW]:review});assert.equal(B.validateBundle(old).version,1);B.importMissing(old);assert.equal(db.has(KEY),false);db.set(KEY,JSON.stringify({'adm-53':record()}));const before=db.get(KEY);assert.equal(B.importMissing(old).added,0);assert.equal(db.get(KEY),before);
 });
