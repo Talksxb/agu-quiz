@@ -311,6 +311,8 @@ jobs:
         run: node tests/leitura-meta-002-browser.cjs
       - name: Volume III — leitura, toque, teclado, gabarito e backup
         run: node tests/pc-volume-3-browser.cjs
+      - name: PC-22 — mapa de RPV e precatório, leitura e histórico
+        run: node tests/pc22-fluxo-browser.cjs
       - name: Volume I — leitor, gabarito voluntário, retorno e acervo
         run: node tests/pc-volume-1-browser.cjs
       - name: Volume IV — leitor, teclado, retorno e gabarito separado
@@ -631,6 +633,10 @@ jobs:
         env:
           AGU_UX_CONTROLES_URL: https://talksxb.github.io/agu-quiz/
         run: node tests/ux-controles01-browser.cjs
+      - name: PC-22 — mapa, texto exato e histórico no Pages
+        env:
+          AGU_PC22_URL: https://talksxb.github.io/agu-quiz/
+        run: node tests/pc22-fluxo-browser.cjs
       - name: PC-16 — hashes HTTP e 18 recursos autorais na URL publicada
         env:
           AGU_TEST_URL: https://talksxb.github.io/agu-quiz/
