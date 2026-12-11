@@ -2,6 +2,7 @@
 const a=require('node:assert/strict'),fs=require('node:fs'),P=require('node:path'),vm=require('node:vm');
 const u=require('./aud-ux-browser-utils.cjs'),{chromium}=require('playwright');
 const R=P.resolve(__dirname,'..'),{rows,activeFiles,evidence}=require('./enap-piso-validacao.cjs');
+const aut240=require('./aut240-lote02-validacao.cjs'),aut240Ids=new Set(aut240.rows.map(q=>q.id));
 const known=new Set(rows.map(q=>q.id)),label={CIV:'Direito Civil',DIG:'Direito Digital',DH:'Direitos Humanos',PP:'Políticas Públicas',FH:'Formação Humanística',CON:'Direito Constitucional'};
 const norm=s=>s.normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^a-z0-9]/g,'');
 (async()=>{
@@ -15,7 +16,7 @@ const norm=s=>s.normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replace(/[
    const target=new URL(asset,host.base);target.searchParams.set('checkPiso',Date.now());
    const r=await base.request.get(target.href);a.equal(r.status(),200,asset);a.deepEqual(await r.body(),fs.readFileSync(P.join(R,asset)),asset);
   }
-  for(const file of activeFiles)await base.route('**/'+file,r=>r.fulfill({status:200,contentType:'application/javascript',body:''}));
+  for(const file of [...activeFiles,...aut240.activeFiles])await base.route('**/'+file,r=>r.fulfill({status:200,contentType:'application/javascript',body:''}));
   await base.goto(url);const orig=await safe(base);a.equal(orig.Q.length,168);a.equal(orig.count,228);await base.close();
   a.equal(new Set(rows.map(q=>norm(q.stem))).size,rows.length);
   a.equal(rows.filter(q=>orig.Q.some(o=>norm(o.stem)===norm(q.stem))).length,0,'sem sombra literal no banco publicado');
@@ -23,7 +24,7 @@ const norm=s=>s.normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replace(/[
    const p=await browser.newPage({viewport:{width,height:810},hasTouch:width<=430,isMobile:width<=430,ignoreHTTPSErrors:!!live}); p.setDefaultTimeout(10000);
    const errors=[];p.on('pageerror',e=>errors.push(e.message));
    await p.goto(url);
-   const actual=await safe(p);a.equal(actual.Q.length,168+rows.length);a.deepEqual(actual.Q.filter(q=>!known.has(q.id)),orig.Q);a.deepEqual(actual.decks,orig.decks);a.deepEqual(actual.cards,orig.cards);a.equal(actual.count,orig.count);a.equal(actual.store,orig.store);
+   const actual=await safe(p);a.equal(actual.Q.length,168+rows.length+aut240.rows.length);a.deepEqual(actual.Q.filter(q=>aut240Ids.has(q.id)),aut240.rows);a.deepEqual(actual.Q.filter(q=>!known.has(q.id)&&!aut240Ids.has(q.id)),orig.Q);a.deepEqual(actual.decks,orig.decks);a.deepEqual(actual.cards,orig.cards);a.equal(actual.count,orig.count);a.equal(actual.store,orig.store);
    a.equal(new Set(actual.Q.map(q=>q.id)).size,actual.Q.length);
    await p.evaluate(()=>AGUReview.deckStart('CON-06'));
    const legacyReview=await p.evaluate(()=>AGUReview.deckSession());a.equal(legacyReview.code,'CON-06');

@@ -1,0 +1,71 @@
+{
+  "base_commit": "cf46c5dd2edac0d9f3ec2ab1f2f609c609a9e3a2",
+  "base_tree": "ce538d17fe0989944c09150b06b448255d0756b9",
+  "baseIndexSha": "4da634b29c1046b021b86665573fd82f4c2917745e247efdc91b52ae639f8762",
+  "candidateIndexSha": "4150771f5183640bc83683244a850a77c53702bf301a19fe32de1f0339f19b7d",
+  "count": 12,
+  "published": false,
+  "authorGateOnly": true,
+  "sha256_candidates": {
+    "civil": "f3aaf535cf40f562896f09fd6271386b0cdc32a5c781b0aa05038b58a59a1338",
+    "digital": "097b77cbd4643f89fc905c92dbb09181e6882bd5bc5bf654f036bdb9e505c44c"
+  },
+  "sha256_reviews": {
+    "civil": "13e95b6a90f1c20ff7c946c8140b4615cd0c87a41c8d4e52e4bb0ada6a65daa8",
+    "digital": "86ac89e5384d1e29d22b8bd0de74174b67835fac9f0a93d5cac54b44214788ae"
+  },
+  "layers": [
+    {
+      "file": "index.html",
+      "path": "dados/questoes-autorais-aut240-lote02-civ.js",
+      "before": "4da634b29c1046b021b86665573fd82f4c2917745e247efdc91b52ae639f8762",
+      "after": "2f9ee04e5b96f0146e6530d3d57a841fd5f082db6808fda5c3acf8fc0ff5d6d9",
+      "old": "<script src=\"dados/questoes-autorais-enap-piso-con.js\"></script>\n<script src=\"dados/questoes-autorais-esp-ia01.js\"></script>\n",
+      "new": "<script src=\"dados/questoes-autorais-enap-piso-con.js\"></script>\n<script src=\"dados/questoes-autorais-aut240-lote02-civ.js\"></script>\n<script src=\"dados/questoes-autorais-esp-ia01.js\"></script>\n",
+      "scriptSha256": "1e2a41e20b3b78bf046b25016a31241e90a9bb2ffb5ec6742337a28466ff0d1a",
+      "rowsSha256": "ed480315fd3fbd423a5dd0ce15d56c9df23ccdfcde4a50a1cb2e5dce2a7dd69b",
+      "materialSha256": {
+        "AUT240-CIV-001": "ef6eca0e9c0f8daf9bfeb0af0b013226358540cfbe4df88b28e06e91df3d3085",
+        "AUT240-CIV-002": "d82e782296a4e4ee67c02701ecb25acbdf630f6d0fe89d847bcbbb629043827c",
+        "AUT240-CIV-003": "f29416478a68bccafc9de8fd8c6b1bd11b9b84c670d9cda4191a9858cd4e3cdc",
+        "AUT240-CIV-004": "1f26d04a4137e752f1d1c2b7ad41d9918beaf0b8887d24088dfad83147d8f2e6",
+        "AUT240-CIV-005": "35d501d11b60c7d8cb448e4cdd09be5c77644103ecbcb0fe6026ca44ee39365c",
+        "AUT240-CIV-006": "014f7095acdb0a1a119007ddb6e4b0c71ac7bb825b0b8791b4c12f25efab1463"
+      },
+      "ids": [
+        "AUT240-CIV-001",
+        "AUT240-CIV-002",
+        "AUT240-CIV-003",
+        "AUT240-CIV-004",
+        "AUT240-CIV-005",
+        "AUT240-CIV-006"
+      ]
+    },
+    {
+      "file": "index.html",
+      "path": "dados/questoes-autorais-aut240-lote02-dig.js",
+      "before": "2f9ee04e5b96f0146e6530d3d57a841fd5f082db6808fda5c3acf8fc0ff5d6d9",
+      "after": "4150771f5183640bc83683244a850a77c53702bf301a19fe32de1f0339f19b7d",
+      "old": "<script src=\"dados/questoes-autorais-enap-piso-con.js\"></script>\n<script src=\"dados/questoes-autorais-aut240-lote02-civ.js\"></script>\n<script src=\"dados/questoes-autorais-esp-ia01.js\"></script>\n",
+      "new": "<script src=\"dados/questoes-autorais-enap-piso-con.js\"></script>\n<script src=\"dados/questoes-autorais-aut240-lote02-civ.js\"></script>\n<script src=\"dados/questoes-autorais-aut240-lote02-dig.js\"></script>\n<script src=\"dados/questoes-autorais-esp-ia01.js\"></script>\n",
+      "scriptSha256": "1f71575c065b9c0ea2a69fbd080a273730551c8080d335b577995a317fbf8f57",
+      "rowsSha256": "1b1fb5ec31a77b2d7123c77de7c8afb5013c52a69fb918c0ed058b54b5548a5b",
+      "materialSha256": {
+        "AUT240-DIG-001": "6d2d23be27a63e2a07ce95ff347b9aa89da6b5a7452dd6b4d80041ed74ae0fa7",
+        "AUT240-DIG-002": "7172c5c61fe4d1b7b594e3275074d5c970b3cef013c2cdaffaac37326ac7de32",
+        "AUT240-DIG-003": "7e3cf113017bd19deb276ca59b6eb4f997e0549462696bfd103d2317685a90ef",
+        "AUT240-DIG-004": "ad201621910ec47696fac5d17bc335cc304c7e9c2f1b1beec17dd997e7315853",
+        "AUT240-DIG-005": "47c1e0cdf62b684e7a01ca36d3a20a070626ed7bec3f5b6b353f53347c868e36",
+        "AUT240-DIG-006": "52d3d5e25aa033d1dfd1b75b4f8168d1160029f0c6110f9c945c36ed5e69a10b"
+      },
+      "ids": [
+        "AUT240-DIG-001",
+        "AUT240-DIG-002",
+        "AUT240-DIG-003",
+        "AUT240-DIG-004",
+        "AUT240-DIG-005",
+        "AUT240-DIG-006"
+      ]
+    }
+  ]
+}
