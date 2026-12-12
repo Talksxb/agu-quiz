@@ -23,11 +23,13 @@ async function run(){
    await p.locator('#agu-law-picker summary').focus();await p.keyboard.press('Enter');
    assert.equal(await p.locator('#agu-law-picker').evaluate(e=>e.open),true);
    const before=await p.evaluate(()=>Object.keys(localStorage).sort());
+   const first=await p.evaluate(()=>({article:AGULegal.peek().article,edition:AGU_LEGAL_CORPUS.laws.find(x=>x.id==='CF88').fullCf88Edition||null}));
+   assert.equal(first.article,'CF88:art37','preserva entrada de estudo já existente');
    await p.getByRole('button',{name:'Direito Civil',exact:true}).click();
    assert.equal(await p.locator('#agu-law-picker').evaluate(e=>e.open),true);
    assert.equal(await p.locator('.agu-matter-option[aria-pressed="true"]').innerText().then(s=>s.includes('Direito Civil')),true);
    assert.deepEqual(await p.locator('#agu-law-select option').evaluateAll(xs=>xs.map(x=>x.value)),['','DL4657','L10406','L13709','L13874','L13140'],'leis do filtro Civil');
-   assert.equal(await p.evaluate(()=>AGULegal.peek().article),'CF88:art37','filtrar não troca o texto');
+   assert.equal(await p.evaluate(()=>AGULegal.peek().article),first.article,'filtrar não troca o texto');
    assert.deepEqual(await p.evaluate(()=>Object.keys(localStorage).sort()),before,'filtro não grava dados');
    await p.locator('#agu-law-select').selectOption('L10406');
    assert.equal(await p.locator('#agu-law-picker').evaluate(e=>e.open),false);

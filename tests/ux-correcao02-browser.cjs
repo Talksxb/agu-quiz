@@ -3,6 +3,7 @@ const A=require('node:assert/strict'),C=require('node:crypto'),fs=require('node:
 const {chromium}=require('playwright'),u=require('./aud-ux-browser-utils.cjs');
 const project=require('./ux-correcao02-historico.cjs');
 const fixture=require('./fixtures/ux-correcao02-projection.json');
+const cf=require('./cf88-integral-historico.cjs'),cfIndex=require('./fixtures/cf88-integral-projection.json')['index.html'];
 const root=path.resolve(__dirname,'..'),live=process.env.AGU_UX_CORRECAO02_URL;
 const sha=b=>C.createHash('sha256').update(b).digest('hex');
 const records=p=>p.evaluate(()=>({
@@ -12,13 +13,14 @@ const records=p=>p.evaluate(()=>({
 const banks=p=>p.evaluate(()=>({practice:Q,official:AGUCurrentQuestions.items,cards:AGUReview.searchCards()}));
 (async()=>{
  const html=fs.readFileSync(path.join(root,'index.html'),'utf8'),before=project(html,'index.html');
- A.equal(sha(before),fixture.before);A.equal(sha(html),fixture.after);
+ const withoutCf=cf(html,'index.html'), expectedAfter=withoutCf===html?fixture.after:cfIndex.after;
+ A.equal(sha(before),fixture.before);A.equal(sha(withoutCf),fixture.after);A.equal(sha(html),expectedAfter);
  const srv=live?{base:live,close(){}}:await u.server(root);
  if(live){
   A.equal(live,'https://talksxb.github.io/agu-quiz/');
-  const url=new URL('index.html?ux_correcao02='+fixture.after.slice(0,20),live);
+  const url=new URL('index.html?ux_correcao02='+expectedAfter.slice(0,20),live);
   const r=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(12000)});
-  A.equal(r.status,200);A.equal(sha(Buffer.from(await r.arrayBuffer())),fixture.after);
+  A.equal(r.status,200);A.equal(sha(Buffer.from(await r.arrayBuffer())),expectedAfter);
   console.log('UX_CORRECAO02_PAGES_BYTES_OK');
  }
  const b=await chromium.launch({executablePath:process.env.AGU_CHROMIUM_BIN,args:['--no-sandbox']});

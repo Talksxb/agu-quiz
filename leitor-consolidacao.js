@@ -48,7 +48,22 @@ function build(){
 }
 function query(q=state.query,kind=state.filter,status=state.status){
  const s=clean(q).trim();
- return build().filter(x=>(kind==='todos'||x.type===kind)&&(status==='todos'||x.status===status)&&(!s||clean([x.title,x.description,x.verification,x.deviceId,x.search].join(' ')).includes(s))).slice(0,100);
+ const article=s.match(/^art(?:igo)?\.?\s*(\d+(?:\.\d{3})*)[º°]?(?:\s*[-–]\s*([a-z]{1,3}))?$/);
+ const matches=x=>!s||clean([x.title,x.description,x.verification,x.deviceId,x.search].join(' ')).includes(s);
+ const eligible=build().filter(x=>(kind==='todos'||x.type===kind)&&(status==='todos'||x.status===status));
+ if(!article)return eligible.filter(matches).slice(0,100);
+ const key='art'+article[1].replace(/\./g,'')+(article[2]?'-'+article[2]:'');
+ const exact=new Map(),rest=[];
+ for(const x of eligible){
+  const [law,id]=x.deviceId.split(':');
+  if(x.type==='norma'&&clean(id)===key){if(!exact.has(law))exact.set(law,[]);exact.get(law).push(x);}
+  else if(matches(x))rest.push(x);
+ }
+ // Revezar os diplomas em consultas de artigo. Um artigo longo não esconde os demais.
+ const byLaw=[...exact.values()],first=[];
+ for(let rank=0;first.length<100&&byLaw.some(g=>rank<g.length);rank++)
+  for(const group of byLaw)if(group[rank]&&first.length<100)first.push(group[rank]);
+ return first.concat(rest).slice(0,100);
 }
 function focusControl(key){const selectors={toggle:'#agu-reader .agu-s17-search > button',input:'#agu-search-q',submit:'#agu-reader .agu-s17-fields button.agu-primary',clear:'#agu-reader .agu-s17-fields button.agu-light',size:'#agu-reader .agu-s17-settings select',result:'#agu-reader .agu-unit.selected'};if(key&&typeof document!=='undefined')document.querySelector?.(selectors[key])?.focus?.({preventScroll:false})}
 function setFilters(queryText,kind,status,focusTarget=''){state.query=String(queryText||'').slice(0,150);state.filter=['todos','norma','jurisprudencia','questao','flashcard','caderno'].includes(kind)?kind:'todos';state.status=['todos','confirmado','parcial','pendente','pessoal'].includes(status)?status:'todos';state.expanded=true;persist();root.render?.();focusControl(focusTarget)}
@@ -61,9 +76,9 @@ const option=(id,name,current)=>'<option value="'+html(id)+'"'+(current===id?' s
 function searchPanel(){
  const types=[['todos','Todos'],['norma','Normas'],['jurisprudencia','Jurisprudência'],['questao','Questões oficiais'],['flashcard','Flashcards'],['caderno','Caderno']];
  const statuses=[['todos','Todos os estados'],['confirmado','Confirmado pontualmente'],['parcial','Parcial'],['pendente','Pendente'],['pessoal','Pessoal']];
- const matches=query();
  let s='<div class="agu-s17-search"><button class="agu-light" aria-expanded="'+state.expanded+'" onclick="AGUConsolidation.toggle(true)">⌕ Pesquisa jurídica e filtros '+(state.expanded?'−':'+')+'</button>';
  if(!state.expanded)return s+'</div>';
+ const matches=query();
  s+='<div class="agu-s17-fields"><label>Pesquisar texto, artigo, dispositivo, tópico e anotações<input id="agu-search-q" type="search" maxlength="150" value="'+html(state.query)+'" placeholder="Ex.: art. 13, delegação, PGFN" onkeydown="if(event.key===\'Enter\'){event.preventDefault();AGUConsolidation.submit(\'input\')}"></label><label>Tipo<select id="agu-search-kind">'+types.map(x=>option(x[0],x[1],state.filter)).join('')+'</select></label><label>Confiabilidade<select id="agu-search-status">'+statuses.map(x=>option(x[0],x[1],state.status)).join('')+'</select></label><div><button class="agu-primary" onclick="AGUConsolidation.submit(\'submit\')">Buscar</button><button class="agu-light" onclick="AGUConsolidation.clear(\'clear\')">Limpar</button></div></div>';
  s+='<p class="agu-muted">'+matches.length+' resultado(s) até o limite de 100. Resultados de flashcards têm associação temática; notas são pessoais. Confirmado pontualmente não significa certificado integralmente.</p>';
  if(state.query||state.filter!=='todos'||state.status!=='todos')s+='<div class="agu-s17-results" role="region" aria-label="Resultados de pesquisa">'+matches.map(x=>'<button type="button" class="agu-s17-result" onclick="AGUConsolidation.open(\''+html(x.deviceId)+'\',true)"><b>'+html(x.title)+'</b><small>'+html(x.type)+' · '+html(x.status)+' · '+html(x.relation)+' · '+html(x.deviceId)+'</small></button>').join('')+'</div>';

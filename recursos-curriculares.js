@@ -95,7 +95,7 @@ function collect(env=root,matrix=null){
  for(const d of env.AGUReview?.deckList?.()||[])get(d.code,d.title);
  for(const c of env.AGUReview?.searchCards?.()||[])get(c.code)?.cards.push({id:c.id,front:c.front});
  for(const [id,b]of Object.entries(env.AGU_METHOD_BOOK_REFERENCES?.chapters||{}))for(const code of b.curricularIds||[])get(code,b.title)?.books.push({id,title:b.title,edition:b.edition});
- for(const law of env.AGU_LEGAL_CORPUS?.laws||[])for(const a of law.articles||[])if(a.clauses?.[0]?.id)get(a.topic)?.laws.push({lawId:law.id,unit:a.clauses[0].id,label:law.title+' · '+a.label});
+ for(const law of env.AGU_LEGAL_CORPUS?.laws||[])for(const a of law.articles||[])if(a.clauses?.[0]?.id)get(a.topic)?.laws.push({lawId:law.id,unit:a.curricularUnitId||a.clauses[0].id,label:law.title+' · '+a.label});
  for(const [code,refs]of Object.entries(env.AGU_CON_V1_LEGAL?.references||{})){const t=get(code);if(t)t.conSources=refs;}
  const contract=env.AGUVigenteContract;
  for(const q of env.AGUCurrentQuestions?.items||[])if(contract?.eligible(q))get(q.code)?.official.push({id:q.id,n:q.n});

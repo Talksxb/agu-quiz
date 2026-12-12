@@ -32,6 +32,10 @@ async function main(){
  assert.ok(homeVersion,'Checkout sem uma versão reconhecida da Home');
  const civ=home.toString('utf8').includes('<script src="dados/flashcards-civ-mora-leitura.js"></script>');
  const tema=home.toString('utf8').includes('<script src="revisao-inteligente.js?v=20261211-ux-tema-001"></script>');
+ const cfTag='<script src="dados/legislacao-cf88-integral.js?v=20261211-ec142"></script>';
+ const cf=home.toString('utf8').includes(cfTag);
+ const readerVersion=cf?'20261211-cf88':'20261204-remissoes';
+ const searchVersion=home.toString('utf8').includes('leitor-consolidacao.js?v=20261211-cf88-busca')?'20261211-cf88-busca':'20261113-leg02';
  const backupVersion=home.toString('utf8').match(/backup-local-s20\.js\?v=([^"\s]+)/)?.[1];
  assert.ok(backupVersion,'Checkout sem versão de cache do backup');
  for(let attempt=1;attempt<=7;attempt++){
@@ -39,18 +43,23 @@ async function main(){
    const remote=await get(BASE+'?agu_verify='+Date.now());
    const markup=remote.toString('utf8');
    if(!markup.includes('backup-local-s20.js?v='+backupVersion))throw Error('HTML sem a versão esperada');
-   if(!markup.includes('leitor-juridico.js?v=20261204-remissoes'))throw Error('HTML sem a versão nova do Leitor');
+   if(!markup.includes('leitor-juridico.js?v='+readerVersion))throw Error('HTML sem a versão nova do Leitor');
    if(!markup.includes('meu-estudo.js?v='+homeVersion))throw Error('HTML sem a versão esperada da Home');
    if(!markup.includes('questoes-leitor-s18.js?v=20261115-leg10'))throw Error('HTML sem a versão nova de questões verificadas');
-   if(!markup.includes('leitor-consolidacao.js?v=20261113-leg02'))throw Error('HTML sem a versão nova de Consolidação');
+   if(!markup.includes('leitor-consolidacao.js?v='+searchVersion))throw Error('HTML sem a versão nova de Consolidação');
    if(sha(remote)!==sha(home))throw Error('HTML remoto difere do checkout main, possível cache/propagação');
    for(const script of scripts){
     const m=markup.match(new RegExp('<script src="'+script.replaceAll('.','\\.')+'\\?v=([^"]+)"'));
     assert.ok(m,'script não listado '+script);
-    assert.equal(m[1],df&&(script==='revisao-inteligente.js'||script==='catalogo-disciplinas.js')?'20261211-df001':tema&&script==='revisao-inteligente.js'?'20261211-ux-tema-001':civ&&script==='revisao-inteligente.js'?'20261211-civ-trilha-piloto':fc&&(script==='revisao-inteligente.js'||script==='catalogo-disciplinas.js')?'20261208-fc-acelerado001':(script==='revisao-inteligente.js'||script==='catalogo-disciplinas.js')&&esp?'20261207-esp-ia01':(script==='revisao-inteligente.js'||script==='catalogo-disciplinas.js')&&enap?'20261205-enap-fc01':(script==='revisao-inteligente.js'||script==='catalogo-disciplinas.js')&&home.toString().includes('questoes-autorais-ele001.js')?'20261203-ele001':script==='revisao-inteligente.js'||script==='dados/flashcards-aud02-2015-atualizados-lote03.js'?'20261116-cards-aud03':script==='dados/flashcards-aud02-2015-atualizados-lote02.js'?'20261115-cards-aud02':script==='dados/flashcards-aud02-2015-atualizados-lote01.js'?'20261115-cards-aud01':script==='leitor-juridico.js'?'20261204-remissoes':script==='dados/legislacao-oficial-bloco02.js'?'20261203-oficial02':script==='dados/legislacao-oficial-bloco01.js'?'20261203-oficial01':script==='dados/legislacao-lei001.js'?'20261203-lei001':script==='dados/codigos-cc-cpc.js'?'20261115-codigos01':script==='backup-local-s20.js'?'20261123-metodo03':script==='catalogo-disciplinas.js'?'20261115-ux01':script==='meu-estudo.js'?homeVersion:script==='estudo-integrado.js'?'20261115-leg09':script==='leitor-consolidacao.js'?'20261113-leg02':script==='dados/legislacao-s13.js'?'20261114-leg06':'20261113-s35a','versão de cache '+script);
+    assert.equal(m[1],df&&(script==='revisao-inteligente.js'||script==='catalogo-disciplinas.js')?'20261211-df001':tema&&script==='revisao-inteligente.js'?'20261211-ux-tema-001':civ&&script==='revisao-inteligente.js'?'20261211-civ-trilha-piloto':fc&&(script==='revisao-inteligente.js'||script==='catalogo-disciplinas.js')?'20261208-fc-acelerado001':(script==='revisao-inteligente.js'||script==='catalogo-disciplinas.js')&&esp?'20261207-esp-ia01':(script==='revisao-inteligente.js'||script==='catalogo-disciplinas.js')&&enap?'20261205-enap-fc01':(script==='revisao-inteligente.js'||script==='catalogo-disciplinas.js')&&home.toString().includes('questoes-autorais-ele001.js')?'20261203-ele001':script==='revisao-inteligente.js'||script==='dados/flashcards-aud02-2015-atualizados-lote03.js'?'20261116-cards-aud03':script==='dados/flashcards-aud02-2015-atualizados-lote02.js'?'20261115-cards-aud02':script==='dados/flashcards-aud02-2015-atualizados-lote01.js'?'20261115-cards-aud01':script==='leitor-juridico.js'?readerVersion:script==='dados/legislacao-oficial-bloco02.js'?'20261203-oficial02':script==='dados/legislacao-oficial-bloco01.js'?'20261203-oficial01':script==='dados/legislacao-lei001.js'?'20261203-lei001':script==='dados/codigos-cc-cpc.js'?'20261115-codigos01':script==='backup-local-s20.js'?'20261123-metodo03':script==='catalogo-disciplinas.js'?'20261115-ux01':script==='meu-estudo.js'?homeVersion:script==='estudo-integrado.js'?'20261115-leg09':script==='leitor-consolidacao.js'?searchVersion:script==='dados/legislacao-s13.js'?'20261114-leg06':'20261113-s35a','versão de cache '+script);
     const remoteJs=await get(BASE+script+'?v='+m[1]);
     const local=fs.readFileSync(path.join(__dirname,'..',script));
     assert.equal(sha(remoteJs),sha(local),'hash do asset diverge '+script);
+   }
+   if(cf){
+    assert(markup.includes(cfTag),'loader explícito CF88');
+    assert.equal(sha(await get(BASE+'dados/legislacao-cf88-integral.js?v=20261211-ec142')),sha(fs.readFileSync(path.join(__dirname,'../dados/legislacao-cf88-integral.js'))),'bytes correspondentes à CF e ao ADCT');
+    console.log('CF88_INTEGRAL_PAGES_BYTES_OK');
    }
    if(df){
     assert.ok(markup.includes(dfTag),'carregamento explícito dos nove cartões DF001');

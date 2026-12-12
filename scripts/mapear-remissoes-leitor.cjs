@@ -12,7 +12,7 @@ const src=read('leitor-juridico.js');
 A.equal(src.split(needle).length,2);
 vm.runInContext(src.replace(needle,'root.__aguInventory={articles,textualReferences,editalRefs,byUnit};'+needle),env);
 const I=env.__aguInventory;
-const rows=I.articles.flatMap(a=>I.textualReferences(a).map(x=>[a.law.id,a.id,[...x.from].join(' / '),x.dst.law.id,x.to,a.law.source]));
+const rows=I.articles.flatMap(a=>I.textualReferences(a).map(x=>[a.law.id,a.id,[...x.from].join(' / '),x.dst.law.id,x.to,(a.id.startsWith('CF88:adct')&&a.law.sourceAdct)||a.law.source]));
 for(const x of I.editalRefs)for(const unit of x.units)A.ok(I.byUnit.has(unit),'destino inexistente no edital: '+unit);
 const csv=arr=>arr.map(s=>'"'+String(s).replaceAll('"','""')+'"').join(',');
 const result=[csv(['norma_origem','artigo_origem','unidades_origem','norma_destino','dispositivo_destino','fonte_origem']),...rows.map(csv)].join('\n')+'\n';
