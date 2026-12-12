@@ -55,7 +55,7 @@ for(const [id,digest] of [[legacy,'958ca513da2225c0d641c3172386cd938b7e375c4a61c
     await p.getByRole('link',{name:'Casos da AGU',exact:true}).click();
     A.equal(await p.locator('article').first().getAttribute('id'),legacy);
     A.equal(await p.locator('article[id^="ret-radar-001-"]').count(),2);
-    const start=await p.evaluate(()=>Object.fromEntries(Object.entries(localStorage)));
+    const start=await p.evaluate(()=>Object.fromEntries(Object.entries(localStorage).filter(([key])=>key!=='agu_ultimo_estudo_v1')));
     A.equal(start[key],seeded);
     for(const entry of cases){
      const article=p.locator('#'+entry.id),answer=article.locator('details'),cta=answer.locator('summary');
@@ -85,7 +85,7 @@ for(const [id,digest] of [[legacy,'958ca513da2225c0d641c3172386cd938b7e375c4a61c
       }finally{await ref.close();}
      }
     }
-    const after=await p.evaluate(()=>Object.fromEntries(Object.entries(localStorage)));
+    const after=await p.evaluate(()=>Object.fromEntries(Object.entries(localStorage).filter(([key])=>key!=='agu_ultimo_estudo_v1')));
     // Navegar ao leitor pode registrar o dispositivo aberto, mas não mexe no histórico de estudo.
     if(width===390){delete start.agu_leitor_juridico_s13_v1;delete after.agu_leitor_juridico_s13_v1;}
     A.deepEqual(after,start);

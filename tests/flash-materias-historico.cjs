@@ -3,6 +3,7 @@ const A=require('node:assert/strict'),C=require('node:crypto'),fs=require('node:
 const fixture=require('./fixtures/flash-materias-projection.json');
 const sha=s=>C.createHash('sha256').update(s).digest('hex');
 module.exports=(source,file)=>{
+ source=require('./retomar01-historico.cjs')(source,file);
  const e=fixture[file];if(!e)return source;
  const bytes=Buffer.isBuffer(source),s0=bytes?source.toString('utf8'):source;
  if(!e.markers.some(m=>s0.includes(m)))return source;
@@ -17,7 +18,7 @@ module.exports=(source,file)=>{
 };
 if(require.main===module){
  for(const [file,hashes] of Object.entries(fixture)){
-  const bytes=fs.readFileSync(path.join(__dirname,'..',file)),prev=module.exports(bytes,file);
+  const bytes=require('./retomar01-historico.cjs')(fs.readFileSync(path.join(__dirname,'..',file)),file),prev=module.exports(bytes,file);
   A.equal(sha(bytes),hashes.after); A.equal(sha(prev),hashes.before);
   A.deepEqual(module.exports(prev,file),prev);
   A.throws(()=>module.exports(Buffer.concat([bytes,Buffer.from('\n')]),file),/entrada exata/);

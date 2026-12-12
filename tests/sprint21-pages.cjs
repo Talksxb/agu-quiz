@@ -30,7 +30,7 @@ async function main(){
  const df=home.toString('utf8').includes(dfTag);
  const flashMaterias=home.toString('utf8').includes('<script src="revisao-inteligente.js?v=20261212-ux-flash-materias"></script>');
  const civPag=home.toString('utf8').includes('<script src="dados/flashcards-civ-pag03.js"></script>');
- const homeVersion=home.toString('utf8').match(/meu-estudo\.js\?v=(20261115-leg12|20261211-jornada01)"/)?.[1];
+ const homeVersion=home.toString('utf8').match(/meu-estudo\.js\?v=(20261115-leg12|20261211-jornada01|20261212-retomar01)"/)?.[1];
  assert.ok(homeVersion,'Checkout sem uma versão reconhecida da Home');
  const civ=home.toString('utf8').includes('<script src="dados/flashcards-civ-mora-leitura.js"></script>');
  const tema=home.toString('utf8').includes('<script src="revisao-inteligente.js?v=20261211-ux-tema-001"></script>');

@@ -15,7 +15,7 @@ const cases=[
  ['baralho','index.html?abrir=baralhos&tema=PC-16',p=>p.getByRole('button',{name:'Estudar baralho',exact:true})],
  ['praticar','index.html?abrir=praticar&tema=PC%2FTutela%20provis%C3%B3ria',p=>p.getByRole('button',{name:'Conferir resposta',exact:true})]
 ];
-const safe=()=>(Object.fromEntries(Object.entries(localStorage)));
+const safe=()=>(Object.fromEntries(Object.entries(localStorage).filter(([key])=>key!=='agu_ultimo_estudo_v1')));
 const result=[];
 (async()=>{
  await new Promise(r=>server.listen(0,'127.0.0.1',r));

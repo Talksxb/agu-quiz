@@ -7,10 +7,78 @@ const stages={norma:'Leitura normativa',caderno:'Caderno AGU',questoes:'Questõe
 const entries={'ADM/Atos administrativos':'L9784:art11:caput','CON/Funções essenciais à Justiça':'CF88:art131:caput'};
 function units(){return (root.AGU_LEGAL_CORPUS?.laws||[]).flatMap(l=>l.articles.flatMap(a=>a.clauses.map(c=>({id:c.id,law:l.title,article:a.label,topic:a.topic,label:c.label}))))}
 function context(){return root.AGUHomeContext?.()||{}}
+// Ponteiro de navegação local; não guarda tentativas, notas ou respostas.
+const lastKey='agu_ultimo_estudo_v1';
+const kinds=new Set(['book','law','session','quiz','deck','deckSession']);
+const code=/^[A-Za-z0-9][A-Za-z0-9:_-]{0,139}$/;
+function validLast(x){
+ if(!x||!kinds.has(x.kind)||typeof x.id!=='string'||!code.test(x.id))return false;
+ if(x.kind==='book')return typeof x.title==='string'&&x.title.length>0&&x.title.length<=180&&
+  (x.section===null||(typeof x.section==='string'&&code.test(x.section)));
+ if(x.kind==='quiz')return typeof x.topic==='string'&&x.topic.length<=180;
+ if(x.kind==='law')return ['juris','questoes','caderno','flashcards','comentarios','estudo','para_caderno'].includes(x.tab)&&['index','text','related'].includes(x.mobile);
+ if(x.kind==='deckSession')return typeof x.startedAt==='string'&&Number.isFinite(Date.parse(x.startedAt));
+ return true;
+}
+function last(){
+ try{const x=JSON.parse(root.localStorage.getItem(lastKey)||'null');return validLast(x)?x:null}catch(_){return null}
+}
+let recordedView='';
+function remember(x,demo=context().demo){
+ if(demo||!validLast(x))return;
+ try{
+  const raw=JSON.stringify(x);
+  if(root.localStorage.getItem(lastKey)===raw)return;
+  root.localStorage.setItem(lastKey,raw);
+ }catch(_){/* A navegação continua quando não há armazenamento local. */}
+}
+function record(view,question,demo){
+ if(demo){recordedView='';return}
+ let point=null;
+ if(view==='quiz'&&question)point={kind:'quiz',id:question.id,topic:question.topic};
+ if(view==='legal'&&!notebookFromHome&&root.document?.querySelector('#agu-reader')){
+  const s=root.AGULegal?.peek?.(),open=root.AGUStudy?.active?.();
+  if(s?.unit&&s.mobile!=='index'&&s.tab!=='para_caderno')point=s.tab==='estudo'&&s.mobile==='related'&&open?.status==='em_andamento'&&open.deviceId===s.unit?
+   {kind:'session',id:open.id}:{kind:'law',id:s.unit,tab:s.tab,mobile:s.mobile};
+ }
+ if(view==='review'){
+  const d=root.document,session=root.AGUReview?.deckSession?.();
+  if(session?.status==='em_andamento'&&d?.querySelector('.agu-deck-session'))point={kind:'deckSession',id:session.code,startedAt:session.startedAt};
+  else{
+   const only=d?.querySelectorAll('.agu-deck-grid .agu-deck-code'),deck=only?.length===1?only[0].textContent:null;
+   const typed=d?.querySelector('#agu-deck-filter-topic')?.value;
+   if(deck&&(typed||d.querySelector('.agu-deck-topic-title')))point={kind:'deck',id:deck};
+  }
+ }
+ const current=point?JSON.stringify(point):'';
+ if(current!==recordedView){recordedView=current;if(point)remember(point,demo)}
+}
+function previous(catalog,sessions,ctx){
+ const x=last();
+ if(!x)return null;
+ const details={minutes:null,reason:'Último ponto aberto neste navegador'};
+ if(x.kind==='book')return {...x,...details,title:x.title,activity:'Leitura do livro'};
+ if(x.kind==='law'){
+  const u=catalog.find(u=>u.id===x.id);
+  if(u)return {...x,...details,title:u.law+' · '+u.article,activity:u.label?'Leitura · '+u.label:'Leitura da norma'};
+ }
+ if(x.kind==='session'){
+  const session=sessions.find(s=>s.id===x.id&&s.status==='em_andamento'),u=catalog.find(u=>u.id===session?.deviceId);
+  if(u)return {...details,kind:'session',sessionId:session.id,deviceId:u.id,title:u.law+' · '+u.article,discipline:u.topic,activity:stages[session.stage]||'Estudo integrado'};
+ }
+ if(x.kind==='quiz'&&ctx.hasQuestion?.(x.id,x.topic))return {...route(x.topic,'questoes',details),kind:'quiz',questionId:x.id};
+ if(x.kind==='deck'||x.kind==='deckSession'){
+  const session=root.AGUReview?.deckSession?.(),deck=root.AGUReview?.deckList?.().find(d=>d.code===x.id);
+  const active=x.kind==='deckSession'&&session?.status==='em_andamento'&&session.code===x.id&&session.startedAt===x.startedAt;
+  if(active||deck)return {...details,kind:active?'deckSession':'deck',id:x.id,title:deck?.title||'Sessão curta de revisão',discipline:deck?.name,activity:'Flashcards'};
+ }
+ return null;
+}
 function next(){
  const ctx=context(),catalog=units();
  if(!ctx.demo){
   const state=root.AGUStudy?.peek?.(),sessions=state?.sessions||[];
+  const latest=previous(catalog,sessions,ctx);if(latest)return latest;
   const open=sessions.filter(s=>s.status==='em_andamento'&&catalog.some(u=>u.id===s.deviceId));
   const session=open.find(s=>s.id===state.activeId)||open.slice().sort((a,b)=>String(b.updatedAt).localeCompare(String(a.updatedAt)))[0];
   if(session){const unit=catalog.find(u=>u.id===session.deviceId);return {kind:'session',sessionId:session.id,deviceId:session.deviceId,title:unit.law+' · '+unit.article,discipline:unit.topic,activity:stages[session.stage]||'Estudo integrado',reason:'Sessão em andamento · retome a etapa salva',minutes:null}}
@@ -76,8 +144,27 @@ function continueStudy(){
   if(item.kind==='session'||item.kind==='lesson'){
    if(item.kind==='session'?!root.AGUStudy?.resume(item.sessionId):!root.AGUStudy?.start(item.deviceId))throw Error('Sessão indisponível. Abra a Biblioteca para consultar o material.');
    root.setView('legal');root.AGULegal.unit(item.deviceId);root.AGULegal.tab('estudo');
+  }else if(item.kind==='book'){
+   const query=new URLSearchParams({livro:item.id});
+   if(item.section)query.set('secao',item.section);
+   root.location.assign('livros-agu.html?'+query);
+   return;
+  }else if(item.kind==='law'){
+   const legal=root.AGULegal;
+   root.setView('legal');
+   if(legal.peek().unit!==item.id)legal.unit(item.id);
+   if(legal.peek().tab!==item.tab)legal.tab(item.tab);
+   if(legal.peek().mobile!==item.mobile)legal.mobile(item.mobile);
+   const unit=item.mobile==='text'?root.document?.querySelector('#agu-reader .agu-unit.selected'):null;
+   if(unit){unit.focus({preventScroll:true});unit.scrollIntoView({block:'nearest'});return;}
+  }else if(item.kind==='deckSession'){
+   root.setView('review');if(!root.AGUReview.deckResume(true))throw Error('A sessão de cartões já não está disponível.');
+   return;
+  }else if(item.kind==='deck'){
+   root.location.assign('./?'+new URLSearchParams({abrir:'baralhos',tema:item.id}));
+   return;
   }else if(item.kind==='review'){root.setView('review');root.AGUReview.go('auto')}
-  else if(item.kind==='quiz')root.startQuiz(item.topic);
+  else if(item.kind==='quiz')root.startQuiz(item.topic,item.questionId);
   else root.setView('planner');
   focusTitle();
  }catch(e){root.alert('Não foi possível continuar: '+e.message+' Preserve seu histórico e consulte Dados e backup.');}
@@ -91,7 +178,7 @@ function panel({study=false,detailsContent=''}={}){
  const minutes=Number.isInteger(item.minutes)?' · '+item.minutes+' min previstos':'';
  const pending=ctx.demo?null:notebookPending();
  const notebookInfo=ctx.demo?'Contagem não exibida na simulação.':pending===null?'Contagem indisponível; preserve os dados locais.':pending===0?'Nenhuma marcação pendente.':pending+' marcaç'+(pending===1?'ão pendente.':'ões pendentes.');
- const kicker=ctx.demo?'MISSÃO SIMULADA':item.kind==='session'?'RETOME DE ONDE PAROU':item.reason.startsWith('Sugestão inicial')?'SUGESTÃO PARA COMEÇAR':'PRÓXIMA ATIVIDADE';
+ const kicker=ctx.demo?'MISSÃO SIMULADA':item.kind==='session'||item.reason==='Último ponto aberto neste navegador'?'RETOME DE ONDE PAROU':item.reason.startsWith('Sugestão inicial')?'SUGESTÃO PARA COMEÇAR':'PRÓXIMA ATIVIDADE';
  const quick=study?'':'<div class="btnrow today-links" role="group" aria-label="Atalhos de estudo"><button type="button" class="secondary" onclick="setView(\'quiz\')">Praticar</button><button type="button" class="secondary" onclick="setView(\'review\')">Flashcards e revisões</button></div>';
  return '<section class="daily-mission" aria-labelledby="today-title"><div><span class="muted">'+kicker+'</span><h2 id="today-title">'+esc(item.title)+'</h2>'+
  (item.discipline?'<p class="today-discipline">'+esc(item.discipline)+'</p>':'')+'<p>'+esc(item.activity+minutes)+'</p></div>'+
@@ -101,5 +188,5 @@ function panel({study=false,detailsContent=''}={}){
  '<div class="today-summary" role="region" aria-label="Atividade registrada neste navegador"><p><b>'+Number(review.due||0)+'</b> revisões pendentes no motor de revisão</p><p><b>'+Number(ctx.legacyDue||0)+'</b> revisões do treino autoral</p><p><b>'+time+'</b> min confirmados nesta semana</p></div>'+
  '<p class="small muted">'+(ctx.demo?'Simulação isolada do histórico real.':attempts.length+' avaliações no motor de revisão · '+notes.length+' notas contextuais. Atividade registrada não equivale a domínio ou certificação jurídica.')+'</p>'+detailsContent+'</details>';
 }
-root.AGUHome={panel,next,continueStudy,notebookPending,openNotebook,notebookReturnPanel,returnFromNotebook};
+root.AGUHome={panel,next,continueStudy,remember,record,notebookPending,openNotebook,notebookReturnPanel,returnFromNotebook};
 })(window);

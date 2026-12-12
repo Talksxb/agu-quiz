@@ -41,6 +41,8 @@ jobs:
         run: node tests/civ-leitura01-historico.cjs
       - name: UX-TEMA-001 — restituição exata e cenário de adulteração
         run: node tests/ux-tema-001-historico.cjs
+      - name: Retomar estudo — projeção autenticada antes dos legados
+        run: node tests/retomar01-historico.cjs
       - name: Flashcards por matéria — restituição e acervo exato
         run: node tests/flash-materias-historico.cjs
       - name: UX CONTROLES 01 — escopo, nove ativos e projeção do leitor
@@ -429,6 +431,8 @@ jobs:
         run: node tests/jornada01-browser.cjs
       - name: UX-TEMA-001 — abertura móvel do baralho, toque e foco
         run: node tests/ux-tema-001-browser.cjs
+      - name: Retomar estudo — capítulo, artigo, questão, sessão e histórico
+        run: node tests/retomar01-browser.cjs
       - name: Flashcards por matéria — baralho, sessão e histórico
         run: node tests/flash-materias-browser.cjs
       - name: Sprint 34 — foco de retorno e tarefas em cinco viewports
@@ -641,6 +645,10 @@ jobs:
         env:
           AGU_UX_TEMA_URL: https://talksxb.github.io/agu-quiz/
         run: node tests/ux-tema-001-browser.cjs
+      - name: Retomar estudo — último ponto no Pages
+        env:
+          AGU_RETOMAR_URL: https://talksxb.github.io/agu-quiz/
+        run: node tests/retomar01-browser.cjs
       - name: Flashcards por matéria — jornada no Pages
         env:
           AGU_TEST_URL: https://talksxb.github.io/agu-quiz/

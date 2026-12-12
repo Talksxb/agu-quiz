@@ -128,7 +128,7 @@ select,input{max-width:100%}
 <script src="dados/questoes-autorais-aut240-adm03.js"></script>
 <script src="recursos-curriculares.js"></script>
 <script src="backup-local-s20.js?v=20261123-metodo03"></script>
-<script src="meu-estudo.js?v=20261211-jornada01"></script>
+<script src="meu-estudo.js?v=20261212-retomar01"></script>
 <script src="dados/questoes-agu-2023.js?v=20261124-q01"></script>
 <script src="dados/questoes-agu-2015.js?v=20261124-q02"></script>
 <script src="dados/questoes-agu-pf-2023.js?v=20261124-q03"></script>
@@ -550,8 +550,8 @@ function organization(){
 }
 function setOrganizationMode(mode){if(['prioridade','horas','constancia','questoes'].includes(mode)){organizationMode=mode;render()}}
 
-function render(){const pages={dashboard,study,library,evolution,organization,planner:()=>window.AGUPlanner.page(),explore,curriculum,matrix:matrixPage,quiz,officialExam,review:()=>window.AGUReview.page(),legal:()=>(window.AGUHome?.notebookReturnPanel?.()||'')+(window.AGUReview?.notebookReturnPanel?.()||'')+window.AGULegal.page(),sessions,notebook,settings};if(!pages[view])view='dashboard';$('#main').innerHTML=navigationInside()+pages[view]();document.querySelectorAll('.nav').forEach(x=>{const active=x.dataset.view===currentGroup();x.classList.toggle('active',active);if(active)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')})}
-window.AGUHomeContext=()=>{let readerSaved=false;try{readerSaved=!!localStorage.getItem('agu_leitor_juridico_s13_v1')}catch{}return {demo,recommended:recommended(),disciplines:D,practiceTopics:[...new Set(Q.filter(q=>quizMode!=='ce'||q.type==='ce').map(q=>q.topic))],weekMinutes:weekMinutes(),legacyDue:dueReview().length,readerSaved}};
+function render(){const pages={dashboard,study,library,evolution,organization,planner:()=>window.AGUPlanner.page(),explore,curriculum,matrix:matrixPage,quiz,officialExam,review:()=>window.AGUReview.page(),legal:()=>(window.AGUHome?.notebookReturnPanel?.()||'')+(window.AGUReview?.notebookReturnPanel?.()||'')+window.AGULegal.page(),sessions,notebook,settings};if(!pages[view])view='dashboard';$('#main').innerHTML=navigationInside()+pages[view]();document.querySelectorAll('.nav').forEach(x=>{const active=x.dataset.view===currentGroup();x.classList.toggle('active',active);if(active)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});window.AGUHome.record(view,current,demo)}
+window.AGUHomeContext=()=>{let readerSaved=false;try{readerSaved=!!localStorage.getItem('agu_leitor_juridico_s13_v1')}catch{}return {demo,recommended:recommended(),disciplines:D,practiceTopics:[...new Set(Q.filter(q=>quizMode!=='ce'||q.type==='ce').map(q=>q.topic))],hasQuestion:(id,topic)=>Q.some(q=>q.id===id&&q.topic===topic),weekMinutes:weekMinutes(),legacyDue:dueReview().length,readerSaved}};
 window.AGUPlannerContext=()=>({disciplines:D,sessions:data.sessions,answers:data.answers,reviews:data.reviews,notebook:data.notebook,topic:data.topic});window.setOrganizationMode=setOrganizationMode;window.openAudited2015=openAudited2015;window.chooseOfficial=chooseOfficial;window.chooseOfficialLetter=chooseOfficialLetter;window.gradeOfficial=gradeOfficial;window.nextOfficial=nextOfficial;window.importMatrixPrompt=importMatrixPrompt;window.importCurriculum=importCurriculum;window.saveQuestionMap=saveQuestionMap;window.unmapQuestion=unmapQuestion;window.matrixTopic=matrixTopic;window.setMatrixDisc=setMatrixDisc;window.matrixSearchChanged=matrixSearchChanged;window.exportIntegration=exportIntegration;window.quizSeen=quizSeen;window.setView=setView;window.startQuiz=startQuiz;window.choose=choose;window.submitAnswer=submitAnswer;window.saveJustification=saveJustification;window.saveRubric=saveRubric;window.nextQuestion=nextQuestion;window.toggleTimer=toggleTimer;window.confirmTimer=confirmTimer;window.addManual=addManual;window.makeNotebook=makeNotebook;window.downloadMarkdown=downloadMarkdown;window.switchDemo=switchDemo;window.exportJSON=exportJSON;window.importJSON=importJSON;window.resetReal=resetReal;window.render=render;
 // Um botão parcialmente recortado pode receber Tab sem rolagem automática no Chromium.
 // Revelar apenas o controle focado da faixa horizontal, preservando os demais fluxos.
@@ -581,7 +581,7 @@ document.querySelectorAll('.nav').forEach(x=>x.onclick=()=>{setView(x.dataset.vi
   }
  } else if(route.get('abrir')==='baralhos'){
   const deck=route.get('tema');
-  if(['PC-16','ENAP-TGPFH-01','ESP-IA-01','ESP-IA-01A','CON-09','ELE-04',"AGU-10","CIV-19","CIV-33","CIV-34","CON-20","EMP-06","PC-23","TRIB-09"].includes(deck)&&window.AGUReview?.deckList().some(d=>d.code===deck)){
+  if(window.AGUReview?.deckList().some(d=>d.code===deck)){
    // Apenas abre a biblioteca com filtro: não inicia, importa ou substitui sessão.
    view='review';
    openedDeckRoute=window.AGUReview.deckFilter('topic',deck,false);
