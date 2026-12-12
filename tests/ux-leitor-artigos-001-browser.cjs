@@ -1,7 +1,7 @@
 'use strict';
 const {chromium}=require('playwright'),assert=require('assert/strict'),fs=require('fs'),path=require('path'),u=require('./aud-ux-browser-utils.cjs');
 const ROOT=path.resolve(__dirname,'..'),OUT=path.join(__dirname,'artifacts-ux-leitor-artigos-001'),KEY='agu_leitor_juridico_s13_v1';let b,server;const results=[],start=Date.now();
-const other=p=>p.evaluate(key=>Object.fromEntries(Object.entries(localStorage).filter(([k])=>k!==key)),KEY);
+const other=p=>p.evaluate(key=>Object.fromEntries(Object.entries(localStorage).filter(([k])=>k!==key&&k!=='agu_ultimo_estudo_v1')),KEY);
 (async()=>{
  fs.mkdirSync(OUT,{recursive:true});server=await u.server(ROOT);b=await chromium.launch({headless:true,executablePath:process.env.AGU_CHROMIUM_BIN||undefined,args:['--no-sandbox']});
  const src=fs.readFileSync(path.join(ROOT,'leitor-juridico.js'),'utf8');require('./ux-leitor-artigos-001-legado.cjs')(src);assert.throws(()=>require('./ux-leitor-artigos-001-legado.cjs')(src+'\n'));

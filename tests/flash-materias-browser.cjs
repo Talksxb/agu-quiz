@@ -16,7 +16,7 @@ const serve=(req,res)=>{
 const catalog=page=>page.evaluate(()=>({
  cards:AGUReview.searchCards(),decks:AGUReview.deckList().map(d=>({code:d.code,discipline:d.discipline,ids:d.cards.map(c=>c.id),name:d.name}))
 }));
-const stored=page=>page.evaluate(()=>Object.fromEntries(Object.entries(localStorage)));
+const stored=page=>page.evaluate(()=>Object.fromEntries(Object.entries(localStorage).filter(([key])=>key!=='agu_ultimo_estudo_v1')));
 const noId=s=>!/\b(?:ADM|AMB|CON|CIV|PC|PEN|ELE|TRAB|SEG|EMP|TRIB|AGU|ESP-IA|ENAP-(?:TGPFH|DIG|DH))-\d{2,3}[A-Za-z]?\b/.test(s);
 const open=async(page,url)=>{const r=await page.goto(url,{waitUntil:'domcontentloaded'});A.equal(r.status(),200);};
 const library=async(page,url)=>{

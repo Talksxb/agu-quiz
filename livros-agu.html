@@ -171,6 +171,7 @@ Fontes: arquivos editoriais originais LIVRO-DIG-001 v2.0, LIVRO-PIL-001 v1.0 e L
 <script src="dados/metodo-agu-referencias.js"></script>
 <script src="dados/metodo-agu-civil-referencias.js"></script>
 <script src="metodo-agu-progresso.js"></script>
+<script src="meu-estudo.js?v=20261212-retomar01"></script>
 <script src="metodo-agu.js?v=20261211-aa-local"></script>
 <script>
 (function(){
@@ -379,6 +380,11 @@ async function adm54Errata(book){
  }
 }
 const adm54Retry='Recarregue a página. Seu progresso não foi alterado.';
+function rememberBook(){
+ if(!book)return;
+ const section=window.AGUMethod?.sectionId(index)||null,title=String(book.pages[index]?.label||book.title).trim().slice(0,180)||book.title;
+ window.AGUHome?.remember({kind:'book',id:book.id,section,title});
+}
 async function openBook(id){
  if(!Object.prototype.hasOwnProperty.call(manifest,id))return;const sequence=++openSequence,query=new URLSearchParams(location.search),requestedSection=query.get('livro')===id?query.get('secao'):null;
  if(id==='adm-54'){stop();book=null;$('study-panel').hidden=true;}
@@ -397,7 +403,7 @@ async function openBook(id){
  if(originalOk)$('original-link').href=data.original_html;
  $('page').replaceChildren();data.pages.forEach((p,i)=>{const op=document.createElement('option');op.value=String(i);op.textContent=(i+1)+'. '+p.label;$('page').appendChild(op)});
  $('wpm').textContent='—';$('recall').value='';history.replaceState(null,'','?livro='+encodeURIComponent(id)+(requestedIndex>=0?'&secao='+encodeURIComponent(requestedSection):'')+(location.hash||''));
- renderCurrent();
+ renderCurrent();rememberBook();
  if(requestedIndex>=0&&query.get('atividade')==='aplicar'&&window.AGUMethod?.openSectionPractice?.(requestedSection)){
   const href=new URL(location.href);href.searchParams.set('atividade','aplicar');history.replaceState(null,'',href);
  }else if(requestedIndex>=0){
@@ -424,7 +430,7 @@ async function openBook(id){
 }
 function closeBook(){if(running)pause();book=null;$('book').hidden=true;$('catalog').hidden=false;history.replaceState(null,'',location.pathname);$('method-backup').href='./?abrir=backup&retorno=metodo';$('catalog-title').focus?.();window.AGUMethod?.renderCatalog()}
 function clearSectionRequest(){if(book&&new URLSearchParams(location.search).has('secao'))history.replaceState(null,'','?livro='+encodeURIComponent(book.id)+(location.hash||''))}
-function move(i){if(!book)return;clearSectionRequest();index=Math.max(0,Math.min(book.pages.length-1,i));save();renderCurrent()}
+function move(i){if(!book)return;clearSectionRequest();index=Math.max(0,Math.min(book.pages.length-1,i));save();renderCurrent();rememberBook()}
 function finish(){
  if(!book)return;const t=Math.max(1000,elapsed());const raw=book.pages[index].text,word=countWords(raw);
  // A métrica só é interpretável quando o leitor termina o trecho; não é prova de compreensão.
@@ -445,9 +451,9 @@ $('next').addEventListener('click',finish);
 $('prev-block').addEventListener('click',()=>{block=Math.max(0,block-1);showBlock();if(running)scheduleGuide()});
 $('next-block').addEventListener('click',()=>{block=Math.min(block+1,blocks.length-1);showBlock();if(running)scheduleGuide()});
 $('top').addEventListener('click',()=>{$('book-title').scrollIntoView({block:'start'});$('book-title').focus()});
-$('reset').addEventListener('click',()=>{if(!book||!confirm('Zerar somente as marcações deste livro neste navegador?'))return;completed=[];index=0;save();renderCurrent()});
+$('reset').addEventListener('click',()=>{if(!book||!confirm('Zerar somente as marcações deste livro neste navegador?'))return;completed=[];index=0;save();renderCurrent();rememberBook()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&running)pause()});
-window.AGULivros={openBook,move,pause,renderText,remember(i){if(!book||i===index)return;clearSectionRequest();index=Math.max(0,Math.min(book.pages.length-1,i));$('page').value=String(index);save()}};
+window.AGULivros={openBook,move,pause,renderText,remember(i){if(!book||i===index)return;clearSectionRequest();index=Math.max(0,Math.min(book.pages.length-1,i));$('page').value=String(index);save();rememberBook()}};
 const requested=new URLSearchParams(location.search).get('livro');
 window.AGUMethod.init(manifest).then(()=>{if(requested&&manifest[requested])openBook(requested)});
 })();

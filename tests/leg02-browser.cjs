@@ -26,7 +26,8 @@ async function main(){
   await index();await p.getByRole('button',{name:/Pesquisa jurídica e filtros/}).click();await p.locator('#agu-search-q').fill('L9784:art49-A:p6:III');await p.locator('#agu-search-q').press('Enter');await p.locator('.agu-s17-result').press('Enter');assert.equal(await p.evaluate(()=>AGULegal.peek().unit),'L9784:art49-A:p6:III');assert.equal(await p.evaluate(()=>document.activeElement===document.querySelector('.agu-unit.selected')),true);
   // Um artigo sem vínculo não cria sessão. Comentários permanecem disponíveis.
   await related();await p.getByRole('button',{name:'Estudo integrado',exact:true}).click();assert.match(await p.locator('.agu-related').innerText(),/ainda não tem vínculo curricular/);assert.equal(await p.evaluate(()=>AGUStudy.peek().sessions.length),0);
-  await p.getByRole('button',{name:'Início',exact:true}).click();await p.getByRole('button',{name:'Continuar estudando',exact:true}).press('Enter');assert.equal(await p.evaluate(()=>AGUStudy.active().deviceId),'L9784:art11:caput');
+  await p.getByRole('button',{name:'Início',exact:true}).click();await p.getByRole('button',{name:'Continuar estudando',exact:true}).press('Enter');assert.equal(await p.evaluate(()=>AGULegal.peek().unit),'L9784:art49-A:p6:III');assert.equal(await p.evaluate(()=>AGUStudy.peek().sessions.length),0);
+  await p.evaluate(()=>{AGUStudy.start('L9784:art11:caput');AGULegal.unit('L9784:art11:caput');AGULegal.tab('estudo')});
   await p.getByRole('button',{name:'Início',exact:true}).click();const before=await p.evaluate(()=>JSON.stringify({...localStorage}));
   // Retirar apenas o parâmetro de entrada da URL via navegação; o teste não limpa dados.
   await p.goto(origin);assert.equal(await p.evaluate(()=>JSON.stringify({...localStorage})),before);await p.getByRole('button',{name:'Continuar estudando',exact:true}).click();assert.equal(await p.evaluate(()=>AGUStudy.peek().sessions.length),1);

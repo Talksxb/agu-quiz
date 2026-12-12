@@ -53,7 +53,7 @@ async function run(){
     A.equal(await p.locator('#agu-review-now').isVisible(),false);
     A.equal(await p.getByRole('link',{name:'Ler o capítulo',exact:true}).count(),1);
     A.equal(await p.getByRole('link',{name:'Praticar questões',exact:true}).count(),1);
-    A.deepEqual(await p.evaluate(()=>({storage:Object.fromEntries(Object.entries(localStorage)),deck:AGUReview.deckSession()})),{storage:{},deck:null});
+    A.deepEqual(await p.evaluate(()=>({storage:Object.fromEntries(Object.entries(localStorage).filter(([key])=>key!=='agu_ultimo_estudo_v1')),deck:AGUReview.deckSession()})),{storage:{},deck:null});
     if(width===320){
      const old=await ctx.newPage();
      try{
