@@ -1,0 +1,186 @@
+name: FLASH-SRS-GH-DIST-001 · distribuição final
+on:
+  pull_request:
+    branches: [main]
+    paths: ['lab/flash-srs-002/**', 'lab/flash-srs-003/**', 'lab/flash-srs-004/**', 'lab/flash-srs-005/**', 'lab/flash-srs-006/**', 'lab/flash-srs-prod-001/**', 'lab/flash-srs-prod-002-gh/**', 'lab/flash-srs-gh-dist-001/**', 'docs/CHECKPOINT_FLASH-SRS-GH-DIST-001.md', 'docs/CHECKPOINT_FLASH-SRS-PROD-002-GH.md', 'docs/CHECKPOINT_FLASH-SRS-PROD-001.md', 'docs/CHECKPOINT_FLASH-SRS-006.md', 'docs/CHECKPOINT_FLASH-SRS-005.md', '.github/workflows/flash-srs-004-pilot.yml']
+permissions:
+  contents: read
+jobs:
+  pilot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+      - name: Preservar base e lock
+        env:
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -eu
+          test "$(git rev-parse HEAD)" = "$HEAD_SHA"
+          git diff --name-status b74ba990436c08ba10b298b8c0eaf696d6c996c0 HEAD | while IFS="$(printf '\t')" read -r status p; do
+            test "$status" = A
+            case "$p" in lab/flash-srs-002/*|lab/flash-srs-003/*|lab/flash-srs-004/*|lab/flash-srs-005/*|lab/flash-srs-006/*|lab/flash-srs-prod-001/*|lab/flash-srs-prod-002-gh/*|lab/flash-srs-gh-dist-001/*|docs/CHECKPOINT_FLASH-SRS-GH-DIST-001.md|docs/CHECKPOINT_FLASH-SRS-PROD-002-GH.md|docs/CHECKPOINT_FLASH-SRS-PROD-001.md|docs/CHECKPOINT_FLASH-SRS-00[23456].md|.github/workflows/flash-srs-004-pilot.yml) ;; *) exit 1;; esac
+          done
+          git diff --exit-code 4efd5de7dd261098840fda22fd7a061573d519c1 HEAD -- . ':!lab/flash-srs-gh-dist-001/**' ':!docs/CHECKPOINT_FLASH-SRS-GH-DIST-001.md' ':!.github/workflows/flash-srs-004-pilot.yml'
+          test "$(git hash-object revisao-inteligente.js)" = c6320b53427e95df14cd3ccc455f20504f921846
+          echo "3d6d4e4a37ae8749c5c15ed2520a948afad968a79eaed098cdc8d98af4cfdb64  lab/flash-srs-002/package-lock.json" | sha256sum -c -
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Contratos e FSRS
+        working-directory: lab/flash-srs-002
+        run: |
+          npm ci --ignore-scripts --engine-strict --no-audit --no-fund
+          npm test
+      - name: Sombra e piloto transacional
+        run: node --test lab/flash-srs-003/shadow.test.mjs lab/flash-srs-004/pilot.test.mjs lab/flash-srs-004/backup-guard.test.mjs
+      - name: Bundle e Chromium
+        run: |
+          npm install --prefix "$RUNNER_TEMP/srs-tools" --ignore-scripts --no-audit --no-fund --no-save esbuild@0.25.12 playwright@1.56.1
+          "$RUNNER_TEMP/srs-tools/node_modules/.bin/playwright" install --with-deps chromium
+          mkdir -p "$RUNNER_TEMP/srs-evidence"
+          "$RUNNER_TEMP/srs-tools/node_modules/.bin/esbuild" lab/flash-srs-004/pilot.mjs --bundle --platform=browser --format=esm --target=es2022 --minify --metafile="$RUNNER_TEMP/srs-evidence/bundle-meta.json" --outfile="$RUNNER_TEMP/srs-evidence/pilot.js"
+          "$RUNNER_TEMP/srs-tools/node_modules/.bin/esbuild" lab/flash-srs-004/backup-guard.mjs --bundle --platform=browser --format=esm --target=es2022 --minify --outfile="$RUNNER_TEMP/srs-evidence/backup-guard.js"
+          wc -c "$RUNNER_TEMP/srs-evidence/pilot.js"
+          sha256sum "$RUNNER_TEMP/srs-evidence/pilot.js"
+          npm ls --prefix "$RUNNER_TEMP/srs-tools" --all --json > "$RUNNER_TEMP/srs-evidence/build-tools.json"
+      - name: Perfis sintéticos, duas abas, S20 e consumidores legados
+        env:
+          SRS_PLAYWRIGHT: ${{ runner.temp }}/srs-tools/node_modules/playwright
+          SRS_OUT: ${{ runner.temp }}/srs-evidence
+        run: node lab/flash-srs-004/browser.mjs
+      - name: Gerar overlay nativo isolado e testar jornada real
+        env:
+          SRS_PLAYWRIGHT: ${{ runner.temp }}/srs-tools/node_modules/playwright
+          SRS_OUT: ${{ runner.temp }}/srs-evidence
+        run: |
+          node lab/flash-srs-004/native-overlay.mjs
+          cp lab/flash-srs-004/isolated-storage.mjs "$SRS_OUT/storage.js"
+          node lab/flash-srs-004/native-browser.mjs
+          cp lab/flash-srs-004/srs-bootstrap.js "$SRS_OUT/srs-bootstrap.js"
+          cp lab/flash-srs-004/srs-mount.mjs "$SRS_OUT/srs-mount.js"
+          cp lab/flash-srs-004/profile-migration.mjs "$SRS_OUT/profile-migration.mjs"
+          node lab/flash-srs-004/standalone-browser.mjs
+      - name: FLASH-SRS-005 — gerar delta e homologar UX e perfil completo
+        env:
+          SRS_PLAYWRIGHT: ${{ runner.temp }}/srs-tools/node_modules/playwright
+          SRS_AXE: ${{ runner.temp }}/srs-axe/node_modules/axe-core/axe.min.js
+          SRS_OUT: ${{ runner.temp }}/srs005-evidence
+        run: |
+          set -eu
+          mkdir -p "$SRS_OUT"
+          cp -a "$RUNNER_TEMP/srs-evidence/." "$SRS_OUT/"
+          node --check lab/flash-srs-005/prepare.mjs
+          node --check lab/flash-srs-005/ui.mjs
+          node --check lab/flash-srs-005/browser.mjs
+          node lab/flash-srs-005/prepare.mjs
+          node --check "$SRS_OUT/native-review.js"
+          cp lab/flash-srs-005/ui.mjs "$SRS_OUT/ui.mjs"
+          npm install --prefix "$RUNNER_TEMP/srs-axe" --ignore-scripts --no-audit --no-fund --no-save axe-core@4.10.3
+          "$RUNNER_TEMP/srs-tools/node_modules/.bin/esbuild" "$SRS_OUT/pilot-005-source.mjs" --bundle --platform=browser --format=esm --target=es2022 --minify --outfile="$SRS_OUT/pilot.js"
+          sha256sum "$SRS_OUT/pilot.js" "$SRS_OUT/native-review.js" "$SRS_OUT/ui.mjs"
+          node lab/flash-srs-005/browser.mjs
+      - name: FLASH-SRS-006 — pacote estático, ergonomia e coexistência
+        env:
+          SRS_PLAYWRIGHT: ${{ runner.temp }}/srs-tools/node_modules/playwright
+          SRS005_OUT: ${{ runner.temp }}/srs005-evidence
+          SRS006_OUT: ${{ runner.temp }}/srs006-evidence
+        run: |
+          set -eu
+          mkdir -p "$SRS006_OUT"
+          node --check lab/flash-srs-006/build.mjs
+          node --check lab/flash-srs-006/browser.mjs
+          node lab/flash-srs-006/build.mjs
+          node --check "$SRS006_OUT/candidate/srs006/entry.js"
+          node --check "$SRS006_OUT/candidate/srs006/bootstrap.js"
+          node --check "$SRS006_OUT/candidate/srs006/mount.mjs"
+          node lab/flash-srs-006/browser.mjs
+          # Only the candidate is packaged; legacy copies are validated by manifest.
+          tar -C "$SRS006_OUT" -czf "$SRS006_OUT/candidate-static.tar.gz" candidate
+          sha256sum "$SRS006_OUT/candidate-static.tar.gz" > "$SRS006_OUT/candidate-static.sha256"
+      - name: FLASH-SRS-PROD-001 — releases e origens distintas em homologação
+        env:
+          SRS_PLAYWRIGHT: ${{ runner.temp }}/srs-tools/node_modules/playwright
+          SRS006_OUT: ${{ runner.temp }}/srs006-evidence
+          SRSPROD_OUT: ${{ runner.temp }}/srsprod-evidence
+        run: |
+          set -eu
+          mkdir -p "$SRSPROD_OUT"
+          node --check lab/flash-srs-prod-001/build.mjs
+          node --check lab/flash-srs-prod-001/browser.mjs
+          node lab/flash-srs-prod-001/build.mjs
+          for v in v1 v2 v3; do
+            node --check "$SRSPROD_OUT/$v/srs006/entry.js"
+            node --check "$SRSPROD_OUT/$v/srs006/bootstrap.js"
+            node --check "$SRSPROD_OUT/$v/srs006/mount.mjs"
+          done
+          node lab/flash-srs-prod-001/browser.mjs
+          tar -C "$SRSPROD_OUT" -czf "$SRSPROD_OUT/promotion-staging.tar.gz" v1 v2 v3
+          sha256sum "$SRSPROD_OUT/promotion-staging.tar.gz" > "$SRSPROD_OUT/promotion-staging.sha256"
+      - name: FLASH-SRS-PROD-002-GH — mesma origem e quota real
+        env:
+          SRS_PLAYWRIGHT: ${{ runner.temp }}/srs-tools/node_modules/playwright
+          SRSPROD_OUT: ${{ runner.temp }}/srsprod-evidence
+          SRSGH_OUT: ${{ runner.temp }}/srsgh-evidence
+        run: |
+          set -eu
+          mkdir -p "$SRSGH_OUT"
+          node --check lab/flash-srs-prod-002-gh/build.mjs
+          node --check lab/flash-srs-prod-002-gh/browser.mjs
+          node lab/flash-srs-prod-002-gh/build.mjs
+          for v in v1 v2 v3; do
+            node --check "$SRSGH_OUT/$v/srs006/entry.js"
+            node --check "$SRSGH_OUT/$v/srs006/bootstrap.js"
+          done
+          node lab/flash-srs-prod-002-gh/browser.mjs
+          tar -C "$SRSGH_OUT" -czf "$SRSGH_OUT/gh-staging.tar.gz" v1 v2 v3
+          sha256sum "$SRSGH_OUT/gh-staging.tar.gz" > "$SRSGH_OUT/gh-staging.sha256"
+      - name: FLASH-SRS-GH-DIST-001 — overlay final e TLS sintético
+        env:
+          SRS_PLAYWRIGHT: ${{ runner.temp }}/srs-tools/node_modules/playwright
+          SRS_ESBUILD: ${{ runner.temp }}/srs-tools/node_modules/.bin/esbuild
+          SRS005_OUT: ${{ runner.temp }}/srs005-evidence
+          SRSGH_OUT: ${{ runner.temp }}/srsgh-evidence
+          SRSDIST_OUT: ${{ runner.temp }}/srsdist-evidence
+        run: |
+          set -eu
+          mkdir -p "$SRSDIST_OUT"
+          node --check lab/flash-srs-gh-dist-001/build.mjs
+          node --check lab/flash-srs-gh-dist-001/browser.mjs
+          node lab/flash-srs-gh-dist-001/build.mjs
+          for v in v1 v2; do
+            node --check "$SRSDIST_OUT/fsrs/$v/srs006/entry.js"
+            node --check "$SRSDIST_OUT/fsrs/$v/srs006/bootstrap.js"
+            node --check "$SRSDIST_OUT/fsrs/$v/srs006/pilot.mjs"
+          done
+          openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj '/CN=talksxb.github.io' -addext 'subjectAltName=DNS:talksxb.github.io,DNS:wrong.test' -keyout "$SRSDIST_OUT/tls-key.pem" -out "$SRSDIST_OUT/tls-cert.pem"
+          node lab/flash-srs-gh-dist-001/browser.mjs
+          tar -C "$SRSDIST_OUT" -czf "$SRSDIST_OUT/fsrs-distribution-overlay.tar.gz" fsrs
+          sha256sum "$SRSDIST_OUT/fsrs-distribution-overlay.tar.gz" > "$SRSDIST_OUT/fsrs-distribution-overlay.sha256"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: flash-srs-gh-dist-001-${{ github.event.pull_request.head.sha }}
+          path: |
+            ${{ runner.temp }}/srs-evidence/
+            ${{ runner.temp }}/srs005-evidence/
+            ${{ runner.temp }}/srs006-evidence/*.json
+            ${{ runner.temp }}/srs006-evidence/*.png
+            ${{ runner.temp }}/srs006-evidence/candidate-static.tar.gz
+            ${{ runner.temp }}/srs006-evidence/candidate-static.sha256
+            ${{ runner.temp }}/srsprod-evidence/*.json
+            ${{ runner.temp }}/srsprod-evidence/*.png
+            ${{ runner.temp }}/srsprod-evidence/promotion-staging.tar.gz
+            ${{ runner.temp }}/srsprod-evidence/promotion-staging.sha256
+            ${{ runner.temp }}/srsgh-evidence/*.json
+            ${{ runner.temp }}/srsgh-evidence/*.png
+            ${{ runner.temp }}/srsgh-evidence/gh-staging.tar.gz
+            ${{ runner.temp }}/srsgh-evidence/gh-staging.sha256
+            ${{ runner.temp }}/srsdist-evidence/*.json
+            ${{ runner.temp }}/srsdist-evidence/*.png
+            ${{ runner.temp }}/srsdist-evidence/fsrs-distribution-overlay.tar.gz
+            ${{ runner.temp }}/srsdist-evidence/fsrs-distribution-overlay.sha256
+            lab/flash-srs-002/package-lock.json
