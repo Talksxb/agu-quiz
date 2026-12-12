@@ -208,6 +208,8 @@ jobs:
       - run: node tests/enap-piso-browser.cjs
       - run: node tests/aut240-lote02-browser.cjs
       - run: node tests/aut240-adm03-browser.cjs
+      - name: Casos da AGU — preservação e dois casos do radar
+        run: node tests/ret-radar-001-browser.cjs
   exportacao-editorial:
     runs-on: ubuntu-latest
     timeout-minutes: 8
@@ -601,6 +603,10 @@ jobs:
           node -e "fetch('https://talksxb.github.io/agu-quiz/laboratorio-leitura.html').then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.text()}).then(t=>{if(!t.includes('Laboratório de Leitura Jurídica'))throw Error('Conteúdo divergente'); console.log('LAB_PUBLICADO_OK')}).catch(e=>{console.error(e);process.exit(1)})"
       - name: Instalar navegador para validar a URL publicada
         run: npm install --no-save playwright axe-core && npx playwright install --with-deps chromium
+      - name: Casos da AGU — bytes, fontes e rotas no Pages
+        env:
+          AGU_RET_RADAR_URL: https://talksxb.github.io/agu-quiz/
+        run: node tests/ret-radar-001-browser.cjs
       - name: UX CORRECAO02 — cobertura, foco e bytes em produção
         env:
           AGU_UX_CORRECAO02_URL: https://talksxb.github.io/agu-quiz/
