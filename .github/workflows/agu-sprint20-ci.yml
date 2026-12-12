@@ -25,6 +25,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: CF88 — fontes, corpus e projeção autenticada
+        run: node tests/cf88-integral-validacao.cjs
       - name: UX CORRECAO02 — restituição exata sem tocar no banco
         run: node tests/ux-correcao02-historico.cjs
       - name: UX CORRECAO01 — escopo e restituição exata
@@ -311,6 +313,8 @@ jobs:
         run: node tests/leitura-meta-002-browser.cjs
       - name: Volume III — leitura, toque, teclado, gabarito e backup
         run: node tests/pc-volume-3-browser.cjs
+      - name: CF88 — índice, ADCT e notas em quatro larguras
+        run: node tests/cf88-integral-browser.cjs
       - name: PC-22 — mapa de RPV e precatório, leitura e histórico
         run: node tests/pc22-fluxo-browser.cjs
       - name: Volume I — leitor, gabarito voluntário, retorno e acervo
@@ -633,6 +637,10 @@ jobs:
         env:
           AGU_UX_CONTROLES_URL: https://talksxb.github.io/agu-quiz/
         run: node tests/ux-controles01-browser.cjs
+      - name: CF88 — Constituição e ADCT no Pages
+        env:
+          AGU_TEST_URL: https://talksxb.github.io/agu-quiz/
+        run: node tests/cf88-integral-browser.cjs
       - name: PC-22 — mapa, texto exato e histórico no Pages
         env:
           AGU_PC22_URL: https://talksxb.github.io/agu-quiz/

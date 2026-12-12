@@ -3,6 +3,7 @@ const A=require('node:assert/strict'),C=require('node:crypto');
 const v=require('./fixtures/ux-correcao01-projection.json');
 const sha=b=>C.createHash('sha256').update(b).digest('hex');
 function restore(s,f){
+ s=require('./cf88-integral-historico.cjs')(s,f);
  if(f!==v.file||!s.includes(v.marker))return s;
  s=require('./ux-correcao02-historico.cjs')(s,f);
  A.equal(sha(s),v.after,'entrada exata UX-CORRECAO-01');

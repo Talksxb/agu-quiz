@@ -68,7 +68,7 @@ console.log('PED_INT_001_NODE_OK: 300 AU, 180 IDs, PF segregado, classificação
 
 // PED-INT-001: o teste ativo mantém os bytes correntes e a restituição histórica exata.
 {
- const f='recursos-curriculares.js',s=fs.readFileSync(path.join(ROOT,f),'utf8');
+ const f='recursos-curriculares.js',s=require('./cf88-integral-historico.cjs')(fs.readFileSync(path.join(ROOT,f),'utf8'),f);
  const d=require('./fixtures/ped-int-001-projection.json')[f],sha=x=>require('node:crypto').createHash('sha256').update(x).digest('hex');
  assert.equal(sha(s),d.after);
  let previous=s;

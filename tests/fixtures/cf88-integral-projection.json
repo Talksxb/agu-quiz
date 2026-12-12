@@ -1,0 +1,44 @@
+{
+  "index.html": {
+    "before": "3b22765cad358a4d367419c0077ac569b4ec424e412fb8ef1ff01d8b0b78e7ec",
+    "after": "5252d39a67428de3d4997e3ba33060abc1c2953ace0471ce166d8669166abec5",
+    "changes": [
+      {
+        "before": "<script src=\"leitor-juridico.js?v=20261204-remissoes\"></script>\n",
+        "after": "<script src=\"dados/legislacao-cf88-integral.js?v=20261211-ec142\"></script>\n<script src=\"leitor-juridico.js?v=20261211-cf88\"></script>\n"
+      }
+    ]
+  },
+  "leitor-juridico.js": {
+    "before": "ca180018c7a224ca729f34377d1a6de691a3547609f6d798e8aa09fe02bc268e",
+    "after": "2f9d89f217e8c5de3a9f06201b745e0bac286dc02a2dcb97d95d0ceab67e6b18",
+    "changes": [
+      {
+        "before": " const id=current()?.law.id+':art'+number.replace(/\\./g,'');\n",
+        "after": " const a=current(),isCF=a?.law?.fullCf88Edition==='EC142';\n const explicitAdct=isCF&&/^adct/i.test(number),withinAdct=isCF&&a.id.startsWith('CF88:adct')&&!/^cf/i.test(number);\n const bare=isCF?number.replace(/^(?:adct|cf)/i,'').toUpperCase():number.replace(/\\./g,'');\n const id=isCF?(explicitAdct||withinAdct?'CF88:adct'+bare.replace('-',''):'CF88:art'+bare):a?.law.id+':art'+bare;\n"
+      },
+      {
+        "before": "let mid='<section class=\"agu-pane agu-document\"><p class=\"agu-muted\">'+esc(a.law.title)+' · '+esc(structureLabel(a))+'</p><div class=\"agu-selected-matters\" role=\"group\" aria-label=\"Matérias da norma (etiquetas editoriais)\">'+matterBadges(a.law)+'</div><p class=\"agu-muted\">Etiquetas da norma, sem certificação curricular dos artigos.</p><h2 tabindex=\"-1\">'+esc(a.label)+'</h2><button class=\"agu-light agu-change-law\" type=\"button\" onclick=\"AGULegal.showLawPicker()\">Trocar norma</button><p class=\"agu-muted\">Fonte: '+esc(a.law.sourceVersion)+' · referência de '+esc(a.law.checkedOn)+'</p><p><a href=\"'+esc(a.law.source)+'\" target=\"_blank\" rel=\"noopener noreferrer\">Abrir texto oficial completo da norma</a></p>'+(root.AGUConsolidation?.versionPanel(state.unit)||'');\n",
+        "after": "let mid='<section class=\"agu-pane agu-document\"><p class=\"agu-muted\">'+esc(a.law.title)+' · '+esc(structureLabel(a))+'</p><div class=\"agu-selected-matters\" role=\"group\" aria-label=\"Matérias da norma (etiquetas editoriais)\">'+matterBadges(a.law)+'</div><p class=\"agu-muted\">Etiquetas da norma, sem certificação curricular dos artigos.</p><h2 tabindex=\"-1\">'+esc(a.label)+'</h2><button class=\"agu-light agu-change-law\" type=\"button\" onclick=\"AGULegal.showLawPicker()\">Trocar norma</button><p class=\"agu-muted\">Fonte: '+esc(a.law.sourceVersion)+' · referência de '+esc(a.law.checkedOn)+'</p><p><a href=\"'+esc(a.id.startsWith('CF88:adct')&&a.law.sourceAdct?a.law.sourceAdct:a.law.source)+'\" target=\"_blank\" rel=\"noopener noreferrer\">Abrir texto oficial completo da norma</a></p>'+(root.AGUConsolidation?.versionPanel(state.unit)||'');\n"
+      },
+      {
+        "before": "if(a.law.contentCoverage==='integral')mid+='<p class=\"agu-notice\"><b>Texto integral incorporado</b> · '+(divisions.length?'Navegue pelos capítulos no Índice ou avance artigo a artigo.':'Navegue pelo índice de artigos ou avance artigo a artigo.')+' Cotejo textual completo; auditoria jurídica não certificada.</p>';\n",
+        "after": "if(a.law.contentCoverage==='integral')mid+='<p class=\"agu-notice\"><b>Texto integral incorporado</b> · '+(a.law.fullCf88Edition?'CF e ADCT na edição da Câmara até a EC 142/2026. Para ir ao Ato, informe, por exemplo, “ADCT 140”. ':'' )+(divisions.length?'Navegue pelos capítulos no Índice ou avance artigo a artigo.':'Navegue pelo índice de artigos ou avance artigo a artigo.')+' Cotejo textual completo; auditoria jurídica não certificada.</p>';\n"
+      },
+      {
+        "before": "if(ec142Links[a.id])mid+='<div class=\"agu-notice\"><b>Alteração pela EC 142/2026.</b><p>Este recorte foi publicado antes da emenda. '+(a.id==='CF88:art22'?'O inciso XXII abaixo é a redação anterior. ':'')+'<a href=\"ec-142-2026.html#cf-'+ec142Links[a.id]+'\">Ver a alteração neste artigo</a>.</p></div>';\n",
+        "after": "if(ec142Links[a.id]&&!a.law.fullCf88Edition)mid+='<div class=\"agu-notice\"><b>Alteração pela EC 142/2026.</b><p>Este recorte foi publicado antes da emenda. '+(a.id==='CF88:art22'?'O inciso XXII abaixo é a redação anterior. ':'')+'<a href=\"ec-142-2026.html#cf-'+ec142Links[a.id]+'\">Ver a alteração neste artigo</a>.</p></div>';\n"
+      }
+    ]
+  },
+  "recursos-curriculares.js": {
+    "before": "4270b9886f5d5838ff49683925e807fd3df579a1beaece3c2b74a22f388e1caf",
+    "after": "b28453a73c36cd47b9d451562ebf964c31ef953afbaaa66971bf55b95e6141f6",
+    "changes": [
+      {
+        "before": " for(const law of env.AGU_LEGAL_CORPUS?.laws||[])for(const a of law.articles||[])if(a.clauses?.[0]?.id)get(a.topic)?.laws.push({lawId:law.id,unit:a.clauses[0].id,label:law.title+' · '+a.label});\n",
+        "after": " for(const law of env.AGU_LEGAL_CORPUS?.laws||[])for(const a of law.articles||[])if(a.clauses?.[0]?.id)get(a.topic)?.laws.push({lawId:law.id,unit:a.curricularUnitId||a.clauses[0].id,label:law.title+' · '+a.label});\n"
+      }
+    ]
+  }
+}
