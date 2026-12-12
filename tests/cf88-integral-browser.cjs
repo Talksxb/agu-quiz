@@ -22,6 +22,9 @@ const route=(base,id,norm='CF88')=>base+'?'+new URLSearchParams({abrir:'lei',nor
    A.equal(r.status(),200);
    await page.locator('#agu-reader .agu-document h2').waitFor();
    A.equal(await page.evaluate(()=>window.AGU_LEGAL_CORPUS.laws.find(l=>l.id==='CF88').articles.length),428);
+   const hits=await page.evaluate(()=>AGUConsolidation.query('art. 13','norma','todos').map(x=>x.deviceId));
+   A(hits.slice(0,25).includes('L9784:art13:I'),'outro diploma com artigo exato não desaparece após ampliação da CF');
+   A(hits.slice(0,25).includes('CF88:art13:caput'),'artigo exato da CF também aparece');
    A.match(await page.locator('#agu-reader .agu-document').innerText(),/EC 142\/2026/);
    A.equal(await page.evaluate(()=>{AGULegal.gotoArticle('144-A');return AGULegal.peek().article}),'CF88:art144-A');
    A.equal(await page.evaluate(()=>{AGULegal.gotoArticle('250');return AGULegal.peek().article}),'CF88:art250');
