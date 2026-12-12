@@ -1,0 +1,87 @@
+name: FLASH-SRS-GH-PUBLISH-001 · smoke público somente sintético
+on:
+  pull_request:
+    branches: [main]
+    paths: ['.github/workflows/flash-srs-public-smoke.yml']
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 7ba902ffec2dcd7733936eab8c4725b53753c39f
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Verificar commit e preparar navegador isolado
+        run: |
+          test "$(git rev-parse HEAD)" = 7ba902ffec2dcd7733936eab8c4725b53753c39f
+          npm install --prefix "$RUNNER_TEMP/fsrs-smoke" --no-save --ignore-scripts --no-audit --no-fund playwright@1.56.1
+          "$RUNNER_TEMP/fsrs-smoke/node_modules/.bin/playwright" install --with-deps chromium
+      - name: HTTPS real, hashes e jornada sem ativação
+        run: |
+          node <<'JS'
+          const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),{createHash}=require('node:crypto');
+          const {chromium}=require(process.env.RUNNER_TEMP+'/fsrs-smoke/node_modules/playwright');
+          const base='https://talksxb.github.io/agu-quiz/',origin=new URL(base).origin;
+          const prefix='agu_srs_gh_profile_v1:',marker='agu_srs_gh_profile_contract';
+          const out=process.env.RUNNER_TEMP+'/fsrs-public-evidence';fs.mkdirSync(out,{recursive:true});
+          const hash=b=>createHash('sha256').update(b).digest('hex');
+          const list=d=>fs.readdirSync(d,{withFileTypes:true}).flatMap(e=>e.isDirectory()?list(path.join(d,e.name)):[path.join(d,e.name)]);
+          const files=list('fsrs').sort(),report={commit:'7ba902ffec2dcd7733936eab8c4725b53753c39f',base,files:{},checks:{}};
+          (async()=>{
+            assert.equal(files.length,213);
+            for(let i=0;i<files.length;i+=8)await Promise.all(files.slice(i,i+8).map(async f=>{
+              const url=new URL(f.split('/').map(encodeURIComponent).join('/'),base).href;
+              const x=await fetch(url,{redirect:'error',signal:AbortSignal.timeout(45000),headers:{'Cache-Control':'no-cache'}});
+              assert.equal(x.status,200,f);assert.equal(x.url,url);
+              const received=hash(Buffer.from(await x.arrayBuffer()));assert.equal(received,hash(fs.readFileSync(f)),f);
+              report.files[f]={status:x.status,sha256:received};
+            }));
+            console.log('FSRS_PUBLIC_BYTES_OK',Object.keys(report.files).length);
+            const http=await fetch('http://talksxb.github.io/agu-quiz/fsrs/',{redirect:'manual',signal:AbortSignal.timeout(30000)});
+            assert.ok([301,302,307,308].includes(http.status));assert.equal(new URL(http.headers.get('location'),'http://talksxb.github.io/agu-quiz/fsrs/').href,base+'fsrs/');
+            report.checks.httpToHttps=true;
+            const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
+            const context=async()=>{const c=await browser.newContext({timezoneId:'America/Sao_Paulo'});await c.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());return c;};
+            const raw=p=>p.evaluate(()=>Object.fromEntries(Array.from({length:localStorage.length},(_,i)=>{const k=localStorage.key(i);return [k,localStorage.getItem(k)];})));
+            const legacyOnly=x=>Object.fromEntries(Object.entries(x).filter(([k])=>!k.startsWith(prefix)&&k!==marker));
+            try{
+              const c=await context(),old=await c.newPage();
+              await old.goto(base);await old.waitForFunction(()=>window.AGUBackup20&&window.AGUReview&&window.AGUStudy);
+              const backup=await old.evaluate(()=>{const s=AGUStudy.start('L9784:art12:caput'),card=AGUReview.availableForTopic(s.topic)[0];AGUStudy.focus(card.id);AGUReview.reveal();AGUReview.rate('facil');AGULegal.notebookSaveStudy('Hipótese sintética smoke público');const n=AGUCaderno.create({deviceId:s.deviceId,title:'Smoke sintético',content:'Sem dados pessoais',type:'hipotese',stage:'hipotese'});AGUStudy.attachNote(n.id);AGUStudy.finish();return AGUBackup20.capture().items;});
+              const before=await raw(old),p=await c.newPage(),errors=[],bad=[];
+              p.on('pageerror',e=>errors.push(e.message));p.on('response',r=>{if(r.status()>=400&&r.url().startsWith(base))bad.push(r.url());});
+              const x=await p.goto(base+'fsrs');assert.equal(x.status(),200);assert.equal(p.url(),base+'fsrs/');assert.deepEqual(await raw(p),before);
+              await p.screenshot({path:out+'/stable.png'});
+              await p.locator('#current-release').click();assert.equal(p.url(),base+'fsrs/v2/');assert.deepEqual(await raw(p),before);
+              await p.locator('#enter').click();await p.waitForFunction(()=>window.__srsReady===true,{},{timeout:30000});
+              assert.equal(await p.evaluate(()=>isSecureContext&&window.localStorage===window.__srsStorage),true);
+              assert.ok((await p.locator('#srs-pilot-status').innerText()).includes('agenda legada'));
+              assert.deepEqual(await p.evaluate(()=>AGUBackup20.capture().items),{});
+              assert.deepEqual(legacyOnly(await raw(old)),before);assert.deepEqual(await old.evaluate(()=>AGUBackup20.capture().items),backup);
+              assert.deepEqual(errors,[]);assert.deepEqual(bad,[]);await p.screenshot({path:out+'/default-off.png'});await p.close();
+              const back=await c.newPage();await back.goto(base+'fsrs/');await back.locator('#legacy').click();assert.equal(back.url(),base);assert.deepEqual(legacyOnly(await raw(back)),before);
+              for(const f of ['laboratorio-leitura.html','livros/livro-amb-001-original.html','livros-agu.html','questoes-vigentes.html']){
+                const q=await c.newPage();await q.goto(base+'fsrs/v2/'+f+'?test=synthetic');assert.equal(await q.evaluate(()=>typeof window.AGUReview),'undefined');assert.ok((await q.locator('#legacy-handoff').getAttribute('href')).includes('test=synthetic'));await q.close();
+              }
+              const missing=await c.newPage();await missing.route('**/srs006/bootstrap.js',r=>r.abort());await missing.goto(base+'fsrs/v2/');await missing.locator('#enter').click();await missing.locator('#gate').filter({hasText:'adaptador indisponível'}).waitFor();assert.equal(await missing.evaluate(()=>typeof window.AGUReview),'undefined');await missing.close();
+              const n=await context(),q=await n.newPage();await q.addInitScript(()=>Object.defineProperty(navigator,'locks',{value:undefined}));await q.goto(base+'fsrs/v2/');assert.equal(await q.locator('#enter').isDisabled(),true);assert.deepEqual(await raw(q),{});await n.close();
+              assert.deepEqual(legacyOnly(await raw(old)),before);
+              report.checks={...report.checks,httpsSecureContext:true,entryNoWrites:true,adapterBeforeApp:true,defaultOff:true,syntheticLegacyPreserved:true,legacyReturn:true,handoffsInert:true,missingAdapterBlocked:true,noLocksBlocked:true};
+              await c.close();
+            }finally{await browser.close();}
+            for(const f of ['v3/index.html','dist-manifest.json','v2/livros/relatorios/adm-53.json','v2/livros/candidatos/cartoes.json','dist-synthetic-export.json'])assert.equal((await fetch(base+'fsrs/'+f,{redirect:'manual',signal:AbortSignal.timeout(30000)})).status,404,f);
+            report.checks.excluded404=true;
+            fs.writeFileSync(out+'/report.json',JSON.stringify(report,null,2));console.log('FSRS_PUBLIC_SMOKE_OK',JSON.stringify(report.checks));
+          })().catch(e=>{fs.writeFileSync(out+'/incomplete.json',JSON.stringify({...report,error:String(e)},null,2));console.error(e);process.exitCode=1;});
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fsrs-public-smoke-evidence
+          path: ${{ runner.temp }}/fsrs-public-evidence/
