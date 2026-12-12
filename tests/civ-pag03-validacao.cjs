@@ -1,0 +1,41 @@
+'use strict';
+const fs=require('node:fs'),A=require('node:assert/strict'),crypto=require('node:crypto'),vm=require('node:vm'),path=require('node:path');
+const f=require('./fixtures/civ-pag03-projection.json'),restore=require('./civ-pag03-historico.cjs');
+const read=x=>fs.readFileSync(path.join(__dirname,'..',x),'utf8');
+const sha=s=>crypto.createHash('sha256').update(s).digest('hex');
+const cardsFile='dados/flashcards-civ-pag03.js',methodFile='livros/metodo/civ-volume-3.json',bookFile='livros/civ-volume-3.json';
+for(const [key,row] of Object.entries(f.files)){
+ const t=read(key),old=restore(t,key);A.equal(sha(t),row.after);A.equal(sha(old),row.before);A.equal(restore(old,key),old);
+ A.throws(()=>restore(t+'\n',key),/entrada exata CIV-PAG-001/);
+}
+for(const [key,sum] of Object.entries(f.assets))A.equal(sha(read(key)),sum,key);
+A.equal(f.assets['livros/civ-volume-3/figuras/FLUXO_PAGAMENTO.svg'],f.candidates.figure);
+const $=JSON.parse(read(methodFile)),old$=JSON.parse(restore(read(methodFile),methodFile));
+const book=JSON.parse(read(bookFile)),oldBook=JSON.parse(restore(read(bookFile),bookFile));
+A.equal(book.edition,oldBook.edition);A.equal($.edition,old$.edition);
+A.equal(book.pages.length,33);A.deepEqual(book.pages.slice(0,23),oldBook.pages);
+A.equal($.sections.length,33);A.deepEqual($.sections.slice(0,23),old$.sections);
+A.equal($.reviewCards.length,31);A.deepEqual($.reviewCards.slice(0,22),old$.reviewCards);
+A.equal($.resources.length,3);A.deepEqual($.resources.slice(0,2),old$.resources);
+A.deepEqual($.reviewCards.slice(22).map(x=>x.cardId),f.ids);
+A.deepEqual($.activities,old$.activities);A.deepEqual($.propositions,old$.propositions);
+const chapters=$.sections.filter(s=>s.chapter===3);
+A.equal(chapters.length,10);A.equal($.chapterReviewCTAs[3],chapters.at(-1).id);
+A.deepEqual(book.pages.map(p=>sha(p.text)),$.sections.map(s=>s.sha256));
+const syntax='## ';
+const recovered=chapters.map((s,i)=>{
+ let text=book.pages[s.page].text;A(text.startsWith(syntax));
+ if(i===0)text=text.replace(/^## /,'# Livro III · Capítulo 3 — ');
+ return text;
+}).join('\n\n')+'\n';
+A.equal(sha(recovered),f.candidates.chapter,'verbatim da redação aprovada, recomposta da projeção');
+const cardContext={};vm.runInNewContext(read(cardsFile),{window:cardContext});
+const cards=JSON.parse(JSON.stringify(cardContext.AGU_CIV_PAG03_CARDS));A.deepEqual(cards.map(x=>x.id),f.ids);
+const fakeStorage={getItem:()=>null,setItem(){throw Error('carga do lote não deve gravar progresso');}};
+const js=read('revisao-inteligente.js');
+const loader=js.slice(js.indexOf('const CIV_PAG03_IDS='),js.indexOf('const ALL=['));
+const runtime=(reference)=>Array.from(vm.runInNewContext(loader+'\nCIV_PAG03_CARDS.map(x=>x.id)',{global:{AGU_CIV_PAG03_CARDS:reference},URL,localStorage:fakeStorage}));
+A.deepEqual(runtime(cards),f.ids);
+for(const bad of [[],cards.slice(1),cards.map((x,i)=>i?x:cards[1]),cards.map((x,i)=>i?x:{...x,publicavel:false}),cards.map((x,i)=>i?x:{...x,link:'https://www.planalto.gov.br.example.org/'}),cards.map((x,i)=>i?x:{...x,reviewedCandidateSha256:'0'.repeat(64)})])A.deepEqual(runtime(bad),[]);
+for(const file of ['index.html','livros-agu.html'])A.match(read(file),/<script src="dados\/flashcards-civ-pag03\.js"><\/script>\n<script src="revisao-inteligente\.js\?v=20261212-civ-pag03"><\/script>/);
+console.log('CIV_PAG03_DADOS_OK',f.ids.length,chapters.length,book.pages.length);

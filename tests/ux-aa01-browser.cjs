@@ -25,7 +25,8 @@ const take=page=>page.evaluate(([n,p,r])=>({
      const u=new URL(file,baseUrl);u.searchParams.set('uxAa',sum.slice(0,14));
      const r=await fetch(u,{cache:'no-store',signal:AbortSignal.timeout(10000)});
      A.equal(r.status,200,file);
-     A.equal(C.createHash('sha256').update(Buffer.from(await r.arrayBuffer())).digest('hex'),sum,file);
+     const actual=require('./civ-pag03-historico.cjs')(Buffer.from(await r.arrayBuffer()),file);
+     A.equal(C.createHash('sha256').update(actual).digest('hex'),sum,file);
     }));
     failure=null;break;
    }catch(e){failure=e;await new Promise(r=>setTimeout(r,3000));}

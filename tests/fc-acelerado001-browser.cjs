@@ -39,7 +39,8 @@ async function turn(p,width){const f=p.locator('#agu-deck-face');return width<=4
   await legacy.close();
   for(const [code,d] of Object.entries(decks)){
    const c=await B.newContext(opts), q=await setup(c);
-   if(code==='CIV-18')await q.route('**/flashcards-civ-mora-leitura.js',r=>r.fulfill({status:200,contentType:'text/javascript',body:''}));
+   // Isola apenas os outros dois lotes do mesmo baralho no teste da leva FC-001.
+   if(code==='CIV-18')for(const asset of ['flashcards-civ-mora-leitura.js','flashcards-civ-pag03.js'])await q.route('**/'+asset,r=>r.fulfill({status:200,contentType:'text/javascript',body:''}));
    await q.goto(S.base);await nav(q);
    await q.locator('#agu-deck-filter-discipline').selectOption(d.discipline);
    const el=tile(q,d.title);A.match(await el.innerText(),new RegExp(d.count+' cartões'));

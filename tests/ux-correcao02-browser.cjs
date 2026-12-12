@@ -5,6 +5,7 @@ const project=require('./ux-correcao02-historico.cjs');
 const fixture=require('./fixtures/ux-correcao02-projection.json');
 const cf=require('./cf88-integral-historico.cjs'),cfIndex=require('./fixtures/cf88-integral-projection.json')['index.html'];
 const root=path.resolve(__dirname,'..'),live=process.env.AGU_UX_CORRECAO02_URL;
+const payment=require('./civ-pag03-historico.cjs'),paymentFixture=require('./fixtures/civ-pag03-projection.json');
 const sha=b=>C.createHash('sha256').update(b).digest('hex');
 const records=p=>p.evaluate(()=>({
  attempts:JSON.parse(localStorage.getItem('agu_quiz_mvp1_2026')||'{}').answers||[],
@@ -13,7 +14,8 @@ const records=p=>p.evaluate(()=>({
 const banks=p=>p.evaluate(()=>({practice:Q,official:AGUCurrentQuestions.items,cards:AGUReview.searchCards()}));
 (async()=>{
  const html=fs.readFileSync(path.join(root,'index.html'),'utf8'),before=project(html,'index.html');
- const withoutCf=cf(html,'index.html'), expectedAfter=withoutCf===html?fixture.after:cfIndex.after;
+ const withoutPayment=payment(html,'index.html');
+ const withoutCf=cf(withoutPayment,'index.html'),expectedAfter=withoutPayment===html?(withoutCf===html?fixture.after:cfIndex.after):paymentFixture.files['index.html'].after;
  A.equal(sha(before),fixture.before);A.equal(sha(withoutCf),fixture.after);A.equal(sha(html),expectedAfter);
  const srv=live?{base:live,close(){}}:await u.server(root);
  if(live){
@@ -30,12 +32,15 @@ const banks=p=>p.evaluate(()=>({practice:Q,official:AGUCurrentQuestions.items,ca
   await old.route('**/index.html?abrir=praticar',r=>r.fulfill({body:before,contentType:'text/html;charset=utf-8'}));
   await old.goto(url);
   const baseline=await banks(old);await old.close();
+ const added=withoutPayment===html?[]:paymentFixture.ids;
   const widths=[320,390,430,1280];
   for(const width of widths){
    const p=await b.newPage({viewport:{width,height:width===320?568:820},isMobile:width<=430,hasTouch:width<=430});
    const errors=[];p.on('pageerror',e=>errors.push(e.message));
    await p.goto(url);
-   A.deepEqual(await banks(p),baseline);
+   const actual=await banks(p);
+   A.deepEqual(actual.cards.filter(x=>added.includes(x.id)).map(x=>x.id),added);
+   A.deepEqual({...actual,cards:actual.cards.filter(x=>!added.includes(x.id))},baseline);
    const evidence=await p.evaluate(()=>AGUPractice.catalog(Q,D).map(({code,items})=>({
     code,
     count:items.filter(q=>q.type==='ce'||q.type==='mc').length,

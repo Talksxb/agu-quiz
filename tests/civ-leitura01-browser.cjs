@@ -3,6 +3,12 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
 const chromium=require('playwright').chromium;
 const BASE=path.resolve(__dirname,'..'),files={},editorial=require('../livros/metodo/civ-volume-3.json');
 const seen=[];
+const payment=require('./fixtures/civ-pag03-projection.json'),vm=require('node:vm');
+const scope={window:{}};vm.runInNewContext(fs.readFileSync(path.join(BASE,'dados/flashcards-civ-pag03.js'),'utf8'),scope);
+const paymentCards=Array.from(scope.window.AGU_CIV_PAG03_CARDS);
+const byId=new Map(paymentCards.map(x=>[x.id,x]));
+const expectedTotal=require('./amb-piloto-001-counts.cjs').expected.cards;
+const third='fc-civ-pag-001-01';
 const css={'html':'text/html','js':'text/javascript','json':'application/json','css':'text/css','svg':'image/svg+xml','md':'text/plain','pdf':'application/pdf'};
 function serve(req,res){
  const name=decodeURIComponent(new URL(req.url,'http://local').pathname).replace(/^\/+/,'')||'index.html';
@@ -25,7 +31,7 @@ const existing={schema:'agu-review-v1',created:at,cards:{
 ]};
 const bookRecord={'adm-53':{page:2,done:[0],updated:at}};
 const url=(base,sec)=>base+'livros-agu.html?livro=civ-volume-3&secao='+encodeURIComponent(sec);
-const pageSection={1:editorial.chapterReviewCTAs[1],2:editorial.chapterReviewCTAs[2]};
+const pageSection={1:editorial.chapterReviewCTAs[1],2:editorial.chapterReviewCTAs[2],3:editorial.chapterReviewCTAs[3]};
 const got=page=>page.evaluate(([r,l])=>[JSON.parse(localStorage.getItem(r)),JSON.parse(localStorage.getItem(l))],[R,L]);
 async function run(){
  const server=process.env.AGU_CIV_TEST_URL?null:http.createServer(serve);
@@ -50,9 +56,14 @@ async function run(){
      const local=fs.readFileSync(path.join(BASE,file),'utf8'),cf=cf88[file];
      const integral=cf?.changes.some(change=>local.includes(change.after))?cf.after:null;
      if(integral)require('./cf88-integral-historico.cjs')(local,file);
-     const sha=integral||(file===unify.file&&local.includes(unify.marker)?unify.after:null)||(file===correction.file&&local.includes(correction.marker)?correction.after:null)||(file==='index.html'&&adm.rows.length?adm.d.index.after:null)||aa[file]?.after||df.assets[file]||colors.files[file]||(file==='metodo-agu.js'?focus.after:null)||theme[file]?.after||meta.after;
+     const sha=payment.files[file]?.after||integral||(file===unify.file&&local.includes(unify.marker)?unify.after:null)||(file===correction.file&&local.includes(correction.marker)?correction.after:null)||(file==='index.html'&&adm.rows.length?adm.d.index.after:null)||aa[file]?.after||df.assets[file]||colors.files[file]||(file==='metodo-agu.js'?focus.after:null)||theme[file]?.after||meta.after;
      remote.searchParams.set('civ',sha.slice(0,12));
      const r=await fetch(remote,{cache:'no-store',signal:AbortSignal.timeout(10000)});
+     assert.equal(r.status,200,file);
+     assert.equal(crypto.createHash('sha256').update(Buffer.from(await r.arrayBuffer())).digest('hex'),sha,file);
+    }));
+    await Promise.all(Object.entries(payment.assets).map(async([file,sha])=>{
+     const r=await fetch(new URL(file+'?pagamento='+sha.slice(0,12),base),{cache:'no-store',signal:AbortSignal.timeout(10000)});
      assert.equal(r.status,200,file);
      assert.equal(crypto.createHash('sha256').update(Buffer.from(await r.arrayBuffer())).digest('hex'),sha,file);
     }));err=undefined;break;
@@ -60,6 +71,7 @@ async function run(){
   }
   if(err)throw err;
   console.log('CIV_LEITURA_01_PAGES_BYTES_OK',Object.keys(versions).length);
+  console.log('CIV_PAG03_PAGES_BYTES_OK',Object.keys(payment.files).length+Object.keys(payment.assets).length);
  }
  let browser;try{
   browser=await chromium.launch({headless:true,executablePath:process.env.AGU_CHROMIUM_BIN||undefined,args:['--no-sandbox','--disable-dev-shm-usage']});
@@ -73,9 +85,9 @@ async function run(){
     const b=p.getByRole('button',{name:/Livro III.*Teoria das obrigações e dos contratos/});
     await b.waitFor({state:'visible'});assert.equal(await p.locator('[aria-labelledby="discipline-CIV"] .book[data-book]').count(),1);
     await b.click();await p.locator('#book[data-chapter-id="civ-volume-3"]').waitFor();
-    assert.match(await p.locator('#book-status').innerText(),/2 capítulos.+não é o volume completo/);
-    assert.equal(await p.locator('#read-full .method-section').count(),23);
-    assert.equal(await p.locator('#read-full .method-figure').count(),2);
+    assert.match(await p.locator('#book-status').innerText(),/3 capítulos.+não é o volume completo/);
+    assert.equal(await p.locator('#read-full .method-section').count(),33);
+    assert.equal(await p.locator('#read-full .method-figure').count(),3);
     assert.equal(await p.locator('#read-full blockquote').count()>0,true);
     assert.match(await p.locator('#read-full').innerText(),/arts?\. 39[67]/i);
     for(const [j,f] of editorial.resources.entries()){
@@ -106,7 +118,7 @@ async function run(){
     await p.keyboard.press('Escape');
     await p.waitForFunction(section=>!document.querySelector('#figure-dialog')?.open&&document.activeElement===document.querySelector('#'+section+' .method-figure button'),second.sectionId);
     console.log('UX_FIGURA_FOCO01_OK',width);
-    for(let j=1;j<=2;j++){
+    for(let j=1;j<=3;j++){
      await p.goto(url(base,pageSection[j]));
      const target=p.locator('#'+pageSection[j]);
      await target.waitFor({state:'visible'});
@@ -115,17 +127,23 @@ async function run(){
      assert.deepEqual(await cards.evaluateAll(ls=>ls.map(x=>x.dataset.cardId)),expected);
      assert.equal(await p.locator('#review-title').innerText(),'Revisar · Capítulo '+j);
      assert.ok(await p.locator('#review-title').evaluate(e=>document.activeElement===e));
-     const id=j===1?fresh:old, face=p.locator('#review-face');
-     const cb=p.locator('#review-list button[data-card-id="'+id+'"]');
+     const id=[null,fresh,old,third][j], face=p.locator('#review-face');
+     const watched=j===3&&width===390?expected:[id];
+     for(const currentId of watched){
+     const cb=p.locator('#review-list button[data-card-id="'+currentId+'"]');
+     const c=byId.get(currentId);if(c)assert.equal(await cb.innerText(),c.front);
      await cb.press('Enter');assert.equal(await face.getByRole('button',{name:'Lembrei'}).count(),0);
+     if(c)assert.equal(await face.getByText(c.back,{exact:true}).count(),0);
      const before=(await got(p))[0];
      await face.getByRole('button',{name:'Mostrar resposta'}).press('Enter');
      assert.deepEqual((await got(p))[0],before,'virar sem gravação');
+     if(c){assert.ok(await face.getByText(c.back,{exact:true}).isVisible());assert.equal(await face.getByRole('link',{name:'Consultar fonte oficial',exact:true,includeHidden:true}).getAttribute('href'),c.link);}
      await face.getByRole('button',{name:'Lembrei'}).press('Enter');
      const after=(await got(p))[0];
-     assert.equal(after.attempts.at(-1).itemId,id);assert.equal(after.attempts.length,before.attempts.length+1);
+     assert.equal(after.attempts.at(-1).itemId,currentId);assert.equal(after.attempts.length,before.attempts.length+1);
      assert.deepEqual(after.cards[other],existing.cards[other]);assert.deepEqual(after.librarySession,existing.librarySession);
      assert.deepEqual(after.attempts.slice(0,2),existing.attempts);
+     }
      await p.locator('#civ-review-return').press('Enter');assert.ok(await target.evaluate(e=>document.activeElement===e));
      assert.equal(await p.locator('#method-review').isVisible(),false);
      assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true,'sem rolagem horizontal na leitura');
@@ -150,7 +168,7 @@ async function run(){
       attempts:AGUReview.validateBackupObject({schema:'agu-review-backup-v1',data:v})};
     },[R,'civ-volume-3',old,fresh,other]);
     assert.match(report.title,/Obrigações: mora, modalidades/);
-    assert.equal(report.ids.length,22);assert.equal(report.newCard.seen,1);assert.equal(report.oldCard.seen,2);assert.equal(report.dh.seen,2);
+    assert.equal(report.ids.length,31);assert.deepEqual(report.ids.filter(x=>byId.has(x)),payment.ids);assert.equal(report.all,expectedTotal);assert.equal(report.newCard.seen,1);assert.equal(report.oldCard.seen,2);assert.equal(report.dh.seen,2);
     assert.deepEqual(report.session,existing.librarySession,'sessão original sobrevive à ida e volta');
     assert.equal(report.knownBook,true);assert.deepEqual(JSON.parse(report.full),readerResult[0]);assert.deepEqual(report.attempts,readerResult[0].attempts);
     const quizAfter=await got(p);assert.deepEqual(quizAfter[0],readerResult[0]);assert.deepEqual(quizAfter[1]['adm-53'],bookRecord['adm-53']);
@@ -160,10 +178,11 @@ async function run(){
      const restored=await q.evaluate(bundle=>AGUBackup20.restore(bundle),report.backup);
      assert.ok(restored.keys.includes(R));assert.deepEqual((await got(q))[0],readerResult[0]);
      const again=await q.evaluate(b=>AGUBackup20.restore(b),report.backup);assert.equal(again.added,0);
-     await q.reload();assert.equal(await q.evaluate(id=>AGUReview.reviewInfo(id).seen,fresh),1);
+     await q.reload();assert.equal(await q.evaluate(id=>AGUReview.reviewInfo(id).seen,fresh),1);assert.equal(await q.evaluate(id=>AGUReview.reviewInfo(id).seen,third),1);
     }finally{await restore.close()}
     assert.deepEqual(errors,[]);assert.deepEqual(failed,[]);
-    console.log('CIV_LEITURA_01_BROWSER_OK',width,JSON.stringify({books:1,chapters:2,scoped:[8,14],syntheticBoth:2,backup:true,unrelatedPreserved:true}));
+    console.log('CIV_LEITURA_01_BROWSER_OK',width,JSON.stringify({books:1,scoped:[8,14],backup:true,unrelatedPreserved:true}));
+    console.log('CIV_PAG03_BROWSER_OK',width,JSON.stringify({books:1,chapters:3,scoped:9,sampled:width===390?9:1,backup:true,unrelatedPreserved:true}));
    }finally{await ctx.close()}
   }
   if(server)assert.ok(seen.includes('dados/flashcards-civ-mora-leitura.js')&&seen.includes('dados/flashcards-civ-modalidades-leitura.js'));

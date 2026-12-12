@@ -425,11 +425,152 @@
           "title": "8. Aplicação ao caso e próxima revisão"
         }
       ]
+    },
+    {
+      "id": "civ-volume-3-cap-03",
+      "marker": "24",
+      "title": "Pagamento, extinção das obrigações e tutela do crédito",
+      "page": 23,
+      "chapter": 3,
+      "sha256": "e01e32e62711ec50d10dde0b015d4e7fd4844aef5342a66fd89ecba481f98d88",
+      "headings": [
+        {
+          "id": "civ-volume-3-cap-03-h0",
+          "title": "Pagamento, extinção das obrigações e tutela do crédito"
+        }
+      ]
+    },
+    {
+      "id": "civ-volume-3-cap-03-s01",
+      "marker": "25",
+      "title": "1. O que torna o pagamento liberatório",
+      "page": 24,
+      "chapter": 3,
+      "sha256": "87191273a6ebe84c852fb2828bfc92cc8a5b5e156c931540ab1e8a0d350ae7f4",
+      "headings": [
+        {
+          "id": "civ-volume-3-cap-03-s01-h0",
+          "title": "1. O que torna o pagamento liberatório"
+        }
+      ]
+    },
+    {
+      "id": "civ-volume-3-cap-03-s02",
+      "marker": "26",
+      "title": "2. Consignar: quando o depósito vale como pagamento",
+      "page": 25,
+      "chapter": 3,
+      "sha256": "80ad17643fcb6b4d56771dc9a5ee2197317727edeb9200b8daa6dbb32a18bba9",
+      "headings": [
+        {
+          "id": "civ-volume-3-cap-03-s02-h0",
+          "title": "2. Consignar: quando o depósito vale como pagamento"
+        }
+      ]
+    },
+    {
+      "id": "civ-volume-3-cap-03-s03",
+      "marker": "27",
+      "title": "3. Fluxograma: qual fato autoriza qual efeito?",
+      "page": 26,
+      "chapter": 3,
+      "sha256": "6ab077792b3bad8995ebee050e438fbc3ffafe1da4cf67b90f74d2380110836e",
+      "headings": [
+        {
+          "id": "civ-volume-3-cap-03-s03-h0",
+          "title": "3. Fluxograma: qual fato autoriza qual efeito?"
+        }
+      ]
+    },
+    {
+      "id": "civ-volume-3-cap-03-s04",
+      "marker": "28",
+      "title": "4. Sub-rogação e imputação: mudou o credor ou só o saldo?",
+      "page": 27,
+      "chapter": 3,
+      "sha256": "162e83f66837cd9693e2e86cdc7ce55b30db54c4542f1a65dbc71f943fd61e39",
+      "headings": [
+        {
+          "id": "civ-volume-3-cap-03-s04-h0",
+          "title": "4. Sub-rogação e imputação: mudou o credor ou só o saldo?"
+        }
+      ]
+    },
+    {
+      "id": "civ-volume-3-cap-03-s05",
+      "marker": "29",
+      "title": "5. Dação e novação: prestação substituída ou dívida substituída?",
+      "page": 28,
+      "chapter": 3,
+      "sha256": "3c40341a8a52d095a75de06840152c11126ee71dc8aae2d46cf6870d754a25b1",
+      "headings": [
+        {
+          "id": "civ-volume-3-cap-03-s05-h0",
+          "title": "5. Dação e novação: prestação substituída ou dívida substituída?"
+        }
+      ]
+    },
+    {
+      "id": "civ-volume-3-cap-03-s06",
+      "marker": "30",
+      "title": "6. Compensação, confusão e remissão",
+      "page": 29,
+      "chapter": 3,
+      "sha256": "290013832462599dbb92cd567760da31f4110013265f73947a54ace778babcf2",
+      "headings": [
+        {
+          "id": "civ-volume-3-cap-03-s06-h0",
+          "title": "6. Compensação, confusão e remissão"
+        }
+      ]
+    },
+    {
+      "id": "civ-volume-3-cap-03-s07",
+      "marker": "31",
+      "title": "7. Tutela do crédito: qual cumprimento e por qual via?",
+      "page": 30,
+      "chapter": 3,
+      "sha256": "743c1ed017a00b2302102223544a3fef690d39048ba1fc23396eddd09bd6da25",
+      "headings": [
+        {
+          "id": "civ-volume-3-cap-03-s07-h0",
+          "title": "7. Tutela do crédito: qual cumprimento e por qual via?"
+        }
+      ]
+    },
+    {
+      "id": "civ-volume-3-cap-03-s08",
+      "marker": "32",
+      "title": "8. Retome o caso: a diferença que decide",
+      "page": 31,
+      "chapter": 3,
+      "sha256": "36fbfdf27b6b6820e080c299d540ce5929c966cefb84dc5d4668b40a1f0499e3",
+      "headings": [
+        {
+          "id": "civ-volume-3-cap-03-s08-h0",
+          "title": "8. Retome o caso: a diferença que decide"
+        }
+      ]
+    },
+    {
+      "id": "civ-volume-3-cap-03-s09",
+      "marker": "33",
+      "title": "9. Revisão voluntária",
+      "page": 32,
+      "chapter": 3,
+      "sha256": "2f47ea02ee7f84e33cb1e14b225acc9aae64100a7e6dcfcdbcfd052dc680e374",
+      "headings": [
+        {
+          "id": "civ-volume-3-cap-03-s09-h0",
+          "title": "9. Revisão voluntária"
+        }
+      ]
     }
   ],
   "chapterReviewCTAs": {
     "1": "civ-volume-3-cap-01-s12",
-    "2": "civ-volume-3-cap-02-s08"
+    "2": "civ-volume-3-cap-02-s08",
+    "3": "civ-volume-3-cap-03-s09"
   },
   "resources": [
     {
@@ -449,6 +590,15 @@
       "alt": "Identifique o objeto da prestação, quem detém a escolha, se há pluralidade de sujeitos, e se mudou o credor ou o devedor. Cada resposta aponta para uma regra própria.",
       "src": "livros/civ-volume-3/figuras/FLUXO_MODALIDADES.svg",
       "orientation": "vertical"
+    },
+    {
+      "id": "civ-volume-3-cap-03-s03-fluxo",
+      "sectionId": "civ-volume-3-cap-03-s03",
+      "type": "figure",
+      "title": "Da oferta ao efeito do depósito",
+      "orientation": "vertical",
+      "alt": "Verifique a prestação e o obstáculo, a via e validade do depósito, se o montante é suficiente e se houve complementação. Sem depósito suficiente não há quitação total. Se o credor levantou o valor no caso do art. 545, § 1º, libera-se apenas essa parcela.",
+      "src": "livros/civ-volume-3/figuras/FLUXO_PAGAMENTO.svg"
     }
   ],
   "activities": [],
@@ -607,6 +757,69 @@
       "sectionId": "civ-volume-3-cap-02",
       "status": "aprovado",
       "label": "Transmissão · cartão 14"
+    },
+    {
+      "cardId": "fc-civ-pag-001-01",
+      "chapter": 3,
+      "sectionId": "civ-volume-3-cap-03-s01",
+      "status": "aprovado",
+      "label": "Pagamento e extinção · cartão 1"
+    },
+    {
+      "cardId": "fc-civ-pag-001-02",
+      "chapter": 3,
+      "sectionId": "civ-volume-3-cap-03-s01",
+      "status": "aprovado",
+      "label": "Pagamento e extinção · cartão 2"
+    },
+    {
+      "cardId": "fc-civ-pag-001-03",
+      "chapter": 3,
+      "sectionId": "civ-volume-3-cap-03-s04",
+      "status": "aprovado",
+      "label": "Pagamento e extinção · cartão 3"
+    },
+    {
+      "cardId": "fc-civ-pag-001-04",
+      "chapter": 3,
+      "sectionId": "civ-volume-3-cap-03-s02",
+      "status": "aprovado",
+      "label": "Pagamento e extinção · cartão 4"
+    },
+    {
+      "cardId": "fc-civ-pag-001-05",
+      "chapter": 3,
+      "sectionId": "civ-volume-3-cap-03-s05",
+      "status": "aprovado",
+      "label": "Pagamento e extinção · cartão 5"
+    },
+    {
+      "cardId": "fc-civ-pag-001-06",
+      "chapter": 3,
+      "sectionId": "civ-volume-3-cap-03-s05",
+      "status": "aprovado",
+      "label": "Pagamento e extinção · cartão 6"
+    },
+    {
+      "cardId": "fc-civ-pag-001-07",
+      "chapter": 3,
+      "sectionId": "civ-volume-3-cap-03-s06",
+      "status": "aprovado",
+      "label": "Pagamento e extinção · cartão 7"
+    },
+    {
+      "cardId": "fc-civ-pag-001-08",
+      "chapter": 3,
+      "sectionId": "civ-volume-3-cap-03-s06",
+      "status": "aprovado",
+      "label": "Pagamento e extinção · cartão 8"
+    },
+    {
+      "cardId": "fc-civ-pag-001-09",
+      "chapter": 3,
+      "sectionId": "civ-volume-3-cap-03-s06",
+      "status": "aprovado",
+      "label": "Pagamento e extinção · cartão 9"
     }
   ]
 }
