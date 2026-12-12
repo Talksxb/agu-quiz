@@ -6,6 +6,7 @@ const fixture=require('./fixtures/ux-correcao02-projection.json');
 const cf=require('./cf88-integral-historico.cjs'),cfIndex=require('./fixtures/cf88-integral-projection.json')['index.html'];
 const root=path.resolve(__dirname,'..'),live=process.env.AGU_UX_CORRECAO02_URL;
 const payment=require('./civ-pag03-historico.cjs'),paymentFixture=require('./fixtures/civ-pag03-projection.json');
+const names=require('./fixtures/flash-materias-projection.json')['index.html'],restoreNames=require('./flash-materias-historico.cjs');
 const sha=b=>C.createHash('sha256').update(b).digest('hex');
 const records=p=>p.evaluate(()=>({
  attempts:JSON.parse(localStorage.getItem('agu_quiz_mvp1_2026')||'{}').answers||[],
@@ -14,8 +15,8 @@ const records=p=>p.evaluate(()=>({
 const banks=p=>p.evaluate(()=>({practice:Q,official:AGUCurrentQuestions.items,cards:AGUReview.searchCards()}));
 (async()=>{
  const html=fs.readFileSync(path.join(root,'index.html'),'utf8'),before=project(html,'index.html');
- const withoutPayment=payment(html,'index.html');
- const withoutCf=cf(withoutPayment,'index.html'),expectedAfter=withoutPayment===html?(withoutCf===html?fixture.after:cfIndex.after):paymentFixture.files['index.html'].after;
+ const withoutNames=restoreNames(html,'index.html'),withoutPayment=payment(withoutNames,'index.html');
+ const withoutCf=cf(withoutPayment,'index.html'),expectedAfter=withoutNames!==html?names.after:withoutPayment===html?(withoutCf===html?fixture.after:cfIndex.after):paymentFixture.files['index.html'].after;
  A.equal(sha(before),fixture.before);A.equal(sha(withoutCf),fixture.after);A.equal(sha(html),expectedAfter);
  const srv=live?{base:live,close(){}}:await u.server(root);
  if(live){

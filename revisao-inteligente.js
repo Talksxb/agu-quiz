@@ -236,6 +236,34 @@ const DECK_TITLES=Object.freeze({
  'PEN-03':'Ilicitude e excludentes',
  'PEN-04':'Culpabilidade'
 });
+// Rótulos editoriais dos baralhos que já têm cartões públicos, sem novos vínculos curriculares.
+const DECK_TOPIC_NAMES=Object.freeze({
+ 'AMB-03':'Competências e cooperação ambiental',
+ 'AMB-06':'Política Nacional do Meio Ambiente',
+ 'AMB-08':'Biodiversidade e repartição de benefícios',
+ 'AMB-11':'Crimes contra o meio ambiente',
+ 'CON-01':'História constitucional do Brasil',
+ 'CON-03':'Constitucionalismo e relação entre ordens jurídicas',
+ 'CON-04':'Eficácia dos direitos fundamentais',
+ 'CON-05':'Preâmbulo e objetivos fundamentais',
+ 'CON-06':'ADCT: desvinculação de receitas municipais',
+ 'CON-07':'Hermenêutica constitucional',
+ 'CON-08':'Princípios, regras e fundamentação de decisões',
+ 'CON-09':'Poder constituinte: reforma da Constituição',
+ 'CON-18':'Catálogo de direitos fundamentais e tratados',
+ 'CON-19':'Direitos políticos, inelegibilidade e AIME',
+ 'CON-20':'Direitos e garantias individuais e coletivos',
+ 'CON-21':'Princípio da legalidade',
+ 'CON-22':'Igualdade e reserva de vagas',
+ 'CON-23':'Propriedade: vigência de normas',
+ 'CON-25':'Liberdades constitucionais e laicidade',
+ 'PEN-05':'Concurso de pessoas'
+});
+function deckTopicName(code){return Object.hasOwn(DECK_TITLES,code)?DECK_TITLES[code]:Object.hasOwn(DECK_TOPIC_NAMES,code)?DECK_TOPIC_NAMES[code]:''}
+function deckLabel(code){
+ const discipline=global.AGUDisciplines?.forTopic?.(code)?.name||'Disciplina não identificada',topic=deckTopicName(code);
+ return topic?discipline+' · '+topic:discipline;
+}
 const esc=x=>String(x==null?'':x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // S33: os três botões comprovadamente substituídos por render() no Chrome.
 function focusAfter(selector,keyboard){if(keyboard)document.querySelector?.(selector)?.focus?.({preventScroll:false})}
@@ -291,11 +319,11 @@ function deckList(){
   groups.get(x.code).push(x);
  }
  return [...groups].map(([code,cards])=>{
-  const meta=global.AGUDisciplines?.forTopic?.(code)||{code:code.split('-')[0],name:code.split('-')[0]};
+  const meta=global.AGUDisciplines?.forTopic?.(code)||{code:code.split('-')[0],name:'Disciplina não identificada'};
   const difficulties={};for(const x of cards){const k=Number.isInteger(x.level)?'original:'+x.level:'sem_nivel';difficulties[k]=(difficulties[k]||0)+1}
   const statusCounts={ineditos:0,vencidos:0,hoje:0,futuros:0,sem_data:0};
   for(const card of cards)statusCounts[reviewState(card)]++;
-  return {code,title:DECK_TITLES[code]||'Assunto '+code,discipline:meta.code,name:meta.name,cards,
+  return {code,title:deckTopicName(code)||meta.name,discipline:meta.code,name:meta.name,cards,
    count:cards.length,seen:cards.filter(x=>historicalCount(x.id)>0).length,
    new:statusCounts.ineditos,due:statusCounts.vencidos+statusCounts.hoje,
    overdue:statusCounts.vencidos,todayDue:statusCounts.hoje,future:statusCounts.futuros,
@@ -317,7 +345,7 @@ function matchesDifficulty(x,filter=deckFilters.difficulty){return filter==='tod
 // os metadados originais não documentam correspondência com essa nova taxonomia.
 // AUD-UX-007: modo de sessão, não um ID curricular nem um baralho adicional.
 const SHORT_QUEUE='fila-geral',SHORT_LIMIT=5;
-function sessionTitle(code){return code===SHORT_QUEUE?'Sessão curta de revisão':code}
+function sessionTitle(code){return code===SHORT_QUEUE?'Sessão curta de revisão':deckLabel(code)}
 function validSession(s){
  if(!s||!['em_andamento','concluida'].includes(s.status)||(s.code!==SHORT_QUEUE&&!deckList().some(x=>x.code===s.code))||!Array.isArray(s.order)||!s.order.length||s.order.length>1000||new Set(s.order).size!==s.order.length||!Number.isInteger(s.index)||s.index<0||s.index>=s.order.length||!s.ratings||typeof s.ratings!=='object'||Array.isArray(s.ratings)||typeof s.revealed!=='boolean')return false;
  if(s.code===SHORT_QUEUE&&s.order.length>SHORT_LIMIT)return false;
@@ -1185,7 +1213,9 @@ function flashDetails(x){
  ].filter(Boolean).join('');
 }
 function cardHTML(x){
- const st=stat(x.id),base='<div class="note">Tópico <b>'+esc(x.code)+'</b> · '+esc(x.kind==='official'?'Cebraspe · Advogado da União':'Flashcard autoral')+' · '+esc(x.validation)+'</div>';
+ const st=stat(x.id),base=x.kind==='flashcard'?
+  '<div class="note"><b>'+esc(deckLabel(x.code))+'</b> · Flashcard autoral · '+esc(x.validation)+'</div>':
+  '<div class="note">Tópico <b>'+esc(x.code)+'</b> · Cebraspe · Advogado da União · '+esc(x.validation)+'</div>';
  if(x.kind==='flashcard'){
   return '<h2 class="question-title">'+esc(x.front)+'</h2>'+base+
    (revealed?'<div class="feedback"><b>Resposta</b><p>'+esc(x.back)+'</p></div>'+flashDetails(x):
@@ -1212,7 +1242,7 @@ function libraryHTML(compact=false){
  const levels=[...new Set(flashcards().filter(x=>Number.isInteger(x.level)).map(x=>x.level))].sort((a,b)=>a-b);
  const visible=decks.filter(x=>
   (deckFilters.discipline==='todos'||x.discipline===deckFilters.discipline)&&
-  (!deckFilters.topic||[x.code,x.title].join(' ').toLocaleLowerCase('pt-BR').includes(deckFilters.topic.toLocaleLowerCase('pt-BR')))&&
+  (!deckFilters.topic||[x.code,DECK_TITLES[x.code]||'Assunto '+x.code,deckTopicName(x.code)].join(' ').toLocaleLowerCase('pt-BR').includes(deckFilters.topic.toLocaleLowerCase('pt-BR')))&&
   selectedCards(x).length>0);
  const selectedCount=visible.reduce((n,deck)=>n+selectedCards(deck).length,0);
  const suggestion=!activeSession?suggestedDeck():null;
@@ -1229,11 +1259,11 @@ function libraryHTML(compact=false){
   '<div class="agu-deck-intro"><div><h2>'+(currentMode==='deck'?'Sessão de estudo':contextual?'Baralho deste tema':'Escolha um baralho')+'</h2><p class="muted">'+(contextual&&currentMode!=='deck'?'Escolha os cartões deste assunto. Suas avaliações ficam neste navegador.':'Escolha o assunto e comece. Suas avaliações ficam neste navegador.')+'</p></div>'+(contextual&&currentMode!=='deck'?'':'<span class="agu-deck-count">'+flashcards().length+' cartões · '+decks.length+' baralhos</span>')+'</div>');
  if(currentMode==='deck'&&session)return intro+sessionHTML()+'</section>';
  const resume=(activeSession?'<div class="card agu-deck-tile agu-deck-resume" style="--deck-accent:#17656b;--deck-soft:#e5f4f2"><b>Sessão interrompida · '+esc(sessionTitle(session.code))+'</b><p>Cartão '+(session.index+1)+' de '+session.order.length+' · '+Object.keys(session.ratings).length+' avaliados nesta sessão</p><div class="btnrow"><button id="agu-deck-resume" type="button" class="primary" onclick="AGUReview.deckResume(event.detail===0)">Retomar sessão</button></div></div>':'');
- const quick=(!activeSession?'<div class="card agu-deck-quick-start"><div class="btnrow" style="margin-top:0;gap:8px"><button id="agu-review-now" type="button" class="primary" style="flex:1 1 108px;min-height:44px;padding:8px 10px" '+(candidates('flashcard',1).length?'':'disabled ')+'onclick="AGUReview.reviewNow(event.detail===0)">Revisar agora</button><button id="agu-deck-short" type="button" class="secondary" style="flex:1 1 108px;min-height:44px;padding:8px 10px" '+(candidates('flashcard',1).length?'':'disabled ')+'onclick="AGUReview.deckShortStart(event.detail===0)">Sessão curta (até 5)</button><button id="agu-deck-difficulties" type="button" class="secondary" style="flex:1 1 108px;min-height:44px;padding:8px 10px" onclick="AGUReview.deckDifficulties(event.detail===0)">Minhas dificuldades</button>'+(suggestion?'<button id="agu-deck-suggested" type="button" class="secondary" style="flex:1 1 108px;min-height:44px;padding:8px 10px" onclick="AGUReview.deckSuggested(event.detail===0)">Estudar assunto sugerido</button>':'')+'<p class="small muted" style="flex:0 0 100%;margin:0">'+decks.reduce((n,d)=>n+d.overdue,0)+' vencidos · '+decks.reduce((n,d)=>n+d.todayDue,0)+' vencem hoje · '+decks.reduce((n,d)=>n+d.new,0)+' inéditos. '+(suggestion?'Assunto sugerido: <b>'+esc(suggestion.code)+' · '+esc(suggestion.title)+'</b>.':'Nenhum cartão disponível na fila agora. Escolha um baralho abaixo para estudo livre.')+'</p></div></div>':'');
- const choose=(activeSession&&pendingDeck?'<section class="agu-deck-choice" aria-labelledby="agu-deck-choice"><h3 id="agu-deck-choice" tabindex="-1">Escolha como continuar</h3><p>Existe uma sessão em andamento: '+esc(sessionTitle(session.code))+' ('+Object.keys(session.ratings).length+' de '+session.order.length+' cartões avaliados). Você selecionou '+pendingDeck.order.length+' cartão(ões) de '+esc(pendingDeck.code)+'.</p><p>Iniciar uma nova seleção substitui apenas a sessão interrompida. Todas as avaliações anteriores continuam no histórico e na agenda de revisão.</p><div class="btnrow"><button type="button" class="secondary" onclick="AGUReview.deckDecide(\'continuar\',event.detail===0)">Retomar sessão anterior</button><button type="button" class="primary" onclick="AGUReview.deckDecide(\'novo\',event.detail===0)">Iniciar nova seleção ('+pendingDeck.order.length+')</button><button type="button" class="secondary" onclick="AGUReview.deckDecide(\'cancelar\',event.detail===0)">Cancelar</button></div></section>':'');
+ const quick=(!activeSession?'<div class="card agu-deck-quick-start"><div class="btnrow" style="margin-top:0;gap:8px"><button id="agu-review-now" type="button" class="primary" style="flex:1 1 108px;min-height:44px;padding:8px 10px" '+(candidates('flashcard',1).length?'':'disabled ')+'onclick="AGUReview.reviewNow(event.detail===0)">Revisar agora</button><button id="agu-deck-short" type="button" class="secondary" style="flex:1 1 108px;min-height:44px;padding:8px 10px" '+(candidates('flashcard',1).length?'':'disabled ')+'onclick="AGUReview.deckShortStart(event.detail===0)">Sessão curta (até 5)</button><button id="agu-deck-difficulties" type="button" class="secondary" style="flex:1 1 108px;min-height:44px;padding:8px 10px" onclick="AGUReview.deckDifficulties(event.detail===0)">Minhas dificuldades</button>'+(suggestion?'<button id="agu-deck-suggested" type="button" class="secondary" style="flex:1 1 108px;min-height:44px;padding:8px 10px" onclick="AGUReview.deckSuggested(event.detail===0)">Estudar assunto sugerido</button>':'')+'<p class="small muted" style="flex:0 0 100%;margin:0">'+decks.reduce((n,d)=>n+d.overdue,0)+' vencidos · '+decks.reduce((n,d)=>n+d.todayDue,0)+' vencem hoje · '+decks.reduce((n,d)=>n+d.new,0)+' inéditos. '+(suggestion?'Assunto sugerido: <b>'+esc(deckLabel(suggestion.code))+'</b>.':'Nenhum cartão disponível na fila agora. Escolha um baralho abaixo para estudo livre.')+'</p></div></div>':'');
+ const choose=(activeSession&&pendingDeck?'<section class="agu-deck-choice" aria-labelledby="agu-deck-choice"><h3 id="agu-deck-choice" tabindex="-1">Escolha como continuar</h3><p>Existe uma sessão em andamento: '+esc(sessionTitle(session.code))+' ('+Object.keys(session.ratings).length+' de '+session.order.length+' cartões avaliados). Você selecionou '+pendingDeck.order.length+' cartão(ões) de '+esc(sessionTitle(pendingDeck.code))+'.</p><p>Iniciar uma nova seleção substitui apenas a sessão interrompida. Todas as avaliações anteriores continuam no histórico e na agenda de revisão.</p><div class="btnrow"><button type="button" class="secondary" onclick="AGUReview.deckDecide(\'continuar\',event.detail===0)">Retomar sessão anterior</button><button type="button" class="primary" onclick="AGUReview.deckDecide(\'novo\',event.detail===0)">Iniciar nova seleção ('+pendingDeck.order.length+')</button><button type="button" class="secondary" onclick="AGUReview.deckDecide(\'cancelar\',event.detail===0)">Cancelar</button></div></section>':'');
  const filters='<div class="agu-deck-filters" role="group" aria-label="Filtrar baralhos">'+
    '<label for="agu-deck-filter-discipline">Disciplina<select id="agu-deck-filter-discipline" onchange="AGUReview.deckFilter(\'discipline\',this.value)"><option value="todos">Todas as disciplinas</option>'+disciplines.map(([code,name])=>'<option value="'+esc(code)+'" '+(deckFilters.discipline===code?'selected':'')+'>'+esc(name)+'</option>').join('')+'</select></label>'+
-   '<label for="agu-deck-filter-topic">Assunto ou código<input id="agu-deck-filter-topic" type="search" value="'+esc(deckFilters.topic)+'" placeholder="Ex.: ADM-06, delegação" onchange="AGUReview.deckFilter(\'topic\',this.value)"></label>'+
+   '<label for="agu-deck-filter-topic">Assunto ou código<input id="agu-deck-filter-topic" type="search" value="'+esc(deckFilters.topic)+'" placeholder="Ex.: tutela provisória, obrigações" onchange="AGUReview.deckFilter(\'topic\',this.value)"></label>'+
    '<details id="agu-deck-options" style="grid-column:1/-1" '+(deckOptionsOpen||deckFilters.difficulty!=='todas'||deckFilters.status!=='todos'?'open ':'')+'ontoggle="if(this.isConnected)AGUReview.deckMore(this.open)"><summary>Mais filtros · nível e revisão'+(deckFilters.difficulty!=='todas'||deckFilters.status!=='todos'?' · ativos':'')+'</summary>'+
    '<label for="agu-deck-filter-difficulty">Nível cognitivo do cartão<select id="agu-deck-filter-difficulty" onchange="AGUReview.deckFilter(\'difficulty\',this.value)"><option value="todas">Todas</option>'+levels.map(level=>'<option value="original:'+level+'" '+(deckFilters.difficulty==='original:'+level?'selected':'')+'>Nível cognitivo original '+level+'</option>').join('')+'<option value="sem_nivel" '+(deckFilters.difficulty==='sem_nivel'?'selected':'')+'>Nível não informado</option></select></label>'+
    '<label for="agu-deck-filter-status">Estado dos cartões<select id="agu-deck-filter-status" onchange="AGUReview.deckFilter(\'status\',this.value)">'+[['todos','Todos os cartões'],['pendentes','Pendentes (vencidos e hoje)'],['vencidos','Somente vencidos (antes de hoje)'],['hoje','Vencem hoje'],['ineditos','Inéditos'],['futuros','Revisão futura'],['sem_data','Avaliados sem data'],['dificuldades','Última avaliação: Errei ou Difícil']].map(([key,label])=>'<option value="'+key+'" '+(deckFilters.status===key?'selected':'')+'>'+label+'</option>').join('')+'</select></label></details>'+
@@ -1244,7 +1274,7 @@ function libraryHTML(compact=false){
    const selection=selectedCards(x).length;
    const title=concise?'<h2 class="agu-deck-topic-title" tabindex="-1">'+esc(x.title)+'</h2>':'<h3>'+esc(x.title)+'</h3>';
    const start='<div class="btnrow"><button class="primary" type="button" onclick="AGUReview.deckStart(\''+esc(x.code)+'\',event.detail===0)">'+(activeSession&&session.code===x.code?'Escolher sessão':'Estudar baralho'+(selection!==x.count?' ('+selection+')':''))+'</button></div>';
-   return '<article class="agu-deck-tile" style="'+vars+'"><span class="agu-deck-identity">'+esc(x.name)+'</span><span class="agu-deck-code">'+esc(x.code)+'</span>'+title+(contextual?start:'')+'<div class="agu-deck-meta"><span>'+x.count+' '+(x.count===1?'cartão':'cartões')+'</span><span>'+x.new+' inéditos</span><span>'+x.overdue+' vencidos</span><span>'+x.todayDue+' vencem hoje</span><span>'+x.future+' futuros</span>'+(x.noDate?'<span>'+x.noDate+' avaliados sem data</span>':'')+'</div><details class="agu-card-detail"><summary>Nível dos cartões</summary><p class="agu-deck-help">'+esc(levelText)+'</p></details><label class="small" for="agu-deck-progress-'+esc(x.code)+'">Progresso: '+x.seen+' de '+x.count+' com avaliação no histórico</label><progress id="agu-deck-progress-'+esc(x.code)+'" max="'+x.count+'" value="'+x.seen+'">'+x.seen+' de '+x.count+'</progress><div class="agu-deck-selection">Seleção atual: '+selection+' de '+x.count+' cartões</div>'+(contextual?'':start)+'</article>';
+   return '<article class="agu-deck-tile" style="'+vars+'">'+(x.title===x.name?'':'<span class="agu-deck-identity">'+esc(x.name)+'</span>')+'<span class="agu-deck-code" hidden style="display:none">'+esc(x.code)+'</span>'+title+(contextual?start:'')+'<div class="agu-deck-meta"><span>'+x.count+' '+(x.count===1?'cartão':'cartões')+'</span><span>'+x.new+' inéditos</span><span>'+x.overdue+' vencidos</span><span>'+x.todayDue+' vencem hoje</span><span>'+x.future+' futuros</span>'+(x.noDate?'<span>'+x.noDate+' avaliados sem data</span>':'')+'</div><details class="agu-card-detail"><summary>Nível dos cartões</summary><p class="agu-deck-help">'+esc(levelText)+'</p></details><label class="small" for="agu-deck-progress-'+esc(x.code)+'">Progresso: '+x.seen+' de '+x.count+' com avaliação no histórico</label><progress id="agu-deck-progress-'+esc(x.code)+'" max="'+x.count+'" value="'+x.seen+'">'+x.seen+' de '+x.count+'</progress><div class="agu-deck-selection">Seleção atual: '+selection+' de '+x.count+' cartões</div>'+(contextual?'':start)+'</article>';
   }).join('')||'<p class="agu-deck-empty">Nenhum cartão corresponde à combinação de filtros. As avaliações e o agendamento permanecem salvos; ajuste os filtros ou use “Limpar filtros”.</p>')+'</div>';
  const globalOptions=contextual&&quick?'<details class="agu-card-detail"><summary>Opções gerais de revisão</summary>'+quick+'</details>':'';
  return intro+resume+(contextual?choose+cards+guide+filters+globalOptions:quick+choose+filters+cards)+'</section>';
@@ -1258,13 +1288,13 @@ function sessionHTML(){
  if(s.status==='concluida'){
   const counts={errei:0,dificil:0,lembrei:0,facil:0};
   for(const id of Object.values(s.ratings)){const attempt=state.attempts.find(a=>a.id===id);if(attempt&&Object.hasOwn(counts,attempt.rating))counts[attempt.rating]++}
-  return '<section class="agu-deck-session" style="'+vars+'" aria-label="'+(short?'Resumo da sessão curta':'Resumo do baralho')+'"><h2 tabindex="-1" id="agu-deck-done">'+(short?'Sessão curta concluída':'Baralho concluído')+'</h2><p>'+esc(deck.title)+' · '+ratedCount+' de '+s.order.length+' cartões avaliados nesta sessão.</p><p>Distribuição das avaliações desta sessão: Errei '+counts.errei+' · Difícil '+counts.dificil+' · Lembrei '+counts.lembrei+' · Fácil '+counts.facil+'. Isto descreve respostas registradas, não domínio certificado.</p><p>As próximas revisões seguem os intervalos anteriores (D+1, D+7, D+21 e D+45). Suas respostas permanecem no histórico original.</p><div class="btnrow"><button class="primary" type="button" '+(short&&!candidates('flashcard',1).length?'disabled ':'')+'onclick="AGUReview.deckRepeat(event.detail===0)">'+(short?'Iniciar próxima sessão disponível':'Reestudar a mesma seleção')+'</button><button class="secondary" type="button" onclick="AGUReview.deckPause(event.detail===0)">Voltar à biblioteca</button></div></section>';
+  return '<section class="agu-deck-session" style="'+vars+'" aria-label="'+(short?'Resumo da sessão curta':'Resumo do baralho')+'"><h2 tabindex="-1" id="agu-deck-done">'+(short?'Sessão curta concluída':'Baralho concluído')+'</h2><p>'+esc(sessionTitle(s.code))+' · '+ratedCount+' de '+s.order.length+' cartões avaliados nesta sessão.</p><p>Distribuição das avaliações desta sessão: Errei '+counts.errei+' · Difícil '+counts.dificil+' · Lembrei '+counts.lembrei+' · Fácil '+counts.facil+'. Isto descreve respostas registradas, não domínio certificado.</p><p>As próximas revisões seguem os intervalos anteriores (D+1, D+7, D+21 e D+45). Suas respostas permanecem no histórico original.</p><div class="btnrow"><button class="primary" type="button" '+(short&&!candidates('flashcard',1).length?'disabled ':'')+'onclick="AGUReview.deckRepeat(event.detail===0)">'+(short?'Iniciar próxima sessão disponível':'Reestudar a mesma seleção')+'</button><button class="secondary" type="button" onclick="AGUReview.deckPause(event.detail===0)">Voltar à biblioteca</button></div></section>';
  }
  const x=INDEX.get(s.order[s.index]),rated=s.ratings[x.id],shown=s.revealed;
  const priorEvaluations=Math.max(0,historicalCount(x.id)-(rated?1:0));
  const importedOnly=!(stat(x.id).seen>0)&&recordedHistory().has(x.id);
  const stateLabel=REVIEW_LABELS[reviewState(x)];
- return '<section class="agu-deck-session" style="'+vars+'" aria-label="Sessão de flashcards"><div class="agu-deck-session-head"><div><span class="agu-deck-identity">'+esc(deck.name)+'</span><h2>'+esc(deck.title)+'</h2>'+(short?'<p class="small muted">'+esc(deckList().find(d=>d.code===x.code)?.title||x.code)+'</p>':'')+'<span class="agu-deck-code">'+esc(x.code)+'</span></div><button type="button" class="secondary" onclick="AGUReview.deckPause(event.detail===0)">Pausar e voltar</button></div>'+
+ return '<section class="agu-deck-session" style="'+vars+'" aria-label="Sessão de flashcards"><div class="agu-deck-session-head"><div>'+(deck.title===deck.name?'':'<span class="agu-deck-identity">'+esc(deck.name)+'</span>')+'<h2>'+esc(deck.title)+'</h2>'+(short?'<p class="small muted">'+esc(deckLabel(x.code))+'</p>':'')+'</div><button type="button" class="secondary" onclick="AGUReview.deckPause(event.detail===0)">Pausar e voltar</button></div>'+
  '<p class="agu-deck-stage" aria-live="polite">Cartão '+(s.index+1)+' de '+s.order.length+' · '+ratedCount+' avaliados</p><label class="small" for="agu-deck-session-progress">Avaliação nesta sessão</label><progress class="agu-deck-progress" id="agu-deck-session-progress" max="'+s.order.length+'" value="'+ratedCount+'">'+ratedCount+' de '+s.order.length+'</progress>'+
  '<div class="agu-deck-study-state"><span>'+esc(stateLabel)+(stat(x.id).due?' · '+esc(stat(x.id).due):'')+'</span><span>'+(priorEvaluations?priorEvaluations+' avaliação(ões) anteriores no histórico':'Inédito antes desta sessão')+'</span>'+(importedOnly?'<span>Histórico importado · sem agendamento local</span>':'')+(rated?'<strong>Avaliado nesta sessão</strong>':'<span>Ainda não avaliado nesta sessão</span>')+'</div>'+
  '<div class="agu-deck-meta"><span>'+esc(difficulty(x))+'</span><span>Cartão autoral de fundamento jurídico'+(x.origin?.includes('estilo_cebraspe')?' · estilo Cebraspe':'')+'</span><span>'+esc(x.validation||'validação pendente')+'</span></div>'+
@@ -1278,9 +1308,9 @@ function sessionHTML(){
 function catalog(){
  const cards=ALL.filter(x=>editorialEligible(x)&&x.kind==='flashcard').slice().sort((a,b)=>a.code.localeCompare(b.code)||a.front.localeCompare(b.front));
  const groups=new Map();for(const c of cards){if(!groups.has(c.code))groups.set(c.code,[]);groups.get(c.code).push(c)}
- const options=[...groups].map(([code,items])=>'<optgroup label="'+esc(code.split('-')[0]+' · '+code)+'">'+items.map(c=>'<option value="'+esc(c.id)+'" '+(active?.id===c.id?'selected':'')+'>'+esc(c.front.slice(0,82))+'</option>').join('')+'</optgroup>').join('');
+ const options=[...groups].map(([code,items])=>'<optgroup label="'+esc(deckLabel(code))+'">'+items.map(c=>'<option value="'+esc(c.id)+'" '+(active?.id===c.id?'selected':'')+'>'+esc(c.front.slice(0,82))+'</option>').join('')+'</optgroup>').join('');
  return '<details class="agu-catalog"><summary>Encontrar cartão por disciplina e tópico ('+cards.length+')</summary>'+
- '<label for="agu-card-list">Disciplina / ID curricular / assunto</label><select id="agu-card-list" aria-label="Selecionar flashcard">'+options+'</select>'+
+ '<label for="agu-card-list">Disciplina e assunto</label><select id="agu-card-list" aria-label="Selecionar flashcard">'+options+'</select>'+
  '<button class="secondary" onclick="AGUReview.select(document.getElementById(\'agu-card-list\').value,event.detail===0)">Estudar cartão</button>'+
  '<p class="small muted">Identificadores curriculares preservados. As questões oficiais ficam na função própria, com gabarito histórico separado.</p></details>';
 }
@@ -1310,7 +1340,7 @@ function page(){
  (currentMode==='deck'?'':notebookPanel())+
  '<details class="card agu-catalog"><summary>Histórico e exportação</summary><p class="small muted">Dados salvos apenas neste navegador, sem login nem sincronização entre dispositivos. Faça backups periódicos.</p>'+
  '<div class="btnrow"><button class="secondary" onclick="AGUReview.exportData()">Exportar backup JSON</button><button class="secondary" onclick="document.getElementById(\'review-import\').click()">Importar sem substituir</button><input id="review-import" type="file" class="hidden" accept="application/json" onchange="AGUReview.importBackup(this)"></div>'+
- '<div class="small muted">'+(hist.length?hist.map(x=>esc(x.code)+' · '+esc(x.rating)+' · '+esc(x.due)).join('<hr>'):'Nenhuma tentativa registrada')+'</div></details>'+
+ '<div class="small muted">'+(hist.length?hist.map(x=>esc(x.kind==='flashcard'?deckLabel(x.code):x.code)+' · '+esc(x.rating)+' · '+esc(x.due)).join('<hr>'):'Nenhuma tentativa registrada')+'</div></details>'+
  '<div class="note">Fundamentação de cartões autorais: estado B, sem homologação humana independente. Gabaritos Cebraspe: verificados como resultado histórico; vigência e justificativa podem exigir nova auditoria. Revisões não são certificação de domínio jurídico.</div>';
 }
 function disciplineMetrics(){
@@ -1347,7 +1377,7 @@ function focusCard(id){
 }
 function focusedHTML(){
  if(!active||!['integrated','integrated_official'].includes(currentMode))return '';
- return '<section class="agu-notice"><div class="agu-muted">Flashcard '+esc(active.code)+' · '+esc(active.validation||'autoral')+'</div>'+cardHTML(active)+
+ return '<section class="agu-notice">'+(active.kind==='flashcard'?'':'<div class="agu-muted">Flashcard '+esc(active.code)+' · '+esc(active.validation||'autoral')+'</div>')+cardHTML(active)+
  (revealed?'<div class="btnrow">'+[['errei','Errei'],['dificil','Difícil'],['lembrei','Lembrei'],['facil','Fácil']].map(([v,label])=>'<button class="secondary" onclick="AGUReview.rate(\''+v+'\',event.detail===0)">'+label+'</button>').join('')+'</div>':'')+'</section>'
 }
 function attemptsInfo(){return state.attempts.map(a=>({id:a.id,itemId:a.itemId,kind:a.kind,code:a.code,at:a.at,due:a.due,rating:a.rating,correct:a.correct}))}

@@ -1,7 +1,9 @@
 'use strict';
 const fs=require('node:fs'),A=require('node:assert/strict'),crypto=require('node:crypto'),vm=require('node:vm'),path=require('node:path');
 const f=require('./fixtures/civ-pag03-projection.json'),restore=require('./civ-pag03-historico.cjs');
-const read=x=>fs.readFileSync(path.join(__dirname,'..',x),'utf8');
+const live=x=>fs.readFileSync(path.join(__dirname,'..',x),'utf8');
+const restoreLabels=require('./flash-materias-historico.cjs');
+const read=x=>restoreLabels(live(x),x);
 const sha=s=>crypto.createHash('sha256').update(s).digest('hex');
 const cardsFile='dados/flashcards-civ-pag03.js',methodFile='livros/metodo/civ-volume-3.json',bookFile='livros/civ-volume-3.json';
 for(const [key,row] of Object.entries(f.files)){

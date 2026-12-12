@@ -64,7 +64,7 @@ async function main(){
   fs.writeFileSync(path.join(OUT,'fecha015-links-'+width+'.json'),JSON.stringify({width,links:rows.length,complementary:extra.length,sections:[...seen],statePreserved:true},null,2)+'\n');
   for(const id of ['ri-con-01','ri-con-02']){await p.evaluate(id=>AGUReview.select(id),id);await p.getByRole('button',{name:'Mostrar resposta',exact:true}).press('Enter');assert.equal(await link(p).count(),0);}
   // Um cartão legado com o mesmo ID curricular não herda o vínculo.
-  await p.evaluate(()=>AGUReview.select('aud02-2015-flc-008'));await p.getByRole('button',{name:'Mostrar resposta',exact:true}).press('Enter');assert.match(await p.locator('#agu-review-active').innerText(),/CON-24/);assert.equal(await link(p).count(),0);
+  await p.evaluate(()=>AGUReview.select('aud02-2015-flc-008'));await p.getByRole('button',{name:'Mostrar resposta',exact:true}).press('Enter');assert.equal(await p.evaluate(()=>AGUReview.reviewInfo('aud02-2015-flc-008').code),'CON-24');assert.match(await p.locator('#agu-review-active .note').innerText(),/^(Direito Constitucional · Mandado de injunção|Tópico CON-24) · Flashcard autoral/);assert.equal(await link(p).count(),0);
   // Metadados alterados recusam o vínculo; nenhuma escrita.
   const original=await p.evaluate(()=>AGU_METHOD_BOOK_REFERENCES.chapters['con-v1'].edition);
   await p.evaluate(()=>{AGU_METHOD_BOOK_REFERENCES.chapters['con-v1'].edition='9.9.9'});await p.evaluate(id=>AGUReview.select(id),rows[0][0]);await p.getByRole('button',{name:'Mostrar resposta',exact:true}).press('Enter');assert.equal(await link(p).count(),0);
