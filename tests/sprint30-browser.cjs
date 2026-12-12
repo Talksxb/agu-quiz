@@ -50,10 +50,19 @@ async function main(){
       await page.keyboard.press('Tab');
       assert.equal((await page.evaluate(focusState)).focusedIndex,2,'Tab prossegue à terceira unidade '+width);
     }
+    const full=await page.evaluate(()=>AGU_LEGAL_CORPUS.laws.find(x=>x.id==='CF88').fullCf88Edition==='EC142');
+    const focusedText=()=>page.evaluate(()=>document.activeElement?.textContent?.trim());
     await units.last().focus();await page.keyboard.press('Tab');
-    assert.equal(await page.evaluate(()=>document.activeElement?.textContent?.trim()),'Próximo artigo →',
-      'Tab após a última unidade segue para próximo artigo '+width);
+    if(full){
+      assert.equal(await focusedText(),'← Artigo anterior','Tab chega ao artigo anterior agora disponível '+width);
+      await page.keyboard.press('Tab');
+    }
+    assert.equal(await focusedText(),'Próximo artigo →','Tab segue para próximo artigo '+width);
     await page.keyboard.press('Shift+Tab');
+    if(full){
+      assert.equal(await focusedText(),'← Artigo anterior','Shift+Tab passa pelo artigo anterior '+width);
+      await page.keyboard.press('Shift+Tab');
+    }
     assert.equal((await page.evaluate(focusState)).focusedIndex,last,'Shift+Tab volta à última unidade '+width);
     await page.keyboard.press('Enter');
     assert.equal((await page.evaluate(focusState)).focusedIndex,last,'Enter preserva foco '+width);
