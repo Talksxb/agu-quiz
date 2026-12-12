@@ -24,7 +24,7 @@ const lawMatters={
 const ec142Links=Object.freeze({'CF88:art5':'5','CF88:art15':'15','CF88:art22':'22','CF88:art23':'23','CF88:art24':'24','CF88:art40':'40','CF88:art49':'49','CF88:art84':'84','CF88:art103-B':'103-b','CF88:art130-A':'130-a','CF88:art144':'144'});
 const matterNames=['Todas','Direito Constitucional','Direito Administrativo','Direito Financeiro','Direito Civil','Direito Processual Civil','Direito Tributário','Direito Penal e Processual Penal','Transversal'];
 let lawMatter='Todas',lawPickerOpen=false;
-const defaults=()=>({article:articles[0]?.id||'',unit:articles[0]?.clauses[0]?.id||'',tab:'juris',mobile:'text',notes:{}});
+const defaults=()=>{const first=laws[0]?.fullCf88Edition==='EC142'?(byId.get('CF88:art37')||articles[0]):articles[0];return {article:first?.id||'',unit:first?.clauses[0]?.id||'',tab:'juris',mobile:'text',notes:{}};};
 let state=defaults();
 try{const prior=JSON.parse(localStorage.getItem(KEY)||'null');if(prior&&typeof prior==='object'&&prior.notes&&typeof prior.notes==='object')state={...state,...prior}}catch(_){}
 if(!byId.has(state.article)){state=defaults()}

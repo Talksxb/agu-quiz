@@ -15,8 +15,12 @@
   },
   "leitor-juridico.js": {
     "before": "ca180018c7a224ca729f34377d1a6de691a3547609f6d798e8aa09fe02bc268e",
-    "after": "32aef9891efef52a079a5aedb263e9857451c172d8776f25184290f2efb2651f",
+    "after": "2ea8d9c880586db6432a987226f010ef56cfc28b2983de6ba99086b757e517a2",
     "changes": [
+      {
+        "before": "const defaults=()=>({article:articles[0]?.id||'',unit:articles[0]?.clauses[0]?.id||'',tab:'juris',mobile:'text',notes:{}});\n",
+        "after": "const defaults=()=>{const first=laws[0]?.fullCf88Edition==='EC142'?(byId.get('CF88:art37')||articles[0]):articles[0];return {article:first?.id||'',unit:first?.clauses[0]?.id||'',tab:'juris',mobile:'text',notes:{}};};\n"
+      },
       {
         "before": " const id=current()?.law.id+':art'+number.replace(/\\./g,'');\n",
         "after": " const a=current(),isCF=a?.law?.fullCf88Edition==='EC142';\n const explicitAdct=isCF&&/^adct/i.test(number),withinAdct=isCF&&a.id.startsWith('CF88:adct')&&!/^cf/i.test(number);\n const bare=isCF?number.replace(/^(?:adct|cf)/i,'').toUpperCase():number.replace(/\\./g,'');\n const id=isCF?(explicitAdct||withinAdct?'CF88:adct'+bare.replace('-',''):'CF88:art'+bare):a?.law.id+':art'+bare;\n"

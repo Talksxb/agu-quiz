@@ -31,11 +31,13 @@ async function main(){
   page.on('pageerror',e=>errors.push(e.message));
   await page.goto('http://127.0.0.1:'+server.address().port+'/',{waitUntil:'load'});
   await page.evaluate(()=>window.setView('legal')); // setup programático; testes de tecla abaixo são reais
+  const full=await page.evaluate(()=>AGU_LEGAL_CORPUS.laws.find(x=>x.id==='CF88').fullCf88Edition==='EC142');
   if(narrow){
    await page.locator('#agu-reader .agu-mobile button').first().click();
    assert.equal((await page.evaluate(focusState)).name,'Índice','toque emulado mantém foco no painel de índice '+width);
   }
-  await page.locator('#agu-reader .agu-index-entry').first().focus(); // ponto inicial; próximo comando usa Tab real
+  const start=full?page.locator('#agu-reader .agu-index-entry[data-search^="art. 48 "]'):page.locator('#agu-reader .agu-index-entry').first();
+  assert.equal(await start.count(),1);await start.focus(); // próximo comando usa Tab real
   await page.keyboard.press('Tab');
   const indexBefore=await page.evaluate(focusState);
   assert.ok(indexBefore.name.startsWith('Art. 49'),'Tab alcança segundo artigo '+width);
@@ -53,7 +55,7 @@ async function main(){
    await page.keyboard.press('Tab');
    assert.equal(await page.locator('.agu-document .agu-unit').first().evaluate(e=>document.activeElement===e),true,
     'Tab passa da ressalva ao primeiro dispositivo '+width);
-  }else assert.ok(indexNext.name.startsWith('Art. 131'),'Tab segue no índice após o art. 49 '+width);
+  }else assert.ok(indexNext.name.startsWith(full?'Art. 50':'Art. 131'),'Tab segue no índice após o art. 49 '+width);
 
   if(narrow){await page.locator('#agu-reader .agu-mobile button').nth(2).click();
    assert.equal((await page.evaluate(focusState)).name,'Relacionados','alternância touch emulada foca Related '+width)}
@@ -87,7 +89,7 @@ async function main(){
   const next=page.locator('#agu-reader .agu-step-next');
   await next.focus();await page.keyboard.press('Enter');
   const stepAfter=await page.evaluate(focusState);
-  assert.equal((await page.locator('#agu-reader .agu-document h2').innerText()).trim(),'Art. 131','avanço de artigo '+width);
+  assert.equal((await page.locator('#agu-reader .agu-document h2').innerText()).trim(),full?'Art. 50':'Art. 131','avanço de artigo '+width);
   assert.equal(stepAfter.name,'Próximo artigo →','avanço mantém foco no botão '+width);
   assert.equal(stepAfter.visible,true,'botão de avanço permanece visível '+width);
 
@@ -99,8 +101,13 @@ async function main(){
   assert.equal(await units.nth(1).evaluate(el=>el===document.activeElement),true,'Tab alcança a segunda unidade '+width);
   await page.keyboard.press('Space');
   assert.equal(await page.evaluate(()=>document.activeElement?.matches('#agu-reader .agu-unit.selected')),true,'regressão S30 de Espaço '+width);
-  // O art. 37 agora é integral na redação vigente: o botão vem após a última unidade.
+  // A edição integral mantém as notas de estudo e a navegação anterior na ordem do teclado.
   await units.last().focus();await page.keyboard.press('Space');await page.keyboard.press('Tab');
+  if(full){
+   assert.equal(await page.locator('.agu-prior-study-notes summary').count(),1,'notas conservadas em controle próprio');
+   assert.equal((await page.evaluate(focusState)).name,'← Artigo anterior','Tab alcança artigo anterior '+width);
+   await page.keyboard.press('Tab');
+  }
   assert.equal((await page.evaluate(focusState)).name,'Próximo artigo →','Tab após última unidade '+width);
   const stored=await page.evaluate(()=>JSON.parse(localStorage.getItem('agu_leitor_juridico_s13_v1')));
   const oldAttempts=await page.evaluate(()=>window.AGUReview?.getStats?.()?.attempts??0);
