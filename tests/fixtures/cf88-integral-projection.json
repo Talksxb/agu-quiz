@@ -11,7 +11,7 @@
   },
   "leitor-juridico.js": {
     "before": "ca180018c7a224ca729f34377d1a6de691a3547609f6d798e8aa09fe02bc268e",
-    "after": "2f9d89f217e8c5de3a9f06201b745e0bac286dc02a2dcb97d95d0ceab67e6b18",
+    "after": "32aef9891efef52a079a5aedb263e9857451c172d8776f25184290f2efb2651f",
     "changes": [
       {
         "before": " const id=current()?.law.id+':art'+number.replace(/\\./g,'');\n",
@@ -27,7 +27,11 @@
       },
       {
         "before": "if(ec142Links[a.id])mid+='<div class=\"agu-notice\"><b>Alteração pela EC 142/2026.</b><p>Este recorte foi publicado antes da emenda. '+(a.id==='CF88:art22'?'O inciso XXII abaixo é a redação anterior. ':'')+'<a href=\"ec-142-2026.html#cf-'+ec142Links[a.id]+'\">Ver a alteração neste artigo</a>.</p></div>';\n",
-        "after": "if(ec142Links[a.id]&&!a.law.fullCf88Edition)mid+='<div class=\"agu-notice\"><b>Alteração pela EC 142/2026.</b><p>Este recorte foi publicado antes da emenda. '+(a.id==='CF88:art22'?'O inciso XXII abaixo é a redação anterior. ':'')+'<a href=\"ec-142-2026.html#cf-'+ec142Links[a.id]+'\">Ver a alteração neste artigo</a>.</p></div>';\n"
+        "after": "if(ec142Links[a.id])mid+='<div class=\"agu-notice\"><b>Alteração pela EC 142/2026.</b><p>'+(a.law.fullCf88Edition?'A redação desta edição já incorpora a emenda. ':'Este recorte foi publicado antes da emenda. '+(a.id==='CF88:art22'?'O inciso XXII abaixo é a redação anterior. ':''))+'<a href=\"ec-142-2026.html#cf-'+ec142Links[a.id]+'\">Ver a alteração neste artigo</a>.</p></div>';\n"
+      },
+      {
+        "before": "for(const c of a.clauses)mid+='<div class=\"agu-unit '+(state.unit===c.id?'selected':'')+'\" role=\"button\" tabindex=\"0\" onclick=\"AGULegal.unit(\\''+esc(c.id)+'\\')\" onkeydown=\"if(event.key===\\'Enter\\'||event.key===\\' \\'){event.preventDefault();AGULegal.unit(\\''+esc(c.id)+'\\',true)}\"><b>'+esc(c.label)+'</b>'+(c.textStatus==='declared_unconstitutional_in_source'?'<p class=\"agu-notice\"><b>Declarado inconstitucional segundo a fonte.</b> Texto preservado para consulta documental; não apresentado como comando vigente. Alcance da decisão não auditado nesta sprint.</p>':c.textStatus==='revoked_in_source'?'<p class=\"agu-notice\"><b>Revogado segundo a fonte.</b> Texto histórico, não apresentado como comando vigente.</p>':'')+'<p>'+ (a.law.contentImport==='official_snapshot'?esc(c.text).replace(/\\n/g,'</p><p>'):esc(c.text))+'</p>'+(c.textStatus==='veto_placeholder'?'<small>Marcador de veto da fonte; não é comando normativo.</small>':'')+(c.editorialNotes||[]).map(n=>'<p class=\"agu-muted\">Nota editorial da fonte: '+esc(n.text)+'</p>').join('')+'</div>';\n",
+        "after": "for(const c of a.clauses)mid+='<div class=\"agu-unit '+(state.unit===c.id?'selected':'')+'\" role=\"button\" tabindex=\"0\" onclick=\"AGULegal.unit(\\''+esc(c.id)+'\\')\" onkeydown=\"if(event.key===\\'Enter\\'||event.key===\\' \\'){event.preventDefault();AGULegal.unit(\\''+esc(c.id)+'\\',true)}\"><b>'+esc(c.label)+'</b>'+(c.textStatus==='declared_unconstitutional_in_source'?'<p class=\"agu-notice\"><b>Declarado inconstitucional segundo a fonte.</b> Texto preservado para consulta documental; não apresentado como comando vigente. Alcance da decisão não auditado nesta sprint.</p>':c.textStatus==='revoked_in_source'?'<p class=\"agu-notice\"><b>Revogado segundo a fonte.</b> Texto histórico, não apresentado como comando vigente.</p>':c.textStatus==='future_in_source'?'<p class=\"agu-notice\"><b>Vigência futura.</b> Não apresentado como comando vigente na data da edição.</p>':'')+'<p>'+ (a.law.contentImport==='official_snapshot'?esc(c.text).replace(/\\n/g,'</p><p>'):esc(c.text))+'</p>'+(c.textStatus==='veto_placeholder'?'<small>Marcador de veto da fonte; não é comando normativo.</small>':'')+(c.editorialNotes||[]).map(n=>'<p class=\"agu-muted\">Nota editorial da fonte: '+esc(n.text)+'</p>').join('')+'</div>';\nif(a.priorStudyNotes?.length)mid+='<details class=\"agu-prior-study-notes\"><summary>Notas de estudo e cotejos anteriores</summary>'+a.priorStudyNotes.map(n=>'<p class=\"agu-muted\">'+esc(n.text)+' <a href=\"'+esc(n.url)+'\" target=\"_blank\" rel=\"noopener noreferrer\">Fonte da nota de estudo</a></p>').join('')+'</details>';\n"
       }
     ]
   },

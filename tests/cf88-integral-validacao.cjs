@@ -35,6 +35,13 @@ A.equal(units.get('CF88:adct120:caput').textStatus,'declared_unconstitutional_in
 A.equal(units.get('CF88:art37:p17').textStatus,'future_in_source');
 A.equal(units.get('CF88:art37:p18').textStatus,'future_in_source');
 A.match(units.get('CF88:adct140:p2').text,/2029/);
+const notes=id=>art.get('CF88:'+id).priorStudyNotes||[];
+A(notes('art5').some(n=>n.text.includes('Súmula Vinculante 25')&&n.url.startsWith('https://portal.stf.jus.br/')));
+A(notes('art28').some(n=>n.text.includes('6 de janeiro de 2027')));
+A(notes('art37').some(n=>n.text.includes('EC 132/2023, entram em vigor em 2027')));
+A(notes('art135').some(n=>n.text.includes('remissão literal do dispositivo às Seções II e III')));
+A.equal(notes('adct76B').length,0,'não reintroduzir a nota do recorte anterior à EC 142');
+A(cf.articles.flatMap(a=>a.priorStudyNotes||[]).every(n=>!/seleção, não texto constitucional integral|não foram reproduzidos|não integra este bloco/i.test(n.text)));
 const restore=require('./cf88-integral-historico.cjs'),f=require('./fixtures/cf88-integral-projection.json');
 for(const [p,v] of Object.entries(f)){
  A.equal(hash(restore(read(p),p)),v.before);

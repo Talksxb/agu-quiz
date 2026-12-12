@@ -20,7 +20,9 @@ const server=http.createServer((req,res)=>{
    assert.equal(await p.evaluate(()=>AGULegal.peek().unit),legacy.unit);
    assert.match(await p.locator('.agu-document').textContent(),/outro de qualquer natureza/);
    assert.match(await p.locator('.agu-document').textContent(),/EC 132\/2023, entram em vigor em 2027/);
-   assert.equal(await p.locator('.agu-unit').count(),48);
+   const full=await p.evaluate(()=>AGU_LEGAL_CORPUS.laws.find(x=>x.id==='CF88').fullCf88Edition==='EC142');
+   assert.equal(await p.locator('.agu-unit').count(),full?50:48);
+   assert.equal(await p.locator('.agu-unit').filter({hasText:'Vigência futura.'}).count(),full?2:0);
    const official=await p.locator('.agu-document a[href$="emc138.htm"]').count();
    assert.equal(official,1);
    for(const [n,body] of [[18,'Brasília é a Capital Federal.'],[19,'recusar fé aos documentos públicos'],[22,'proteção e tratamento de dados pessoais'],[41,'três anos de efetivo exercício']]){

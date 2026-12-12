@@ -29,10 +29,12 @@ for(const f of ['index.html','revisao-inteligente.js']){
  A.throws(()=>amb.history(f,actual+'\n'),/produto exato/);
  A.equal(amb.history(f,live),amb.history(f,prev),'PC-16 e PEN-05 autenticados antes de AMB');
  const focus=require('./leitor-foco-historico.cjs');
- const afterPilot=require('./ux-correcao02-historico.cjs')(live,f);
+ const afterCf=require('./cf88-integral-historico.cjs')(live,f);
+ if(afterCf!==live)A.throws(()=>amb.history(f,live+'\n'),/CF88 integral: entrada exata/);
+ const afterPilot=require('./ux-correcao02-historico.cjs')(afterCf,f);
  const beforePilot=require('./ux-correcao01-historico.cjs')(afterPilot,f);
  const beforeAdm03=require('./aut240-adm03-historico.cjs')(beforePilot,f);
- if(afterPilot!==live)A.throws(()=>amb.history(f,live+'\n'),/entrada exata UX-CORRECAO-02/);
+ if(afterPilot!==afterCf)A.throws(()=>amb.history(f,afterCf+'\n'),/entrada exata UX-CORRECAO-02/);
  if(beforePilot!==afterPilot)A.throws(()=>amb.history(f,afterPilot+'\n'),/entrada exata UX-CORRECAO-01/);
  if(beforeAdm03!==beforePilot)A.throws(()=>amb.history(f,beforePilot+'\n'),/entrada exata AUT240-ADM03/);
  const preDf001=require('./tjdft-df001-historico.cjs')(beforeAdm03,f);

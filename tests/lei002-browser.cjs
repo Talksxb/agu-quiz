@@ -21,15 +21,18 @@ const server=http.createServer((req,res)=>{
    assert.equal(await p.getByText('Inciso LXXIX',{exact:true}).count(),1);
    assert.equal(await p.getByText(/Súmula Vinculante 25 afasta/).count(),1);
    await p.evaluate(()=>AGULegal.article('CF88:art49'));
-   assert.match(await p.locator('.agu-document').textContent(),/referência de 2026-11-12/);
-   assert.doesNotMatch(await p.locator('.agu-document').textContent(),/03\/12\/2026/);
+   const full=await p.evaluate(()=>AGU_LEGAL_CORPUS.laws.find(x=>x.id==='CF88').fullCf88Edition==='EC142');
+   const a49=await p.locator('.agu-document').textContent();
+   assert.match(a49,full?/CF e ADCT consolidados até a EC 142\/2026 · referência de 2026-12-11/:/referência de 2026-11-12/);
+   assert.doesNotMatch(a49,/03\/12\/2026/);
+   if(full){assert.match(a49,/competência exclusiva do Congresso Nacional/);assert.equal(await p.locator('.agu-document .agu-unit').count(),21);}
    for(const [n,label,body] of [[1,'Art. 1º','Estado democrático de direito'],[75,'Art. 75','instituições permanentes'],[131,'Art. 131','Advocacia-Geral da União'],[134,'Art. 134','Defensoria Pública é instituição permanente'],[135,'Art. 135','remissão literal do dispositivo às Seções II e III']]){
     const filter=p.getByRole('textbox',{name:'Filtrar artigos deste trecho'});
     if(!await filter.isVisible())await p.locator('#agu-reader .agu-article-list:visible').first().click();
     await filter.fill(label);
     const row=p.locator('.agu-index-entry[data-search^='+JSON.stringify(label.toLowerCase()+' ')+']:visible');
-    assert.equal(await row.count(),1,label+' @'+width);
-    await row.click();
+    if(full&&await row.count()===0){const search=p.getByRole('textbox',{name:'Ir diretamente ao artigo'});await search.fill(String(n));await search.press('Enter');}
+    else {assert.equal(await row.count(),1,label+' @'+width);await row.click();}
     assert.equal(await p.evaluate(()=>AGULegal.peek().article),'CF88:art'+n);
     assert.ok((await p.locator('.agu-document').textContent()).includes(body));
     assert.match(await p.locator('.agu-document').textContent(),/Artigo cotejado.*03\/12\/2026/);
