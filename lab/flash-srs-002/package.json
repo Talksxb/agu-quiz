@@ -1,0 +1,20 @@
+{
+  "name": "agu-flash-srs-lab",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "node --test contracts.test.mjs fsrs.test.mjs",
+    "simulate": "node simulate.mjs"
+  },
+  "dependencies": {
+    "ts-fsrs": "6.0.1",
+    "@open-spaced-repetition/srs-kit": "1.0.1"
+  },
+  "overrides": {
+    "@open-spaced-repetition/srs-kit": "1.0.1"
+  }
+}
