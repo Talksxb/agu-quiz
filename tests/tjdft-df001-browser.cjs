@@ -1,6 +1,7 @@
 'use strict';
 const A=require('node:assert/strict'), C=require('node:crypto'), fs=require('node:fs'), path=require('node:path'), vm=require('node:vm'), http=require('node:http'), {chromium}=require('playwright');
 const restore=require('./tjdft-df001-historico.cjs'), fixture=require('./fixtures/tjdft-df001-projection.json');
+const civil=require('./amb-piloto-001-counts.cjs').civ,restorePayment=require('./civ-pag03-historico.cjs');
 const root=path.resolve(__dirname,'..'), read=f=>fs.readFileSync(path.join(root,f)), sha=s=>C.createHash('sha256').update(s).digest('hex');
 const data='dados/flashcards-tjdft-df001.js',w={};
 vm.runInNewContext(read(data).toString(),{window:w});
@@ -27,7 +28,7 @@ const server=http.createServer((req,res)=>{
      const url=new URL(file,published);url.searchParams.set('df001',sum.slice(0,15));
      const r=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(12000)});
      A.equal(r.status,200,file);const body=Buffer.from(await r.arrayBuffer());
-     const prior=file==='index.html'?require('./aut240-adm03-historico.cjs')(body.toString('utf8'),file):body;
+     const prior=file==='index.html'?require('./aut240-adm03-historico.cjs')(body.toString('utf8'),file):restorePayment(body,file);
      A.equal(sha(prior),sum,file);
     }));error=null;break;
    }catch(e){error=e;await new Promise(r=>setTimeout(r,2500));}
@@ -63,7 +64,8 @@ const server=http.createServer((req,res)=>{
    const base=published||local;
    await p.goto(base);await p.waitForFunction(()=>typeof AGUReview!=='undefined');
    const active=await info();
-   A.equal(active.count,old.count+fixture.baseline.deltaCards);A.equal(active.decks,old.decks+fixture.baseline.deltaDecks);A.deepEqual(active.items.filter(c=>!ids.has(c.id)),old.items);
+   A.equal(active.count,old.count+fixture.baseline.deltaCards+civil.pagIds.length);A.equal(active.decks,old.decks+fixture.baseline.deltaDecks);A.deepEqual(active.items.filter(c=>!ids.has(c.id)&&!civil.pagIds.includes(c.id)),old.items);
+   A.deepEqual(active.items.filter(c=>civil.pagIds.includes(c.id)).map(c=>c.id),civil.pagIds);
    A.deepEqual(active.tries,old.tries);A.deepEqual(active.session,old.session);
    A.equal(await p.evaluate(k=>localStorage.getItem(k),key),previous);
    const subjects=width===390?[...new Set(cards.map(c=>c.code))]:['CIV-19','AGU-10'];

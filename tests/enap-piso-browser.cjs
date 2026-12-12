@@ -29,8 +29,8 @@ const norm=s=>s.normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replace(/[
   a.ok(aQ.every(q=>q.complementary===true&&q.notOfficial===true&&q.curricularIds.length===0));
   a.ok(aF.every(c=>c.code==='ESP-IA-01A'));
   a.equal(orig.Q.filter(q=>!isActualCompQ(q)).length,168);
-  const civilIds=Array.from({length:civ.cards},(_,i)=>'fc-civ-mora-001-0'+(i+1));
-  const actualCivil=orig.cards.filter(c=>c.id.startsWith('fc-civ-mora-001-'));
+  const civilIds=[...Array.from({length:civ.mora},(_,i)=>'fc-civ-mora-001-0'+(i+1)),...civ.pagIds];
+  const actualCivil=orig.cards.filter(c=>c.id.startsWith('fc-civ-mora-001-')||civ.pagIds.includes(c.id));
   a.deepEqual(actualCivil.map(c=>c.id),civilIds);a.ok(actualCivil.every(c=>c.code==='CIV-18'));
   const isDf=c=>c.id.startsWith('tjdft-df-cand-');
   a.deepEqual(orig.cards.filter(isDf).map(c=>c.id),df.ids);

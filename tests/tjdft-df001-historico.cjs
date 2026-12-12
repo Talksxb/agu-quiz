@@ -3,6 +3,7 @@ const A=require('node:assert/strict'), C=require('node:crypto'), fs=require('nod
 const fixture=require('./fixtures/tjdft-df001-projection.json');
 const sha=s=>C.createHash('sha256').update(s).digest('hex');
 module.exports=(s,f)=>{
+ s=require('./civ-pag03-historico.cjs')(s,f);
  s=require('./aut240-adm03-historico.cjs')(s,f);
  const e=fixture.files[f];
  if(!e || !e.changes.some(op=>s.includes(op.current)))return s;
@@ -15,7 +16,7 @@ module.exports=(s,f)=>{
  return s;
 };
 if(require.main===module){
- const restore=module.exports,read=f=>fs.readFileSync(path.join(__dirname,'..',f),'utf8');
+ const restore=module.exports,read=f=>require('./civ-pag03-historico.cjs')(fs.readFileSync(path.join(__dirname,'..',f),'utf8'),f);
  for(const [f,sum] of Object.entries(fixture.assets)) A.equal(sha(require('./aut240-adm03-historico.cjs')(read(f),f)),sum,f);
  for(const [f,e] of Object.entries(fixture.files)){
   const before=restore(read(f),f);

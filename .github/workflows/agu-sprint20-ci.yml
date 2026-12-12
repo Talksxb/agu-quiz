@@ -35,6 +35,8 @@ jobs:
         run: node tests/ux-aa01-historico.cjs
       - name: TJDFT DF-001 — nove cartões, fontes e restituição exata
         run: node tests/tjdft-df001-historico.cjs
+      - name: CIV PAG03 — nove cartões e restituição autenticada
+        run: node tests/civ-pag03-validacao.cjs
       - name: CIV Leitura 01 — fontes, IDs, escopo e restituição exata
         run: node tests/civ-leitura01-historico.cjs
       - name: UX-TEMA-001 — restituição exata e cenário de adulteração

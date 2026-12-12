@@ -61,7 +61,8 @@ const snapshot=()=>({q:Array.from(Q),c:AGUReview.searchCards(),d:AGUReview.deckL
    A.deepEqual(now.c.filter(x=>fcIds.has(x.id)).map(fields),fc.cards.map(fields));
    const civil={};civil.window=civil;
    if(civ.cards)vm.runInNewContext(fs.readFileSync(path.join(root,'dados/flashcards-civ-mora-leitura.js'),'utf8'),civil);
-   const civRows=Array.from(civil.AGU_CIV_MORA_CARDS||[]),civIds=new Set(civRows.map(x=>x.id));
+   if(civ.pagIds.length)vm.runInNewContext(fs.readFileSync(path.join(root,'dados/flashcards-civ-pag03.js'),'utf8'),civil);
+   const civRows=[...(civil.AGU_CIV_MORA_CARDS||[]),...(civil.AGU_CIV_PAG03_CARDS||[])],civIds=new Set(civRows.map(x=>x.id));
    A.equal(civIds.size,civ.cards);
    A.deepEqual(now.c.filter(x=>civIds.has(x.id)).map(fields),civRows.map(x=>fields({...x,origin:"flashcard_autoral"})));
    const direitoFacil={window:{}};
