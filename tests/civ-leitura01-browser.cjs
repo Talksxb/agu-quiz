@@ -40,12 +40,18 @@ async function run(){
   const correction=require('./fixtures/ux-correcao01-projection.json');
   const unify=require('./fixtures/ux-correcao02-projection.json');
   const colors=require('./fixtures/ux-controles01.json');
+  const cf88=require('./fixtures/cf88-integral-projection.json');
   let err;
   for(let i=0;i<16;i++){
    try{
     const crypto=require('node:crypto');
     await Promise.all(Object.entries(versions).map(async ([file,meta])=>{
-     const remote=new URL(file,base);const adm=require('./aut240-adm03-validacao.cjs');const sha=(file===unify.file&&fs.readFileSync(path.join(BASE,file),'utf8').includes(unify.marker)?unify.after:null)||(file===correction.file&&fs.readFileSync(path.join(BASE,file),'utf8').includes(correction.marker)?correction.after:null)||(file==='index.html'&&adm.rows.length?adm.d.index.after:null)||aa[file]?.after||df.assets[file]||colors.files[file]||(file==='metodo-agu.js'?focus.after:null)||theme[file]?.after||meta.after;remote.searchParams.set('civ',sha.slice(0,12));
+     const remote=new URL(file,base),adm=require('./aut240-adm03-validacao.cjs');
+     const local=fs.readFileSync(path.join(BASE,file),'utf8'),cf=cf88[file];
+     const integral=cf?.changes.some(change=>local.includes(change.after))?cf.after:null;
+     if(integral)require('./cf88-integral-historico.cjs')(local,file);
+     const sha=integral||(file===unify.file&&local.includes(unify.marker)?unify.after:null)||(file===correction.file&&local.includes(correction.marker)?correction.after:null)||(file==='index.html'&&adm.rows.length?adm.d.index.after:null)||aa[file]?.after||df.assets[file]||colors.files[file]||(file==='metodo-agu.js'?focus.after:null)||theme[file]?.after||meta.after;
+     remote.searchParams.set('civ',sha.slice(0,12));
      const r=await fetch(remote,{cache:'no-store',signal:AbortSignal.timeout(10000)});
      assert.equal(r.status,200,file);
      assert.equal(crypto.createHash('sha256').update(Buffer.from(await r.arrayBuffer())).digest('hex'),sha,file);
