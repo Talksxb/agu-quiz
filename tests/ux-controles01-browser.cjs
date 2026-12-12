@@ -24,15 +24,24 @@ const result=[];
  if(process.env.AGU_UX_CONTROLES_URL){
   A.equal(base,'https://talksxb.github.io/agu-quiz/');
   const fixture=require('./fixtures/ux-controles01.json'),aa=require('./fixtures/ux-aa01-projection.json');
+  const payment=require('./fixtures/civ-pag03-projection.json').files;
+  const restorePayment=require('./civ-pag03-historico.cjs');
+  const hash=s=>crypto.createHash('sha256').update(s).digest('hex');
   let err;
   for(let tries=0;tries<12;tries++){
    try{
     await Promise.all(Object.entries(fixture.files).map(async ([file,original])=>{
-     const want=aa[file]?.after||original;
+     const historical=aa[file]?.after||original;
+     const layer=payment[file];
+     const local=layer&&fs.readFileSync(path.join(root,file),'utf8');
+     const revised=local&&local.includes(layer.marker);
+     // A restituição autentica todas as camadas e o snapshot histórico.
+     if(revised)A.equal(hash(restorePayment(local,file)),historical,'restituição da base de controles '+file);
+     const want=revised?hash(local):historical;
      const u=new URL(file,base);u.searchParams.set('uxControls',want.slice(0,14));
      const response=await fetch(u,{cache:'no-store',signal:AbortSignal.timeout(12000)});
      A.equal(response.status,200,file);const bytes=Buffer.from(await response.arrayBuffer());
-     A.equal(crypto.createHash('sha256').update(bytes).digest('hex'),want,file);
+     A.equal(hash(bytes),want,file);
     }));err=undefined;break;
    }catch(e){err=e;await new Promise(r=>setTimeout(r,2500));}
   }
