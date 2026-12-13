@@ -141,7 +141,7 @@ function laws(){
 }
 function references(text,corpus){
  const aliases={CF88:['CF/88','CF/1988','Constituição Federal','Constituição de 1988'],L13709:['LGPD'],L13105:['CPC','Código de Processo Civil'],L10406:['Código Civil'],DL2848:['Código Penal'],DL4657:['LINDB']};
- const escape=s=>s.replace(/[.*+?^$()|[\]\\]/g,'\\s.replace(/[-[\]{}()*+?.,\\^$|#\s]/g,'\\$&')'),out=[];
+ const escape=s=>s.replace(/[.*+?^$()|[\]\\]/g,'\\$&'),out=[];
  for(const law of corpus){
  const terms=(aliases[law.id]||[]).map(escape);
  if(/^\d+$/.test(String(law.number))&&/^\d{4}$/.test(String(law.year))&&/^(?:LC|DL|L)\d+$/.test(law.id)){
