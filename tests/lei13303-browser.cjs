@@ -47,6 +47,13 @@ const server=H.createServer((req,res)=>{
    await p.reload();
    A.equal(await p.evaluate(()=>AGULegal.peek().unit),'L13303:art97:caput');
    A.equal(await p.evaluate(key=>JSON.parse(localStorage.getItem(key)).notes['CF88:art37:caput'],key),'nota anterior preservada');
+   await p.goto(nav('L13303','L13303:art2:p1'));
+   if(width<1101)await p.getByRole('button',{name:'Relacionados',exact:true}).click();
+   await p.getByRole('region',{name:'Remissões e edital'}).locator('a').filter({hasText:/173/}).click();
+   await p.waitForFunction(()=>window.AGULegal?.peek().unit==='CF88:art173:caput');
+   const back=p.getByRole('link',{name:/Voltar à norma de origem/});
+   await back.click();
+   await p.waitForFunction(()=>window.AGULegal?.peek().unit==='L13303:art2:p1');
    A.deepEqual(err,[]);console.log('LEI13303_BROWSER_OK',width);
   }finally{await c.close()}
  }}finally{await b.close();server.close()}
