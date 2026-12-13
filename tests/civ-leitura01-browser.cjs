@@ -49,6 +49,7 @@ async function run(){
   const cf88=require('./fixtures/cf88-integral-projection.json');
   const flashNames=require('./fixtures/flash-materias-projection.json'),restoreFlashNames=require('./flash-materias-historico.cjs');
   const resume=require('./fixtures/retomar01-projection.json'),restoreResume=require('./retomar01-historico.cjs');
+  const legalUpdate=require('./fixtures/atual-leg-1210-projection.json'),restoreLegalUpdate=require('./atual-leg-1210-historico.cjs');
   let err;
   for(let i=0;i<16;i++){
    try{
@@ -62,7 +63,9 @@ async function run(){
      if(names)restoreFlashNames(local,file);
      const resumeSha=resume[file]?.markers.some(marker=>local.includes(marker))?resume[file].after:null;
      if(resumeSha)restoreResume(local,file);
-     const sha=resumeSha||names||payment.files[file]?.after||integral||(file===unify.file&&local.includes(unify.marker)?unify.after:null)||(file===correction.file&&local.includes(correction.marker)?correction.after:null)||(file==='index.html'&&adm.rows.length?adm.d.index.after:null)||aa[file]?.after||df.assets[file]||colors.files[file]||(file==='metodo-agu.js'?focus.after:null)||theme[file]?.after||meta.after;
+     const legalSha=legalUpdate[file]&&local.includes(legalUpdate[file].marker)?legalUpdate[file].after:null;
+     if(legalSha)restoreLegalUpdate(local,file);
+     const sha=legalSha||resumeSha||names||payment.files[file]?.after||integral||(file===unify.file&&local.includes(unify.marker)?unify.after:null)||(file===correction.file&&local.includes(correction.marker)?correction.after:null)||(file==='index.html'&&adm.rows.length?adm.d.index.after:null)||aa[file]?.after||df.assets[file]||colors.files[file]||(file==='metodo-agu.js'?focus.after:null)||theme[file]?.after||meta.after;
      remote.searchParams.set('civ',sha.slice(0,12));
      const r=await fetch(remote,{cache:'no-store',signal:AbortSignal.timeout(10000)});
      assert.equal(r.status,200,file);

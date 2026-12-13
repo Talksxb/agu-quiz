@@ -15,9 +15,10 @@ const records=p=>p.evaluate(()=>({
 const banks=p=>p.evaluate(()=>({practice:Q,official:AGUCurrentQuestions.items,cards:AGUReview.searchCards()}));
 (async()=>{
  const html=fs.readFileSync(path.join(root,'index.html'),'utf8'),before=project(html,'index.html');
- const withoutResume=require('./retomar01-historico.cjs')(html,'index.html');
+ const currentFile='index.html',withoutCurrent=require('./atual-leg-1210-historico.cjs')(html,currentFile);
+ const withoutResume=require('./retomar01-historico.cjs')(withoutCurrent,currentFile);
  const withoutNames=restoreNames(withoutResume,'index.html'),withoutPayment=payment(withoutNames,'index.html');
- const withoutCf=cf(withoutPayment,'index.html'),expectedAfter=withoutResume!==html?require('./fixtures/retomar01-projection.json')['index.html'].after:withoutNames!==withoutResume?names.after:withoutPayment===html?(withoutCf===html?fixture.after:cfIndex.after):paymentFixture.files['index.html'].after;
+ const withoutCf=cf(withoutPayment,'index.html'),expectedAfter=withoutCurrent!==html?require('./fixtures/atual-leg-1210-projection.json')[currentFile].after:withoutResume!==withoutCurrent?require('./fixtures/retomar01-projection.json')['index.html'].after:withoutNames!==withoutResume?names.after:withoutPayment===html?(withoutCf===html?fixture.after:cfIndex.after):paymentFixture.files['index.html'].after;
  A.equal(sha(before),fixture.before);A.equal(sha(withoutCf),fixture.after);A.equal(sha(html),expectedAfter);
  const srv=live?{base:live,close(){}}:await u.server(root);
  if(live){

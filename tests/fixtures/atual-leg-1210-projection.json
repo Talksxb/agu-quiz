@@ -1,0 +1,40 @@
+{
+  "index.html": {
+    "before": "7545f39ae410af3b650167c3236437b69f7dbab266806717858905ab71c786fe",
+    "after": "f425b17444d3f2a3c3cf593b458de939e3024136e61c7e6179c0a4e9c9240bbe",
+    "marker": "dados/cc-art206-lei15579.js",
+    "changes": [
+      {
+        "before": "<script src=\"leitor-juridico.js?v=20261211-cf88\"></script>",
+        "after": "<script src=\"dados/cc-art206-lei15579.js?v=20261210-lei15579\"></script>\n<script src=\"leitor-juridico.js?v=20261211-cf88\"></script>"
+      }
+    ]
+  },
+  "livros-agu.html": {
+    "before": "77ea2cab3d906cf076536a4f36371b4e5adb207adb10c11ccd857f2a9595e2de",
+    "after": "b21a3d9cc6ed90a195dab1768444e335815e5e45247608272ad469dc3576f70c",
+    "marker": "livros/recursos/lgpd-adm64b-s07-errata-20261210.md",
+    "changes": [
+      {
+        "before": " if(book.source_format!=='markdown')return renderPdfText(root,text);",
+        "after": " if(book.source_format!=='markdown'){\n  renderPdfText(root,text);\n  if(book.id==='lgpd-adm64b'&&text===book.pages[6]?.text){\n   const updated=[...root.children].find(p=>p.textContent.includes('Atualização de 10/12/2026: o Decreto 13.201/2026 entrou em vigor'));\n   if(updated){\n    const source=document.createElement('p'),link=document.createElement('a');\n    link.href='https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d13201.htm';\n    link.textContent='Fonte oficial: Decreto 13.201/2026 (Planalto)';\n    link.target='_blank';link.rel='noopener noreferrer';\n    source.append(link);updated.after(source);\n   }\n  }\n  return;\n }"
+      },
+      {
+        "before": "const adm54Retry=",
+        "after": "// Atualização jurídica de 10/12/2026; o arquivo editorial e seus registros permanecem.\nasync function lgpdErrata(book){\n const digest=async s=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s))),x=>x.toString(16).padStart(2,'0')).join('');\n const sections=book.pages,original=sections[6];\n const candidates=typeof original?.text==='string'?[...original.text.matchAll(/^O Decreto 10\\.046\\/2019 disciplina compartilhamento[\\s\\S]*?(?=\\n\\n|(?![\\s\\S]))/gm)].map(m=>m[0]):[];\n const failure=()=>Object.assign(new Error('Não foi possível verificar a atualização do capítulo de LGPD.'),{code:'LGPD_ERRATA_INDISPONIVEL'});\n try{\n  if(!globalThis.crypto?.subtle||sections.length!==24||book.edition!==\"LIVRO-DIG-001 · edição 2.0 (20/11/2026)\"||original?.label!=='Página 7'||\n     candidates.length!==1||await digest(original.text)!=='dcb803f21ca70aa96a977a54729464acefd7452c36bdead1af9ff98b8cab0f65'||await digest(candidates[0])!=='4e3f817f50d1c5c670c929e4004887757eb0ae95ebb5b47638211867efba5b4c')throw failure();\n  const response=await fetch('livros/recursos/lgpd-adm64b-s07-errata-20261210.md',{cache:'no-cache',redirect:'error'});if(!response.ok)throw failure();\n  const errata=await response.text();if(await digest(errata)!=='ad1fb8d1d165f764b647e52a19843f97d83788be7bf4158e1d8279054bdfc41a')throw failure();\n  const updated=original.text.replace(candidates[0],()=>errata.trimEnd());\n  if(await digest(updated)!=='6be1755e07622b4bbc8f0de22343bd74247c5b52b90389a84fe42b666087e183')throw failure();\n  return {...book,pages:sections.map((page,i)=>i===6?{...page,text:updated}:page)};\n }catch(err){\n  if(err?.code==='LGPD_ERRATA_INDISPONIVEL')throw err;\n  throw failure();\n }\n}\nconst adm54Retry="
+      },
+      {
+        "before": "if(id==='adm-54'){stop();book=null;$('study-panel').hidden=true;}",
+        "after": "if(id==='adm-54'||id==='lgpd-adm64b'){stop();book=null;$('study-panel').hidden=true;}"
+      },
+      {
+        "before": " if(id==='adm-54')data=await adm54Errata(data);",
+        "after": " if(id==='adm-54')data=await adm54Errata(data);\n if(id==='lgpd-adm64b')data=await lgpdErrata(data);"
+      },
+      {
+        "before": "if(id==='adm-54'&&err?.code==='ADM54_ERRATA_INDISPONIVEL'){",
+        "after": "if((id==='adm-54'&&err?.code==='ADM54_ERRATA_INDISPONIVEL')||(id==='lgpd-adm64b'&&err?.code==='LGPD_ERRATA_INDISPONIVEL')){"
+      }
+    ]
+  }
+}
