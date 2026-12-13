@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light">
 <title>Método AGU | Ler, aplicar, recuperar e revisar</title>
 <link rel="stylesheet" href="agu-estudo-controles.css?v=20261211-cores01">
-<link rel="stylesheet" href="metodo-agu.css?v=20261211-cores01">
+<link rel="stylesheet" href="metodo-agu.css?v=20261213-ux007a">
 <style>
 :root{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:#193643;background:#f5f7f9;line-height:1.55}
 *{box-sizing:border-box}body{margin:0}button,input,select{font:inherit}
@@ -173,6 +173,7 @@ Fontes: arquivos editoriais originais LIVRO-DIG-001 v2.0, LIVRO-PIL-001 v1.0 e L
 <script src="metodo-agu-progresso.js"></script>
 <script src="meu-estudo.js?v=20261212-retomar01"></script>
 <script src="metodo-agu.js?v=20261211-aa-local"></script>
+<script src="metodo-agu-ferramentas.js?v=20261213-ux007a"></script>
 <script>
 (function(){
 'use strict';
@@ -204,7 +205,7 @@ function formatted(t){const sec=Math.floor(t/1000);return String(Math.floor(sec/
 function updateClock(){$('clock').textContent=formatted(elapsed())}
 function focusHeading(){window.scrollTo(0,0);$('book-title').focus()}
 function notify(text){$('toast').textContent=text}
-function pause(){if(!running)return;ms=elapsed();running=false;clearInterval(tick);clearTimeout(guidedTimer);$('pause').textContent='Continuar leitura';updateClock()}
+function pause(){if(!running)return;window.AGULeitTools?.capture();ms=elapsed();running=false;clearInterval(tick);clearTimeout(guidedTimer);$('pause').textContent='Continuar leitura';updateClock()}
 function resume(){if(running)return;running=true;started=performance.now();$('pause').textContent='Pausar';tick=setInterval(updateClock,250);if($('mode').value==='guided')scheduleGuide()}
 function stop(){if(running)pause();ms=0;updateClock();$('pause').textContent='Iniciar leitura'}
 function setProgress(){const percent=Math.round(completed.length/book.pages.length*100);$('overall-bar').style.width=percent+'%';$('overall-progress').setAttribute('aria-valuenow',String(percent));$('done-counter').textContent=completed.length+'/'+book.pages.length}
@@ -358,22 +359,22 @@ function segment(text){
  for(const s of sentences){if(current && countWords(current)+countWords(s)>60){out.push(current);current=''}current+=(current?' ':'')+s}
  if(current)out.push(current)}return out.length?out:[text];
 }
-function showBlock(){if(!blocks.length)return;$('guided-block').textContent=blocks[block]||'';$('block-counter').textContent='Bloco '+(block+1)+' de '+blocks.length}
+function showBlock(){if(!blocks.length)return;$('guided-block').textContent=blocks[block]||'';$('block-counter').textContent='Bloco '+(block+1)+' de '+blocks.length;window.AGULeitTools?.guided(index,blocks[block])}
 function scheduleGuide(){clearTimeout(guidedTimer);if(!running||$('mode').value!=='guided'||block>=blocks.length-1)return;
  const speed=Number($('pace').value),p=Number.isFinite(speed)?Math.max(80,Math.min(350,speed)):170;
  const duration=Math.max(1200,countWords(blocks[block])*60000/p);
  guidedTimer=setTimeout(()=>{if(!running)return;block=Math.min(block+1,blocks.length-1);showBlock();scheduleGuide()},duration)
 }
-function renderCurrent(){
- stop();block=0;
+function renderCurrent(resumePoint=null){
+ window.AGULeitTools?.activate(book.id,window.AGUMethod?.edition()||book.edition);stop();block=0;
  $('page').value=String(index);$('prev').disabled=index===0;$('next').textContent=index===book.pages.length-1?'Concluir último trecho':'Concluir trecho e avançar';
  const content=book.pages[index].text;renderText($('read-full'),content);renderText($('guided-full'),content);
  const review=amb08ReviewPairs(content);
  $('guided-block').classList.toggle('amb08-guided',Boolean(review));
- blocks=review?review.pairs.map(pair=>pair.map((text,i)=>review.labels[i]+': '+text).join('\n\n')):segment(content);showBlock();
+ blocks=review?review.pairs.map(pair=>pair.map((text,i)=>review.labels[i]+': '+text).join('\n\n')):segment(content);if(resumePoint?.mode==='guided'&&blocks.filter(b=>b===resumePoint.blockText).length===1)block=blocks.indexOf(resumePoint.blockText);showBlock();
  $('read-guided').hidden=$('mode').value!=='guided';$('read-full').hidden=$('mode').value==='guided';
  setProgress();notify('Trecho '+(index+1)+' de '+book.pages.length+'. Inicie o cronômetro quando começar a ler.');
- focusHeading();window.AGUMethod?.resetRendering();window.AGUMethod?.decorate(book,index);$('book').dataset.chapterId=book.id;$('method-backup').href='./?abrir=backup&retorno=metodo&livro='+encodeURIComponent(book.id);
+ focusHeading();window.AGUMethod?.resetRendering();window.AGUMethod?.decorate(book,index);$('book').dataset.chapterId=book.id;$('method-backup').href='./?abrir=backup&retorno=metodo&livro='+encodeURIComponent(book.id);window.AGULeitTools?.rendered(resumePoint,()=>{if($('mode').value==='guided')window.AGULeitTools?.guided(index,blocks[block])});
 }
 // Errata textual visível, sem reedição nem mudança no estado da leitura.
 async function adm54Errata(book){
@@ -418,7 +419,7 @@ function rememberBook(){
  window.AGUHome?.remember({kind:'book',id:book.id,section,title});
 }
 async function openBook(id){
- if(!Object.prototype.hasOwnProperty.call(manifest,id))return;const sequence=++openSequence,query=new URLSearchParams(location.search),requestedSection=query.get('livro')===id?query.get('secao'):null;
+ if(!Object.prototype.hasOwnProperty.call(manifest,id))return;window.AGULeitTools?.deactivate();const sequence=++openSequence,query=new URLSearchParams(location.search),requestedSection=query.get('livro')===id?query.get('secao'):null;
  if(id==='adm-54'||id==='lgpd-adm64b'){stop();book=null;$('study-panel').hidden=true;}
  if($('book-status').textContent===adm54Retry)$('book-status').textContent='';
  notify('');$('catalog').hidden=true;$('book').hidden=false;$('book').removeAttribute('data-chapter-id');$('method-tabs').hidden=true;$('read-full').replaceChildren();$('method-activities').hidden=true;$('method-review').hidden=true;$('book-title').textContent='Carregando livro...';
@@ -428,7 +429,7 @@ async function openBook(id){
  if(id==='adm-54')data=await adm54Errata(data);
  if(id==='lgpd-adm64b')data=await lgpdErrata(data);
  if(sequence!==openSequence)return;if(await window.AGUMethod?.loadBook(data)===false||sequence!==openSequence)return;book=data;const previous=safeLoad()?.[id]||{},state=window.AGUMethodProgress.validate({[id]:previous})?window.AGUMethodProgress.active(previous,window.AGUMethod?.edition()):{};completed=Array.isArray(state.done)?[...new Set(state.done.filter(n=>Number.isInteger(n)&&n>=0&&n<data.pages.length))]:[];
- const requestedIndex=window.AGUMethod?.indexForSectionId(requestedSection)??-1,stableIndex=window.AGUMethod?.indexForSectionId(state.sectionId)??-1;index=requestedIndex>=0?requestedIndex:stableIndex>=0?stableIndex:Number.isInteger(state.page)?Math.max(0,Math.min(state.page,data.pages.length-1)):0;lastWpm=null;
+ const requestedIndex=window.AGUMethod?.indexForSectionId(requestedSection)??-1,stableIndex=window.AGUMethod?.indexForSectionId(state.sectionId)??-1;const resumePoint=!location.hash&&!query.get('atividade')?window.AGULeitTools?.point(id,window.AGUMethod?.edition()||data.edition,requestedSection):null;const exactIndex=window.AGUMethod?.indexForSectionId(resumePoint?.mode==='guided'?resumePoint.section:resumePoint?.anchor?.section)??-1;index=requestedIndex>=0?requestedIndex:exactIndex>=0?exactIndex:stableIndex>=0?stableIndex:Number.isInteger(state.page)?Math.max(0,Math.min(state.page,data.pages.length-1)):0;if(resumePoint&&exactIndex===index)$('mode').value=resumePoint.mode;else if(!location.hash&&!query.get('atividade')){const lastMode=window.AGULeitTools?.modeFor(id,window.AGUMethod?.edition()||data.edition);if(lastMode)$('mode').value=lastMode}lastWpm=null;
  $('book-title').textContent=data.title;$('book-category').textContent=data.category+' · '+displayCurricularIds(data.curricular_id,window.AGUMethod?.curricularIds?.());
  $('book-status').textContent=data.edition+' · '+data.pages.length+(data.source_format==='markdown'?' seções':' páginas')+' · '+data.verification;
  const originalOk=typeof data.original_html==='string'&&/^livros\/[a-z0-9-]+\.html$/.test(data.original_html);
@@ -436,7 +437,7 @@ async function openBook(id){
  if(originalOk)$('original-link').href=data.original_html;
  $('page').replaceChildren();data.pages.forEach((p,i)=>{const op=document.createElement('option');op.value=String(i);op.textContent=(i+1)+'. '+p.label;$('page').appendChild(op)});
  $('wpm').textContent='—';$('recall').value='';history.replaceState(null,'','?livro='+encodeURIComponent(id)+(requestedIndex>=0?'&secao='+encodeURIComponent(requestedSection):'')+(location.hash||''));
- renderCurrent();rememberBook();
+ renderCurrent(exactIndex===index?resumePoint:null);rememberBook();
  if(requestedIndex>=0&&query.get('atividade')==='aplicar'&&window.AGUMethod?.openSectionPractice?.(requestedSection)){
   const href=new URL(location.href);href.searchParams.set('atividade','aplicar');history.replaceState(null,'',href);
  }else if(requestedIndex>=0){
@@ -461,9 +462,9 @@ async function openBook(id){
   $('book-title').textContent='Livro indisponível';notify('Não foi possível carregar o livro: '+err.message)
  }
 }
-function closeBook(){if(running)pause();book=null;$('book').hidden=true;$('catalog').hidden=false;history.replaceState(null,'',location.pathname);$('method-backup').href='./?abrir=backup&retorno=metodo';$('catalog-title').focus?.();window.AGUMethod?.renderCatalog()}
+function closeBook(){window.AGULeitTools?.deactivate();if(running)pause();book=null;$('book').hidden=true;$('catalog').hidden=false;history.replaceState(null,'',location.pathname);$('method-backup').href='./?abrir=backup&retorno=metodo';$('catalog-title').focus?.();window.AGUMethod?.renderCatalog()}
 function clearSectionRequest(){if(book&&new URLSearchParams(location.search).has('secao'))history.replaceState(null,'','?livro='+encodeURIComponent(book.id)+(location.hash||''))}
-function move(i){if(!book)return;clearSectionRequest();index=Math.max(0,Math.min(book.pages.length-1,i));save();renderCurrent();rememberBook()}
+function move(i){if(!book)return;window.AGULeitTools?.capture();clearSectionRequest();index=Math.max(0,Math.min(book.pages.length-1,i));save();renderCurrent();rememberBook()}
 function finish(){
  if(!book)return;const t=Math.max(1000,elapsed());const raw=book.pages[index].text,word=countWords(raw);
  // A métrica só é interpretável quando o leitor termina o trecho; não é prova de compreensão.
@@ -476,7 +477,7 @@ function finish(){
 $('cards').addEventListener('click',e=>{const btn=e.target.closest('button[data-book]');if(btn)openBook(btn.dataset.book)});
 $('back-catalog').addEventListener('click',closeBook);
 $('page').addEventListener('change',e=>move(Number(e.target.value)));
-$('mode').addEventListener('change',()=>{if(!book)return;if(running)pause();$('read-guided').hidden=$('mode').value!=='guided';$('read-full').hidden=$('mode').value==='guided';if($('mode').value==='guided'){block=0;showBlock();window.AGUMethod?.decorateGuided?.(book,index)}else window.AGUMethod?.decorate(book,index)});
+$('mode').addEventListener('change',()=>{if(!book)return;window.AGULeitTools?.setMode($('mode').value);if(running)pause();$('read-guided').hidden=$('mode').value!=='guided';$('read-full').hidden=$('mode').value==='guided';if($('mode').value==='guided'){block=0;showBlock();window.AGUMethod?.decorateGuided?.(book,index)}else{window.AGUMethod?.decorate(book,index);window.AGULeitTools?.rendered()}});
 $('pace').addEventListener('change',()=>{const speed=Number($('pace').value);if(!Number.isFinite(speed)||speed<80||speed>350)$('pace').value='170';if(running)scheduleGuide()});
 $('pause').addEventListener('click',()=>running?pause():resume());
 $('prev').addEventListener('click',()=>move(index-1));
@@ -484,7 +485,7 @@ $('next').addEventListener('click',finish);
 $('prev-block').addEventListener('click',()=>{block=Math.max(0,block-1);showBlock();if(running)scheduleGuide()});
 $('next-block').addEventListener('click',()=>{block=Math.min(block+1,blocks.length-1);showBlock();if(running)scheduleGuide()});
 $('top').addEventListener('click',()=>{$('book-title').scrollIntoView({block:'start'});$('book-title').focus()});
-$('reset').addEventListener('click',()=>{if(!book||!confirm('Zerar somente as marcações deste livro neste navegador?'))return;completed=[];index=0;save();renderCurrent();rememberBook()});
+$('reset').addEventListener('click',()=>{if(!book||!confirm('Zerar somente os trechos concluídos deste livro neste navegador? As marcações pessoais serão preservadas.'))return;completed=[];index=0;save();renderCurrent();rememberBook()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&running)pause()});
 window.AGULivros={openBook,move,pause,renderText,remember(i){if(!book||i===index)return;clearSectionRequest();index=Math.max(0,Math.min(book.pages.length-1,i));$('page').value=String(index);save();rememberBook()}};
 const requested=new URLSearchParams(location.search).get('livro');

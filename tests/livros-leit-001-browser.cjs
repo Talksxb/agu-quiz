@@ -167,6 +167,68 @@ async function main(){
   assert.deepEqual(envErrors,[]);
   evidence.push({width:390,loaded:'AMB-06',sections:16,readerKeyboard:true,axe:0,axeEvidence:axeAmb06});
   await envCtx.close();
+  // UX-LEIT-007A: mesma jornada Chromium; sem substituir a regressão histórica.
+  for(const width of [390,1280]){
+   const toolsCtx=await browser.newContext({viewport:{width,height:844},hasTouch:width===390});
+   const reader=await toolsCtx.newPage(),toolErrors=[];
+   reader.on('pageerror',e=>toolErrors.push(e.message));
+   await reader.goto(new URL('livros-agu.html?livro=lgpd-adm64b',url).href);
+   await reader.waitForFunction(()=>document.querySelector('#book').dataset.chapterId==='lgpd-adm64b');
+   const phrase='art. 6º da LGPD',key='agu_livros_reader_v1';
+   const before=await reader.evaluate(phrase=>{
+    const p=[...document.querySelectorAll('#read-full .method-section p')].find(p=>p.textContent.includes(phrase));
+    if(!p)throw Error('Referência editorial ausente');
+    window.scrollBy(0,p.getBoundingClientRect().top-innerHeight*.35);
+    const walk=document.createTreeWalker(p,NodeFilter.SHOW_TEXT);let t;
+    while((t=walk.nextNode()))if(t.data.includes(phrase)){const start=t.data.indexOf(phrase),range=document.createRange();range.setStart(t,start);range.setEnd(t,start+phrase.length);getSelection().removeAllRanges();getSelection().addRange(range);break}
+    return {top:p.getBoundingClientRect().top,text:p.textContent,section:p.closest('.method-section').id}
+   },phrase);
+   await reader.locator('#ux-leit-selection').waitFor({state:'visible'});
+   await reader.locator('#ux-leit-selection').click();
+   assert.equal(await reader.locator('#ux-leit-dialog').evaluate(e=>e.open),true);
+   assert.match(await reader.locator('#ux-leit-excerpt').innerText(),/art\. 6º da LGPD/);
+   await reader.locator('#ux-leit-category').selectOption('Requisito');
+   await reader.locator('#ux-leit-add').press('Enter');
+   assert.match(await reader.locator('#ux-leit-status').innerText(),/guardada/);
+   const saved=await reader.evaluate(key=>JSON.parse(localStorage.getItem(key))['lgpd-adm64b'],key);
+   assert.equal(saved.readingTools.marks.length,1);
+   assert.equal(saved.readingTools.marks[0].quote,phrase);
+   assert.equal(saved.readingTools.marks[0].anchor.section,before.section);
+   assert.deepEqual(saved.done||[],[],'marcação não conclui seção');
+   assert.equal(saved.mastery,undefined);
+   await reader.locator('#ux-leit-consult').click();
+   await reader.locator('#ux-leit-law h3').first().waitFor({timeout:30000});
+   assert.match(await reader.locator('#ux-leit-law').innerText(),/LGPD.*art\. 6/s);
+   assert.equal(await reader.locator('#ux-leit-law a[href*="norma=L13709"]').count(),1);
+   await reader.locator('#ux-leit-close').press('Enter');
+   await reader.waitForFunction(()=>!document.querySelector('#ux-leit-dialog').open);
+   await reader.waitForFunction(({text,top})=>{const p=[...document.querySelectorAll('#read-full .method-section p')].find(p=>p.textContent===text);return p&&Math.abs(p.getBoundingClientRect().top-top)<30},before);
+   await reader.waitForFunction(key=>JSON.parse(localStorage.getItem(key))?.['lgpd-adm64b']?.readingTools?.position?.anchor?.text?.includes('art. 6º da LGPD'),key);
+   await reader.reload();
+   await reader.waitForFunction(()=>document.querySelector('#book').dataset.chapterId==='lgpd-adm64b');
+   await reader.waitForFunction(()=>CSS.highlights?.get('agu-leit-requisito')?.size===1);
+   await reader.waitForFunction(({text,top})=>{const p=[...document.querySelectorAll('#read-full .method-section p')].find(p=>p.textContent===text);return p&&Math.abs(p.getBoundingClientRect().top-top)<30},before);
+   await reader.locator('#ux-leit-open').press('Enter');
+   await reader.locator('#ux-leit-dialog summary').click();
+   assert.equal(await reader.locator('#ux-leit-marks button').filter({hasText:'Ir à passagem'}).count(),1);
+   // A edição anterior deve ser mantida, mas nunca pintada na atual.
+   await reader.locator('#ux-leit-close').click();
+   await reader.evaluate(key=>{const db=JSON.parse(localStorage.getItem(key));db['lgpd-adm64b'].readingTools.marks[0].edition='1.0-historica';localStorage.setItem(key,JSON.stringify(db))},key);
+   await reader.reload();
+   await reader.waitForFunction(()=>document.querySelector('#book').dataset.chapterId==='lgpd-adm64b');
+   await reader.locator('#ux-leit-open').press('Enter');
+   const list=reader.locator('#ux-leit-dialog summary');if(!await list.evaluate(e=>e.parentElement.open))await list.click();
+   assert.match(await reader.locator('#ux-leit-marks').innerText(),/Reconciliação necessária/);
+   assert.equal(await reader.evaluate(()=>CSS.highlights?.has('agu-leit-requisito')||false),false);
+   await reader.locator('#ux-leit-marks button').filter({hasText:'Remover marcação'}).click();
+   assert.match(await reader.locator('#ux-leit-marks').innerText(),/Nenhuma marcação/);
+   await reader.addScriptTag({path:require.resolve('axe-core/axe.min.js')});
+   const a11y=await reader.evaluate(async()=>{const r=await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}});return r.violations.map(v=>v.id)});
+   assert.deepEqual(a11y,[],'Ferramentas de leitura: axe');
+   assert.deepEqual(toolErrors,[]);
+   evidence.push({width,ux007a:'seleção, consulta, retorno, persistência, edição histórica, exclusão e teclado'});
+   await toolsCtx.close();
+  }
   fs.writeFileSync(path.join(ART,'resultado.json'),JSON.stringify(evidence,null,2)+'\n');
   console.log('LIVROS_LEIT_001_CHROMIUM_OK',JSON.stringify(evidence));
  }finally{await browser.close();if(srv)srv.close()}
