@@ -139,7 +139,7 @@ function add(){
  if(write(x=>({...x,marks:[...x.marks,{...t,id,type,edition:current.edition,createdAt:new Date().toISOString()}]}))){paint();list();status('Marcação pessoal guardada; não representa domínio jurídico.')}
 }
 // Mesmos dados públicos do leitor normativo, carregados apenas quando solicitados.
-const lawScripts=['dados/legislacao-s13.js?v=20261114-leg06','dados/codigos-cc-cpc.js?v=20261115-codigos01','dados/legislacao-lei001.js?v=20261203-lei001','dados/legislacao-con-v1.js','dados/legislacao-lei002.js?v=20261203-lei002','dados/legislacao-lei002b.js?v=20261203-lei002b','dados/legislacao-lei002c.js?v=20261203-lei002c','dados/legislacao-oficial-bloco01.js?v=20261203-oficial01','dados/legislacao-oficial-bloco02.js?v=20261203-oficial02','dados/legislacao-cf88-integral.js?v=20261211-ec142','dados/cc-art206-lei15579.js?v=20261210-lei15579'];
+const lawScripts=['dados/legislacao-s13.js?v=20261114-leg06','dados/codigos-cc-cpc.js?v=20261115-codigos01','dados/legislacao-lei001.js?v=20261203-lei001','dados/relacoes-juridicas-s14.js?v=20261112-s14a','dados/legislacao-con-v1.js','dados/legislacao-lei002.js?v=20261203-lei002','dados/legislacao-lei002b.js?v=20261203-lei002b','dados/legislacao-lei002c.js?v=20261203-lei002c','dados/legislacao-oficial-bloco01.js?v=20261203-oficial01','dados/legislacao-oficial-bloco02.js?v=20261203-oficial02','dados/legislacao-cf88-integral.js?v=20261211-ec142','dados/cc-art206-lei15579.js?v=20261210-lei15579'];
 function laws(){
  if(!lawPromise)lawPromise=(async()=>{for(const src of lawScripts)await new Promise((ok,fail)=>{const s=el('script');s.src=src;s.onload=ok;s.onerror=fail;document.head.append(s)});return root.AGU_LEGAL_CORPUS?.laws||[]})().catch(e=>{lawPromise=null;throw e});
  return lawPromise
