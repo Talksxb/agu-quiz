@@ -4,7 +4,7 @@
 const $=id=>document.getElementById(id),KEY='agu_livros_reader_v1';
 const categories=['Regra','Exceção','Requisito','Prazo','Jurisprudência'];
 const colors=['regra','excecao','requisito','prazo','jurisprudencia'];
-let current=null,selection=null,origin=null,options=[],raf=0,locked=true,lawPromise=null;
+let current=null,selection=null,origin=null,options=[],raf=0,locked=true,lawPromise=null,lastCapture=0;
 const el=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n};
 const btn=(label,fn)=>{const b=el('button',label);b.type='button';b.addEventListener('click',fn);return b};
 const status=s=>{if($('ux-leit-status'))$('ux-leit-status').textContent=s};
@@ -96,7 +96,7 @@ function jump(p,ratio=0,focus=false){
  root.scrollBy(0,r.top+Math.max(0,Math.min(1,ratio))*r.height-innerHeight*.35);
  if(focus){p.tabIndex=-1;p.focus({preventScroll:true})}
 }
-root.addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;capture()})},{passive:true});
+root.addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;const now=performance.now();if(now-lastCapture>=200){lastCapture=now;capture()}})},{passive:true});
 root.addEventListener('pagehide',capture);
 function chosen(){
  if(selection)return selection;
@@ -141,7 +141,7 @@ function laws(){
 }
 function references(text,corpus){
  const aliases={CF88:['CF/88','CF/1988','Constituição Federal','Constituição de 1988'],L13709:['LGPD'],L13105:['CPC','Código de Processo Civil'],L10406:['Código Civil'],DL2848:['Código Penal'],DL4657:['LINDB']};
- const escape=s=>s.replace(/[-[\]{}()*+?.,\\^$|#\s]/g,'\\$&'),out=[];
+ const escape=s=>s.replace(/[.*+?^$()|[\]\\]/g,'\\s.replace(/[-[\]{}()*+?.,\\^$|#\s]/g,'\\$&')'),out=[];
  for(const law of corpus){
  const terms=(aliases[law.id]||[]).map(escape);
  if(/^\d+$/.test(String(law.number))&&/^\d{4}$/.test(String(law.year))&&/^(?:LC|DL|L)\d+$/.test(law.id)){
@@ -200,7 +200,7 @@ function init(){
  panel.innerHTML='<h2 id="ux-leit-heading">Ferramentas de leitura</h2><button type="button" id="ux-leit-close">Voltar ao texto</button><p class="small">Marcações pessoais indicam relevância percebida, não domínio. Use a seleção de texto ou escolha um parágrafo pelo teclado.</p><label for="ux-leit-paragraph">Parágrafo</label><select id="ux-leit-paragraph"></select><p id="ux-leit-excerpt"></p><label for="ux-leit-category">Categoria jurídica</label><select id="ux-leit-category"></select><div class="ux-leit-actions"><button type="button" id="ux-leit-add">Guardar marcação</button><button type="button" id="ux-leit-consult">Consultar norma</button></div><p id="ux-leit-status" role="status"></p><div id="ux-leit-law" aria-live="polite"></div><details><summary>Minhas marcações</summary><div id="ux-leit-marks"></div></details>';
  document.body.append(panel);
  for(const t of categories){const op=el('option',t);op.value=t;$('ux-leit-category').append(op)}
- const b=btn('Ferramentas de leitura',()=>open(b));b.id='ux-leit-open';$('study-panel').prepend(b);
+ const b=btn('Ferramentas de leitura',()=>open(b));b.id='ux-leit-open';($('study-panel').querySelector('.ux-book-tools')||$('study-panel')).prepend(b);
  const floating=btn('Ferramentas do trecho',()=>open(floating));floating.id='ux-leit-selection';floating.hidden=true;document.body.append(floating);
  floating.addEventListener('pointerdown',e=>e.preventDefault());
  document.addEventListener('selectionchange',()=>{if(panel.open)return;selection=selected();floating.hidden=!selection});
@@ -208,7 +208,7 @@ function init(){
  $('ux-leit-add').addEventListener('click',add);$('ux-leit-consult').addEventListener('click',consult);$('ux-leit-close').addEventListener('click',()=>panel.close());
  panel.addEventListener('close',()=>{const old=origin;origin=null;selection=null;root.getSelection()?.removeAllRanges();floating.hidden=true;
  if(old?.point){const p=resolve(old.point.anchor);if(p)jump(p,old.point.ratio,old.trigger===floating)}
- if(old?.trigger!==floating)old?.trigger?.focus({preventScroll:true})
+ if(old?.trigger!==floating)old?.trigger?.focus({preventScroll:true});
  });
 }
 function activate(id,edition){init();current={id,edition};selection=null;locked=true;$('ux-leit-selection').hidden=true}
