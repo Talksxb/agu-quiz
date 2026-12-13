@@ -19,7 +19,8 @@ async function main(){
   assert.equal(await p.getByRole('link',{name:'Abrir texto oficial completo da norma',exact:true}).count(),1);
   const cf=await p.evaluate(()=>{const x=AGU_LEGAL_CORPUS.laws.find(n=>n.id==='CF88');return {edition:x.fullCf88Edition||null,articles:x.articles.length,units:x.articles.reduce((s,a)=>s+a.clauses.length,0)};});
   assert.deepEqual(cf,cf.edition==='EC142'?{edition:'EC142',articles:428,units:3497}:{edition:null,articles:47,units:523});
-  assert.deepEqual(await p.evaluate(()=>AGULegal.stats()),{laws:19,articles:3992+cf.articles-47,units:5442+cf.units-523,relations:61});
+  const extra=await p.locator('script[src^="dados/legislacao-estatais-13303.js?"]').count();
+   assert.deepEqual(await p.evaluate(()=>AGULegal.stats()),{laws:19+extra,articles:3992+cf.articles-47+98*extra,units:5442+cf.units-523+616*extra,relations:61});
   assert.deepEqual(await p.evaluate(()=>({oldLaws:AGU_LEGAL_CORPUS.laws.slice(0,6).length,oldArticles:AGU_LEGAL_CORPUS.laws.slice(0,6).reduce((n,l)=>n+l.articles.length,0)})),{oldLaws:6,oldArticles:335+cf.articles-47});
   // FECHA-013: perfil descartável, ID exato e retorno à sessão real; nenhuma escrita em dados pessoais.
   if(width===390||width===1280){

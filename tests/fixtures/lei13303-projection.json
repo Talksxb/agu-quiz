@@ -1,0 +1,27 @@
+{
+  "files": {
+    "index.html": {
+      "before": "74679712ed3313fe2ebc5e3b7f7260f555c8e792df49e878a5217c11f1900868",
+      "after": "92487f388b5372b7c2c5c172b12cc7465bcffc4e9cdc50d2061e806f36fd3605",
+      "changes": [
+        {
+          "before": "<script src=\"leitor-juridico.js?v=20261211-cf88\"></script>",
+          "after": "<script src=\"dados/legislacao-estatais-13303.js?v=20261213-lei13303\"></script>\n<script src=\"leitor-juridico.js?v=20261213-lei13303\"></script>"
+        }
+      ]
+    },
+    "leitor-juridico.js": {
+      "before": "2ea8d9c880586db6432a987226f010ef56cfc28b2983de6ba99086b757e517a2",
+      "after": "1b001fe0b796752edb0f89d00d12d975fb9a2f4627074cc03a7a15f9e6f78258",
+      "changes": [
+        {
+          "before": " L9028:['Direito Administrativo'],L12527:['Direito Administrativo','Direito Constitucional']",
+          "after": " L9028:['Direito Administrativo'],L12527:['Direito Administrativo','Direito Constitucional'],L13303:['Direito Administrativo']"
+        }
+      ]
+    }
+  },
+  "assets": {
+    "dados/legislacao-estatais-13303.js": "2bb982e2bfe54cf0b2122e0bf8817eb1869898961f69e3d8f9f0915ffe13b3ab"
+  }
+}

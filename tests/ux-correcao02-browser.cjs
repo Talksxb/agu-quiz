@@ -16,11 +16,12 @@ const banks=p=>p.evaluate(()=>({practice:Q,official:AGUCurrentQuestions.items,ca
 (async()=>{
  const html=fs.readFileSync(path.join(root,'index.html'),'utf8'),before=project(html,'index.html');
  const df2=require('./fixtures/tjdft-df002-projection.json').files['index.html'];
- const withoutDf2=require('./tjdft-df002-historico.cjs')(html,'index.html');
+ const withoutLei=require('./lei13303-historico.cjs')(html,'index.html');
+ const withoutDf2=require('./tjdft-df002-historico.cjs')(withoutLei,'index.html');
  const withoutUpdates=require('./atual-leg-1210-historico.cjs')(withoutDf2,'index.html');
  const withoutResume=require('./retomar01-historico.cjs')(withoutUpdates,'index.html');
  const withoutNames=restoreNames(withoutResume,'index.html'),withoutPayment=payment(withoutNames,'index.html');
- const withoutCf=cf(withoutPayment,'index.html'),expectedAfter=withoutDf2!==html?df2.after:withoutUpdates!==withoutDf2?sha(withoutDf2):withoutResume!==html?require('./fixtures/retomar01-projection.json')['index.html'].after:withoutNames!==withoutResume?names.after:withoutPayment===html?(withoutCf===html?fixture.after:cfIndex.after):paymentFixture.files['index.html'].after;
+ const withoutCf=cf(withoutPayment,'index.html'),expectedAfter=withoutLei!==html?require('./fixtures/lei13303-projection.json').files['index.html'].after:withoutDf2!==html?df2.after:withoutUpdates!==withoutDf2?sha(withoutDf2):withoutResume!==html?require('./fixtures/retomar01-projection.json')['index.html'].after:withoutNames!==withoutResume?names.after:withoutPayment===html?(withoutCf===html?fixture.after:cfIndex.after):paymentFixture.files['index.html'].after;
  A.equal(sha(before),fixture.before);A.equal(sha(withoutCf),fixture.after);A.equal(sha(html),expectedAfter);
  const srv=live?{base:live,close(){}}:await u.server(root);
  if(live){

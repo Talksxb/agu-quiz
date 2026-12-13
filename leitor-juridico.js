@@ -19,7 +19,7 @@ const lawMatters={
  L9469:['Direito Administrativo','Direito Processual Civil'],DL2848:['Direito Penal e Processual Penal'],
  L13709:['Direito Civil','Direito Administrativo','Transversal'],L8429:['Direito Administrativo'],L14133:['Direito Administrativo'],
  L13874:['Direito Civil','Direito Administrativo','Direito Financeiro'],L13140:['Direito Civil','Direito Processual Civil','Direito Administrativo'],
- L9028:['Direito Administrativo'],L12527:['Direito Administrativo','Direito Constitucional']
+ L9028:['Direito Administrativo'],L12527:['Direito Administrativo','Direito Constitucional'],L13303:['Direito Administrativo']
 };
 const ec142Links=Object.freeze({'CF88:art5':'5','CF88:art15':'15','CF88:art22':'22','CF88:art23':'23','CF88:art24':'24','CF88:art40':'40','CF88:art49':'49','CF88:art84':'84','CF88:art103-B':'103-b','CF88:art130-A':'130-a','CF88:art144':'144'});
 const matterNames=['Todas','Direito Constitucional','Direito Administrativo','Direito Financeiro','Direito Civil','Direito Processual Civil','Direito Tributário','Direito Penal e Processual Penal','Transversal'];

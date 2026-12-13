@@ -1,0 +1,33 @@
+'use strict';
+const A=require('node:assert/strict'),C=require('node:crypto'),F=require('node:fs'),P=require('node:path'),Z=require('node:zlib'),V=require('node:vm');
+const fixture=require('./fixtures/lei13303-projection.json'),restore=require('./lei13303-historico.cjs');
+const hash=x=>C.createHash('sha256').update(x).digest('hex'),read=f=>F.readFileSync(P.join(__dirname,'..',f));
+const s=read('index.html').toString();const file='dados/legislacao-estatais-13303.js',w={};w.window=w;
+const ctx=V.createContext(w),run=f=>V.runInContext(read(f).toString(),ctx,{filename:f});
+const list=[...s.matchAll(/<script src="([^"?]+)(?:\?[^"]+)?"><\/script>/g)].map(m=>m[1]);
+A.equal(list.filter(f=>f===file).length,1);
+A.ok(list.indexOf(file)>list.indexOf('dados/legislacao-s13.js')&&list.indexOf(file)<list.indexOf('leitor-juridico.js'));
+for(const f of list)if(f!==file&&/^dados\/(?:legislacao-[\w-]+|codigos-cc-cpc|relacoes-juridicas-s14|cc-art206-lei15579)\.js$/.test(f))run(f);
+const cp=x=>JSON.parse(JSON.stringify(x)),before=cp(w.AGU_LEGAL_CORPUS);
+run(file);const after=cp(w.AGU_LEGAL_CORPUS);run(file);A.deepEqual(cp(w.AGU_LEGAL_CORPUS),after);
+A.deepEqual(after.laws.slice(0,-1),before.laws);
+const law=after.laws.at(-1),unit=new Map(law.articles.flatMap(a=>a.clauses.map(u=>[u.id,u])));
+const {validate}=require('../lib/catalogo-legislativo');
+A.deepEqual(validate({...after,laws:[law]}),{laws:1,articles:98,units:616,integral:1});
+const numbers=Array.from({length:97},(_,i)=>i+1);numbers.splice(19,0,'19-A');
+A.deepEqual(law.articles.map(a=>a.id),numbers.map(n=>'L13303:art'+n));
+A.ok(law.articles.every(a=>a.topic===null));A.equal(law.structure.length,27);
+const official=Z.gunzipSync(read('fontes/lei-13303/CAMARA.html.gz'));
+A.equal(official.length,law.sourceCaptures[0].bytes);
+A.equal(hash(official),law.sourceCaptures[0].sha256);A.equal('sha256:'+hash(official),law.completeness.sourceDigest);
+A.equal(hash(read(file)),fixture.assets[file]);
+A.match(unit.get('L13303:art19-A:caput').text,/30%/);
+A.match(unit.get('L13303:art8:X:d').editorialNotes[0].url,/lei-15177-/);
+A.equal([...unit.values()].filter(u=>u.textStatus==='veto_placeholder').length,11);
+A.equal(unit.get('L13303:art21:caput').textStatus,'veto_placeholder');
+A.match(unit.get('L13303:art97:caput').text,/na data de sua publicação/);
+for(const [f,e] of Object.entries(fixture.files)){
+ const v=read(f);A.equal(hash(v),e.after);A.equal(hash(restore(v,f)),e.before);
+ A.throws(()=>restore(Buffer.concat([v,Buffer.from('\n')]),f),/entrada exata/);
+}
+console.log('LEI13303_DADOS_OK',law.articles.length,unit.size,law.structure.length);

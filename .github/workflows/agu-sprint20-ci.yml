@@ -43,6 +43,8 @@ jobs:
         run: node tests/ux-tema-001-historico.cjs
       - name: Atualização 10/12 — art. 206 do CC e trecho de LGPD
         run: node tests/atual-leg-1210-validacao.cjs
+      - name: Lei das Estatais — integridade da fonte e do leitor
+        run: node tests/lei13303-validacao.cjs
       - name: TJDFT DF-002 — dados congelados e projeção autenticada
         run: node tests/tjdft-df002-historico.cjs
       - name: Retomar estudo — projeção autenticada antes dos legados
@@ -437,6 +439,8 @@ jobs:
         run: node tests/ux-tema-001-browser.cjs
       - name: Atualização 10/12 — leitura, histórico e errata íntegra
         run: node tests/atual-leg-1210-browser.cjs
+      - name: Lei das Estatais — índice, artigo, veto e histórico
+        run: node tests/lei13303-browser.cjs
       - name: TJDFT DF-002 — cartões, fontes e histórico
         run: node tests/tjdft-df002-browser.cjs
       - name: Retomar estudo — capítulo, artigo, questão, sessão e histórico
@@ -657,6 +661,10 @@ jobs:
         env:
           AGU_ATUAL_LEG_1210_URL: https://talksxb.github.io/agu-quiz/
         run: node tests/atual-leg-1210-browser.cjs
+      - name: Lei das Estatais — bytes e leitura no Pages
+        env:
+          AGU_LEI13303_URL: https://talksxb.github.io/agu-quiz/
+        run: node tests/lei13303-browser.cjs
       - name: TJDFT DF-002 — bytes e cartões no Pages
         env:
           AGU_TJDFT_DF002_URL: https://talksxb.github.io/agu-quiz/

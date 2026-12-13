@@ -27,7 +27,7 @@ const server=http.createServer((req,res)=>{
      const url=new URL(file,published);url.searchParams.set('df002',sum.slice(0,15));
      const r=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(12000)});
      A.equal(r.status,200,file);const body=Buffer.from(await r.arrayBuffer());
-     A.equal(sha(body),sum,file);
+     A.equal(sha(require('./lei13303-historico.cjs')(body,file)),sum,file);
     }));error=null;break;
    }catch(e){error=e;await new Promise(r=>setTimeout(r,2500));}
   }
