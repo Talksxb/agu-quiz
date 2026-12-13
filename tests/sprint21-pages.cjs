@@ -38,7 +38,8 @@ async function main(){
  const tema=home.toString('utf8').includes('<script src="revisao-inteligente.js?v=20261211-ux-tema-001"></script>');
  const cfTag='<script src="dados/legislacao-cf88-integral.js?v=20261211-ec142"></script>';
  const cf=home.toString('utf8').includes(cfTag);
- const readerVersion=cf?'20261211-cf88':'20261204-remissoes';
+ const estatais=home.toString('utf8').includes('legislacao-estatais-13303.js?v=20261213-lei13303');
+ const readerVersion=estatais?'20261213-lei13303':cf?'20261211-cf88':'20261204-remissoes';
  const searchVersion=home.toString('utf8').includes('leitor-consolidacao.js?v=20261211-cf88-busca')?'20261211-cf88-busca':'20261113-leg02';
  const backupVersion=home.toString('utf8').match(/backup-local-s20\.js\?v=([^"\s]+)/)?.[1];
  assert.ok(backupVersion,'Checkout sem versão de cache do backup');

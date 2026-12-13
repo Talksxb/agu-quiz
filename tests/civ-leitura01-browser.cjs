@@ -57,7 +57,7 @@ async function run(){
     const crypto=require('node:crypto');
     await Promise.all(Object.entries(versions).map(async ([file,meta])=>{
      const remote=new URL(file,base),adm=require('./aut240-adm03-validacao.cjs');
-     const local=fs.readFileSync(path.join(BASE,file),'utf8'),cf=cf88[file];
+     const exact=fs.readFileSync(path.join(BASE,file),'utf8'),law=require('./lei13303-historico.cjs'),local=law(exact,file),cf=cf88[file];
      const integral=cf?.changes.some(change=>local.includes(change.after))?cf.after:null;
      if(integral)require('./cf88-integral-historico.cjs')(local,file);
      const names=flashNames[file]?.markers.some(marker=>local.includes(marker))?flashNames[file].after:null;
@@ -68,7 +68,8 @@ async function run(){
      if(df2Sha)restoreDf2(local,file);
      const withoutDf2=restoreDf2(local,file),updateSha=updates.files?.[file]?.after||updates[file]?.after;
      const hasUpdate=restoreUpdates(withoutDf2,file)!==withoutDf2;
-     const sha=df2Sha||(hasUpdate?updateSha:null)||resumeSha||names||payment.files[file]?.after||integral||(file===unify.file&&local.includes(unify.marker)?unify.after:null)||(file===correction.file&&local.includes(correction.marker)?correction.after:null)||(file==='index.html'&&adm.rows.length?adm.d.index.after:null)||aa[file]?.after||df.assets[file]||colors.files[file]||(file==='metodo-agu.js'?focus.after:null)||theme[file]?.after||meta.after;
+     const newest=exact===local?null:require('./fixtures/lei13303-projection.json').files[file].after;
+     const sha=newest||df2Sha||(hasUpdate?updateSha:null)||resumeSha||names||payment.files[file]?.after||integral||(file===unify.file&&local.includes(unify.marker)?unify.after:null)||(file===correction.file&&local.includes(correction.marker)?correction.after:null)||(file==='index.html'&&adm.rows.length?adm.d.index.after:null)||aa[file]?.after||df.assets[file]||colors.files[file]||(file==='metodo-agu.js'?focus.after:null)||theme[file]?.after||meta.after;
      remote.searchParams.set('civ',sha.slice(0,12));
      const r=await fetch(remote,{cache:'no-store',signal:AbortSignal.timeout(10000)});
      assert.equal(r.status,200,file);

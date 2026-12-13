@@ -2,6 +2,7 @@
 const A=require('node:assert/strict'),C=require('node:crypto'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const fixture=require('./fixtures/tjdft-df002-projection.json'),sha=s=>C.createHash('sha256').update(s).digest('hex');
 module.exports=(source,file)=>{
+ source=require("./lei13303-historico.cjs")(source,file);
  const e=fixture.files[file];if(!e)return source;
  const bytes=Buffer.isBuffer(source),s0=bytes?source.toString('utf8'):source;
  if(!e.markers.some(m=>s0.includes(m)))return source;
@@ -17,7 +18,7 @@ module.exports=(source,file)=>{
 if(require.main===module){
  const read=f=>fs.readFileSync(path.join(__dirname,'..',f));
  for(const [file,e] of Object.entries(fixture.files)){
-  const live=read(file),prior=module.exports(live,file);
+  const live=require('./lei13303-historico.cjs')(read(file),file),prior=module.exports(live,file);
   A.equal(sha(live),e.after);A.equal(sha(prior),e.before);
   A.deepEqual(module.exports(prior,file),prior);
   A.throws(()=>module.exports(Buffer.concat([live,Buffer.from('\n')]),file),/DF002: entrada exata/);
