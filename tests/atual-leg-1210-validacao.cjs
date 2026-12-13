@@ -6,7 +6,7 @@ const copy=x=>JSON.parse(JSON.stringify(x));
 const indexes=require('./fixtures/atual-leg-1210-projection.json');
 const restore=require('./atual-leg-1210-historico.cjs');
 for(const [file,e] of Object.entries(indexes)){
- const html=get(file),prev=restore(html,file);
+ const html=require('./tjdft-df002-historico.cjs')(get(file),file),prev=restore(html,file);
  A.equal(sha(html),e.after);A.equal(sha(prev),e.before);A.equal(restore(prev,file),prev);
  A.throws(()=>restore(html+'\n',file),/entrada exata/);
 }
