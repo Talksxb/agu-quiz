@@ -29,8 +29,10 @@ for(const f of ['index.html','revisao-inteligente.js']){
  A.throws(()=>amb.history(f,actual+'\n'),/produto exato/);
  A.equal(amb.history(f,live),amb.history(f,prev),'PC-16 e PEN-05 autenticados antes de AMB');
  const focus=require('./leitor-foco-historico.cjs');
- const beforeDf2=require('./tjdft-df002-historico.cjs')(live,f);
- if(beforeDf2!==live)A.throws(()=>amb.history(f,live+'\n'),/DF002: entrada exata/);
+ const beforeLei=require('./lei13303-historico.cjs')(live,f);
+ if(beforeLei!==live)A.throws(()=>amb.history(f,live+'\n'),/LEI-13303: entrada exata/);
+ const beforeDf2=require('./tjdft-df002-historico.cjs')(beforeLei,f);
+ if(beforeDf2!==beforeLei)A.throws(()=>amb.history(f,beforeLei+'\n'),/DF002: entrada exata/);
  const beforeUpdate=require('./atual-leg-1210-historico.cjs')(beforeDf2,f);
  if(beforeUpdate!==beforeDf2)A.throws(()=>amb.history(f,beforeDf2+'\n'),/antes da projeção Atual-Leg 10\/12/);
  const beforeResume=require('./retomar01-historico.cjs')(beforeUpdate,f);
