@@ -36,6 +36,22 @@ async function main(){fs.mkdirSync(OUT,{recursive:true});if(server)await new Pro
      assert.equal(await section.getByText('Errata de 10/12/2026 · edição 1.0.',{exact:true}).count(),1);
      assert.equal(await section.getByRole('link',{name:'Lei 13.530/2017',exact:true}).getAttribute('href'),'https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2017/lei/l13530.htm');
     }
+    if(bid==='lgpd-adm64b'&&i===6){
+     const sha=s=>require('node:crypto').createHash('sha256').update(s).digest('hex');
+     const frozen=fs.readFileSync(path.join(ROOT,'livros/recursos/lgpd-adm64b-s07-errata-20261210.md'),'utf8');
+     const replaced=[...canonical.matchAll(/^O Decreto 10\.046\/2019 disciplina compartilhamento[\s\S]*?(?=\n\n|(?![\s\S]))/gm)].map(m=>m[0]);
+     assert.equal(sha(canonical),'dcb803f21ca70aa96a977a54729464acefd7452c36bdead1af9ff98b8cab0f65','LGPD: página editorial original intocada');
+     assert.equal(replaced.length,1);
+     assert.equal(sha(replaced[0]),'4e3f817f50d1c5c670c929e4004887757eb0ae95ebb5b47638211867efba5b4c','LGPD: parágrafo original exato');
+     assert.equal(sha(frozen),'ad1fb8d1d165f764b647e52a19843f97d83788be7bf4158e1d8279054bdfc41a','LGPD: redação aprovada exata');
+     assert.equal(sha(canonical.replace(replaced[0],()=>frozen.trimEnd())),'6be1755e07622b4bbc8f0de22343bd74247c5b52b90389a84fe42b666087e183','LGPD: única substituição aprovada na página');
+     const label='Fonte oficial: Decreto 13.201/2026 (Planalto)';
+     const link=page.locator('#read-full [data-source-section="6"]').getByRole('link',{name:label,exact:true});
+     assert.equal(await link.count(),1);
+     assert.equal(await link.getAttribute('href'),'https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d13201.htm');
+     assert.ok(!squeeze(dom[i]).includes(expected(replaced[0],book.source_format)),'LGPD: parágrafo original não é exibido');
+     shown=canonical.replace(replaced[0],()=>frozen.trimEnd()+'\n\n'+label);
+    }
     assert.ok(squeeze(dom[i]).startsWith(expected(shown,book.source_format)),bid+' fidelidade DOM seção '+i);
    }
    if(bid==='amb-03'){
