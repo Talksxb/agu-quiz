@@ -1,6 +1,6 @@
 'use strict';
 const A=require('node:assert/strict'), C=require('node:crypto'), fs=require('node:fs'), path=require('node:path'), vm=require('node:vm'), http=require('node:http'), {chromium}=require('playwright');
-const restore=require('./tjdft-df002-historico.cjs'), fixture=require('./fixtures/tjdft-df002-projection.json');
+const restore=require('./tjdft-df002-historico.cjs'),restore4=require('./tjdft-df004-historico.cjs'),fixture=require('./fixtures/tjdft-df002-projection.json');
 const root=path.resolve(__dirname,'..'), read=f=>fs.readFileSync(path.join(root,f)), sha=s=>C.createHash('sha256').update(s).digest('hex');
 const data='dados/flashcards-tjdft-df002.js',w={};
 vm.runInNewContext(read(data).toString(),{window:w});
@@ -11,7 +11,7 @@ const server=http.createServer((req,res)=>{
   const part=decodeURIComponent(new URL(req.url,'http://localhost').pathname).replace(/^\/+/,''), name=part||'index.html';
   if(name.split('/').some(s=>s.startsWith('.'))||!/^[-a-zA-Z0-9_/.]+$/.test(name))return res.writeHead(403).end();
   const historical=req.headers.cookie?.split('; ').includes('df002_historico=1');
-  const b=historical&&fixture.files[name]?restore(read(name).toString(),name):read(name);
+  const b=historical&&fixture.files[name]?restore(read(name).toString(),name):restore4(read(name),name);
   res.writeHead(200,{'Content-Type':mime[path.extname(name)]||'application/octet-stream','Cache-Control':'no-store'}).end(b);
  }catch{res.writeHead(404).end();}
 });
@@ -68,6 +68,11 @@ const server=http.createServer((req,res)=>{
      if(!localStorage.getItem('df002-controle-sintetico'))localStorage.setItem('df002-controle-sintetico','não alterar');
     },{k:key,seed});
    }else await ctx.clearCookies({name:'df002_historico'});
+   if(published){
+    await p.route('**/index.html*',async r=>{const x=await r.fetch();await r.fulfill({response:x,body:restore4(await x.body(),'index.html')});});
+    await p.route('**/revisao-inteligente.js*',async r=>{const x=await r.fetch();await r.fulfill({response:x,body:restore4(await x.body(),'revisao-inteligente.js')});});
+    await p.route(url=>url.origin===new URL(published).origin&&url.pathname===new URL(published).pathname,async r=>{const x=await r.fetch();await r.fulfill({response:x,body:restore4(await x.body(),'index.html')});});
+   }
    const base=published||local;
    await p.goto(base);await p.waitForFunction(()=>typeof AGUReview!=='undefined');
    const active=await info();

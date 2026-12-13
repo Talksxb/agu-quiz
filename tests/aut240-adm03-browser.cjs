@@ -5,9 +5,10 @@ const {rows,d}=require('./aut240-adm03-validacao.cjs');
 const restore=require('./aut240-adm03-historico.cjs');
 const root=path.resolve(__dirname,'..'),ids=new Set(rows.map(q=>q.id));
 const live=process.env.AGU_AUT240_ADM03_URL;
-const {civ,df2}=require('./amb-piloto-001-counts.cjs');
+const {civ,df2,df4}=require('./amb-piloto-001-counts.cjs');
 const withPay=s=>{
  if(df2.cards&&!s.includes(df2.asset))s=s.replace('<script src="dados/flashcards-tjdft-df001.js"></script>','$&\n<script src="'+df2.asset+'"></script>');
+ if(df4.cards&&!s.includes(df4.asset))s=s.replace('<script src="'+df2.asset+'"></script>','$&\n<script src="'+df4.asset+'"></script>');
  return civ.pagIds.length?s.replace(/(<script src="revisao-inteligente\.js[^"]+"><\/script>)/,'<script src="dados/flashcards-civ-pag03.js"></script>\n$1'):s;
 };
 const normalize=s=>s.normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^a-z0-9]/g,'');
@@ -47,7 +48,7 @@ const state=p=>p.evaluate(()=>({
   await baseline.route('**/index.html?abrir=praticar&tema=*',r=>r.fulfill({body:withPay(beforeHtml),contentType:'text/html;charset=utf-8'}));
   await baseline.goto(url);await baseline.getByRole('heading',{name:'Treino estilo Cebraspe'}).waitFor();
   const old=await state(baseline);await baseline.close();
-  A.equal(old.questions.length,248);A.equal(old.cards.length,253+civ.pagIds.length+df2.cards);
+  A.equal(old.questions.length,248);A.equal(old.cards.length,253+civ.pagIds.length+df2.cards+df4.cards);
   A.equal(old.questions.filter(q=>rows.some(x=>x.id===q.id||normalize(x.stem)===normalize(q.stem))).length,0);
   A.equal(old.questions.filter(q=>/^AUT240-(PP|CIV|DIG)-\d{3}$/.test(q.id)).length,22);
   for(const width of [320,390,430,1280]){
