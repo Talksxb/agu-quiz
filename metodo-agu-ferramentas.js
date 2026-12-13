@@ -38,7 +38,7 @@ function resolve(a){
  if(!a||typeof a.section!=='string'||typeof a.text!=='string')return null;
  const s=$(a.section);if(!s?.matches('#read-full .method-section'))return null;
  const ps=paras(s),hits=ps.filter(p=>p.textContent===a.text);
- if(hits.length===1)return hits[0];
+ // Exige contexto também no resultado único: outra ocorrência idêntica pode ter sobrevivido a uma errata.
  const h=hits.filter(p=>{const i=ps.indexOf(p);return (ps[i-1]?.textContent.slice(-200)||'')===a.before&&(ps[i+1]?.textContent.slice(0,200)||'')===a.after});
  return h.length===1?h[0]:null
 }
@@ -49,7 +49,7 @@ function range(p,start,end){
  if(!first||!last)return null;const r=document.createRange();r.setStart(...first);r.setEnd(...last);return r
 }
 function selected(){
- const s=root.getSelection();if(!s||s.isCollapsed||s.rangeCount!==1||$('read-full').hidden)return null;
+ const s=root.getSelection();if(!current||$('book').hidden||$('study-panel').hidden||!s||s.isCollapsed||s.rangeCount!==1||$('read-full').hidden)return null;
  const r=s.getRangeAt(0),parent=n=>n.nodeType===1?n:n.parentElement;
  const p=parent(r.startContainer)?.closest('p,li,h2,h3,h4,h5,h6');
  if(!p||p!==parent(r.endContainer)?.closest('p,li,h2,h3,h4,h5,h6')||!p.closest('#read-full'))return null;
@@ -141,7 +141,7 @@ function add(){
 // Mesmos dados públicos do leitor normativo, carregados apenas quando solicitados.
 const lawScripts=['dados/legislacao-s13.js?v=20261114-leg06','dados/codigos-cc-cpc.js?v=20261115-codigos01','dados/legislacao-lei001.js?v=20261203-lei001','dados/legislacao-con-v1.js','dados/legislacao-lei002.js?v=20261203-lei002','dados/legislacao-lei002b.js?v=20261203-lei002b','dados/legislacao-lei002c.js?v=20261203-lei002c','dados/legislacao-oficial-bloco01.js?v=20261203-oficial01','dados/legislacao-oficial-bloco02.js?v=20261203-oficial02','dados/legislacao-cf88-integral.js?v=20261211-ec142','dados/cc-art206-lei15579.js?v=20261210-lei15579'];
 function laws(){
- if(!lawPromise)lawPromise=(async()=>{for(const src of lawScripts)await new Promise((ok,fail)=>{const s=el('script');s.src=src;s.onload=ok;s.onerror=fail;document.head.append(s)});return root.AGU_LEGAL_CORPUS?.laws||[]})();
+ if(!lawPromise)lawPromise=(async()=>{for(const src of lawScripts)await new Promise((ok,fail)=>{const s=el('script');s.src=src;s.onload=ok;s.onerror=fail;document.head.append(s)});return root.AGU_LEGAL_CORPUS?.laws||[]})().catch(e=>{lawPromise=null;throw e});
  return lawPromise
 }
 function references(text,corpus){
@@ -196,7 +196,7 @@ async function consult(){
 function open(trigger){
  if(!current||$('study-panel').hidden)return;
  if($('mode').value!=='integral'){$('toast').textContent='Use a leitura contínua para selecionar passagens e consultar normas.';return}
- selection=selected()||selection;const vp=visible(),a=selection?.anchor;origin={trigger,point:a&&vp?.anchor.text!==a.text?{anchor:a,ratio:0}:vp};capture();
+ selection=selected()||selection;const vp=visible(),a=selection?.anchor,p=resolve(a),r=p?.getBoundingClientRect();origin={trigger,point:r&&r.height?{anchor:a,ratio:Math.max(0,Math.min(1,(innerHeight*.35-r.top)/r.height))}:vp};capture();
  $('ux-leit-law').replaceChildren();status('');fill();$('ux-leit-dialog').showModal();$('ux-leit-selection').hidden=true
 }
 function init(){
@@ -213,13 +213,17 @@ function init(){
  $('ux-leit-add').addEventListener('click',add);$('ux-leit-consult').addEventListener('click',consult);$('ux-leit-close').addEventListener('click',()=>panel.close());
  panel.addEventListener('close',()=>{const old=origin;origin=null;selection=null;root.getSelection()?.removeAllRanges();floating.hidden=true;
  if(old?.point){const p=resolve(old.point.anchor);if(p)jump(p,old.point.ratio,old.trigger===floating)}
- if(old?.trigger!==floating)old?.trigger?.focus({preventScroll:true});
+ if(old&&old.trigger!==floating)old.trigger?.focus({preventScroll:true});
+ requestAnimationFrame(capture);
  });
 }
 function activate(id,edition){init();current={id,edition};selection=null;locked=true;guidedPoint=null;renderToken++;clearTimeout(scrollTimer);$('ux-leit-selection').hidden=true}
 function rendered(p=null,after=null){
  paint();if(raf){cancelAnimationFrame(raf);raf=0}
  const token=++renderToken;requestAnimationFrame(()=>{if(token!==renderToken||!current)return;if(p?.mode==='integral'){const target=resolve(p.anchor);if(target)jump(target,Number.isFinite(p.ratio)?p.ratio:0);else $('toast').textContent='Passagem salva alterada ou ambígua. Retomada pela seção.'}
+ if(p?.mode==='guided'){
+  const block=$('guided-block');if(block.textContent===p.blockText&&!$('read-guided').hidden)jump(block);else $('toast').textContent='Bloco salvo alterado ou ambíguo. Retomada pela seção.';
+ }
  locked=false;after?.();capture()})
 }
 function deactivate(){capture();renderToken++;clearTimeout(scrollTimer);current=null;selection=null;locked=true;if($('ux-leit-selection'))$('ux-leit-selection').hidden=true;for(const c of colors)root.CSS?.highlights?.delete('agu-leit-'+c)}
