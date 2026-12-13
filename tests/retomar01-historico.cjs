@@ -2,7 +2,7 @@
 const A=require('node:assert/strict'),C=require('node:crypto'),fs=require('node:fs'),path=require('node:path');
 const fixture=require('./fixtures/retomar01-projection.json');
 const sha=s=>C.createHash('sha256').update(s).digest('hex');
-const restoreCurrent=require('./atual-leg-1210-historico.cjs');
+const restoreCurrent=(source,file)=>require('./atual-leg-1210-historico.cjs')(require('./tjdft-df002-historico.cjs')(source,file),file);
 module.exports=(source,file)=>{
  source=restoreCurrent(source,file);
  const e=fixture[file];if(!e)return source;

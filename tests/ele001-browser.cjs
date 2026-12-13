@@ -4,7 +4,7 @@ const root=path.resolve(__dirname,'..'),zip={AGU_AUTHORED_BACKLOG:[]};zip.window
 for(const f of Object.keys(require('./fixtures/ele001-release.json')))vm.runInNewContext(fs.readFileSync(path.join(root,f),'utf8'),zip);
 const piso=require('./enap-piso-validacao.cjs').rows,pisoIds=new Set(piso.map(x=>x.id));
 const aut240=[...require('./aut240-lote02-validacao.cjs').rows,...require('./aut240-adm03-validacao.cjs').rows],autIds=new Set(aut240.map(x=>x.id));
-const {civ,df,esp01a,esp01aFiles}=require('./amb-piloto-001-counts.cjs');
+const {civ,df,df2,esp01a,esp01aFiles}=require('./amb-piloto-001-counts.cjs');
 const complement={AGU_AUTHORED_BACKLOG:[]};complement.window=complement;
 if(esp01a.questions)for(const file of esp01aFiles)vm.runInNewContext(fs.readFileSync(path.join(root,file),'utf8'),complement);
 const compQs=JSON.parse(JSON.stringify(complement.AGU_AUTHORED_BACKLOG)),compFs=JSON.parse(JSON.stringify(complement.AGU_ESP_IA01A_CARDS||[]));
@@ -71,9 +71,13 @@ const snapshot=()=>({q:Array.from(Q),c:AGUReview.searchCards(),d:AGUReview.deckL
    const dfIds=new Set(df.ids),dfDecks=new Set(dfRows.map(x=>x.code).filter(code=>!base.d.includes(code)));
    A.deepEqual(dfRows.map(x=>x.id),df.ids);A.equal(dfDecks.size,df.decks);
    A.deepEqual(now.c.filter(x=>dfIds.has(x.id)).map(fields),dfRows.map(fields));
-   A.deepEqual(now.c.filter(x=>!dfIds.has(x.id)&&!compFIds.has(x.id)&&!civIds.has(x.id)&&!fcIds.has(x.id)&&!tgF.has(x.id)&&!x.id.startsWith('ELE-LIV-')&&!enapIds.has(x.id)&&!espF.has(x.id)),base.c);
-   A.deepEqual(now.d.filter(x=>!dfDecks.has(x)&&!(esp01a.decks&&x==='ESP-IA-01A')&&!fcDecks.has(x)&&!/^ELE-0[1-6]$/.test(x)&&!(enapActive&&x==='ENAP-TGPFH-01')&&!(espF.size&&x==='ESP-IA-01')&&!(tgF.size&&x==='ENAP-TGPFH-02')),base.d);
-   A.equal(now.q.length-base.q.length,12+qIds.size+espQ.size+admIds.size+tgQ.size+pisoIds.size+autIds.size+compQIds.size);A.equal(now.c.length-base.c.length,12+enapIds.size+espF.size+tgF.size+fcIds.size+compFIds.size+civIds.size+df.ids.length);A.equal(now.d.length-base.d.length,6+(enapActive?1:0)+(espF.size?1:0)+(tgF.size?1:0)+fcDecks.size+esp01a.decks+df.decks);
+   if(df2.cards)vm.runInNewContext(fs.readFileSync(path.join(root,df2.asset),'utf8'),direitoFacil);
+   const df2Rows=Array.from(direitoFacil.window.AGU_DF002_CARDS||[]);
+   A.deepEqual(df2Rows.map(x=>x.id),df2.ids);A.deepEqual(now.c.filter(x=>df2.ids.includes(x.id)).map(fields),df2Rows.map(fields));
+   A.ok(df2.topics.every(code=>!base.d.includes(code)));
+   A.deepEqual(now.c.filter(x=>!dfIds.has(x.id)&&!df2.ids.includes(x.id)&&!compFIds.has(x.id)&&!civIds.has(x.id)&&!fcIds.has(x.id)&&!tgF.has(x.id)&&!x.id.startsWith('ELE-LIV-')&&!enapIds.has(x.id)&&!espF.has(x.id)),base.c);
+   A.deepEqual(now.d.filter(x=>!dfDecks.has(x)&&!df2.topics.includes(x)&&!(esp01a.decks&&x==='ESP-IA-01A')&&!fcDecks.has(x)&&!/^ELE-0[1-6]$/.test(x)&&!(enapActive&&x==='ENAP-TGPFH-01')&&!(espF.size&&x==='ESP-IA-01')&&!(tgF.size&&x==='ENAP-TGPFH-02')),base.d);
+   A.equal(now.q.length-base.q.length,12+qIds.size+espQ.size+admIds.size+tgQ.size+pisoIds.size+autIds.size+compQIds.size);A.equal(now.c.length-base.c.length,12+enapIds.size+espF.size+tgF.size+fcIds.size+compFIds.size+civIds.size+df.ids.length+df2.cards);A.equal(now.d.length-base.d.length,6+(enapActive?1:0)+(espF.size?1:0)+(tgF.size?1:0)+fcDecks.size+esp01a.decks+df.decks+df2.decks);
    for(const item of q){
     await p.evaluate(()=>setView('curriculum'));
     await p.locator('#agu-curricular-discipline').selectOption('ELE');

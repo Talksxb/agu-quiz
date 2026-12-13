@@ -1,0 +1,92 @@
+{
+  "candidate": "ee229837562201b553df9be5e68adf133a4c89f1a077c441fffe210199dde1c1",
+  "reviewSha256": "89e7a53897ea7cae7899fcdaf8f1a89be6180dba35d323343eeb278a7147463c",
+  "files": {
+    "index.html": {
+      "before": "f425b17444d3f2a3c3cf593b458de939e3024136e61c7e6179c0a4e9c9240bbe",
+      "after": "74679712ed3313fe2ebc5e3b7f7260f555c8e792df49e878a5217c11f1900868",
+      "markers": [
+        "<script src=\"dados/flashcards-tjdft-df002.js\"></script>"
+      ],
+      "changes": [
+        {
+          "before": "<script src=\"dados/flashcards-tjdft-df001.js\"></script>",
+          "after": "<script src=\"dados/flashcards-tjdft-df001.js\"></script>\n<script src=\"dados/flashcards-tjdft-df002.js\"></script>"
+        },
+        {
+          "before": "<script src=\"revisao-inteligente.js?v=20261212-ux-flash-materias\"></script>",
+          "after": "<script src=\"revisao-inteligente.js?v=20261212-tjdft-df002\"></script>"
+        }
+      ]
+    },
+    "revisao-inteligente.js": {
+      "before": "c7a14a362168deab38efd5a196fd2b57e73589bcd33174ed7d522545a5b24530",
+      "after": "2f6ecc2d2456a69f067aae16ba14bf38e37bbe7e0b2fc92c55dbcadfea0cb9c2",
+      "markers": [
+        "const DF002_CODES="
+      ],
+      "changes": [
+        {
+          "before": "// CIV-PAG-001: em falta, duplicidade ou validação incompleta, o lote inteiro fica fora.",
+          "after": "// TJDFT-DF002: somente o lote integral, com os IDs e as fontes da candidata revista.\nconst DF002_CODES=Object.freeze({\"tjdft-df002-cand-01\":\"PEN-25\",\"tjdft-df002-cand-02\":\"PEN-25\",\"tjdft-df002-cand-03\":\"PEN-25\",\"tjdft-df002-cand-04\":\"PEN-25\",\"tjdft-df002-cand-05\":\"PEN-25\",\"tjdft-df002-cand-06\":\"PEN-25\",\"tjdft-df002-cand-07\":\"PEN-25\",\"tjdft-df002-cand-08\":\"PEN-25\",\"tjdft-df002-cand-09\":\"PEN-19\",\"tjdft-df002-cand-10\":\"PEN-26\",\"tjdft-df002-cand-11\":\"PEN-25\"});\nconst DF002_HOSTS=new Set([\"portal.stf.jus.br\",\"processo.stj.jus.br\",\"scon.stj.jus.br\",\"www.planalto.gov.br\",\"www4.planalto.gov.br\"]);\nconst DF002_INPUT=Array.isArray(global.AGU_DF002_CARDS)?global.AGU_DF002_CARDS:[];\nfunction df002Source(url,hosts=DF002_HOSTS){\n try{const u=new URL(url);return u.protocol==='https:'&&hosts.has(u.hostname)&&!u.username&&!u.password&&!u.port;}catch(_){return false;}\n}\nconst DF002_CURATORIAL_HOSTS=new Set(['www.tjdft.jus.br']);\nconst DF002_CARDS=DF002_INPUT.length===Object.keys(DF002_CODES).length&&Object.keys(DF002_CODES).every((id,i)=>{\n const x=DF002_INPUT[i];\n return x?.id===id&&x.code===DF002_CODES[id]&&x.kind==='flashcard'&&x.publicavel===true&&x.notOfficial===true&&x.reviewedCandidateSha256===\"ee229837562201b553df9be5e68adf133a4c89f1a077c441fffe210199dde1c1\"&&['front','back','source','trap'].every(k=>typeof x[k]==='string'&&x[k].trim())&&df002Source(x.link)&&Array.isArray(x.additionalSources)&&x.additionalSources.every(s=>typeof s.label==='string'&&df002Source(s.url))&&typeof x.curatorialSource?.label==='string'&&df002Source(x.curatorialSource.url,DF002_CURATORIAL_HOSTS);\n})?DF002_INPUT:[];\n// CIV-PAG-001: em falta, duplicidade ou validação incompleta, o lote inteiro fica fora."
+        },
+        {
+          "before": "...DF001_CARDS,...OFFICIAL",
+          "after": "...DF001_CARDS,...DF002_CARDS,...OFFICIAL"
+        },
+        {
+          "before": "flashcards:DF001_CARDS.length+",
+          "after": "flashcards:DF002_CARDS.length+DF001_CARDS.length+"
+        },
+        {
+          "before": "const DECK_TITLES=Object.freeze({\n",
+          "after": "const DECK_TITLES=Object.freeze({\n \"PEN-19\":\"Colaboração premiada: prova e corroboração\",\n \"PEN-25\":\"Ação penal e justiça penal negociada\",\n \"PEN-26\":\"Juizado Especial Criminal: conexão e acordos\",\n"
+        },
+        {
+          "before": "(DF001_CARDS.includes(x)&&x.curatorialSource?",
+          "after": "((DF001_CARDS.includes(x)||DF002_CARDS.includes(x))&&x.curatorialSource?"
+        }
+      ]
+    }
+  },
+  "assets": {
+    "dados/flashcards-tjdft-df002.js": "d4fb6c4349a6f2298bb5d55292cf4777515afe44efcf0f3d6756f5cc0ab7825f"
+  },
+  "ids": {
+    "tjdft-df002-cand-01": "PEN-25",
+    "tjdft-df002-cand-02": "PEN-25",
+    "tjdft-df002-cand-03": "PEN-25",
+    "tjdft-df002-cand-04": "PEN-25",
+    "tjdft-df002-cand-05": "PEN-25",
+    "tjdft-df002-cand-06": "PEN-25",
+    "tjdft-df002-cand-07": "PEN-25",
+    "tjdft-df002-cand-08": "PEN-25",
+    "tjdft-df002-cand-09": "PEN-19",
+    "tjdft-df002-cand-10": "PEN-26",
+    "tjdft-df002-cand-11": "PEN-25"
+  },
+  "titles": {
+    "PEN-19": "Colaboração premiada: prova e corroboração",
+    "PEN-25": "Ação penal e justiça penal negociada",
+    "PEN-26": "Juizado Especial Criminal: conexão e acordos"
+  },
+  "cardSha256": {
+    "tjdft-df002-cand-01": "0f60c1fdc5bf553d6bf64f78d6afe9c2798c012d511cf03d8afd3815362a856f",
+    "tjdft-df002-cand-02": "94545be5e8af967e4d6b5302ab4fff23ba2f19d588aaae6ebe3dd47bdc676185",
+    "tjdft-df002-cand-03": "3dc095541e308803087e3a87aec3a087a611077f0cc1608ec6e590bcb6a618f3",
+    "tjdft-df002-cand-04": "515cd4a323c4ae4134e7998beb3d80e0baf636658a3e975f25d5b1aabcfda4b4",
+    "tjdft-df002-cand-05": "fd31e3d30b7bd50fa34247c6e9fe664ce6beec9ee8d1631a71f5d45e99cb140a",
+    "tjdft-df002-cand-06": "b3326529cfdbb49401b310b1a38c605112adcb86788cc53da29dfff2cf5e72e3",
+    "tjdft-df002-cand-07": "8997d3833ebcf0fd382613600c0216813c9b63fd2a6d8a306c549bda9efb23ce",
+    "tjdft-df002-cand-08": "0fb261fe8c02fda3701e096a8b4565f06ee53a7d712551b3fd6def9212821810",
+    "tjdft-df002-cand-09": "50a2802c63a966fa93345a898902efa1042f2bf6ce48cf1b83aa4b5b08969df0",
+    "tjdft-df002-cand-10": "4b40f83c9cc69159efaafc52bdb43d02e6ec762fb0a63105cc575a7bd0e88528",
+    "tjdft-df002-cand-11": "cdf09d0a0ee84eadf82ba93cf6a497ed2831455c8c3f3a92a8914bbfca9af304"
+  },
+  "baseline": {
+    "cards": 262,
+    "decks": 60,
+    "deltaCards": 11,
+    "deltaDecks": 3
+  }
+}

@@ -2,7 +2,7 @@
 const a=require('node:assert/strict'),fs=require('node:fs'),P=require('node:path'),vm=require('node:vm');
 const u=require('./aud-ux-browser-utils.cjs'),{chromium}=require('playwright');
 const R=P.resolve(__dirname,'..'),{rows,activeFiles,evidence}=require('./enap-piso-validacao.cjs');
-const {civ,df,esp01a,esp01aFiles}=require('./amb-piloto-001-counts.cjs');
+const {civ,df,df2,esp01a,esp01aFiles}=require('./amb-piloto-001-counts.cjs');
 const oldAut240=require('./aut240-lote02-validacao.cjs'),adm=require('./aut240-adm03-validacao.cjs');
 const aut240={rows:[...oldAut240.rows,...adm.rows],activeFiles:[...oldAut240.activeFiles,...adm.activeFiles]},aut240Ids=new Set(aut240.rows.map(q=>q.id));
 const complementIds=(k,n)=>Array.from({length:n},(_,i)=>'ESP-IA-01A-'+k+String(i+1).padStart(2,'0'));
@@ -18,7 +18,7 @@ const norm=s=>s.normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replace(/[
  const safe=async p=>await p.evaluate(()=>({Q,store:localStorage.getItem('agu_quiz_mvp1_2026'),decks:AGUReview.deckList(),cards:AGUReview.searchCards(),count:AGUReview.deck().flashcards}));
  try{
   const base=await browser.newPage({ignoreHTTPSErrors:!!live});
-  if(live)for(const asset of ['index.html',...activeFiles,...aut240.activeFiles,...(esp01a.questions?esp01aFiles:[]),...(df.cards?['dados/flashcards-tjdft-df001.js']:[])]){
+  if(live)for(const asset of ['index.html',...activeFiles,...aut240.activeFiles,...(esp01a.questions?esp01aFiles:[]),...(df.cards?['dados/flashcards-tjdft-df001.js']:[]),...(df2.cards?[df2.asset]:[])]){
    const target=new URL(asset,host.base);target.searchParams.set('checkPiso',Date.now());
    const r=await base.request.get(target.href);a.equal(r.status(),200,asset);a.deepEqual(await r.body(),fs.readFileSync(P.join(R,asset)),asset);
   }
@@ -34,8 +34,9 @@ const norm=s=>s.normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replace(/[
   a.deepEqual(actualCivil.map(c=>c.id),civilIds);a.ok(actualCivil.every(c=>c.code==='CIV-18'));
   const isDf=c=>c.id.startsWith('tjdft-df-cand-');
   a.deepEqual(orig.cards.filter(isDf).map(c=>c.id),df.ids);
-  a.equal(orig.cards.filter(c=>!isActualCompF(c)&&!civilIds.includes(c.id)&&!isDf(c)).length,228);
-  a.equal(orig.count,228+esp01a.cards+civ.cards+df.cards);
+  a.deepEqual(orig.cards.filter(c=>df2.ids.includes(c.id)).map(c=>c.id),df2.ids);
+  a.equal(orig.cards.filter(c=>!isActualCompF(c)&&!civilIds.includes(c.id)&&!isDf(c)&&!df2.ids.includes(c.id)).length,228);
+  a.equal(orig.count,228+esp01a.cards+civ.cards+df.cards+df2.cards);
   a.equal(orig.decks.filter(d=>d.code==='ESP-IA-01A').length,esp01a.decks);
   await base.close();
   a.equal(new Set(rows.map(q=>norm(q.stem))).size,rows.length);
@@ -84,7 +85,7 @@ const norm=s=>s.normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replace(/[
    a.deepEqual(saved.answers[0],first);a.equal(saved.answers.length,1+tested);
    a.deepEqual(await p.evaluate(()=>AGUReview.deckSession()),legacyReview);a.deepEqual(after.cards,orig.cards);a.equal(after.count,orig.count);
    a.deepEqual(errors,[]);a.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
-   console.log('ENAP_PISO_BROWSER_OK',width,'tested',tested,'bank',after.Q.length,'cards',228+esp01a.cards+civ.cards+df.cards);
+   console.log('ENAP_PISO_BROWSER_OK',width,'tested',tested,'bank',after.Q.length,'cards',228+esp01a.cards+civ.cards+df.cards+df2.cards);
    await p.close();
   }
  }finally{await browser.close();host.close();}
