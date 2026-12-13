@@ -4,7 +4,7 @@
 const $=id=>document.getElementById(id),KEY='agu_livros_reader_v1';
 const categories=['Regra','Exceção','Requisito','Prazo','Jurisprudência'];
 const colors=['regra','excecao','requisito','prazo','jurisprudencia'];
-let current=null,selection=null,origin=null,options=[],raf=0,locked=true,lawPromise=null,lastCapture=0;
+let current=null,selection=null,origin=null,options=[],raf=0,locked=true,lawPromise=null,lastCapture=0,renderToken=0,guidedPoint=null,scrollTimer=0;
 const el=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n};
 const btn=(label,fn)=>{const b=el('button',label);b.type='button';b.addEventListener('click',fn);return b};
 const status=s=>{if($('ux-leit-status'))$('ux-leit-status').textContent=s};
@@ -73,7 +73,7 @@ function paint(){
 function visible(){
  if(!current||$('book').hidden||$('study-panel').hidden||$('read-full').hidden)return null;
  const y=innerHeight*.35;let best=null,distance=Infinity;
- for(const p of sections().flatMap(paras)){const r=p.getBoundingClientRect();if(r.bottom<=0||r.top>=innerHeight||!r.height)continue;
+ for(const p of sections().filter(s=>{const r=s.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight}).flatMap(paras)){const r=p.getBoundingClientRect();if(r.bottom<=0||r.top>=innerHeight||!r.height)continue;
  const d=Math.max(r.top-y,y-r.bottom,0);if(d<distance){best=p;distance=d;if(!d)break}}
  if(!best)return null;const r=best.getBoundingClientRect();
  return {edition:current.edition,mode:'integral',anchor:anchor(best),ratio:Math.max(0,Math.min(1,(y-r.top)/r.height))}
@@ -81,22 +81,25 @@ function visible(){
 function savePoint(p){
  if(p&&current&&JSON.stringify(read()?.t.position)!==JSON.stringify(p))write(t=>({...t,position:p}))
 }
-function capture(){if(!locked&&!$('ux-leit-dialog')?.open)savePoint(visible())}
+function capture(){if(locked||$('ux-leit-dialog')?.open||!current||$('book').hidden||$('study-panel').hidden)return;
+ if($('mode').value==='guided'){const r=$('guided-block').getBoundingClientRect();if(r.height&&r.bottom>0&&r.top<innerHeight)savePoint(guidedPoint);return}
+ const p=visible();if(p){const i=root.AGUMethod.indexForSectionId(p.anchor.section);if(i>=0)root.AGULivros?.remember(i);savePoint(p)}
+}
 function guided(i,text){
- if(!current||locked||$('mode').value!=='guided'||$('study-panel').hidden||!text||text.length>12000)return;
- const section=root.AGUMethod.sectionId(i);if(section)savePoint({edition:current.edition,mode:'guided',section,blockText:text})
+ if(!current||$('mode').value!=='guided'||!text||text.length>12000)return;
+ const section=root.AGUMethod.sectionId(i);guidedPoint=section?{edition:current.edition,mode:'guided',section,blockText:text}:null;capture()
 }
 function point(id,edition,requested){
- const p=read(id)?.t.position;if(!p||p.edition!==edition||!['guided','integral'].includes(p.mode))return null;
- const section=p.mode==='guided'?p.section:p.anchor?.section;
- return typeof section==='string'&&(!requested||section===requested)?p:null
+ const r=read(id),p=r?.t.position;if(!p||p.edition!==edition||!['guided','integral'].includes(p.mode))return null;
+ const section=p.mode==='guided'?p.section:p.anchor?.section,legacy=r.db[id]?.sectionId;
+ return typeof section==='string'&&(!requested||section===requested)&&(!legacy||legacy===section)?p:null
 }
 function jump(p,ratio=0,focus=false){
  if(!p)return;const r=p.getBoundingClientRect();
  root.scrollBy(0,r.top+Math.max(0,Math.min(1,ratio))*r.height-innerHeight*.35);
  if(focus){p.tabIndex=-1;p.focus({preventScroll:true})}
 }
-root.addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;const now=performance.now();if(now-lastCapture>=200){lastCapture=now;capture()}})},{passive:true});
+root.addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;const now=performance.now();if(now-lastCapture>=200){lastCapture=now;capture()}else{clearTimeout(scrollTimer);scrollTimer=setTimeout(capture,210)}})},{passive:true});
 root.addEventListener('pagehide',capture);
 function chosen(){
  if(selection)return selection;
@@ -166,7 +169,7 @@ function link(label,url){const a=el('a',label);a.href=url;a.target='_blank';a.re
 async function consult(){
  const target=chosen(),out=$('ux-leit-law');out.replaceChildren();
  if(!target){out.append(el('p','Escolha um parágrafo ou selecione a referência.'));return}
- const id=current.id,edition=current.edition;out.append(el('p','Consultando a biblioteca local…'));
+ const id=current.id,edition=current.edition;if(origin&&!origin.point)origin.point={anchor:target.anchor,ratio:0};out.append(el('p','Consultando a biblioteca local…'));
  try{
  const corpus=await laws();if(current?.id!==id||current.edition!==edition||!$('ux-leit-dialog').open)return;
  out.replaceChildren();const refs=references(target.quote,corpus);
@@ -191,7 +194,7 @@ async function consult(){
 function open(trigger){
  if(!current||$('study-panel').hidden)return;
  if($('mode').value!=='integral'){$('toast').textContent='Use a leitura contínua para selecionar passagens e consultar normas.';return}
- selection=selected()||selection;origin={trigger,point:visible()};capture();
+ selection=selected()||selection;const vp=visible(),a=selection?.anchor;origin={trigger,point:a&&vp?.anchor.text!==a.text?{anchor:a,ratio:0}:vp};capture();
  $('ux-leit-law').replaceChildren();status('');fill();$('ux-leit-dialog').showModal();$('ux-leit-selection').hidden=true
 }
 function init(){
@@ -211,12 +214,12 @@ function init(){
  if(old?.trigger!==floating)old?.trigger?.focus({preventScroll:true});
  });
 }
-function activate(id,edition){init();current={id,edition};selection=null;locked=true;$('ux-leit-selection').hidden=true}
+function activate(id,edition){init();current={id,edition};selection=null;locked=true;guidedPoint=null;renderToken++;clearTimeout(scrollTimer);$('ux-leit-selection').hidden=true}
 function rendered(p=null,after=null){
  paint();if(raf){cancelAnimationFrame(raf);raf=0}
- requestAnimationFrame(()=>{if(p?.mode==='integral'){const target=resolve(p.anchor);if(target)jump(target,Number.isFinite(p.ratio)?p.ratio:0);else $('toast').textContent='Passagem salva alterada ou ambígua. Retomada pela seção.'}
- locked=false;after?.()})
+ const token=++renderToken;requestAnimationFrame(()=>{if(token!==renderToken||!current)return;if(p?.mode==='integral'){const target=resolve(p.anchor);if(target)jump(target,Number.isFinite(p.ratio)?p.ratio:0);else $('toast').textContent='Passagem salva alterada ou ambígua. Retomada pela seção.'}
+ locked=false;after?.();capture()})
 }
-function deactivate(){capture();current=null;selection=null;locked=true;if($('ux-leit-selection'))$('ux-leit-selection').hidden=true;for(const c of colors)root.CSS?.highlights?.delete('agu-leit-'+c)}
+function deactivate(){capture();renderToken++;clearTimeout(scrollTimer);current=null;selection=null;locked=true;if($('ux-leit-selection'))$('ux-leit-selection').hidden=true;for(const c of colors)root.CSS?.highlights?.delete('agu-leit-'+c)}
 root.AGULeitTools={activate,rendered,deactivate,capture,guided,point};
 })(window);
