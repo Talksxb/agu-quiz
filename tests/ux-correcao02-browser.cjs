@@ -39,7 +39,7 @@ const banks=p=>p.evaluate(()=>({practice:Q,official:AGUCurrentQuestions.items,ca
   await old.route('**/index.html?abrir=praticar',r=>r.fulfill({body:before,contentType:'text/html;charset=utf-8'}));
   await old.goto(url);
   const baseline=await banks(old);await old.close();
- const added=[...(withoutPayment===html?[]:paymentFixture.ids),...(withoutDf2===html?[]:Object.keys(require('./fixtures/tjdft-df002-projection.json').ids))];
+ const added=[...(withoutPayment===html?[]:paymentFixture.ids),...(withoutDf2===html?[]:Object.keys(require('./fixtures/tjdft-df002-projection.json').ids)),...(withoutDf4===html?[]:Object.keys(require('./fixtures/tjdft-df004-projection.json').ids))];
   const widths=[320,390,430,1280];
   for(const width of widths){
    const p=await b.newPage({viewport:{width,height:width===320?568:820},isMobile:width<=430,hasTouch:width<=430});
