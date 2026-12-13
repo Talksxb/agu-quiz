@@ -89,8 +89,10 @@ function guided(i,text){
  if(!current||$('mode').value!=='guided'||!text||text.length>12000)return;
  const section=root.AGUMethod.sectionId(i);guidedPoint=section?{edition:current.edition,mode:'guided',section,blockText:text}:null;capture()
 }
+function modeFor(id,edition){const m=read(id)?.t.mode;return m?.edition===edition&&['integral','guided'].includes(m.value)?m.value:null}
+function setMode(value){if(current&&['integral','guided'].includes(value))write(t=>({...t,mode:{edition:current.edition,value}}))}
 function point(id,edition,requested){
- const r=read(id),p=r?.t.position;if(!p||p.edition!==edition||!['guided','integral'].includes(p.mode))return null;
+ const r=read(id),p=r?.t.position,mode=modeFor(id,edition);if(!p||p.edition!==edition||!['guided','integral'].includes(p.mode)||(mode&&mode!==p.mode))return null;
  const section=p.mode==='guided'?p.section:p.anchor?.section,legacy=r.db[id]?.sectionId;
  return typeof section==='string'&&(!requested||section===requested)&&(!legacy||legacy===section)?p:null
 }
@@ -221,5 +223,5 @@ function rendered(p=null,after=null){
  locked=false;after?.();capture()})
 }
 function deactivate(){capture();renderToken++;clearTimeout(scrollTimer);current=null;selection=null;locked=true;if($('ux-leit-selection'))$('ux-leit-selection').hidden=true;for(const c of colors)root.CSS?.highlights?.delete('agu-leit-'+c)}
-root.AGULeitTools={activate,rendered,deactivate,capture,guided,point};
+root.AGULeitTools={activate,rendered,deactivate,capture,guided,point,modeFor,setMode};
 })(window);
