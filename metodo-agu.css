@@ -78,3 +78,20 @@ body:has(#catalog){background:#f8f6f2;color:#29262d}
 .wrap button.method-primary:hover:not(:disabled){background:var(--agu-study-action-hover,#4e3054);border-color:var(--agu-study-action-hover,#4e3054);filter:none}
 .wrap button.method-primary:focus-visible,
 .wrap #civ-review-return:focus-visible{outline:3px solid var(--agu-study-focus,#87531e);outline-offset:3px}
+
+/* UX-LEIT-007A: uma entrada compacta; seleção contextual e diálogo nativo. */
+#ux-leit-dialog{max-width:min(42rem,calc(100% - 24px));width:100%;max-height:calc(100% - 24px);overflow:auto;border:1px solid var(--ux-line);border-radius:12px;padding:16px;background:#fff;color:var(--ux-ink)}
+#ux-leit-dialog::backdrop{background:rgba(32,25,32,.45)}
+#ux-leit-dialog label{display:block;margin-top:10px}
+#ux-leit-dialog :is(button,select){min-height:44px;max-width:100%;white-space:normal}
+#ux-leit-dialog a{color:#633c69;display:inline-block;padding:8px 0}
+#ux-leit-dialog p{overflow-wrap:anywhere}
+#ux-leit-dialog .ux-leit-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+#ux-leit-dialog .ux-leit-mark{border-top:1px solid var(--ux-line);padding:10px 0}
+#ux-leit-dialog .ux-leit-mark button{margin:4px 6px 4px 0}
+#ux-leit-selection{position:fixed;bottom:max(12px,env(safe-area-inset-bottom));right:12px;z-index:20;box-shadow:0 2px 10px #0003;background:#fff;border:2px solid #633c69;color:#543358;max-width:calc(100% - 24px)}
+::highlight(agu-leit-regra){background:#e0efdf;color:#202920}
+::highlight(agu-leit-excecao){background:#f6e1e9;color:#39232d}
+::highlight(agu-leit-requisito){background:#dce9f8;color:#233649}
+::highlight(agu-leit-prazo){background:#faedc7;color:#493b16}
+::highlight(agu-leit-jurisprudencia){background:#e9def6;color:#3d294e}
