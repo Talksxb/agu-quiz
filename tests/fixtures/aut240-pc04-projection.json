@@ -1,0 +1,73 @@
+{
+  "base": "956d8a9a4b6b063edd579b0ddd4a933bf765c1e2",
+  "path": "dados/questoes-autorais-aut240-pc04.js",
+  "tag": "<script src=\"dados/questoes-autorais-aut240-pc04.js\"></script>",
+  "topic": "PC/Liquidação, cumprimento e execução",
+  "candidate": "a67f8c3fe5a701a34bd01b928534fcf672e6c2f7de6005d5588dbb84d74d3804",
+  "review": "1189da45cb7da22ccd573b02f807943ded32144f7c223f55278c34bbe77cd8e5",
+  "differential": "b0e69f41927caa1cae9acd319abe7ee7d14fd20a5ac7b0d382c0cdab0d4ef34e",
+  "index": {
+    "before": "aec3a1fd5e607737ac39650762a9fa34d34ad06e989094d93f3f9d8545b881fe",
+    "after": "6ce3ca2bf0862d602cdaf0123d8755975ee32738965b73be1e1595ea3965125f",
+    "anchor": "<script src=\"dados/questoes-autorais-aut240-adm03.js\"></script>",
+    "replacement": "<script src=\"dados/questoes-autorais-aut240-adm03.js\"></script>\n<script src=\"dados/questoes-autorais-aut240-pc04.js\"></script>"
+  },
+  "scriptSha256": "11cc100a038cf9d6fdd53479d919a7804988da3d5e6b64c2661059cb7ebd2326",
+  "rowsSha256": "1d2bb7390f88f8debe92d5a73713e7a85941784d853d9fc6c58a65c22c64df85",
+  "baseline": {
+    "runtime": 254,
+    "objective": 250,
+    "series": 28,
+    "delta": 6
+  },
+  "material": {
+    "AUT240-PC-001": {
+      "materialSha256": "d2c422c6d030b4652e0db74a7e4c1b73cf211c153601588fab6644fd281efab7",
+      "rowSha256": "c98282c5ab34069b0ac026c7863e3bf7e153353360343dfdc33a8fb76adbb5a2",
+      "curricularIds": [
+        "PC-21"
+      ],
+      "key": 2
+    },
+    "AUT240-PC-002": {
+      "materialSha256": "28baf9ce4b713dc31819ba1f3d2c20dc693a3dcf6e843cbdd20cc825c73c0f92",
+      "rowSha256": "fac80984171f9fcdb576b935ebec20e55640135d284d165e5e0c44c0c93d334e",
+      "curricularIds": [
+        "PC-21"
+      ],
+      "key": 3
+    },
+    "AUT240-PC-003": {
+      "materialSha256": "75e5043f239fee6de25a34a43cd74f7035fa75ef2bbc96cc73a83980ec7fd95f",
+      "rowSha256": "f4acff008fe9e5207d944909222e24a24fa6d79cd12df107b001551ba547924f",
+      "curricularIds": [
+        "PC-22"
+      ],
+      "key": 0
+    },
+    "AUT240-PC-004": {
+      "materialSha256": "2e933d60e520b44278a6649a317835c580d12fe1143b57885a83dd4f172b59d9",
+      "rowSha256": "bec86daf75b3a0d709ab68c5e39df9990034600e077af9ab34657b383de71014",
+      "curricularIds": [
+        "PC-22"
+      ],
+      "key": 4
+    },
+    "AUT240-PC-005": {
+      "materialSha256": "a119d101f2471cc423ab707fbab4aaa4f053bd761c3d66f42f861fb93d6ab326",
+      "rowSha256": "5e0aa7d00236b6148d41c934fe53a8ced897b933a3eb01933a63327f7a54dd1f",
+      "curricularIds": [
+        "PC-22"
+      ],
+      "key": 1
+    },
+    "AUT240-PC-006": {
+      "materialSha256": "2d4ef82f9fe62fded1c37f1fa4ec4cb807be3511b956d91699d0a1d7ecef7ce4",
+      "rowSha256": "00561ff6d175b1daf03fc6d6225b841dc1e2a9dca7034b9ff7ba75afae6ef312",
+      "curricularIds": [
+        "PC-23"
+      ],
+      "key": 2
+    }
+  }
+}

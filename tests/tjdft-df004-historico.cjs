@@ -3,6 +3,7 @@ const A=require('node:assert/strict'),C=require('node:crypto'),fs=require('node:
 const fixture=require('./fixtures/tjdft-df004-projection.json'),sha=s=>C.createHash('sha256').update(s).digest('hex');
 const asset='dados/flashcards-tjdft-df004.js';
 module.exports=(source,file)=>{
+ source=require('./aut240-pc04-historico.cjs')(source,file);
  const e=fixture.files[file];if(!e)return source;
  const buffer=Buffer.isBuffer(source);const initial=buffer?source.toString('utf8'):source;
  if(!e.markers.some(m=>initial.includes(m)))return source;
@@ -18,7 +19,7 @@ module.exports=(source,file)=>{
 if(require.main===module){
  const read=f=>fs.readFileSync(path.join(__dirname,'..',f));
  for(const [file,e] of Object.entries(fixture.files)){
-  const live=read(file),prior=module.exports(live,file);
+  const live=require('./aut240-pc04-historico.cjs')(read(file),file),prior=module.exports(live,file);
   A.equal(sha(live),e.after);A.equal(sha(prior),e.before);
   A.deepEqual(module.exports(prior,file),prior);
   A.throws(()=>module.exports(Buffer.concat([live,Buffer.from('\n')]),file),/DF004: entrada exata/);

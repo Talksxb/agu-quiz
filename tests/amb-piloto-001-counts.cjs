@@ -29,7 +29,7 @@ const mora=html.includes('<script src="dados/flashcards-civ-mora-leitura.js"></s
 const pagIds=html.includes('<script src="dados/flashcards-civ-pag03.js"></script>')?require('./fixtures/civ-pag03-projection.json').ids:[];
 const civ=Object.freeze({cards:mora+pagIds.length,mora,pagIds});
 const piso=require('./enap-piso-validacao.cjs').rows.length;
-const aut240=require('./aut240-lote02-validacao.cjs').rows.length+require('./aut240-adm03-validacao.cjs').rows.length;
+const aut240=require('./aut240-lote02-validacao.cjs').rows.length+require('./aut240-adm03-validacao.cjs').rows.length+require('./aut240-pc04-validacao.cjs').rows.length;
 const withEle=x=>({questions:x.questions+(ele?12+(enapQ?10:0):0)+esp.questions+esp01a.questions+adm+tg.questions+piso+aut240,cards:x.cards+(ele?12+(enap?8:0):0)+esp.cards+esp01a.cards+tg.cards+fc001.cards+civ.cards+df.cards+df2.cards+df4.cards,decks:x.decks+(ele?6+(enap?1:0):0)+esp.decks+esp01a.decks+tg.decks+fc001.decks+df.decks+df2.decks+df4.decks});
 const hasPC16=html.includes('<script src="dados/questoes-autorais-pc16.js"></script>');
 const pilot=process.env.AGU_AMB_HISTORICAL_PROJECTION!=='1';
