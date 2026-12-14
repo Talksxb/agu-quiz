@@ -17,7 +17,8 @@ const server=http.createServer((req,res)=>{
    await p.addInitScript(({key,legacy})=>{if(!localStorage.getItem(key))localStorage.setItem(key,JSON.stringify(legacy))},{key,legacy});
    await p.goto('http://127.0.0.1:'+server.address().port+'/?abrir=lei');
    const cf=await p.evaluate(()=>{const x=AGU_LEGAL_CORPUS.laws.find(n=>n.id==='CF88');return {edition:x.fullCf88Edition||null,articles:x.articles.length,units:x.articles.reduce((s,a)=>s+a.clauses.length,0)};});
-   assert.deepEqual(cf,cf.edition==='EC142'?{edition:'EC142',articles:428,units:3497}:{edition:null,articles:47,units:523});
+   const ec143=await p.locator('script[src^="dados/legislacao-cf88-ec143.js?"]').count();
+  assert.deepEqual(cf,ec143?{edition:'EC143',articles:434,units:3605}:cf.edition==='EC142'?{edition:'EC142',articles:428,units:3497}:{edition:null,articles:47,units:523});
    const extra=await p.locator('script[src^="dados/legislacao-estatais-13303.js?"]').count();
    assert.deepEqual(await p.evaluate(()=>AGULegal.stats()),{laws:19+extra,articles:3992+cf.articles-47+98*extra,units:5442+cf.units-523+616*extra,relations:61});
    assert.equal(await p.evaluate(()=>AGULegal.peek().unit),legacy.unit);

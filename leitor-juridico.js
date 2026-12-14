@@ -24,7 +24,7 @@ const lawMatters={
 const ec142Links=Object.freeze({'CF88:art5':'5','CF88:art15':'15','CF88:art22':'22','CF88:art23':'23','CF88:art24':'24','CF88:art40':'40','CF88:art49':'49','CF88:art84':'84','CF88:art103-B':'103-b','CF88:art130-A':'130-a','CF88:art144':'144'});
 const matterNames=['Todas','Direito Constitucional','Direito Administrativo','Direito Financeiro','Direito Civil','Direito Processual Civil','Direito Tributário','Direito Penal e Processual Penal','Transversal'];
 let lawMatter='Todas',lawPickerOpen=false;
-const defaults=()=>{const first=laws[0]?.fullCf88Edition==='EC142'?(byId.get('CF88:art37')||articles[0]):articles[0];return {article:first?.id||'',unit:first?.clauses[0]?.id||'',tab:'juris',mobile:'text',notes:{}};};
+const defaults=()=>{const first=Boolean(laws[0]?.fullCf88Edition)?(byId.get('CF88:art37')||articles[0]):articles[0];return {article:first?.id||'',unit:first?.clauses[0]?.id||'',tab:'juris',mobile:'text',notes:{}};};
 let state=defaults();
 try{const prior=JSON.parse(localStorage.getItem(KEY)||'null');if(prior&&typeof prior==='object'&&prior.notes&&typeof prior.notes==='object')state={...state,...prior}}catch(_){}
 if(!byId.has(state.article)){state=defaults()}
@@ -178,7 +178,7 @@ function showLawPicker(){
 }
 function gotoArticle(value){
  const raw=String(value||'').trim(),number=raw.replace(/^art(?:igo)?\.\s*/i,'').replace(/º|\.$/g,'').replace(/\s/g,'');
- const a=current(),isCF=a?.law?.fullCf88Edition==='EC142';
+ const a=current(),isCF=Boolean(a?.law?.fullCf88Edition);
  const explicitAdct=isCF&&/^adct/i.test(number),withinAdct=isCF&&a.id.startsWith('CF88:adct')&&!/^cf/i.test(number);
  const bare=isCF?number.replace(/^(?:adct|cf)/i,'').toUpperCase():number.replace(/\./g,'');
  const id=isCF?(explicitAdct||withinAdct?'CF88:adct'+bare.replace('-',''):'CF88:art'+bare):a?.law.id+':art'+bare;
@@ -383,6 +383,18 @@ const option=(id,label,selected)=>'<option value="'+esc(id)+'"'+(selected?' sele
 const matterBadges=law=>(lawMatters[law.id]||['Sem classificação']).map(m=>'<span class="agu-matter-badge">'+esc(m)+'</span>').join('');
 const availableLaws=laws.filter(l=>lawMatter==='Todas'||(lawMatters[l.id]||[]).includes(lawMatter));
 const activeInFilter=availableLaws.some(l=>l.id===a.law.id);
+
+const ec143Pages=Object.freeze({'CF88:art17':1,'CF88:art37':1,'CF88:art100':1,'CF88:art109':1,'CF88:art149':1,'CF88:art164-B':1,'CF88:art164-C':1,'CF88:art165-A':1,'CF88:art165-B':1,'CF88:art166':2,'CF88:art175-A':2,'CF88:art195':2,'CF88:art212-A':2,'CF88:adct126':3,'CF88:adct126A':3});
+function legalSourceLinks(a,unit){
+ const official=a.id.startsWith('CF88:adct')&&a.law.sourceAdct?a.law.sourceAdct:a.law.source;
+ const ec=a.law.fullCf88Edition==='EC143', number=ec?ec143Pages[a.id]:null;
+ const continuation=a.id==='CF88:art165-B'&&/^CF88:art165-B:(?:VII|VIII|IX|X|p[1-3](?::[IVX]+)?)$/.test(unit);
+ const page=number&&(continuation?2:number);
+ const anchor=(url,label)=>'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+'</a>';
+ const base=anchor(official,ec?'Abrir edição-base da Câmara (EC 142)':'Abrir texto oficial completo da norma');
+ const detail=page?' · '+anchor('https://pesquisa.in.gov.br/imprensa/jsp/visualiza/index.jsp?jornal=613&pagina='+page+'&data=13/12/2026&totalArquivos=3','Alteração oficial da EC 143 (DOU 233-F, p. '+page+')'):'';
+ return '<p>'+base+detail+'</p>';
+}
 const statusLabel=l=>l.contentImport==='official_snapshot'?'texto da fonte oficial':l.contentImport==='mirror_unverified'?'espelho não cotejado':l.contentCoverage==='integral'?'texto integral conferido':'seleção parcial';
 const matterControls='<div class="agu-matter-options" role="group" aria-label="Filtrar normas por matéria">'+matterNames.map(m=>{
  const count=m==='Todas'?laws.length:laws.filter(l=>(lawMatters[l.id]||[]).includes(m)).length;
@@ -394,11 +406,11 @@ let nav='<section class="agu-pane agu-index"><h3>Estrutura normativa</h3>'+ (roo
 nav+='<h4>'+esc(a.law.title)+'</h4><p class="agu-muted">'+(largeLaw?'Artigos '+(start+1)+'–'+(start+visibleArticles.length)+' de '+a.law.articles.length+'; use o número ou a divisão para ir a outro trecho.':a.law.articles.length+' artigos disponíveis nesta norma.')+'</p>';
 for(const x of visibleArticles)nav+='<button class="agu-index-entry '+(x.id===a.id?'selected':'')+'" data-search="'+esc((x.label+' '+x.topic+' '+a.law.title).toLowerCase())+'" onclick="AGULegal.article(\''+esc(x.id)+'\',true)">'+esc(x.label)+' · '+esc(x.topic||'Leitura livre')+'</button>';
 nav+='</section>';
-let mid='<section class="agu-pane agu-document"><p class="agu-muted">'+esc(a.law.title)+' · '+esc(structureLabel(a))+'</p><div class="agu-selected-matters" role="group" aria-label="Matérias da norma (etiquetas editoriais)">'+matterBadges(a.law)+'</div><p class="agu-muted">Etiquetas da norma, sem certificação curricular dos artigos.</p><h2 tabindex="-1">'+esc(a.label)+'</h2><button class="agu-light agu-change-law" type="button" onclick="AGULegal.showLawPicker()">Trocar norma</button><p class="agu-muted">Fonte: '+esc(a.law.sourceVersion)+' · referência de '+esc(a.law.checkedOn)+'</p><p><a href="'+esc(a.id.startsWith('CF88:adct')&&a.law.sourceAdct?a.law.sourceAdct:a.law.source)+'" target="_blank" rel="noopener noreferrer">Abrir texto oficial completo da norma</a></p>'+(root.AGUConsolidation?.versionPanel(state.unit)||'');
+let mid='<section class="agu-pane agu-document"><p class="agu-muted">'+esc(a.law.title)+' · '+esc(structureLabel(a))+'</p><div class="agu-selected-matters" role="group" aria-label="Matérias da norma (etiquetas editoriais)">'+matterBadges(a.law)+'</div><p class="agu-muted">Etiquetas da norma, sem certificação curricular dos artigos.</p><h2 tabindex="-1">'+esc(a.label)+'</h2><button class="agu-light agu-change-law" type="button" onclick="AGULegal.showLawPicker()">Trocar norma</button><p class="agu-muted">Fonte: '+esc(a.law.sourceVersion)+' · referência de '+esc(a.law.checkedOn)+'</p>'+legalSourceLinks(a,state.unit)+''+(root.AGUConsolidation?.versionPanel(state.unit)||'');
 if(a.law.contentImport==='mirror_unverified')mid+='<p class="agu-notice"><b>Texto de referência, ainda sem cotejo integral:</b> importado de espelho público do Planalto em 12/10/2026. Pode conter incorreções ou alterações posteriores. Para fundamentação jurídica, confira a fonte oficial. Não há vínculo curricular automático para estes artigos.</p>';
 else if(a.law.contentImport==='official_snapshot')mid+='<p class="agu-notice"><b>Texto da fonte oficial importado em bloco.</b> A captura não certifica vigência ou aplicabilidade de cada dispositivo. Notas, vetos e revogações são apresentados como constam na fonte.</p>';
 else if(a.law.contentCoverage==='partial')mid+='<p class="agu-muted">Norma parcialmente incorporada: a seleção de artigos não corresponde ao texto integral da norma.</p>';
-if(a.law.contentCoverage==='integral')mid+='<p class="agu-notice"><b>Texto integral incorporado</b> · '+(a.law.fullCf88Edition?'CF e ADCT na edição da Câmara até a EC 142/2026. Para ir ao Ato, informe, por exemplo, “ADCT 140”. ':'' )+(divisions.length?'Navegue pelos capítulos no Índice ou avance artigo a artigo.':'Navegue pelo índice de artigos ou avance artigo a artigo.')+' Cotejo textual completo; auditoria jurídica não certificada.</p>';
+if(a.law.contentCoverage==='integral')mid+='<p class="agu-notice"><b>Texto integral incorporado</b> · '+(a.law.fullCf88Edition==='EC143'?'CF e ADCT: edição Câmara até a EC 142/2026, atualizada pelo delta do DOU da EC 143/2026. Para ir ao Ato, informe, por exemplo, “ADCT 140”. ':a.law.fullCf88Edition?'CF e ADCT na edição da Câmara até a EC 142/2026. Para ir ao Ato, informe, por exemplo, “ADCT 140”. ':'' )+(divisions.length?'Navegue pelos capítulos no Índice ou avance artigo a artigo.':'Navegue pelo índice de artigos ou avance artigo a artigo.')+' Cotejo textual completo; auditoria jurídica não certificada.</p>';
 if(a.id===a.law.articles[0].id&&a.law.frontMatter)mid+='<details><summary>Ementa e preâmbulo</summary>'+a.law.frontMatter.map(t=>'<p>'+esc(t)+'</p>').join('')+(a.law.frontMatterEditorialNotes||[]).map(n=>'<p class="agu-muted">Nota editorial da ementa: '+esc(n.text)+'</p>').join('')+'</details>';
 if(ec142Links[a.id])mid+='<div class="agu-notice"><b>Alteração pela EC 142/2026.</b><p>'+(a.law.fullCf88Edition?'A redação desta edição já incorpora a emenda. ':'Este recorte foi publicado antes da emenda. '+(a.id==='CF88:art22'?'O inciso XXII abaixo é a redação anterior. ':''))+'<a href="ec-142-2026.html#cf-'+ec142Links[a.id]+'">Ver a alteração neste artigo</a>.</p></div>';
 for(const note of a.sourceNotices||[])mid+='<div class="agu-notice"><b>Ressalva da fonte</b><p>'+esc(note.text)+'</p><a href="'+esc(note.url)+'" target="_blank" rel="noopener noreferrer">Conferir ressalva na fonte oficial</a></div>';

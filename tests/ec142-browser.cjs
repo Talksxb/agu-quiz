@@ -18,7 +18,7 @@ const server=http.createServer((q,s)=>{
   await p.goto(new URL('?abrir=lei&norma=CF88&dispositivo=CF88%3Aart'+n+(n===49?'%3AV':'%3Acaput'),base).href);
   await p.getByRole('link',{name:'EC 142/2026: Segurança Pública'}).waitFor();
   assert.equal(await p.getByRole('link',{name:'Ver a alteração neste artigo'}).getAttribute('href'),'ec-142-2026.html#cf-'+n);
-  const full=await p.evaluate(()=>AGU_LEGAL_CORPUS.laws.find(x=>x.id==='CF88').fullCf88Edition==='EC142');
+  const full=await p.evaluate(()=>['EC142','EC143'].includes(AGU_LEGAL_CORPUS.laws.find(x=>x.id==='CF88').fullCf88Edition));
   if(full){await p.getByText(/A redação desta edição já incorpora a emenda/).waitFor();assert.equal(await p.getByText(/O inciso XXII abaixo é a redação anterior/).count(),0);}
   else if(n===22) await p.getByText(/O inciso XXII abaixo é a redação anterior/).waitFor();
  }

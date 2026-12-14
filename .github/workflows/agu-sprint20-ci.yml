@@ -25,6 +25,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: EC 143 — texto, seções e restituição autenticada
+        run: node tests/ec143-validacao.cjs
       - name: LEITOR AA02 — delta exato de tipografia e backup
         run: node tests/leitor-aa02-historico.cjs
       - name: CF88 — fontes, corpus e projeção autenticada
@@ -215,7 +217,7 @@ jobs:
         run: node tests/biblioteca-leis-02-validacao.js
   enap-piso-navegador:
     name: ENAP · filtro, gabarito, fonte e preservação
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
@@ -446,6 +448,8 @@ jobs:
         run: node tests/ux-tema-001-browser.cjs
       - name: Atualização 10/12 — leitura, histórico e errata íntegra
         run: node tests/atual-leg-1210-browser.cjs
+      - name: EC 143 — oito dispositivos e seis seções em quatro larguras
+        run: node tests/ec143-browser.cjs
       - name: LEITOR AA02 — incisos, texto a 200% e notas em quatro larguras
         run: node tests/leitor-aa02-browser.cjs
       - name: Lei das Estatais — índice, artigo, veto e histórico
@@ -636,6 +640,10 @@ jobs:
           node -e "fetch('https://talksxb.github.io/agu-quiz/laboratorio-leitura.html').then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.text()}).then(t=>{if(!t.includes('Laboratório de Leitura Jurídica'))throw Error('Conteúdo divergente'); console.log('LAB_PUBLICADO_OK')}).catch(e=>{console.error(e);process.exit(1)})"
       - name: Instalar navegador para validar a URL publicada
         run: npm install --no-save playwright axe-core && npx playwright install --with-deps chromium
+      - name: EC 143 — 13 ativos, leitor e livros no Pages
+        env:
+          AGU_EC143_URL: https://talksxb.github.io/agu-quiz/
+        run: node tests/ec143-browser.cjs
       - name: Casos da AGU — bytes, fontes e rotas no Pages
         env:
           AGU_RET_RADAR_URL: https://talksxb.github.io/agu-quiz/

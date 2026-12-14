@@ -43,7 +43,10 @@ async function main(){
   await page.getByRole('button',{name:'Lembrei',exact:true}).click();
   assert.equal(await page.evaluate(()=>AGUReview.attemptsInfo().length),1,'uma resposta efetiva');
   if(width<=850)await page.getByRole('button',{name:'Texto legal',exact:true}).click();
-  assert.ok(await page.getByRole('link',{name:'Abrir texto oficial completo da norma',exact:true}).isVisible(),'conteúdo relacionado e fonte oficial acessíveis');
+  const ec143=await page.locator('script[src^="dados/legislacao-cf88-ec143.js?"]').count();
+  const source=page.getByRole('link',{name:ec143?'Abrir edição-base da Câmara (EC 142)':'Abrir texto oficial completo da norma',exact:true});
+  assert.ok(await source.isVisible(),'conteúdo relacionado e fonte oficial acessíveis');
+  if(ec143)assert.match(await source.getAttribute('href'),/^https:\/\/www2\.camara\.leg\.br\/.*ec-142$/);
   await page.getByRole('button',{name:'Início',exact:true}).click();
   const beforeReload=await page.evaluate(()=>JSON.stringify({...localStorage}));
   await page.reload({waitUntil:'load'});

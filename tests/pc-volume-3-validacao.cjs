@@ -1,7 +1,7 @@
 'use strict';
 const assert=require('node:assert/strict'), fs=require('node:fs'),path=require('node:path');
 const {compile,hash}=require('../scripts/metodo-agu.cjs');
-const root=path.resolve(__dirname,'..'),read=p=>fs.readFileSync(path.join(root,p),'utf8'),json=p=>JSON.parse(read(p));
+const root=path.resolve(__dirname,'..'),read=p=>fs.readFileSync(path.join(root,p),'utf8'),json=p=>JSON.parse(require("./ec143-historico.cjs")(read(p),p));
 const id='pc-volume-3', ids=['PC-21','PC-22','PC-23','PC-28'],recipient='livros/respostas/pc-volume-3.html';
 const m=json('livros/editorial/'+id+'.json'),runtime=compile(root,m),reader=json(m.readerPath),method=json('livros/metodo/'+id+'.json');
 assert.deepEqual(m.curricularIds,ids);

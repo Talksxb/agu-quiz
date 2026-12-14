@@ -226,7 +226,7 @@
       "marker": "06",
       "title": "3. Da jurisdição brasileira à vara competente",
       "page": 5,
-      "sha256": "f4756b2bfaa06f743bd75983acd4915addb0ce1bf099212c3f805fbe4d279cf9",
+      "sha256": "7162b32e2fce64528e4353d36e3a6a9fc1a02ad595f803f98db1676cfeea8701",
       "headings": [
         {
           "id": "pc-volume-1-cap-03-s3-h1",
@@ -674,5 +674,14 @@
   },
   "inputSha256": "29a3152b7194eaef85be791a7bcd694351fa8bf3831a2506cb6b16e40628b122",
   "sourceSha256": "a88e11f3306ceaf9c73ec559b85205142cd3bfac3fdc1f9b8ae7180999d274b3",
-  "reviewCards": []
+  "reviewCards": [],
+  "editorialRevision": {
+    "scope": "Correções pontuais da EC 143/2026",
+    "revision": "ec143-20261213",
+    "progressEdition": "0.2",
+    "reviewSha256": "a760e2a7abfb428725156c0c46add56d9fdca3febd7347d3da3577941f287bae",
+    "readerBaseSha256": "c10939d3d31560cd1def306ad8d845a0b7f75ec43cc8d267216abe3d26fdc4b8",
+    "matter": "A edição e a chave de progresso foram preservadas.",
+    "candidateReaderSha256": "c6509763000be486c8e2ec8735a9ca514156401adef1298e2dbf91db0e52b3ff"
+  }
 }

@@ -31,7 +31,7 @@ async function main(){
   page.on('pageerror',e=>errors.push(e.message));
   await page.goto('http://127.0.0.1:'+server.address().port+'/',{waitUntil:'load'});
   await page.evaluate(()=>window.setView('legal')); // setup programático; testes de tecla abaixo são reais
-  const full=await page.evaluate(()=>AGU_LEGAL_CORPUS.laws.find(x=>x.id==='CF88').fullCf88Edition==='EC142');
+  const full=await page.evaluate(()=>['EC142','EC143'].includes(AGU_LEGAL_CORPUS.laws.find(x=>x.id==='CF88').fullCf88Edition));
   if(narrow){
    await page.locator('#agu-reader .agu-mobile button').first().click();
    assert.equal((await page.evaluate(focusState)).name,'Índice','toque emulado mantém foco no painel de índice '+width);
