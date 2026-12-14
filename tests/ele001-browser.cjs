@@ -62,9 +62,10 @@ const snapshot=()=>({q:Array.from(Q),c:AGUReview.searchCards(),d:AGUReview.deckL
    const civil={};civil.window=civil;
    if(civ.cards)vm.runInNewContext(fs.readFileSync(path.join(root,'dados/flashcards-civ-mora-leitura.js'),'utf8'),civil);
    if(civ.pagIds.length)vm.runInNewContext(fs.readFileSync(path.join(root,'dados/flashcards-civ-pag03.js'),'utf8'),civil);
-   const civRows=[...(civil.AGU_CIV_MORA_CARDS||[]),...(civil.AGU_CIV_PAG03_CARDS||[])],civIds=new Set(civRows.map(x=>x.id));
+   if(civ.formacao)vm.runInNewContext(fs.readFileSync(path.join(root,'dados/flashcards-civ-formacao.js'),'utf8'),civil);
+   const civRows=[...(civil.AGU_CIV_MORA_CARDS||[]),...(civil.AGU_CIV_PAG03_CARDS||[]),...(civil.AGU_CIV_FORMACAO_CARDS||[])],civIds=new Set(civRows.map(x=>x.id));
    A.equal(civIds.size,civ.cards);
-   A.deepEqual(now.c.filter(x=>civIds.has(x.id)).map(fields),civRows.map(x=>fields({...x,origin:"flashcard_autoral"})));
+   A.deepEqual(now.c.filter(x=>civIds.has(x.id)).map(fields),civRows.map(x=>fields({...x,origin:x.origin||"flashcard_autoral"})));
    const direitoFacil={window:{}};
    if(df.cards)vm.runInNewContext(fs.readFileSync(path.join(root,'dados/flashcards-tjdft-df001.js'),'utf8'),direitoFacil);
    const dfRows=Array.from(direitoFacil.window.AGU_DF001_CARDS||[]);

@@ -6,7 +6,7 @@ const j=f=>JSON.parse(read(f)),prior=f=>JSON.parse(restore(read(f),f));
 A.equal(reviewSha256,'a760e2a7abfb428725156c0c46add56d9fdca3febd7347d3da3577941f287bae');
 A.equal(Object.keys(release).length,13);
 for(const [f,v] of Object.entries(release)){
- const b=read(f);
+ const b=require('./civ-formacao04-historico.cjs')(read(f),f);
  A.equal(sha(b),v.afterSha256,f);A.equal(b.length,v.bytes,f);
  if(v.beforeSha256){
   A.equal(sha(restore(b,f)),v.beforeSha256,f);

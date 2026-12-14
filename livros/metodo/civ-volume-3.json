@@ -8,7 +8,8 @@
   "metadataVersion": "0.1",
   "readerPath": "livros/civ-volume-3.json",
   "curricularIds": [
-    "CIV-18"
+    "CIV-18",
+    "CIV-19"
   ],
   "verification": "recorte editorial e jurídico, sem certificação integral",
   "sections": [
@@ -565,12 +566,128 @@
           "title": "9. Revisão voluntária"
         }
       ]
+    },
+    {
+      "id": "civ-volume-3-cap-04-s00",
+      "marker": "34",
+      "title": "Capítulo 4 · Formação, validade e princípios dos contratos",
+      "page": 33,
+      "chapter": 4,
+      "sha256": "d6a59a393c7990e6cba95693e88441ed78d678111a4f2eec7b0524bfc5332a1c",
+      "headings": [
+        {
+          "id": "civ-volume-3-cap-04-s00-heading-0",
+          "title": "Livro III · Capítulo 4 — Formação, validade e princípios dos contratos",
+          "level": 2
+        },
+        {
+          "id": "civ-volume-3-cap-04-s00-heading-1",
+          "title": "O caso: fecharam o contrato ou só autorizaram um gasto?",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": "civ-volume-3-cap-04-s01",
+      "marker": "35",
+      "title": "1. Antes da assinatura: o que as partes quiseram vincular",
+      "page": 34,
+      "chapter": 4,
+      "sha256": "97914ecdba441892207e90e78bf3992b46b7dd1c7f746b0912e6c65def3c2afa",
+      "headings": [
+        {
+          "id": "civ-volume-3-cap-04-s01-heading-0",
+          "title": "1. Antes da assinatura: o que as partes quiseram vincular",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": "civ-volume-3-cap-04-s02",
+      "marker": "36",
+      "title": "2. Aceitação: o detalhe da resposta muda o resultado",
+      "page": 35,
+      "chapter": 4,
+      "sha256": "2b6e63ef93efa976685b4e42b990d3005732d89e29fb918e11e579901486c453",
+      "headings": [
+        {
+          "id": "civ-volume-3-cap-04-s02-heading-0",
+          "title": "2. Aceitação: o detalhe da resposta muda o resultado",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": "civ-volume-3-cap-04-s03",
+      "marker": "37",
+      "title": "3. Formado não quer dizer válido; válido não quer dizer eficaz",
+      "page": 36,
+      "chapter": 4,
+      "sha256": "ef1adf47b34031b12910732c446dda3ba60d86d0a899a010874e2e16545d06d7",
+      "headings": [
+        {
+          "id": "civ-volume-3-cap-04-s03-heading-0",
+          "title": "3. Formado não quer dizer válido; válido não quer dizer eficaz",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": "civ-volume-3-cap-04-s04",
+      "marker": "38",
+      "title": "4. Princípios: o que cada um muda na resposta",
+      "page": 37,
+      "chapter": 4,
+      "sha256": "b5d0b498c26c40b6e8f3a68c1f4fa3443fb60f9268b3fb056832d8ffae5eff09",
+      "headings": [
+        {
+          "id": "civ-volume-3-cap-04-s04-heading-0",
+          "title": "4. Princípios: o que cada um muda na resposta",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": "civ-volume-3-cap-04-s05",
+      "marker": "39",
+      "title": "5. Classificação que serve para decidir",
+      "page": 38,
+      "chapter": 4,
+      "sha256": "a2464125c2172dc68c1bce83ba4fad8460cbf8a1edade5710701b2a9dfb8ec7a",
+      "headings": [
+        {
+          "id": "civ-volume-3-cap-04-s05-heading-0",
+          "title": "5. Classificação que serve para decidir",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": "civ-volume-3-cap-04-s06",
+      "marker": "40",
+      "title": "6. Fluxo de decisão e retorno ao caso",
+      "page": 39,
+      "chapter": 4,
+      "sha256": "7297ed9808fb6c14766498489ae244829b26e25bd88edffe172b6b0b2aa43014",
+      "headings": [
+        {
+          "id": "civ-volume-3-cap-04-s06-heading-0",
+          "title": "6. Fluxo de decisão e retorno ao caso",
+          "level": 3
+        },
+        {
+          "id": "civ-volume-3-cap-04-s06-heading-1",
+          "title": "Aplicação ao caso do laudo",
+          "level": 4
+        }
+      ]
     }
   ],
   "chapterReviewCTAs": {
     "1": "civ-volume-3-cap-01-s12",
     "2": "civ-volume-3-cap-02-s08",
-    "3": "civ-volume-3-cap-03-s09"
+    "3": "civ-volume-3-cap-03-s09",
+    "4": "civ-volume-3-cap-04-s06"
   },
   "resources": [
     {
@@ -820,6 +937,48 @@
       "sectionId": "civ-volume-3-cap-03-s06",
       "status": "aprovado",
       "label": "Pagamento e extinção · cartão 9"
+    },
+    {
+      "cardId": "fc-civ-formacao-001-01",
+      "chapter": 4,
+      "sectionId": "civ-volume-3-cap-04-s01",
+      "status": "aprovado",
+      "label": "Formação e princípios · cartão 1"
+    },
+    {
+      "cardId": "fc-civ-formacao-001-02",
+      "chapter": 4,
+      "sectionId": "civ-volume-3-cap-04-s02",
+      "status": "aprovado",
+      "label": "Formação e princípios · cartão 2"
+    },
+    {
+      "cardId": "fc-civ-formacao-001-03",
+      "chapter": 4,
+      "sectionId": "civ-volume-3-cap-04-s02",
+      "status": "aprovado",
+      "label": "Formação e princípios · cartão 3"
+    },
+    {
+      "cardId": "fc-civ-formacao-001-04",
+      "chapter": 4,
+      "sectionId": "civ-volume-3-cap-04-s03",
+      "status": "aprovado",
+      "label": "Formação e princípios · cartão 4"
+    },
+    {
+      "cardId": "fc-civ-formacao-001-05",
+      "chapter": 4,
+      "sectionId": "civ-volume-3-cap-04-s05",
+      "status": "aprovado",
+      "label": "Formação e princípios · cartão 5"
+    },
+    {
+      "cardId": "fc-civ-formacao-001-06",
+      "chapter": 4,
+      "sectionId": "civ-volume-3-cap-04-s06",
+      "status": "aprovado",
+      "label": "Formação e princípios · cartão 6"
     }
   ]
 }

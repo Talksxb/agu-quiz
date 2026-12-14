@@ -4,6 +4,12 @@ const {chromium}=require('playwright'),u=require('./aud-ux-browser-utils.cjs');
 const {rows,d}=require('./aut240-pc04-validacao.cjs'),restore=require('./aut240-pc04-historico.cjs');
 const root=path.resolve(__dirname,'..'),ids=new Set(rows.map(q=>q.id)),live=process.env.AGU_AUT240_PC04_URL;
 const sha=b=>C.createHash('sha256').update(b).digest('hex'),priorHtml=restore(fs.readFileSync(path.join(root,'index.html'),'utf8'),'index.html');
+const civ04=require('./fixtures/civ-formacao04-projection.json');
+const overlayTag='<script src="'+civ04.asset+'"></script>';
+const hasCivil=fs.readFileSync(path.join(root,'index.html')).includes(overlayTag);
+const priorVersion='<script src="revisao-inteligente.js?v=20261213-tjdft-df004"></script>';
+const priorWithCivil=hasCivil?priorHtml.replace(priorVersion,overlayTag+'\n<script src="revisao-inteligente.js?v='+civ04.version+'"></script>'):priorHtml;
+if(hasCivil)A.equal(priorWithCivil.split(overlayTag).length,2,'overlay posterior não altera o delta de questões');
 const key='agu_quiz_mvp1_2026',srs='agu_quiz_revisao_inteligente_v1';
 const get=p=>p.evaluate(([key,srs])=>({ Q, cards:AGUReview.searchCards(), decks:AGUReview.deckList(), official:AGUCurrentQuestions.items,
  state:JSON.parse(localStorage.getItem(key)||'{}'), review:localStorage.getItem(srs) }),[key,srs]);
@@ -48,7 +54,7 @@ const entry=async(p,q,old=false)=>{
    const p=await b.newPage({viewport:{width,height:width===320?568:840},isMobile:mobile,hasTouch:mobile,ignoreHTTPSErrors:process.env.AGU_AUT240_PC04_PROXY==='1'});
    const errors=[];p.on('pageerror',e=>errors.push(e.message));
    // Apenas o predecessor autenticado usa uma sobreposição. O candidato vem da URL de teste real.
-   const prior=r=>r.fulfill({body:priorHtml,contentType:'text/html;charset=utf-8'});
+   const prior=r=>r.fulfill({body:priorWithCivil,contentType:'text/html;charset=utf-8'});
    await p.route(url,prior);A.equal((await p.goto(url)).status(),200);
    await p.getByRole('heading',{name:'Treino estilo Cebraspe'}).waitFor();
    const baseline=await get(p);A.equal(baseline.Q.length,d.baseline.runtime);

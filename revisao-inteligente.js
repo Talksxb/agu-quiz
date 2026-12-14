@@ -167,7 +167,14 @@ const CIV_PAG03_CARDS=CIV_PAG03_APPROVED.length===CIV_PAG03_IDS.length&&CIV_PAG0
  const x=CIV_PAG03_APPROVED[i];
  return x?.id===id&&x.kind==='flashcard'&&x.code==='CIV-18'&&x.notOfficial===true&&x.publicavel===true&&x.editorialStatus==='aprovado'&&x.reviewedAt==='2026-12-11'&&x.reviewId==='CIV-PAG-001-REV-DIF'&&x.reviewedCandidateSha256==='afaa862fb408ac9a2246142cacfa3ac50d0c5df8aa5dd439f976ceb9dbb536bd'&&['front','back','source','trap'].every(k=>typeof x[k]==='string'&&x[k].trim())&&typeof x.link==='string'&&civilPaymentSource(x.link)&&Array.isArray(x.additionalSources)&&x.additionalSources.every(f=>typeof f?.label==='string'&&typeof f.url==='string'&&civilPaymentSource(f.url));
 })?CIV_PAG03_APPROVED:[];
-const ALL=[...CIV_MORA_CARDS,...CIV_PAG03_CARDS,...FC_ACELERADO_CARDS,...ENAP_TGPFH02_CARDS,...ESP_IA01_CARDS,...ESP_IA01A_CARDS,...ENAP_TGPFH01_CARDS,...EDITORIAL_CARDS,...CARDS,...AUD03_CARDS,...AUD02_2015_CARDS,...AUD02_2015_CARDS_02,...AUD02_2015_CARDS_03,...SEG001_CARDS,...TRAB001_CARDS,...TRAB002_CARDS,...ACERVO002_CARDS,...ACERVO003_CARDS,...ACERVO004_CARDS,...AMB_PILOTO_CARDS,...PC16_CARDS,...ELE001_CARDS,...DF001_CARDS,...DF002_CARDS,...DF004_CARDS,...OFFICIAL,...S18_ITEMS];
+// CIV-PIL-004: carregar exclusivamente os seis cartões revisados do capítulo 4.
+const CIV_FORMACAO_SECTIONS=Object.freeze({"fc-civ-formacao-001-01":"civ-volume-3-cap-04-s01","fc-civ-formacao-001-02":"civ-volume-3-cap-04-s02","fc-civ-formacao-001-03":"civ-volume-3-cap-04-s02","fc-civ-formacao-001-04":"civ-volume-3-cap-04-s03","fc-civ-formacao-001-05":"civ-volume-3-cap-04-s05","fc-civ-formacao-001-06":"civ-volume-3-cap-04-s06"});
+const CIV_FORMACAO_INPUT=Array.isArray(global.AGU_CIV_FORMACAO_CARDS)?global.AGU_CIV_FORMACAO_CARDS:[];
+const CIV_FORMACAO_CARDS=CIV_FORMACAO_INPUT.length===6&&Object.keys(CIV_FORMACAO_SECTIONS).every((id,i)=>{
+ const x=CIV_FORMACAO_INPUT[i];
+ return x?.id===id&&x.kind==='flashcard'&&x.code==='CIV-19'&&x.chapter===4&&x.chapterId==='civ-volume-3'&&x.sectionId===CIV_FORMACAO_SECTIONS[id]&&x.notOfficial===true&&x.publicavel===true&&x.editorialStatus==='aprovado'&&x.reviewedAt==='2026-12-13'&&x.independentReviewSha256==='972899827f2b80c53a04a8ec85659cfbcb70ac91cbd901a6c1385d13011194ee'&&x.reviewId==='CIV-PIL-004-RATIFICACAO-DIFERENCIAL'&&x.reviewedCandidateSha256==='e25da7f7d678d9c2aa11bf1a764a49fb360d12b40f6f3f5e4d08defb1486ff8b'&&['front','back','source'].every(k=>typeof x[k]==='string'&&x[k].trim())&&df002Source(x.link);
+})?CIV_FORMACAO_INPUT:[];
+const ALL=[...CIV_MORA_CARDS,...CIV_PAG03_CARDS,...CIV_FORMACAO_CARDS,...FC_ACELERADO_CARDS,...ENAP_TGPFH02_CARDS,...ESP_IA01_CARDS,...ESP_IA01A_CARDS,...ENAP_TGPFH01_CARDS,...EDITORIAL_CARDS,...CARDS,...AUD03_CARDS,...AUD02_2015_CARDS,...AUD02_2015_CARDS_02,...AUD02_2015_CARDS_03,...SEG001_CARDS,...TRAB001_CARDS,...TRAB002_CARDS,...ACERVO002_CARDS,...ACERVO003_CARDS,...ACERVO004_CARDS,...AMB_PILOTO_CARDS,...PC16_CARDS,...ELE001_CARDS,...DF001_CARDS,...DF002_CARDS,...DF004_CARDS,...OFFICIAL,...S18_ITEMS];
 const IDS=ALL.map(x=>x.id);
 if(new Set(IDS).size!==IDS.length)throw Error('IDs duplicados no acervo AGU');
 const INDEX=new Map(ALL.map(x=>[x.id,x]));
@@ -221,7 +228,7 @@ const DECK_TITLES=Object.freeze({
  "PEN-25":"Ação penal e justiça penal negociada",
  "PEN-26":"Juizado Especial Criminal: conexão e acordos",
 "CIV-33":"Responsabilidade civil e nexo causal",
-"CIV-19":"Teoria dos contratos: arras e vícios redibitórios",
+"CIV-19":CIV_FORMACAO_CARDS.length===6?"Teoria dos contratos: formação, princípios, arras e vícios redibitórios":"Teoria dos contratos: arras e vícios redibitórios",
 "CIV-34":"Responsabilidade pelo fato do produto ou serviço",
 "PC-23":"Processo de execução e Fazenda Pública",
 "TRIB-09":"Crédito tributário: garantias",
@@ -1220,6 +1227,11 @@ const BOOK_CARD_LINKS=Object.freeze([
   ]
 ]);
 function chapterCardHTML(x){
+ if(CIV_FORMACAO_CARDS.includes(x)){
+  const book=global.AGU_METHOD_BOOK_REFERENCES?.chapters?.['civ-volume-3'];
+  if(!book?.curricularIds?.includes('CIV-19')||!book.sections?.includes(x.sectionId))return '';
+  return '<div class="agu-card-detail"><a class="agu-card-chapter-link" style="display:inline-flex;align-items:center;min-height:44px" href="livros-agu.html?livro=civ-volume-3&amp;secao='+encodeURIComponent(x.sectionId)+'" target="_blank" rel="noopener noreferrer">Ler a seção no Capítulo 4</a></div>';
+ }
  const row=BOOK_CARD_LINKS.find(r=>r[0]===x?.id);
  if(!row||x.kind!=='flashcard'||x.editorialStatus!=='aprovado'||x.notOfficial!==true||x.origin!=='flashcard_editorial_autoral')return '';
  const [,code,chapter,section,edition,version,contentHash,,title,evidence]=row;
@@ -1410,5 +1422,5 @@ function focusedHTML(){
 function attemptsInfo(){return state.attempts.map(a=>({id:a.id,itemId:a.itemId,kind:a.kind,code:a.code,at:a.at,due:a.due,rating:a.rating,correct:a.correct}))}
 function reviewInfo(id){const x=INDEX.get(id);if(!x)return null;const t=stat(id);return {itemId:id,code:x.code,kind:x.kind,seen:t.seen||0,due:t.due||null,rating:t.ease||null}}
 
-global.AGUReview={page,go,reviewNow,select,reveal,answer:chooseAnswer,rate:rating,exportData,importBackup,summary,disciplineMetrics,availableForTopic,focusCard,focusOfficial,focusedHTML,reviewInfo,attemptsInfo,searchCards,notebookDue,notebookStatus,notebookOrigin,notebookReturnPanel,returnFromNotebook,notebookHistoricCard,notebookEligibleCard,notebookSaveCard,notebookOpenCard,validateBackupObject,mergeBackupObject,deckStart,deckShortStart,deckDecide,deckRepeat,deckClearFilters,deckResume,deckPause,deckHide,contextStudy,deckMove,deckFilter,deckMore,deckSuggested,deckDifficulties,deckNotebook,deckList,exactDeck,deckSession:()=>savedSession(),deck:()=>({flashcards:DF004_CARDS.length+DF002_CARDS.length+DF001_CARDS.length+CIV_MORA_CARDS.length+CIV_PAG03_CARDS.length+FC_ACELERADO_CARDS.length+ENAP_TGPFH02_CARDS.length+ESP_IA01_CARDS.length+ESP_IA01A_CARDS.length+ENAP_TGPFH01_CARDS.length+EDITORIAL_CARDS.filter(editorialEligible).length+CARDS.length+AUD03_CARDS.length+AUD02_2015_CARDS.length+AUD02_2015_CARDS_02.length+AUD02_2015_CARDS_03.length+SEG001_CARDS.length+TRAB001_CARDS.length+TRAB002_CARDS.length+ACERVO002_CARDS.length+ACERVO003_CARDS.length+ACERVO004_CARDS.length+AMB_PILOTO_CARDS.length+PC16_CARDS.length+ELE001_CARDS.length,lotAud03:AUD03_CARDS.length,lotAud02_2015:AUD02_2015_CARDS.length,lotAud02_2015_02:AUD02_2015_CARDS_02.length,lotAud02_2015_03:AUD02_2015_CARDS_03.length,official:OFFICIAL.length+S18_ITEMS.length,annulled:ALL.filter(x=>x.kind==='official'&&x.status==='anulada').length})};
+global.AGUReview={page,go,reviewNow,select,reveal,answer:chooseAnswer,rate:rating,exportData,importBackup,summary,disciplineMetrics,availableForTopic,focusCard,focusOfficial,focusedHTML,reviewInfo,attemptsInfo,searchCards,notebookDue,notebookStatus,notebookOrigin,notebookReturnPanel,returnFromNotebook,notebookHistoricCard,notebookEligibleCard,notebookSaveCard,notebookOpenCard,validateBackupObject,mergeBackupObject,deckStart,deckShortStart,deckDecide,deckRepeat,deckClearFilters,deckResume,deckPause,deckHide,contextStudy,deckMove,deckFilter,deckMore,deckSuggested,deckDifficulties,deckNotebook,deckList,exactDeck,deckSession:()=>savedSession(),deck:()=>({flashcards:CIV_FORMACAO_CARDS.length+DF004_CARDS.length+DF002_CARDS.length+DF001_CARDS.length+CIV_MORA_CARDS.length+CIV_PAG03_CARDS.length+FC_ACELERADO_CARDS.length+ENAP_TGPFH02_CARDS.length+ESP_IA01_CARDS.length+ESP_IA01A_CARDS.length+ENAP_TGPFH01_CARDS.length+EDITORIAL_CARDS.filter(editorialEligible).length+CARDS.length+AUD03_CARDS.length+AUD02_2015_CARDS.length+AUD02_2015_CARDS_02.length+AUD02_2015_CARDS_03.length+SEG001_CARDS.length+TRAB001_CARDS.length+TRAB002_CARDS.length+ACERVO002_CARDS.length+ACERVO003_CARDS.length+ACERVO004_CARDS.length+AMB_PILOTO_CARDS.length+PC16_CARDS.length+ELE001_CARDS.length,lotAud03:AUD03_CARDS.length,lotAud02_2015:AUD02_2015_CARDS.length,lotAud02_2015_02:AUD02_2015_CARDS_02.length,lotAud02_2015_03:AUD02_2015_CARDS_03.length,official:OFFICIAL.length+S18_ITEMS.length,annulled:ALL.filter(x=>x.kind==='official'&&x.status==='anulada').length})};
 })(window);

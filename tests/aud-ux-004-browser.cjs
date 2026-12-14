@@ -14,13 +14,14 @@ const u=require('./aud-ux-browser-utils.cjs'),root=path.resolve(__dirname,'..'),
   await p.locator('#agu-curricular-topic').selectOption('AMB-03');assert.equal(await p.locator('#agu-curricular-resources a[href*="livro=amb-03"]').count(),1);assert.equal(await p.locator('#agu-curricular-resources a[href*="amb-001"]').count(),0,'ampliado pendente não entra');
   await p.locator('#agu-curricular-topic').selectOption('AMB-06');assert.equal(await p.locator('#agu-curricular-resources a[href*="livro=amb-06"]').count(),1,'Novo livro visível pelo ID curricular');
   await p.locator('#agu-curricular-topic').selectOption('AMB-11');assert.equal(await p.locator('#agu-curricular-resources a[href*="livro=amb-11"]').count(),1);const books=await p.evaluate(()=>Object.keys(AGU_METHOD_BOOK_REFERENCES.chapters).sort());
-  const civLoaded=fs.readFileSync(path.join(root,'index.html'),'utf8').includes('<script src="dados/metodo-agu-civil-referencias.js"></script>');
+  const civ04=require('./fixtures/civ-formacao04-projection.json'),civMarkup=fs.readFileSync(path.join(root,'index.html'),'utf8');
+  const civLoaded=['','?v='+civ04.version].some(v=>civMarkup.includes('<script src="dados/metodo-agu-civil-referencias.js'+v+'"></script>'));
   const manifest=require('../livros/catalogo.json');
   const previousBooks=manifest.disciplines.flatMap(d=>d.chapters.map(c=>c.id)).sort();
   assert.equal(previousBooks.length,8,'os oito livros do índice original continuam intactos');
   assert.deepEqual(books,previousBooks.concat(civLoaded?['civ-volume-3']:[]).sort());
   if(civLoaded){
-   assert.deepEqual(await p.evaluate(()=>AGU_METHOD_BOOK_REFERENCES.chapters['civ-volume-3'].curricularIds),['CIV-18']);
+   assert.deepEqual(await p.evaluate(()=>AGU_METHOD_BOOK_REFERENCES.chapters['civ-volume-3'].curricularIds),require('./amb-piloto-001-counts.cjs').civ.formacao?['CIV-18','CIV-19']:['CIV-18']);
    await p.locator('#agu-curricular-discipline').selectOption('CIV');await p.locator('#agu-curricular-topic').selectOption('CIV-18');
    assert.equal(await p.locator('#agu-curricular-resources a[href*="livro=civ-volume-3"]').count(),1);
    await p.locator('#agu-curricular-discipline').selectOption('AMB');

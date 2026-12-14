@@ -29,6 +29,8 @@ const norm=s=>s.normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replace(/[
   a.ok(aQ.every(q=>q.complementary===true&&q.notOfficial===true&&q.curricularIds.length===0));
   a.ok(aF.every(c=>c.code==='ESP-IA-01A'));
   a.equal(orig.Q.filter(q=>!isActualCompQ(q)).length,168);
+  const civ04Ids=civ.formacao?Object.keys(require('./fixtures/civ-formacao04-projection.json').cardRoutes):[];
+  a.deepEqual(orig.cards.filter(c=>civ04Ids.includes(c.id)).map(c=>[c.id,c.code]),civ04Ids.map(id=>[id,'CIV-19']));
   const civilIds=[...Array.from({length:civ.mora},(_,i)=>'fc-civ-mora-001-0'+(i+1)),...civ.pagIds];
   const actualCivil=orig.cards.filter(c=>c.id.startsWith('fc-civ-mora-001-')||civ.pagIds.includes(c.id));
   a.deepEqual(actualCivil.map(c=>c.id),civilIds);a.ok(actualCivil.every(c=>c.code==='CIV-18'));
@@ -36,7 +38,7 @@ const norm=s=>s.normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replace(/[
   a.deepEqual(orig.cards.filter(isDf).map(c=>c.id),df.ids);
   a.deepEqual(orig.cards.filter(c=>df2.ids.includes(c.id)).map(c=>c.id),df2.ids);
   a.deepEqual(orig.cards.filter(c=>df4.ids.includes(c.id)).map(c=>c.id),df4.ids);
-  a.equal(orig.cards.filter(c=>!isActualCompF(c)&&!civilIds.includes(c.id)&&!isDf(c)&&!df2.ids.includes(c.id)&&!df4.ids.includes(c.id)).length,228);
+  a.equal(orig.cards.filter(c=>!isActualCompF(c)&&!civilIds.includes(c.id)&&!civ04Ids.includes(c.id)&&!isDf(c)&&!df2.ids.includes(c.id)&&!df4.ids.includes(c.id)).length,228);
   a.equal(orig.count,228+esp01a.cards+civ.cards+df.cards+df2.cards+df4.cards);
   a.equal(orig.decks.filter(d=>d.code==='ESP-IA-01A').length,esp01a.decks);
   await base.close();

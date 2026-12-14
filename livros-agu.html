@@ -69,6 +69,13 @@ textarea{width:100%;min-height:110px;border:1px solid #bed1d5;border-radius:9px;
 .con52-flow .lanes li{border-left:3px solid #95659b;padding:.4rem .55rem;background:#fff;overflow-wrap:anywhere}
 .con52-flow .branches{display:grid;gap:.4rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr));margin-top:.45rem}
 .con52-flow .branches div{padding:.4rem;background:#f2e8f3;min-width:0}
+.civ04-flow{margin:1rem 0;padding:.7em;min-width:0;border:1px solid #ccd7df;border-radius:12px;background:#f1f6f9;color:#152a3a;overflow-wrap:anywhere}
+.civ04-flow figcaption{font-size:1em;line-height:1.45;font-weight:750;margin:0 0 .6em;color:#152a3a}
+.civ04-flow ol{display:grid;gap:.55em;list-style:decimal;margin:0;padding:0 0 0 1.6em;min-width:0}
+.civ04-flow li{box-sizing:border-box;border-left:3px solid #3e6b83;border-radius:.25em;background:#fff;padding:.38em .5em;min-width:0;margin:0;color:#152a3a}
+.civ04-flow li::marker{font-weight:750;color:#204b63}
+.civ04-flow li>strong{display:block;margin-bottom:.15em}
+.civ04-flow + p a:focus-visible{outline:3px solid #0d587b;outline-offset:4px}
 </style>
 <link rel="stylesheet" href="simulados-agu.css">
 </head>
@@ -167,12 +174,13 @@ Fontes: arquivos editoriais originais LIVRO-DIG-001 v2.0, LIVRO-PIL-001 v1.0 e L
 <script src="dados/flashcards-civ-modalidades-leitura.js"></script>
 <script src="dados/flashcards-civ-mora-leitura.js"></script>
 <script src="dados/flashcards-civ-pag03.js"></script>
-<script src="revisao-inteligente.js?v=20261212-ux-flash-materias"></script>
+<script src="dados/flashcards-civ-formacao.js"></script>
+<script src="revisao-inteligente.js?v=20261214-civ-formacao04"></script>
 <script src="dados/metodo-agu-referencias.js"></script>
-<script src="dados/metodo-agu-civil-referencias.js"></script>
+<script src="dados/metodo-agu-civil-referencias.js?v=20261214-civ-formacao04"></script>
 <script src="metodo-agu-progresso.js"></script>
 <script src="meu-estudo.js?v=20261212-retomar01"></script>
-<script src="metodo-agu.js?v=20261211-aa-local"></script>
+<script src="metodo-agu.js?v=20261214-civ-formacao04"></script>
 <script>
 (function(){
 'use strict';
@@ -282,6 +290,21 @@ function anchoredMarkdown(root,markdown){
   if(first?.tagName==='P'&&first.textContent.startsWith('Comece pela espécie tributária.')&&second?.tagName==='UL'&&second.children.length===3){
    const chart=$('con52-flow-template')?.content.firstElementChild;
    if(chart){first.replaceWith(chart.cloneNode(true));second.remove();}
+  }
+ }
+ // CIV-PIL-004: apresentar as quatro etapas aprovadas como figura semântica.
+ if(book?.id==='civ-volume-3'&&((canonical&&root.id==='civ-volume-3-cap-04-s06')||
+  (root.id==='guided-full'&&window.AGUMethod?.sectionId()==='civ-volume-3-cap-04-s06'))&&markdown.includes('<a id="civ04-caso-aplicado"></a>')){
+  const heading=[...root.children].find(n=>n.matches('h3')&&n.textContent==='6. Fluxo de decisão e retorno ao caso');
+  const steps=heading?.nextElementSibling;
+  if(steps?.matches('ul')&&steps.children.length===4&&[...steps.children].every(li=>li.firstElementChild?.matches('strong'))){
+   const fig=document.createElement('figure'),caption=document.createElement('figcaption'),order=document.createElement('ol');
+   fig.className='civ04-flow';
+   caption.id=canonical?'civ04-fluxo-legenda':'civ04-fluxo-legenda-guiado';
+   caption.textContent='Fluxo de decisão · Capítulo 4';
+   fig.setAttribute('aria-labelledby',caption.id);
+   for(const item of [...steps.children])order.appendChild(item);
+   fig.append(caption,order);steps.replaceWith(fig);
   }
  }
  if(canonical&&book?.id==='con-v4'&&root.dataset.sourceSection==='8'&&markdown.includes('<a id="con12-defesa-ato"></a>')){
