@@ -24,7 +24,9 @@ const entry=async(p,q,old=false)=>{
  const srv=live?{base:live,close(){}}:await u.server(root);
  if(live){
   A.equal(live,'https://talksxb.github.io/agu-quiz/');
-  const expected={'index.html':d.index.after,[d.path]:d.scriptSha256};
+  const html=fs.readFileSync(path.join(root,'index.html'));
+  A.equal(sha(require('./leitor-aa02-historico.cjs')(html,'index.html')),d.index.after);
+  const expected={'index.html':sha(html),[d.path]:d.scriptSha256};
   let last;
   for(let i=0;i<12;i++){
    try{

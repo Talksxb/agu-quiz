@@ -2,6 +2,8 @@
 (function(root){
 'use strict';
 const KEY='agu_consolidacao_s17_v1';
+const readerSizes=[[90,'Compacto'],[100,'Padrão'],[115,'Ampliado'],[130,'Extra amplo'],[150,'Grande (150%)'],[175,'Muito grande (175%)'],[200,'Máximo (200%)']];
+const allowedReaderSize=n=>readerSizes.some(([value])=>value===n);
 const html=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const clean=x=>String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const allClauses=()=> (root.AGU_LEGAL_CORPUS?.laws||[]).flatMap(l=>l.articles.flatMap(a=>a.clauses.map(u=>({law:l,article:a,unit:u}))));
@@ -12,7 +14,7 @@ let state=defaults();
 try{const x=JSON.parse(localStorage.getItem(KEY)||'null');if(x&&typeof x==='object'){state={...state,...x};}}catch(_){}
 if(!['todos','norma','jurisprudencia','questao','flashcard','caderno'].includes(state.filter))state.filter='todos';
 if(!['todos','confirmado','parcial','pendente','pessoal'].includes(state.status))state.status='todos';
-if(![90,100,115,130].includes(state.size))state.size=100;
+if(!allowedReaderSize(state.size))state.size=100;
 function persist(){localStorage.setItem(KEY,JSON.stringify(state));}
 function statusOf(r){return r.sourceStatus==='confirmado'?'confirmado':r.sourceStatus==='parcial'?'parcial':'pendente';}
 function build(){
@@ -71,7 +73,7 @@ function submit(focusTarget=''){const q=document.getElementById('agu-search-q')?
 function clear(focusTarget=''){setFilters('','todos','todos',focusTarget)}
 function toggle(restoreKeyboardFocus=false){state.expanded=!state.expanded;persist();root.render?.();if(restoreKeyboardFocus)focusControl('toggle')}
 function open(unitId,restoreKeyboardFocus=false){const valid=allClauses().some(x=>x.unit.id===unitId);if(!valid)return false;root.AGULegal?.unit(unitId);root.AGULegal?.mobile('text');if(restoreKeyboardFocus)focusControl('result');return true}
-function textSize(size,restoreKeyboardFocus=false){const n=Number(size);if(![90,100,115,130].includes(n))return;state.size=n;persist();root.render?.();if(restoreKeyboardFocus)focusControl('size')}
+function textSize(size,restoreKeyboardFocus=false){const n=Number(size);if(!allowedReaderSize(n))return;state.size=n;persist();root.render?.();if(restoreKeyboardFocus)focusControl('size')}
 const option=(id,name,current)=>'<option value="'+html(id)+'"'+(current===id?' selected':'')+'>'+html(name)+'</option>';
 function searchPanel(){
  const types=[['todos','Todos'],['norma','Normas'],['jurisprudencia','Jurisprudência'],['questao','Questões oficiais'],['flashcard','Flashcards'],['caderno','Caderno']];
@@ -91,8 +93,9 @@ function versionPanel(unitId){
  '<p>O leitor contém a redação incorporada desse dispositivo, mas <b>não dispõe de uma série histórica verificada</b> nem da cadeia completa de alterações. Comparação histórica indisponível até a certificação das versões e dos atos modificadores.</p>'+
  '<p><a href="'+html(x.law.source)+'" target="_blank" rel="noopener noreferrer">Conferir texto oficial e alterações na origem</a></p></details>';
 }
+function sizeOptions(){return readerSizes.map(([value,label])=>option(value,label,state.size)).join('')}
 function settings(){
- return '<div class="agu-s17-settings"><label>Tamanho do texto jurídico <select onchange="AGUConsolidation.textSize(this.value,true)">'+[[90,'Compacto'],[100,'Padrão'],[115,'Ampliado'],[130,'Extra amplo']].map(x=>option(x[0],x[1],state.size)).join('')+'</select></label></div>';
+ return '<div class="agu-s17-settings"><label>Tamanho do texto jurídico <select onchange="AGUConsolidation.textSize(this.value,true)">'+sizeOptions()+'</select></label></div>';
 }
 function metrics(){
  const notes=root.AGUCaderno?.peek()?.records||[],sessions=root.AGUStudy?.peek()?.sessions||[];
@@ -103,5 +106,5 @@ function metrics(){
  return {articles:new Set(sessions.map(x=>x.deviceId)).size,sessions:sessions.length,completed:sessions.filter(x=>x.status==='concluida').length,notes:notes.length,attempts:attempts.length,due:review.due||0,scheduled:attempts.filter(x=>x.due&&x.due>localDay).length,attemptsDue:dated.length};
 }
 function metricPanel(){const x=metrics();return '<div class="agu-notice"><b>Atividade real registrada</b><p>'+x.articles+' dispositivos com sessão · '+x.sessions+' sessões · '+x.completed+' encerradas · '+x.notes+' notas contextuais · '+x.attempts+' avaliações registradas · '+x.due+' revisões vencidas</p><p class="agu-muted">São contagens de atividade, não certificação de domínio ou cobertura integral do edital.</p></div>';}
-root.AGUConsolidation={build,query,searchPanel,versionPanel,settings,metricPanel,metrics,open,submit,setFilters,clear,toggle,textSize,peek:()=>JSON.parse(JSON.stringify(state))};
+root.AGUConsolidation={build,query,searchPanel,versionPanel,settings,metricPanel,metrics,open,submit,setFilters,clear,toggle,textSize,sizeOptions,peek:()=>JSON.parse(JSON.stringify(state))};
 })(window);

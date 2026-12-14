@@ -25,6 +25,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: LEITOR AA02 — delta exato de tipografia e backup
+        run: node tests/leitor-aa02-historico.cjs
       - name: CF88 — fontes, corpus e projeção autenticada
         run: node tests/cf88-integral-validacao.cjs
       - name: UX CORRECAO02 — restituição exata sem tocar no banco
@@ -444,6 +446,8 @@ jobs:
         run: node tests/ux-tema-001-browser.cjs
       - name: Atualização 10/12 — leitura, histórico e errata íntegra
         run: node tests/atual-leg-1210-browser.cjs
+      - name: LEITOR AA02 — incisos, texto a 200% e notas em quatro larguras
+        run: node tests/leitor-aa02-browser.cjs
       - name: Lei das Estatais — índice, artigo, veto e histórico
         run: node tests/lei13303-browser.cjs
       - name: TJDFT DF-004 — seis cartões, fontes e histórico
@@ -672,6 +676,10 @@ jobs:
         env:
           AGU_ATUAL_LEG_1210_URL: https://talksxb.github.io/agu-quiz/
         run: node tests/atual-leg-1210-browser.cjs
+      - name: LEITOR AA02 — bytes e texto ajustável na URL publicada
+        env:
+          AGU_LEITOR_AA02_URL: https://talksxb.github.io/agu-quiz/
+        run: node tests/leitor-aa02-browser.cjs
       - name: Lei das Estatais — bytes e leitura no Pages
         env:
           AGU_LEI13303_URL: https://talksxb.github.io/agu-quiz/

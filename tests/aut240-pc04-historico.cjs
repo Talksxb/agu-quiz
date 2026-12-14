@@ -2,6 +2,7 @@
 const A=require('node:assert/strict'),{createHash}=require('node:crypto'),d=require('./fixtures/aut240-pc04-projection.json');
 const sha=s=>createHash('sha256').update(s).digest('hex');
 module.exports=(source,file)=>{
+ source=require('./leitor-aa02-historico.cjs')(source,file);
  if(file!=='index.html')return source;
  const asBuffer=Buffer.isBuffer(source),raw=asBuffer?source.toString('utf8'):source;
  if(!raw.includes(d.tag))return source;
