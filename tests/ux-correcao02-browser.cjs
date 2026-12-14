@@ -17,7 +17,8 @@ const banks=p=>p.evaluate(()=>({practice:Q,official:AGUCurrentQuestions.items,ca
 (async()=>{
  const html=fs.readFileSync(path.join(root,'index.html'),'utf8'),before=project(html,'index.html');
  const df2=require('./fixtures/tjdft-df002-projection.json').files['index.html'];
- const withoutAa02=require('./leitor-aa02-historico.cjs')(html,'index.html');
+ const withoutEc143=require('./ec143-historico.cjs')(html,'index.html');
+ const withoutAa02=require('./leitor-aa02-historico.cjs')(withoutEc143,'index.html');
  const withoutPc04=require('./aut240-pc04-historico.cjs')(html,'index.html');
  const withoutDf4=require('./tjdft-df004-historico.cjs')(withoutPc04,'index.html');
  const withoutLei=require('./lei13303-historico.cjs')(withoutDf4,'index.html');
@@ -26,13 +27,14 @@ const banks=p=>p.evaluate(()=>({practice:Q,official:AGUCurrentQuestions.items,ca
  const withoutResume=require('./retomar01-historico.cjs')(withoutUpdates,'index.html');
  const withoutNames=restoreNames(withoutResume,'index.html'),withoutPayment=payment(withoutNames,'index.html');
  const withoutCf=cf(withoutPayment,'index.html'),expectedAfter=withoutAa02!==html?require('./fixtures/leitor-aa02-projection.json')['index.html'].after:withoutPc04!==html?pc04.d.index.after:withoutDf4!==withoutPc04?require('./fixtures/tjdft-df004-projection.json').files['index.html'].after:withoutLei!==html?require('./fixtures/lei13303-projection.json').files['index.html'].after:withoutDf2!==html?df2.after:withoutUpdates!==withoutDf2?sha(withoutDf2):withoutResume!==html?require('./fixtures/retomar01-projection.json')['index.html'].after:withoutNames!==withoutResume?names.after:withoutPayment===html?(withoutCf===html?fixture.after:cfIndex.after):paymentFixture.files['index.html'].after;
- A.equal(sha(before),fixture.before);A.equal(sha(withoutCf),fixture.after);A.equal(sha(html),expectedAfter);
+ A.equal(sha(before),fixture.before);A.equal(sha(withoutCf),fixture.after);A.equal(sha(withoutEc143),expectedAfter);
+ const expectedLive=sha(html); // A projeção EC143 já autenticou os bytes da edição nova.
  const srv=live?{base:live,close(){}}:await u.server(root);
  if(live){
   A.equal(live,'https://talksxb.github.io/agu-quiz/');
-  const url=new URL('index.html?ux_correcao02='+expectedAfter.slice(0,20),live);
+  const url=new URL('index.html?ux_correcao02='+expectedLive.slice(0,20),live);
   const r=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(12000)});
-  A.equal(r.status,200);A.equal(sha(Buffer.from(await r.arrayBuffer())),expectedAfter);
+  A.equal(r.status,200);A.equal(sha(Buffer.from(await r.arrayBuffer())),expectedLive);
   console.log('UX_CORRECAO02_PAGES_BYTES_OK');
  }
  const b=await chromium.launch({executablePath:process.env.AGU_CHROMIUM_BIN,args:['--no-sandbox']});
