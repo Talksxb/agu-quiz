@@ -2,6 +2,7 @@
 const A=require('node:assert/strict'),C=require('node:crypto'),{files}=JSON.parse(require('node:zlib').gunzipSync(require('node:fs').readFileSync(require('node:path').join(__dirname,'fixtures/ec143-projection.json.gz'))));
 const sha=b=>C.createHash('sha256').update(b).digest('hex');
 module.exports=(input,file)=>{
+ input=require('./civ-formacao04-historico.cjs')(input,file);
  const f=files[file];if(!f)return input;
  const binary=Buffer.isBuffer(input),s=binary?input.toString('utf8'):input;
  if(!s.includes(f.marker))return input;

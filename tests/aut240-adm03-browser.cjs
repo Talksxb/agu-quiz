@@ -45,11 +45,16 @@ const state=p=>p.evaluate(()=>({
  try{
   const url=new URL('index.html?abrir=praticar&tema='+encodeURIComponent(d.topic),srv.base).href;
   const baseline=await b.newPage();
-  const beforeHtml=restore(fs.readFileSync(path.join(root,'index.html'),'utf8'),'index.html');
+  let beforeHtml=restore(fs.readFileSync(path.join(root,'index.html'),'utf8'),'index.html');
+  if(civ.formacao){
+   const f=require('./fixtures/civ-formacao04-projection.json');
+   beforeHtml=beforeHtml.replace(/<script src="revisao-inteligente\.js[^"]+"><\/script>/,'<script src="'+f.asset+'"></script>\n<script src="revisao-inteligente.js?v='+f.version+'"></script>');
+   A.equal(beforeHtml.split(f.asset).length,2,'conservar o lote Civil na comparação isolada');
+  }
   await baseline.route('**/index.html?abrir=praticar&tema=*',r=>r.fulfill({body:withPay(beforeHtml),contentType:'text/html;charset=utf-8'}));
   await baseline.goto(url);await baseline.getByRole('heading',{name:'Treino estilo Cebraspe'}).waitFor();
   const old=await state(baseline);await baseline.close();
-  A.equal(old.questions.length,248);A.equal(old.cards.length,253+civ.pagIds.length+df2.cards+df4.cards);
+  A.equal(old.questions.length,248);A.equal(old.cards.length,253+civ.pagIds.length+df2.cards+df4.cards+civ.formacao);
   A.equal(old.questions.filter(q=>rows.some(x=>x.id===q.id||normalize(x.stem)===normalize(q.stem))).length,0);
   A.equal(old.questions.filter(q=>/^AUT240-(PP|CIV|DIG)-\d{3}$/.test(q.id)).length,22);
   for(const width of [320,390,430,1280]){

@@ -7,10 +7,11 @@
       "chapters": [
         {
           "id": "civ-volume-3",
-          "title": "Livro III · Teoria das obrigações e dos contratos · capítulos 1 a 3",
+          "title": "Livro III · Teoria das obrigações e dos contratos · capítulos 1 a 4",
           "edition": "0.1-piloto",
           "curricularIds": [
-            "CIV-18"
+            "CIV-18",
+            "CIV-19"
           ],
           "reader": "livros/civ-volume-3.json",
           "method": "livros/metodo/civ-volume-3.json"

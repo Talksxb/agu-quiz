@@ -3,8 +3,9 @@ const A=require('node:assert/strict'),fs=require('node:fs'),path=require('node:p
 const {chromium}=require('playwright');
 const restore=require('./flash-materias-historico.cjs');
 const root=path.join(__dirname,'..');
-const {df2,df4}=require('./amb-piloto-001-counts.cjs');
+const {df2,df4,civ}=require('./amb-piloto-001-counts.cjs');
 const payment=require('./fixtures/civ-pag03-projection.json');
+const civ04Ids=new Set(civ.formacao?Object.keys(require('./fixtures/civ-formacao04-projection.json').cardRoutes):[]);
 const serve=(req,res)=>{
  const parts=new URL(req.url,'http://127.0.0.1').pathname.match(/^\/(novo|antes)\/(.*)$/);
  if(!parts)return res.writeHead(404).end();
@@ -62,13 +63,13 @@ async function run(){
     A.equal(await p.getByRole('link',{name:'Ler o capítulo',exact:true}).count(),1);
     A.equal(await p.getByRole('link',{name:'Praticar questões',exact:true}).count(),1);
     const current=await catalog(p),civil=current.decks.find(d=>d.code==='CIV-18');
-    A.equal(current.cards.length,262+df2.cards+df4.cards);A.equal(current.decks.length,60+df2.decks+df4.decks);
+    A.equal(current.cards.length,262+df2.cards+df4.cards+civ04Ids.size);A.equal(current.decks.length,60+df2.decks+df4.decks);
     A.equal(civil.name,'Direito Civil');
     A.deepEqual(current.cards.filter(card=>payment.ids.includes(card.id)).map(card=>card.id),payment.ids);
     A.equal(civil.ids.filter(id=>payment.ids.includes(id)).length,9);
     A.deepEqual(current.cards.filter(c=>df2.ids.includes(c.id)).map(c=>c.id),df2.ids);
     A.deepEqual(current.cards.filter(c=>df4.ids.includes(c.id)).map(c=>c.id),df4.ids);
-    if(before)A.deepEqual({cards:current.cards.filter(c=>!df2.ids.includes(c.id)&&!df4.ids.includes(c.id)),decks:current.decks.filter(d=>!df2.topics.includes(d.code)&&!df4.topics.includes(d.code))},before,'cartões, matrículas e todos os IDs anteriores iguais');
+    if(before)A.deepEqual({cards:current.cards.filter(c=>!df2.ids.includes(c.id)&&!df4.ids.includes(c.id)&&!civ04Ids.has(c.id)),decks:current.decks.filter(d=>!df2.topics.includes(d.code)&&!df4.topics.includes(d.code)).map(d=>({...d,ids:d.ids.filter(id=>!civ04Ids.has(id))}))},before,'cartões, matrículas e todos os IDs anteriores iguais');
     A.deepEqual(await stored(p),{});
     A.equal(await p.evaluate(()=>AGUReview.deckSession()),null);
     const start=p.getByRole('button',{name:'Estudar baralho',exact:true});

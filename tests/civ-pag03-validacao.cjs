@@ -3,7 +3,7 @@ const fs=require('node:fs'),A=require('node:assert/strict'),crypto=require('node
 const f=require('./fixtures/civ-pag03-projection.json'),restore=require('./civ-pag03-historico.cjs');
 const live=x=>fs.readFileSync(path.join(__dirname,'..',x),'utf8');
 const restoreLabels=require('./flash-materias-historico.cjs');
-const read=x=>restoreLabels(live(x),x);
+const read=x=>restoreLabels(require('./civ-formacao04-historico.cjs')(live(x),x),x);
 const sha=s=>crypto.createHash('sha256').update(s).digest('hex');
 const cardsFile='dados/flashcards-civ-pag03.js',methodFile='livros/metodo/civ-volume-3.json',bookFile='livros/civ-volume-3.json';
 for(const [key,row] of Object.entries(f.files)){

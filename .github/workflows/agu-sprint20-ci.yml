@@ -27,6 +27,8 @@ jobs:
           node-version: '22'
       - name: EC 143 — texto, seções e restituição autenticada
         run: node tests/ec143-validacao.cjs
+      - name: Civil capítulo 4 — redação ratificada, cartões e projeção autenticada
+        run: node tests/civ-formacao04-validacao.cjs
       - name: LEITOR AA02 — delta exato de tipografia e backup
         run: node tests/leitor-aa02-historico.cjs
       - name: CF88 — fontes, corpus e projeção autenticada
@@ -438,6 +440,8 @@ jobs:
         run: node tests/tjdft-df001-browser.cjs
       - name: UX AA01 — troca de livros, teclado e preferências sem afetar progresso
         run: node tests/ux-aa01-browser.cjs
+      - name: Civil capítulo 4 — fluxo, seções e seis cartões no Chromium
+        run: node tests/civ-formacao04-browser.cjs
       - name: CIV Leitura 01 — leitura, cartões e backup no Chromium
         run: node tests/civ-leitura01-browser.cjs
       - name: UX CONTROLES 01 — ação e contraste em quatro larguras
@@ -672,6 +676,10 @@ jobs:
         env:
           AGU_AA_URL: https://talksxb.github.io/agu-quiz/
         run: node tests/ux-aa01-browser.cjs
+      - name: Civil capítulo 4 — bytes exatos e jornada pública
+        env:
+          AGU_CIV_FORMACAO04_URL: https://talksxb.github.io/agu-quiz/
+        run: node tests/civ-formacao04-browser.cjs
       - name: CIV Leitura 01 — bytes e percurso publicados
         env:
           AGU_CIV_TEST_URL: https://talksxb.github.io/agu-quiz/

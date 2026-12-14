@@ -43,6 +43,9 @@ const server=http.createServer((req,res)=>{
   try{
    // Use an isolated profile; the prior build is loaded locally in the same synthetic context.
    await ctx.addCookies([{name:'df001_historico',value:'1',url:local}]);
+   // CIV-PIL-004 usa o mesmo baralho CIV-19. Retirar só esse lote da
+   // jornada histórica DF001 para medir exatamente seus seis temas originais.
+   if(civil.formacao)await ctx.route('**/dados/flashcards-civ-formacao.js',r=>r.fulfill({status:200,contentType:'application/javascript',body:''}));
    const p=await ctx.newPage(),errors=[];p.on('pageerror',e=>errors.push(e.message));
    const info=()=>p.evaluate(()=>({count:AGUReview.deck().flashcards,decks:AGUReview.deckList().length,items:AGUReview.searchCards(),tries:AGUReview.attemptsInfo(),session:AGUReview.deckSession()}));
    await p.goto(local);await p.waitForFunction(()=>typeof AGUReview!=='undefined');

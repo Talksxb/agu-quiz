@@ -29,8 +29,10 @@ for(const f of ['index.html','revisao-inteligente.js']){
  A.throws(()=>amb.history(f,actual+'\n'),/produto exato/);
  A.equal(amb.history(f,live),amb.history(f,prev),'PC-16 e PEN-05 autenticados antes de AMB');
  const focus=require('./leitor-foco-historico.cjs');
- const preEc143=require('./ec143-historico.cjs')(live,f);
- if(preEc143!==live)A.throws(()=>amb.history(f,live+'\n'),/EC143: entrada exata/);
+ const preCiv04=require('./civ-formacao04-historico.cjs')(live,f);
+ if(preCiv04!==live)A.throws(()=>amb.history(f,live+'\n'),/CIV-FORMACAO04: entrada exata/);
+ const preEc143=require('./ec143-historico.cjs')(preCiv04,f);
+ if(preEc143!==preCiv04)A.throws(()=>amb.history(f,preCiv04+'\n'),/EC143: entrada exata/);
  const preAa02=require('./leitor-aa02-historico.cjs')(preEc143,f);
  if(preAa02!==preEc143)A.throws(()=>amb.history(f,preEc143+'\n'),/LEITOR-AA02: entrada exata/);
  const prePc04=require('./aut240-pc04-historico.cjs')(preAa02,f);

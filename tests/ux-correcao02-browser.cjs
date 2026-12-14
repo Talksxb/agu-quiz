@@ -16,8 +16,12 @@ const records=p=>p.evaluate(()=>({
 const banks=p=>p.evaluate(()=>({practice:Q,official:AGUCurrentQuestions.items,cards:AGUReview.searchCards()}));
 (async()=>{
  const html=fs.readFileSync(path.join(root,'index.html'),'utf8'),before=project(html,'index.html');
+ const civ04=require('./fixtures/civ-formacao04-projection.json');
+ const withoutCiv04=require('./civ-formacao04-historico.cjs')(html,'index.html');
+ const hasCiv04=withoutCiv04!==html;
+ if(hasCiv04)A.equal(sha(withoutCiv04),civ04.files['index.html'].before);
  const df2=require('./fixtures/tjdft-df002-projection.json').files['index.html'];
- const withoutEc143=require('./ec143-historico.cjs')(html,'index.html');
+ const withoutEc143=require('./ec143-historico.cjs')(withoutCiv04,'index.html');
  const withoutAa02=require('./leitor-aa02-historico.cjs')(withoutEc143,'index.html');
  const withoutPc04=require('./aut240-pc04-historico.cjs')(html,'index.html');
  const withoutDf4=require('./tjdft-df004-historico.cjs')(withoutPc04,'index.html');
@@ -28,7 +32,7 @@ const banks=p=>p.evaluate(()=>({practice:Q,official:AGUCurrentQuestions.items,ca
  const withoutNames=restoreNames(withoutResume,'index.html'),withoutPayment=payment(withoutNames,'index.html');
  const withoutCf=cf(withoutPayment,'index.html'),expectedAfter=withoutAa02!==html?require('./fixtures/leitor-aa02-projection.json')['index.html'].after:withoutPc04!==html?pc04.d.index.after:withoutDf4!==withoutPc04?require('./fixtures/tjdft-df004-projection.json').files['index.html'].after:withoutLei!==html?require('./fixtures/lei13303-projection.json').files['index.html'].after:withoutDf2!==html?df2.after:withoutUpdates!==withoutDf2?sha(withoutDf2):withoutResume!==html?require('./fixtures/retomar01-projection.json')['index.html'].after:withoutNames!==withoutResume?names.after:withoutPayment===html?(withoutCf===html?fixture.after:cfIndex.after):paymentFixture.files['index.html'].after;
  A.equal(sha(before),fixture.before);A.equal(sha(withoutCf),fixture.after);A.equal(sha(withoutEc143),expectedAfter);
- const expectedLive=sha(html); // A projeção EC143 já autenticou os bytes da edição nova.
+ const expectedLive=hasCiv04?civ04.files['index.html'].after:sha(html); // Projeções autenticaram cada edição.
  const srv=live?{base:live,close(){}}:await u.server(root);
  if(live){
   A.equal(live,'https://talksxb.github.io/agu-quiz/');
@@ -44,7 +48,7 @@ const banks=p=>p.evaluate(()=>({practice:Q,official:AGUCurrentQuestions.items,ca
   await old.route('**/index.html?abrir=praticar',r=>r.fulfill({body:before,contentType:'text/html;charset=utf-8'}));
   await old.goto(url);
   const baseline=await banks(old);await old.close();
- const added=[...(withoutPayment===html?[]:paymentFixture.ids),...(withoutDf2===html?[]:Object.keys(require('./fixtures/tjdft-df002-projection.json').ids)),...(withoutDf4===html?[]:Object.keys(require('./fixtures/tjdft-df004-projection.json').ids))];
+ const added=[...(withoutPayment===html?[]:paymentFixture.ids),...(hasCiv04?Object.keys(civ04.cardRoutes):[]),...(withoutDf2===html?[]:Object.keys(require('./fixtures/tjdft-df002-projection.json').ids)),...(withoutDf4===html?[]:Object.keys(require('./fixtures/tjdft-df004-projection.json').ids))];
   const widths=[320,390,430,1280];
   for(const width of widths){
    const p=await b.newPage({viewport:{width,height:width===320?568:820},isMobile:width<=430,hasTouch:width<=430});

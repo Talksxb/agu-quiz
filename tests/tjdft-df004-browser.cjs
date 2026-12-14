@@ -3,6 +3,8 @@ const A=require('node:assert/strict'),crypto=require('node:crypto'),fs=require('
 const site=path.resolve(__dirname,'..'),manifest=require('./fixtures/tjdft-df004-projection.json'),restore=require('./tjdft-df004-historico.cjs');
 const key='agu_quiz_revisao_inteligente_v1',reader='agu_leitor_juridico_s13_v1',counter='df004-controle-sintetico';
 const cardsPath='dados/flashcards-tjdft-df004.js',read=x=>fs.readFileSync(path.join(site,x));
+const civ04=require('./fixtures/civ-formacao04-projection.json');
+const civ04Active=read('index.html').includes(civ04.asset),civ04Ids=new Set(civ04Active?Object.keys(civ04.cardRoutes):[]);
 const digest=buf=>crypto.createHash('sha256').update(buf).digest('hex'),w={};
 vm.runInNewContext(read(cardsPath).toString('utf8'),{window:w});
 const cards=JSON.parse(JSON.stringify(w.AGU_DF004_CARDS)),ids=new Set(cards.map(x=>x.id)),byCode=Object.entries(manifest.titles);
@@ -75,7 +77,7 @@ let origin;
   try{
    await p.route('**/'+cardsPath,route=>route.fulfill({status:200,contentType:'application/javascript',body:read(cardsPath).toString()+'\nwindow.AGU_DF004_CARDS.pop();'}));
    await p.goto(origin);
-   A.equal((await readState(p)).count,273);
+   A.equal((await readState(p)).count,273+civ04Ids.size);
    A.equal((await readState(p)).decks.length,63);
    console.log('DF004_LOTE_INCOMPLETO_BLOQUEADO_OK');
   }finally{await p.close()}
@@ -100,10 +102,10 @@ let origin;
     const current=published||origin;
     await p.goto(current);
     const active=await readState(p);
-    A.equal(active.count,279);A.equal(active.decks.length,67);
+    A.equal(active.count,279+civ04Ids.size);A.equal(active.decks.length,67);
     A.deepEqual(await p.evaluate(()=>{const lei=AGU_LEGAL_CORPUS.laws.find(x=>x.id==='L13303');return [lei.articles.length,lei.articles.flatMap(x=>x.clauses).length]}),[98,616]);
-    A.deepEqual(active.decks.filter(x=>!manifest.titles[x.code]),baseline.decks);
-    A.deepEqual(active.visible.filter(x=>!ids.has(x.id)),baseline.visible);
+    A.deepEqual(active.decks.filter(x=>!manifest.titles[x.code]).map(x=>x.code==='CIV-19'&&civ04Active?{...x,title:baseline.decks.find(d=>d.code==='CIV-19').title,ids:x.ids.filter(id=>!civ04Ids.has(id))}:x),baseline.decks);
+    A.deepEqual(active.visible.filter(x=>!ids.has(x.id)&&!civ04Ids.has(x.id)),baseline.visible);
     A.deepEqual(active.visible.filter(x=>ids.has(x.id)).map(x=>x.id),[...ids]);
     A.equal(active.storeRaw,baseline.storeRaw,'carregamento não reescreve estado existente');
     A.deepEqual(active.active,baseline.active);

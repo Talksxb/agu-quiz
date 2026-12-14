@@ -2,7 +2,9 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),http=require('node:http');
 const chromium=require('playwright').chromium;
 const BASE=path.resolve(__dirname,'..'),files={},editorial=require('../livros/metodo/civ-volume-3.json');
-const seen=[];
+const seen=[],civ04=require('./fixtures/civ-formacao04-projection.json'),civ04Undo=require('./civ-formacao04-historico.cjs');
+const civ04Active=fs.readFileSync(path.join(BASE,'index.html'),'utf8').includes(civ04.asset);
+const civ04Data=civ04Active?JSON.parse(civ04Undo(fs.readFileSync(path.join(BASE,'livros/metodo/civ-volume-3.json'),'utf8'),'livros/metodo/civ-volume-3.json')):editorial;
 const payment=require('./fixtures/civ-pag03-projection.json'),vm=require('node:vm');
 const scope={window:{}};vm.runInNewContext(fs.readFileSync(path.join(BASE,'dados/flashcards-civ-pag03.js'),'utf8'),scope);
 const paymentCards=Array.from(scope.window.AGU_CIV_PAG03_CARDS);
@@ -69,7 +71,7 @@ async function run(){
      const withoutDf2=restoreDf2(local,file),updateSha=updates.files?.[file]?.after||updates[file]?.after;
      const hasUpdate=restoreUpdates(withoutDf2,file)!==withoutDf2;
      const newest=exact!==prePc04?require('./fixtures/aut240-pc04-projection.json').index.after:prePc04!==preDf4?require('./fixtures/tjdft-df004-projection.json').files[file].after:preDf4===local?null:require('./fixtures/lei13303-projection.json').files[file].after;
-     const sha=newest||df2Sha||(hasUpdate?updateSha:null)||resumeSha||names||payment.files[file]?.after||integral||(file===unify.file&&local.includes(unify.marker)?unify.after:null)||(file===correction.file&&local.includes(correction.marker)?correction.after:null)||(file==='index.html'&&adm.rows.length?adm.d.index.after:null)||aa[file]?.after||df.assets[file]||colors.files[file]||(file==='metodo-agu.js'?focus.after:null)||theme[file]?.after||meta.after;
+     const sha=(civ04Active?civ04.files[file]?.after:null)||newest||df2Sha||(hasUpdate?updateSha:null)||resumeSha||names||payment.files[file]?.after||integral||(file===unify.file&&local.includes(unify.marker)?unify.after:null)||(file===correction.file&&local.includes(correction.marker)?correction.after:null)||(file==='index.html'&&adm.rows.length?adm.d.index.after:null)||aa[file]?.after||df.assets[file]||colors.files[file]||(file==='metodo-agu.js'?focus.after:null)||theme[file]?.after||meta.after;
      remote.searchParams.set('civ',sha.slice(0,12));
      const r=await fetch(remote,{cache:'no-store',signal:AbortSignal.timeout(10000)});
      assert.equal(r.status,200,file);
@@ -98,8 +100,9 @@ async function run(){
     const b=p.getByRole('button',{name:/Livro III.*Teoria das obrigações e dos contratos/});
     await b.waitFor({state:'visible'});assert.equal(await p.locator('[aria-labelledby="discipline-CIV"] .book[data-book]').count(),1);
     await b.click();await p.locator('#book[data-chapter-id="civ-volume-3"]').waitFor();
-    assert.match(await p.locator('#book-status').innerText(),/3 capítulos.+não é o volume completo/);
-    assert.equal(await p.locator('#read-full .method-section').count(),33);
+    assert.match(await p.locator('#book-status').innerText(),civ04Active?/4 capítulos.+não é o volume completo/:/3 capítulos.+não é o volume completo/);
+    assert.equal(await p.locator('#read-full .method-section').count(),civ04Active?40:33);
+    assert.equal(civ04Data.sections.length,33);
     assert.equal(await p.locator('#read-full .method-figure').count(),3);
     assert.equal(await p.locator('#read-full blockquote').count()>0,true);
     assert.match(await p.locator('#read-full').innerText(),/arts?\. 39[67]/i);

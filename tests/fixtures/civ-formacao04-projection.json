@@ -1,0 +1,217 @@
+{
+  "files": {
+    "index.html": {
+      "marker": "dados/flashcards-civ-formacao.js",
+      "before": "0555be3b5928c77aa77032ddb41b5bece4e45903430a28b6839bd39dd0065b8d",
+      "after": "b0c5ce8313085e106b40269f60b6be919a995cacc76a18eab6f905ef0e8b882f",
+      "ops": [
+        {
+          "start": 80,
+          "size": 2,
+          "current": "<script src=\"dados/flashcards-civ-formacao.js\"></script>\n<script src=\"revisao-inteligente.js?v=20261214-civ-formacao04\"></script>\n",
+          "before": "<script src=\"revisao-inteligente.js?v=20261213-tjdft-df004\"></script>\n"
+        },
+        {
+          "start": 105,
+          "size": 1,
+          "current": "<script src=\"dados/metodo-agu-civil-referencias.js?v=20261214-civ-formacao04\"></script>\n",
+          "before": "<script src=\"dados/metodo-agu-civil-referencias.js\"></script>\n"
+        }
+      ]
+    },
+    "livros-agu.html": {
+      "marker": "dados/flashcards-civ-formacao.js",
+      "before": "b21a3d9cc6ed90a195dab1768444e335815e5e45247608272ad469dc3576f70c",
+      "after": "520e50880085b2995e7af7250ed9b4a0d233e00ea0547eb8b484e18701567f71",
+      "ops": [
+        {
+          "start": 71,
+          "size": 7,
+          "current": ".civ04-flow{margin:1rem 0;padding:.7em;min-width:0;border:1px solid #ccd7df;border-radius:12px;background:#f1f6f9;color:#152a3a;overflow-wrap:anywhere}\n.civ04-flow figcaption{font-size:1em;line-height:1.45;font-weight:750;margin:0 0 .6em;color:#152a3a}\n.civ04-flow ol{display:grid;gap:.55em;list-style:decimal;margin:0;padding:0 0 0 1.6em;min-width:0}\n.civ04-flow li{box-sizing:border-box;border-left:3px solid #3e6b83;border-radius:.25em;background:#fff;padding:.38em .5em;min-width:0;margin:0;color:#152a3a}\n.civ04-flow li::marker{font-weight:750;color:#204b63}\n.civ04-flow li>strong{display:block;margin-bottom:.15em}\n.civ04-flow + p a:focus-visible{outline:3px solid #0d587b;outline-offset:4px}\n",
+          "before": ""
+        },
+        {
+          "start": 176,
+          "size": 2,
+          "current": "<script src=\"dados/flashcards-civ-formacao.js\"></script>\n<script src=\"revisao-inteligente.js?v=20261214-civ-formacao04\"></script>\n",
+          "before": "<script src=\"revisao-inteligente.js?v=20261212-ux-flash-materias\"></script>\n"
+        },
+        {
+          "start": 179,
+          "size": 1,
+          "current": "<script src=\"dados/metodo-agu-civil-referencias.js?v=20261214-civ-formacao04\"></script>\n",
+          "before": "<script src=\"dados/metodo-agu-civil-referencias.js\"></script>\n"
+        },
+        {
+          "start": 182,
+          "size": 1,
+          "current": "<script src=\"metodo-agu.js?v=20261214-civ-formacao04\"></script>\n",
+          "before": "<script src=\"metodo-agu.js?v=20261211-aa-local\"></script>\n"
+        },
+        {
+          "start": 292,
+          "size": 15,
+          "current": "  }\n }\n // CIV-PIL-004: apresentar as quatro etapas aprovadas como figura semântica.\n if(book?.id==='civ-volume-3'&&((canonical&&root.id==='civ-volume-3-cap-04-s06')||\n  (root.id==='guided-full'&&window.AGUMethod?.sectionId()==='civ-volume-3-cap-04-s06'))&&markdown.includes('<a id=\"civ04-caso-aplicado\"></a>')){\n  const heading=[...root.children].find(n=>n.matches('h3')&&n.textContent==='6. Fluxo de decisão e retorno ao caso');\n  const steps=heading?.nextElementSibling;\n  if(steps?.matches('ul')&&steps.children.length===4&&[...steps.children].every(li=>li.firstElementChild?.matches('strong'))){\n   const fig=document.createElement('figure'),caption=document.createElement('figcaption'),order=document.createElement('ol');\n   fig.className='civ04-flow';\n   caption.id=canonical?'civ04-fluxo-legenda':'civ04-fluxo-legenda-guiado';\n   caption.textContent='Fluxo de decisão · Capítulo 4';\n   fig.setAttribute('aria-labelledby',caption.id);\n   for(const item of [...steps.children])order.appendChild(item);\n   fig.append(caption,order);steps.replaceWith(fig);\n",
+          "before": ""
+        }
+      ]
+    },
+    "revisao-inteligente.js": {
+      "marker": "const CIV_FORMACAO_SECTIONS=",
+      "before": "98800ddcc6d62f589033b8df49a7fd02732b9ae6d2444064ee0fe692a0987aac",
+      "after": "537a9aff70da54b5b4fa1667c644528f35e9bf0f4318b293b0938071d51150a1",
+      "ops": [
+        {
+          "start": 169,
+          "size": 8,
+          "current": "// CIV-PIL-004: carregar exclusivamente os seis cartões revisados do capítulo 4.\nconst CIV_FORMACAO_SECTIONS=Object.freeze({\"fc-civ-formacao-001-01\":\"civ-volume-3-cap-04-s01\",\"fc-civ-formacao-001-02\":\"civ-volume-3-cap-04-s02\",\"fc-civ-formacao-001-03\":\"civ-volume-3-cap-04-s02\",\"fc-civ-formacao-001-04\":\"civ-volume-3-cap-04-s03\",\"fc-civ-formacao-001-05\":\"civ-volume-3-cap-04-s05\",\"fc-civ-formacao-001-06\":\"civ-volume-3-cap-04-s06\"});\nconst CIV_FORMACAO_INPUT=Array.isArray(global.AGU_CIV_FORMACAO_CARDS)?global.AGU_CIV_FORMACAO_CARDS:[];\nconst CIV_FORMACAO_CARDS=CIV_FORMACAO_INPUT.length===6&&Object.keys(CIV_FORMACAO_SECTIONS).every((id,i)=>{\n const x=CIV_FORMACAO_INPUT[i];\n return x?.id===id&&x.kind==='flashcard'&&x.code==='CIV-19'&&x.chapter===4&&x.chapterId==='civ-volume-3'&&x.sectionId===CIV_FORMACAO_SECTIONS[id]&&x.notOfficial===true&&x.publicavel===true&&x.editorialStatus==='aprovado'&&x.reviewedAt==='2026-12-13'&&x.independentReviewSha256==='972899827f2b80c53a04a8ec85659cfbcb70ac91cbd901a6c1385d13011194ee'&&x.reviewId==='CIV-PIL-004-RATIFICACAO-DIFERENCIAL'&&x.reviewedCandidateSha256==='e25da7f7d678d9c2aa11bf1a764a49fb360d12b40f6f3f5e4d08defb1486ff8b'&&['front','back','source'].every(k=>typeof x[k]==='string'&&x[k].trim())&&df002Source(x.link);\n})?CIV_FORMACAO_INPUT:[];\nconst ALL=[...CIV_MORA_CARDS,...CIV_PAG03_CARDS,...CIV_FORMACAO_CARDS,...FC_ACELERADO_CARDS,...ENAP_TGPFH02_CARDS,...ESP_IA01_CARDS,...ESP_IA01A_CARDS,...ENAP_TGPFH01_CARDS,...EDITORIAL_CARDS,...CARDS,...AUD03_CARDS,...AUD02_2015_CARDS,...AUD02_2015_CARDS_02,...AUD02_2015_CARDS_03,...SEG001_CARDS,...TRAB001_CARDS,...TRAB002_CARDS,...ACERVO002_CARDS,...ACERVO003_CARDS,...ACERVO004_CARDS,...AMB_PILOTO_CARDS,...PC16_CARDS,...ELE001_CARDS,...DF001_CARDS,...DF002_CARDS,...DF004_CARDS,...OFFICIAL,...S18_ITEMS];\n",
+          "before": "const ALL=[...CIV_MORA_CARDS,...CIV_PAG03_CARDS,...FC_ACELERADO_CARDS,...ENAP_TGPFH02_CARDS,...ESP_IA01_CARDS,...ESP_IA01A_CARDS,...ENAP_TGPFH01_CARDS,...EDITORIAL_CARDS,...CARDS,...AUD03_CARDS,...AUD02_2015_CARDS,...AUD02_2015_CARDS_02,...AUD02_2015_CARDS_03,...SEG001_CARDS,...TRAB001_CARDS,...TRAB002_CARDS,...ACERVO002_CARDS,...ACERVO003_CARDS,...ACERVO004_CARDS,...AMB_PILOTO_CARDS,...PC16_CARDS,...ELE001_CARDS,...DF001_CARDS,...DF002_CARDS,...DF004_CARDS,...OFFICIAL,...S18_ITEMS];\n"
+        },
+        {
+          "start": 230,
+          "size": 1,
+          "current": "\"CIV-19\":CIV_FORMACAO_CARDS.length===6?\"Teoria dos contratos: formação, princípios, arras e vícios redibitórios\":\"Teoria dos contratos: arras e vícios redibitórios\",\n",
+          "before": "\"CIV-19\":\"Teoria dos contratos: arras e vícios redibitórios\",\n"
+        },
+        {
+          "start": 1229,
+          "size": 5,
+          "current": " if(CIV_FORMACAO_CARDS.includes(x)){\n  const book=global.AGU_METHOD_BOOK_REFERENCES?.chapters?.['civ-volume-3'];\n  if(!book?.curricularIds?.includes('CIV-19')||!book.sections?.includes(x.sectionId))return '';\n  return '<div class=\"agu-card-detail\"><a class=\"agu-card-chapter-link\" style=\"display:inline-flex;align-items:center;min-height:44px\" href=\"livros-agu.html?livro=civ-volume-3&amp;secao='+encodeURIComponent(x.sectionId)+'\" target=\"_blank\" rel=\"noopener noreferrer\">Ler a seção no Capítulo 4</a></div>';\n }\n",
+          "before": ""
+        },
+        {
+          "start": 1424,
+          "size": 1,
+          "current": "global.AGUReview={page,go,reviewNow,select,reveal,answer:chooseAnswer,rate:rating,exportData,importBackup,summary,disciplineMetrics,availableForTopic,focusCard,focusOfficial,focusedHTML,reviewInfo,attemptsInfo,searchCards,notebookDue,notebookStatus,notebookOrigin,notebookReturnPanel,returnFromNotebook,notebookHistoricCard,notebookEligibleCard,notebookSaveCard,notebookOpenCard,validateBackupObject,mergeBackupObject,deckStart,deckShortStart,deckDecide,deckRepeat,deckClearFilters,deckResume,deckPause,deckHide,contextStudy,deckMove,deckFilter,deckMore,deckSuggested,deckDifficulties,deckNotebook,deckList,exactDeck,deckSession:()=>savedSession(),deck:()=>({flashcards:CIV_FORMACAO_CARDS.length+DF004_CARDS.length+DF002_CARDS.length+DF001_CARDS.length+CIV_MORA_CARDS.length+CIV_PAG03_CARDS.length+FC_ACELERADO_CARDS.length+ENAP_TGPFH02_CARDS.length+ESP_IA01_CARDS.length+ESP_IA01A_CARDS.length+ENAP_TGPFH01_CARDS.length+EDITORIAL_CARDS.filter(editorialEligible).length+CARDS.length+AUD03_CARDS.length+AUD02_2015_CARDS.length+AUD02_2015_CARDS_02.length+AUD02_2015_CARDS_03.length+SEG001_CARDS.length+TRAB001_CARDS.length+TRAB002_CARDS.length+ACERVO002_CARDS.length+ACERVO003_CARDS.length+ACERVO004_CARDS.length+AMB_PILOTO_CARDS.length+PC16_CARDS.length+ELE001_CARDS.length,lotAud03:AUD03_CARDS.length,lotAud02_2015:AUD02_2015_CARDS.length,lotAud02_2015_02:AUD02_2015_CARDS_02.length,lotAud02_2015_03:AUD02_2015_CARDS_03.length,official:OFFICIAL.length+S18_ITEMS.length,annulled:ALL.filter(x=>x.kind==='official'&&x.status==='anulada').length})};\n",
+          "before": "global.AGUReview={page,go,reviewNow,select,reveal,answer:chooseAnswer,rate:rating,exportData,importBackup,summary,disciplineMetrics,availableForTopic,focusCard,focusOfficial,focusedHTML,reviewInfo,attemptsInfo,searchCards,notebookDue,notebookStatus,notebookOrigin,notebookReturnPanel,returnFromNotebook,notebookHistoricCard,notebookEligibleCard,notebookSaveCard,notebookOpenCard,validateBackupObject,mergeBackupObject,deckStart,deckShortStart,deckDecide,deckRepeat,deckClearFilters,deckResume,deckPause,deckHide,contextStudy,deckMove,deckFilter,deckMore,deckSuggested,deckDifficulties,deckNotebook,deckList,exactDeck,deckSession:()=>savedSession(),deck:()=>({flashcards:DF004_CARDS.length+DF002_CARDS.length+DF001_CARDS.length+CIV_MORA_CARDS.length+CIV_PAG03_CARDS.length+FC_ACELERADO_CARDS.length+ENAP_TGPFH02_CARDS.length+ESP_IA01_CARDS.length+ESP_IA01A_CARDS.length+ENAP_TGPFH01_CARDS.length+EDITORIAL_CARDS.filter(editorialEligible).length+CARDS.length+AUD03_CARDS.length+AUD02_2015_CARDS.length+AUD02_2015_CARDS_02.length+AUD02_2015_CARDS_03.length+SEG001_CARDS.length+TRAB001_CARDS.length+TRAB002_CARDS.length+ACERVO002_CARDS.length+ACERVO003_CARDS.length+ACERVO004_CARDS.length+AMB_PILOTO_CARDS.length+PC16_CARDS.length+ELE001_CARDS.length,lotAud03:AUD03_CARDS.length,lotAud02_2015:AUD02_2015_CARDS.length,lotAud02_2015_02:AUD02_2015_CARDS_02.length,lotAud02_2015_03:AUD02_2015_CARDS_03.length,official:OFFICIAL.length+S18_ITEMS.length,annulled:ALL.filter(x=>x.kind==='official'&&x.status==='anulada').length})};\n"
+        }
+      ]
+    },
+    "metodo-agu.js": {
+      "marker": "[\"CIV-18\",\"CIV-19\"]",
+      "before": "312de3e8842ab575d6b158713d5b9bfa84ffa570a6c61b02f9aaef83ec24045f",
+      "after": "d935ddb221bdf0a70df7b0f15c87f6f25a1905908a94c3d1559520bcdd00481c",
+      "ops": [
+        {
+          "start": 150,
+          "size": 1,
+          "current": "  if(data.schema!=='agu-method-catalog-v1'||data.disciplines?.length!==1||d?.id!=='CIV'||d.name!=='Direito Civil'||d.chapters?.length!==1||catalog.disciplines.some(x=>x.id==='CIV')||catalog.disciplines.flatMap(x=>x.chapters).some(c=>c.id===civilBook)||item?.id!==civilBook||item.edition!=='0.1-piloto'||typeof item.title!=='string'||!(['[\"CIV-18\"]','[\"CIV-18\",\"CIV-19\"]'].includes(JSON.stringify(item.curricularIds)))||item.reader!=='livros/'+civilBook+'.json'||item.method!=='livros/metodo/'+civilBook+'.json')throw Error('Suplemento Civil inválido');\n",
+          "before": "  if(data.schema!=='agu-method-catalog-v1'||data.disciplines?.length!==1||d?.id!=='CIV'||d.name!=='Direito Civil'||d.chapters?.length!==1||catalog.disciplines.some(x=>x.id==='CIV')||catalog.disciplines.flatMap(x=>x.chapters).some(c=>c.id===civilBook)||item?.id!==civilBook||item.edition!=='0.1-piloto'||typeof item.title!=='string'||JSON.stringify(item.curricularIds)!=='[\"CIV-18\"]'||item.reader!=='livros/'+civilBook+'.json'||item.method!=='livros/metodo/'+civilBook+'.json')throw Error('Suplemento Civil inválido');\n"
+        }
+      ]
+    },
+    "livros/civ-volume-3.json": {
+      "marker": "**CIV-19 · edição revisada**",
+      "before": "1e03c618d91caa542bdcae671a586df948bede8fb82a8cf31ca91ba63cf25a2c",
+      "after": "cc329bdeac2dad770f7b1001436cb74418f02ab19e4b19b8d581da96f9734231",
+      "ops": [
+        {
+          "start": 2,
+          "size": 1,
+          "current": "  \"category\": \"Direito Civil · Livro III (capítulos 1 a 4)\",\n",
+          "before": "  \"category\": \"Direito Civil · Livro III (capítulos 1 e 2)\",\n"
+        },
+        {
+          "start": 7,
+          "size": 1,
+          "current": "  \"verification\": \"4 capítulos · recortes CIV-18 e CIV-19 · não é o volume completo\",\n",
+          "before": "  \"verification\": \"3 capítulos · recorte CIV-18 · não é o volume completo\",\n"
+        },
+        {
+          "start": 140,
+          "size": 28,
+          "current": "    },\n    {\n      \"label\": \"Capítulo 4 · Formação, validade e princípios dos contratos\",\n      \"text\": \"# Livro III · Capítulo 4 — Formação, validade e princípios dos contratos\\n**CIV-19 · edição revisada**  \\nRecorte da matriz histórica de Advogado da União; não é programa do ENAP. Efeitos perante terceiros, vícios, evicção e arras ficam para o capítulo 5. Revisão judicial e extinção ficam para o capítulo 6.\\n\\n## O caso: fecharam o contrato ou só autorizaram um gasto?\\n\\nUma incorporadora e uma empresa de engenharia negociam levantamentos técnicos. Em e-mail, a incorporadora detalha escopo e preço, mas diz que a proposta definitiva dependerá da aprovação do conselho e de instrumento assinado. Na semana seguinte, seu diretor, autorizado a pedir a preparação técnica, comunica que as providências para o projeto devem começar imediatamente. A empresa de engenharia encomenda, a pedido dele, um laudo de R$ 8 mil, que depois entrega à incorporadora. O conselho não aprova o contrato principal e a incorporadora abandona as tratativas. No contrato projetado, um trecho ainda reservava para depois a escolha do índice de reajuste.\\n\\nQual fato sustentaria exigir o contrato? E qual sustentaria apenas cobrar o custo já incorrido? Resolva uma questão de cada vez. Pense também se a encomenda individual do laudo teria autonomia em relação ao projeto principal.\\n\"\n    },\n    {\n      \"label\": \"1. Antes da assinatura: o que as partes quiseram vincular\",\n      \"text\": \"## 1. Antes da assinatura: o que as partes quiseram vincular\\n\\nReuniões, minutas, estimativas e manifestação de interesse podem aproximar as partes sem obrigá-las a contratar. A proposta é uma declaração mais definida: dá ao destinatário elementos para formar o contrato mediante adesão àqueles termos. O **art. 427 do Código Civil** parte da regra de que “A proposta de contrato obriga o proponente”, mas admite que os termos da declaração, a natureza do negócio ou as circunstâncias excluam essa força. A palavra “proposta” no cabeçalho não decide. Leia o núcleo do documento, as ressalvas e as mensagens posteriores em conjunto (arts. 112–113).\\n\\nDistinga a **reserva de formação** da **condição suspensiva**. Na reserva, o signatário ainda não manifestou assentimento final: falta formar o contrato. Na condição suspensiva, as partes já concluíram o negócio e submeteram seus efeitos ao evento futuro e incerto; enquanto ele não ocorre, não se adquire o direito a que o negócio visa. Não trate “condicionado à aprovação” como fórmula automática de uma ou de outra. Pergunte se a aprovação foi exigida para vincular as partes ou se já havia vinculação com eficácia suspensa. [CC, arts. 121, 125 e 427](https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#art121).\\n\"\n    },\n    {\n      \"label\": \"2. Aceitação: o detalhe da resposta muda o resultado\",\n      \"text\": \"## 2. Aceitação: o detalhe da resposta muda o resultado\\n\\nUma resposta que pretende aceitar a oferta, mas altera o preço, muda o prazo, exige nova garantia ou é dada fora do prazo aplicável, vale como nova proposta, não como aceitação da oferta anterior (art. 431). O silêncio não equivale a aceitação, por si só. O art. 111 exige circunstâncias ou usos que autorizem essa leitura e que não seja necessária declaração expressa. O art. 432 trata de negócio em que não é costume a aceitação expressa ou em que ela foi dispensada pelo proponente, sem recusa tempestiva. A oferta ao público pode equivaler a proposta se trouxer os requisitos essenciais; usos e circunstâncias podem afastar essa consequência. Sua revogação pela mesma via precisa ter sido ressalvada na oferta. Em relação de consumo, examine primeiro o regime especial.\\n\\nPara o tempo da formação, observe o **modo de diálogo**. O art. 428 equipara a presente quem contrata por telefone ou meio semelhante. Na comunicação digital, examine se o diálogo era simultâneo, não apenas o aplicativo usado. Pelo art. 428, a proposta deixa de obrigar se:\\n\\n1. Foi feita sem prazo a pessoa presente e não foi aceita de imediato.\\n2. Foi feita sem prazo a pessoa ausente e transcorreu tempo suficiente para a resposta chegar ao conhecimento do proponente.\\n3. Foi feita a pessoa ausente e a resposta não foi expedida dentro do prazo dado.\\n4. A retratação do proponente chegou ao conhecimento da outra parte antes da proposta ou junto dela.\\n\\n**Expedir não é receber.** Entre ausentes, o momento padrão de formação é a expedição da aceitação (art. 434). Há três exceções: a retratação **do aceitante** chega ao proponente antes da aceitação ou simultaneamente (art. 433); o proponente comprometeu-se a esperar a resposta; ou a aceitação não chegou no prazo convencionado. Logo, expedir na quinta não basta se a proposta exigia que a resposta chegasse até sexta e ela só chegou na segunda. Se a chegada tardia decorreu de circunstância imprevista, o proponente deve avisar imediatamente o aceitante ao conhecer a resposta tardia (art. 430). A falta de aviso pode gerar perdas e danos comprovadamente causados pela omissão; não forma o contrato. [CC, arts. 428–435](https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#art428).\\n\"\n    },\n    {\n      \"label\": \"3. Formado não quer dizer válido; válido não quer dizer eficaz\",\n      \"text\": \"## 3. Formado não quer dizer válido; válido não quer dizer eficaz\\n\\nPara a validade, o art. 104 exige agente capaz, objeto lícito, possível e determinado ou determinável, e forma prescrita ou não proibida. O art. 107 parte da liberdade de forma quando a lei não exige uma forma especial. Isso permite que e-mails e outros atos provem assentimento em muitos negócios. Não significa que a forma legal imperativa seja dispensável nem que cláusula de reserva de assinatura seja irrelevante. Compare com o art. 108: a escritura pública é essencial, salvo disposição legal diversa, nos negócios ali especificados sobre direitos reais imobiliários acima do limite legal.\\n\\nSe existe uma promessa de contratar com os elementos essenciais do futuro negócio, examine o **contrato preliminar**. Pelo art. 462, a forma do definitivo não é, por si só, requisito do preliminar. Se a promessa é válida e não contém cláusula de arrependimento, a parte pode exigir o definitivo, fixando prazo para a outra cumprir; esgotado o prazo, o juiz pode suprir a vontade, salvo se a natureza da obrigação se opuser. Uma minuta ainda sujeita à decisão final de contratar não vira promessa exigível apenas por conter preço e escopo. E faltar o instrumento definitivo é diferente de nunca ter havido promessa. [CC, arts. 104–108 e 462–466](https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#art462).\\n\"\n    },\n    {\n      \"label\": \"4. Princípios: o que cada um muda na resposta\",\n      \"text\": \"## 4. Princípios: o que cada um muda na resposta\\n\\n**Autonomia privada** explica por que as partes escolhem contratar, desenham cláusulas atípicas e podem distribuir riscos; o art. 425 mantém os contratos atípicos sujeitos às normas gerais do Código. **Função social** é limite à liberdade contratual, não licença genérica para reescrever o preço. O art. 421 prevê intervenção mínima e revisão excepcional nas relações privadas. Pelo art. 421-A, a paridade e a simetria são presumidas, não absolutas: elementos concretos e regimes especiais importam. A interpretação pode seguir parâmetros objetivos definidos pelas partes, e a alocação de riscos contratada deve ser respeitada nos termos da lei.\\n\\n**Boa-fé objetiva** é um padrão de conduta, não a crença íntima da parte de que age corretamente. O art. 113 ajuda a interpretar o que foi manifestado; o art. 422 exige probidade e boa-fé na conclusão e na execução. O STJ reconhece que o dever de lealdade também informa as tratativas. No [REsp 1.051.065/AM, Informativo 517](https://processo.stj.jus.br/jurisprudencia/externo/informativo/?acao=pesquisarumaedicao&livre=0517.cod.), o tribunal examinou confiança gerada, rompimento ilegítimo, prejuízo e nexo: não concluir o contrato não basta. Em direção complementar, no [REsp 2.235.996/SP](https://scon.stj.jus.br/SCON/GetInteiroTeorDoAcordao?dt_publicacao=19%2F12%2F2025&num_registro=202401339063#page=1), o STJ preservou cláusula de honorários em contratação empresarial específica entre agentes considerados simétricos. O julgado não protege toda cláusula de qualquer contrato empresarial. Na prova, identifique quais fatos sustentavam a simetria e qual abuso está demonstrado, em vez de opor “boa-fé” e “autonomia” como palavras de ordem. [CC, arts. 113 e 421–425](https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#art421).\\n\"\n    },\n    {\n      \"label\": \"5. Classificação que serve para decidir\",\n      \"text\": \"## 5. Classificação que serve para decidir\\n\\n| Pergunta | Distinção e efeito |\\n|---|---|\\n| Houve contraprestações recíprocas? | Bilateralidade, em sentido obrigacional, envolve deveres correspectivos; isso importa para a exceção de contrato não cumprido (art. 476). Não confunda número de partes com reciprocidade de prestações. |\\n| Quem suporta o risco de a prestação variar? | No comutativo, as prestações são determinadas ou estimáveis ao contratar. No aleatório, um risco incorporado ao próprio negócio muda o resultado possível. Incerteza normal de lucro não transforma toda compra e venda em contrato aleatório. |\\n| A lei exige formalidade especial para a validade? | Separe contrato formal e liberdade de forma; não confunda instrumento útil à prova com solenidade exigida por lei. Na classificação tradicional, negócios reais exigem entrega para sua formação, quando assim definidos. |\\n| O modelo foi negociado ou imposto para adesão? | Em cláusula ambígua ou contraditória, o art. 423 favorece o aderente. O art. 424 declara nula a renúncia antecipada a direito resultante da natureza do negócio. Não torna automaticamente nula qualquer cláusula desfavorável. |\\n| Há tipo previsto em lei e quando se cumprem as prestações? | Típico ou atípico indica disciplina aplicável; execução instantânea, diferida ou sucessiva informa quando e como os deveres aparecem. São eixos diferentes. |\\n\"\n    },\n    {\n      \"label\": \"6. Fluxo de decisão e retorno ao caso\",\n      \"text\": \"## 6. Fluxo de decisão e retorno ao caso\\n\\n1. **O contrato principal se formou?** Procure assentimento definitivo. Se a formação se deu por oferta e aceitação, confira se houve oferta vinculante e resposta conforme e em tempo.\\n2. **Se formado, é válido e eficaz?** Confira capacidade, objeto e forma. Identifique o que eventual condição suspende. Se válido e eficaz quanto à prestação, examine seu cumprimento.\\n3. **Há outro vínculo que sustente o pedido?** Se ainda falta celebrar o definitivo, um preliminar pode permitir exigir sua celebração. Uma encomenda autônoma válida pode permitir cobrar o preço ou o reembolso que as partes ajustaram.\\n4. **Houve confiança lesada nas tratativas?** Sem presumir contratação, examine conduta contrária à boa-fé imputável à empresa, confiança legítima, dano efetivo e nexo causal. Não cobre duas vezes a mesma perda.\\n\\n[Ir à aplicação no caso do laudo](#civ04-caso-aplicado)\\n\\n<a id=\\\"civ04-caso-aplicado\\\"></a>\\n### Aplicação ao caso do laudo\\n\\nNo caso, a reserva inicial de aprovação e assinatura pesa contra a formação do contrato principal. O pedido de preparação, sozinho, não substitui o assentimento ainda reservado. O índice de reajuste em aberto só é decisivo se, nas circunstâncias, sua definição era requisito para as partes se vincularem.\\n\\nPara cobrar o laudo como encomenda autônoma, veja se o diretor atuou em nome da incorporadora e dentro dos poderes conferidos, e se a empresa assumiu pagar pelo laudo ou reembolsar sua encomenda. A entrega do laudo é evidência a examinar, não prova suficiente de uma dívida. Se não houve esse ajuste, a reparação pré-contratual exige apurar se uma conduta desleal atribuível à incorporadora induziu uma despesa efetiva amparada por confiança legítima. Compare o pedido de gasto acompanhado de garantia falsa de aprovação com o mero pedido em que ambas as partes sabem que a aprovação ainda está pendente. Mesmo no primeiro, é preciso provar o gasto, a perda e o nexo. Não se presume devido o lucro de um projeto que não se formou. [CC, arts. 47, 116, 186–187, 422, 927 e 944](https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#art47).\\n\\n**Troque um fato:** a resposta ao preço proposto foi “aceito, desde que seja 5% menor”. O contrato principal se formou?  \\n**Troque outro:** as partes já haviam pactuado todos os elementos e assumido, sem arrependimento, o compromisso de celebrar o definitivo. O que essa promessa acrescenta?\\n\\nQuando o contratante é um ente público, identifique primeiro o regime jurídico aplicável à contratação. A comparação civil ajuda a separar oferta, compromisso e responsabilidade, mas não autoriza afastar procedimento, competência ou forma exigidos pela legislação pública. Esta distinção não resolve um caso real sem exame dos fatos e do regime aplicável.\\n\"\n",
+          "before": ""
+        }
+      ]
+    },
+    "livros/metodo/civ-volume-3.json": {
+      "marker": "fc-civ-formacao-001-01",
+      "before": "a1e7b6ed005cd8de98b7f3ee4a5617eaab927b11dce158b286b3119d0c730838",
+      "after": "4cf70a02b73913934584818541a26e14764c2d3967f3d8bacfa7b30af136ea37",
+      "ops": [
+        {
+          "start": 10,
+          "size": 2,
+          "current": "    \"CIV-18\",\n    \"CIV-19\"\n",
+          "before": "    \"CIV-18\"\n"
+        },
+        {
+          "start": 568,
+          "size": 115,
+          "current": "    },\n    {\n      \"id\": \"civ-volume-3-cap-04-s00\",\n      \"marker\": \"34\",\n      \"title\": \"Capítulo 4 · Formação, validade e princípios dos contratos\",\n      \"page\": 33,\n      \"chapter\": 4,\n      \"sha256\": \"d6a59a393c7990e6cba95693e88441ed78d678111a4f2eec7b0524bfc5332a1c\",\n      \"headings\": [\n        {\n          \"id\": \"civ-volume-3-cap-04-s00-heading-0\",\n          \"title\": \"Livro III · Capítulo 4 — Formação, validade e princípios dos contratos\",\n          \"level\": 2\n        },\n        {\n          \"id\": \"civ-volume-3-cap-04-s00-heading-1\",\n          \"title\": \"O caso: fecharam o contrato ou só autorizaram um gasto?\",\n          \"level\": 3\n        }\n      ]\n    },\n    {\n      \"id\": \"civ-volume-3-cap-04-s01\",\n      \"marker\": \"35\",\n      \"title\": \"1. Antes da assinatura: o que as partes quiseram vincular\",\n      \"page\": 34,\n      \"chapter\": 4,\n      \"sha256\": \"97914ecdba441892207e90e78bf3992b46b7dd1c7f746b0912e6c65def3c2afa\",\n      \"headings\": [\n        {\n          \"id\": \"civ-volume-3-cap-04-s01-heading-0\",\n          \"title\": \"1. Antes da assinatura: o que as partes quiseram vincular\",\n          \"level\": 3\n        }\n      ]\n    },\n    {\n      \"id\": \"civ-volume-3-cap-04-s02\",\n      \"marker\": \"36\",\n      \"title\": \"2. Aceitação: o detalhe da resposta muda o resultado\",\n      \"page\": 35,\n      \"chapter\": 4,\n      \"sha256\": \"2b6e63ef93efa976685b4e42b990d3005732d89e29fb918e11e579901486c453\",\n      \"headings\": [\n        {\n          \"id\": \"civ-volume-3-cap-04-s02-heading-0\",\n          \"title\": \"2. Aceitação: o detalhe da resposta muda o resultado\",\n          \"level\": 3\n        }\n      ]\n    },\n    {\n      \"id\": \"civ-volume-3-cap-04-s03\",\n      \"marker\": \"37\",\n      \"title\": \"3. Formado não quer dizer válido; válido não quer dizer eficaz\",\n      \"page\": 36,\n      \"chapter\": 4,\n      \"sha256\": \"ef1adf47b34031b12910732c446dda3ba60d86d0a899a010874e2e16545d06d7\",\n      \"headings\": [\n        {\n          \"id\": \"civ-volume-3-cap-04-s03-heading-0\",\n          \"title\": \"3. Formado não quer dizer válido; válido não quer dizer eficaz\",\n          \"level\": 3\n        }\n      ]\n    },\n    {\n      \"id\": \"civ-volume-3-cap-04-s04\",\n      \"marker\": \"38\",\n      \"title\": \"4. Princípios: o que cada um muda na resposta\",\n      \"page\": 37,\n      \"chapter\": 4,\n      \"sha256\": \"b5d0b498c26c40b6e8f3a68c1f4fa3443fb60f9268b3fb056832d8ffae5eff09\",\n      \"headings\": [\n        {\n          \"id\": \"civ-volume-3-cap-04-s04-heading-0\",\n          \"title\": \"4. Princípios: o que cada um muda na resposta\",\n          \"level\": 3\n        }\n      ]\n    },\n    {\n      \"id\": \"civ-volume-3-cap-04-s05\",\n      \"marker\": \"39\",\n      \"title\": \"5. Classificação que serve para decidir\",\n      \"page\": 38,\n      \"chapter\": 4,\n      \"sha256\": \"a2464125c2172dc68c1bce83ba4fad8460cbf8a1edade5710701b2a9dfb8ec7a\",\n      \"headings\": [\n        {\n          \"id\": \"civ-volume-3-cap-04-s05-heading-0\",\n          \"title\": \"5. Classificação que serve para decidir\",\n          \"level\": 3\n        }\n      ]\n    },\n    {\n      \"id\": \"civ-volume-3-cap-04-s06\",\n      \"marker\": \"40\",\n      \"title\": \"6. Fluxo de decisão e retorno ao caso\",\n      \"page\": 39,\n      \"chapter\": 4,\n      \"sha256\": \"7297ed9808fb6c14766498489ae244829b26e25bd88edffe172b6b0b2aa43014\",\n      \"headings\": [\n        {\n          \"id\": \"civ-volume-3-cap-04-s06-heading-0\",\n          \"title\": \"6. Fluxo de decisão e retorno ao caso\",\n          \"level\": 3\n        },\n        {\n          \"id\": \"civ-volume-3-cap-04-s06-heading-1\",\n          \"title\": \"Aplicação ao caso do laudo\",\n          \"level\": 4\n        }\n      ]\n",
+          "before": ""
+        },
+        {
+          "start": 688,
+          "size": 2,
+          "current": "    \"3\": \"civ-volume-3-cap-03-s09\",\n    \"4\": \"civ-volume-3-cap-04-s06\"\n",
+          "before": "    \"3\": \"civ-volume-3-cap-03-s09\"\n"
+        },
+        {
+          "start": 939,
+          "size": 42,
+          "current": "    },\n    {\n      \"cardId\": \"fc-civ-formacao-001-01\",\n      \"chapter\": 4,\n      \"sectionId\": \"civ-volume-3-cap-04-s01\",\n      \"status\": \"aprovado\",\n      \"label\": \"Formação e princípios · cartão 1\"\n    },\n    {\n      \"cardId\": \"fc-civ-formacao-001-02\",\n      \"chapter\": 4,\n      \"sectionId\": \"civ-volume-3-cap-04-s02\",\n      \"status\": \"aprovado\",\n      \"label\": \"Formação e princípios · cartão 2\"\n    },\n    {\n      \"cardId\": \"fc-civ-formacao-001-03\",\n      \"chapter\": 4,\n      \"sectionId\": \"civ-volume-3-cap-04-s02\",\n      \"status\": \"aprovado\",\n      \"label\": \"Formação e princípios · cartão 3\"\n    },\n    {\n      \"cardId\": \"fc-civ-formacao-001-04\",\n      \"chapter\": 4,\n      \"sectionId\": \"civ-volume-3-cap-04-s03\",\n      \"status\": \"aprovado\",\n      \"label\": \"Formação e princípios · cartão 4\"\n    },\n    {\n      \"cardId\": \"fc-civ-formacao-001-05\",\n      \"chapter\": 4,\n      \"sectionId\": \"civ-volume-3-cap-04-s05\",\n      \"status\": \"aprovado\",\n      \"label\": \"Formação e princípios · cartão 5\"\n    },\n    {\n      \"cardId\": \"fc-civ-formacao-001-06\",\n      \"chapter\": 4,\n      \"sectionId\": \"civ-volume-3-cap-04-s06\",\n      \"status\": \"aprovado\",\n      \"label\": \"Formação e princípios · cartão 6\"\n",
+          "before": ""
+        }
+      ]
+    },
+    "livros/catalogo-civil.json": {
+      "marker": "Teoria das obrigações e dos contratos · capítulos 1 a 4",
+      "before": "33be03ca9d9bbf6994baf4467d5a726a44fa3c5e95181031c3a8ac0ab9b6f796",
+      "after": "77a5640b7dbc66efe35ed7719372f91596b7c592ca1ce015dbc4ffeb0be85657",
+      "ops": [
+        {
+          "start": 9,
+          "size": 1,
+          "current": "          \"title\": \"Livro III · Teoria das obrigações e dos contratos · capítulos 1 a 4\",\n",
+          "before": "          \"title\": \"Livro III · Teoria das obrigações e dos contratos · capítulos 1 a 3\",\n"
+        },
+        {
+          "start": 12,
+          "size": 2,
+          "current": "            \"CIV-18\",\n            \"CIV-19\"\n",
+          "before": "            \"CIV-18\"\n"
+        }
+      ]
+    },
+    "dados/metodo-agu-civil-referencias.js": {
+      "marker": "civ-volume-3-cap-04-s06",
+      "before": "99c8314c6230604a232aaa370e64ce19831a5e5c77f9b272f873bf065400562b",
+      "after": "7c762a02f2bf68237c860e6b824e2653716bf93815bdd7a76440050072c5a214",
+      "ops": [
+        {
+          "start": 0,
+          "size": 2,
+          "current": "/* Livro III de Civil: referências para backup e retorno ao leitor. */\n(function(w){const c=w.AGU_METHOD_BOOK_REFERENCES?.chapters;if(c)c[\"civ-volume-3\"]={\"title\":\"Livro III · Teoria das obrigações e dos contratos\",\"edition\":\"0.1-piloto\",\"curricularIds\":[\"CIV-18\",\"CIV-19\"],\"sections\":[\"civ-volume-3-cap-01\",\"civ-volume-3-cap-01-s01\",\"civ-volume-3-cap-01-s02\",\"civ-volume-3-cap-01-s03\",\"civ-volume-3-cap-01-s04\",\"civ-volume-3-cap-01-s05\",\"civ-volume-3-cap-01-s06\",\"civ-volume-3-cap-01-s07\",\"civ-volume-3-cap-01-s08\",\"civ-volume-3-cap-01-s09\",\"civ-volume-3-cap-01-s10\",\"civ-volume-3-cap-01-s11\",\"civ-volume-3-cap-01-s12\",\"civ-volume-3-cap-01-s13\",\"civ-volume-3-cap-02\",\"civ-volume-3-cap-02-s01\",\"civ-volume-3-cap-02-s02\",\"civ-volume-3-cap-02-s03\",\"civ-volume-3-cap-02-s04\",\"civ-volume-3-cap-02-s05\",\"civ-volume-3-cap-02-s06\",\"civ-volume-3-cap-02-s07\",\"civ-volume-3-cap-02-s08\",\"civ-volume-3-cap-03\",\"civ-volume-3-cap-03-s01\",\"civ-volume-3-cap-03-s02\",\"civ-volume-3-cap-03-s03\",\"civ-volume-3-cap-03-s04\",\"civ-volume-3-cap-03-s05\",\"civ-volume-3-cap-03-s06\",\"civ-volume-3-cap-03-s07\",\"civ-volume-3-cap-03-s08\",\"civ-volume-3-cap-03-s09\",\"civ-volume-3-cap-04-s00\",\"civ-volume-3-cap-04-s01\",\"civ-volume-3-cap-04-s02\",\"civ-volume-3-cap-04-s03\",\"civ-volume-3-cap-04-s04\",\"civ-volume-3-cap-04-s05\",\"civ-volume-3-cap-04-s06\"],\"activities\":[]};})(window);\n",
+          "before": "/* Referências do piloto para backup e retomada no Quiz. */\n(function(w){const c=w.AGU_METHOD_BOOK_REFERENCES?.chapters;if(c)c['civ-volume-3']={\"title\":\"Livro III · Teoria das obrigações e dos contratos\",\"edition\":\"0.1-piloto\",\"curricularIds\":[\"CIV-18\"],\"sections\":[\"civ-volume-3-cap-01\",\"civ-volume-3-cap-01-s01\",\"civ-volume-3-cap-01-s02\",\"civ-volume-3-cap-01-s03\",\"civ-volume-3-cap-01-s04\",\"civ-volume-3-cap-01-s05\",\"civ-volume-3-cap-01-s06\",\"civ-volume-3-cap-01-s07\",\"civ-volume-3-cap-01-s08\",\"civ-volume-3-cap-01-s09\",\"civ-volume-3-cap-01-s10\",\"civ-volume-3-cap-01-s11\",\"civ-volume-3-cap-01-s12\",\"civ-volume-3-cap-01-s13\",\"civ-volume-3-cap-02\",\"civ-volume-3-cap-02-s01\",\"civ-volume-3-cap-02-s02\",\"civ-volume-3-cap-02-s03\",\"civ-volume-3-cap-02-s04\",\"civ-volume-3-cap-02-s05\",\"civ-volume-3-cap-02-s06\",\"civ-volume-3-cap-02-s07\",\"civ-volume-3-cap-02-s08\",\"civ-volume-3-cap-03\",\"civ-volume-3-cap-03-s01\",\"civ-volume-3-cap-03-s02\",\"civ-volume-3-cap-03-s03\",\"civ-volume-3-cap-03-s04\",\"civ-volume-3-cap-03-s05\",\"civ-volume-3-cap-03-s06\",\"civ-volume-3-cap-03-s07\",\"civ-volume-3-cap-03-s08\",\"civ-volume-3-cap-03-s09\"],\"activities\":[]};})(window);\n"
+        }
+      ]
+    }
+  },
+  "asset": "dados/flashcards-civ-formacao.js",
+  "assetSha256": "b284f625dde8619904979337a5482f186da9f69c5b0f985a9a84b0ac281607eb",
+  "version": "20261214-civ-formacao04",
+  "chapterSha256": "384d510ee61e640e61f25841164f8676b8d8afed4a790744aee0b7f79c5e7ccd",
+  "candidateSha256": "e25da7f7d678d9c2aa11bf1a764a49fb360d12b40f6f3f5e4d08defb1486ff8b",
+  "reviewSha256": "972899827f2b80c53a04a8ec85659cfbcb70ac91cbd901a6c1385d13011194ee",
+  "cardRoutes": {
+    "fc-civ-formacao-001-01": "civ-volume-3-cap-04-s01",
+    "fc-civ-formacao-001-02": "civ-volume-3-cap-04-s02",
+    "fc-civ-formacao-001-03": "civ-volume-3-cap-04-s02",
+    "fc-civ-formacao-001-04": "civ-volume-3-cap-04-s03",
+    "fc-civ-formacao-001-05": "civ-volume-3-cap-04-s05",
+    "fc-civ-formacao-001-06": "civ-volume-3-cap-04-s06"
+  },
+  "materialSha256": {
+    "fc-civ-formacao-001-01": "7bd86bd3ca31e6a22d034b8e2187d87ad315c4c195be54f325f1170fbfb68bfa",
+    "fc-civ-formacao-001-02": "4ece2ca5fcb238b0e3709ddf0706448123fb5c79554a19bba68ddb4181740bd5",
+    "fc-civ-formacao-001-03": "4c8b2bf1a5c655aca4077dc6085536a7abc9350dfe176f71d71922c499ba32ff",
+    "fc-civ-formacao-001-04": "463a41e22836d611db6ade12db44ff990dfc2dd795a29b7a0f6932260105a5aa",
+    "fc-civ-formacao-001-05": "77800f6f5657f5178300406b569f352cea946256d972aeadd78c19309d582f49",
+    "fc-civ-formacao-001-06": "a3cc60e8a38f4f5173a6fecb6a93dd3fe793c61c809d542de5a287e7b25ad3b9"
+  },
+  "publicationLine": "**CIV-19 · edição revisada**",
+  "previousLine": "**CIV-19 · proposta privada de correção 0.2 · não liberada**",
+  "deltaCards": 6
+}
