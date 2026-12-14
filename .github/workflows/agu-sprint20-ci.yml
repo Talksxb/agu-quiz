@@ -217,7 +217,7 @@ jobs:
         run: node tests/biblioteca-leis-02-validacao.js
   enap-piso-navegador:
     name: ENAP · filtro, gabarito, fonte e preservação
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
