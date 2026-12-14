@@ -1,0 +1,107 @@
+{
+  "backup-local-s20.js": {
+    "marker": "[90,100,115,130,150,175,200].includes(obj.size)",
+    "before": "2b2b87025ec11ed5f6f0861915c866819696ea0d1804c066cd80ac059319ad88",
+    "after": "060fed800f1f5709a6d12c94faf789a2be81b49f866843f725e83278899e9f6c",
+    "ops": [
+      {
+        "start": 118,
+        "size": 1,
+        "current": " case 'agu_consolidacao_s17_v1':return typeof obj.query==='string'&&obj.query.length<=150&&['todos','norma','jurisprudencia','questao','flashcard','caderno'].includes(obj.filter)&&['todos','confirmado','parcial','pendente','pessoal'].includes(obj.status)&&[90,100,115,130,150,175,200].includes(obj.size);\n",
+        "before": " case 'agu_consolidacao_s17_v1':return typeof obj.query==='string'&&obj.query.length<=150&&['todos','norma','jurisprudencia','questao','flashcard','caderno'].includes(obj.filter)&&['todos','confirmado','parcial','pendente','pessoal'].includes(obj.status)&&[90,100,115,130].includes(obj.size);\n"
+      }
+    ]
+  },
+  "leitor-consolidacao.js": {
+    "marker": "const readerSizes=[[90,",
+    "before": "c5ac9ea8c0f378eed303a878abe102271f9bf8cd3de3fdb16e948a3e18f7b1bf",
+    "after": "09c33fb0c273e539f66cad66a041ee20981f95602bb50722bbf723d17cfe4a5c",
+    "ops": [
+      {
+        "start": 4,
+        "size": 2,
+        "current": "const readerSizes=[[90,'Compacto'],[100,'Padrão'],[115,'Ampliado'],[130,'Extra amplo'],[150,'Grande (150%)'],[175,'Muito grande (175%)'],[200,'Máximo (200%)']];\nconst allowedReaderSize=n=>readerSizes.some(([value])=>value===n);\n",
+        "before": ""
+      },
+      {
+        "start": 16,
+        "size": 1,
+        "current": "if(!allowedReaderSize(state.size))state.size=100;\n",
+        "before": "if(![90,100,115,130].includes(state.size))state.size=100;\n"
+      },
+      {
+        "start": 75,
+        "size": 1,
+        "current": "function textSize(size,restoreKeyboardFocus=false){const n=Number(size);if(!allowedReaderSize(n))return;state.size=n;persist();root.render?.();if(restoreKeyboardFocus)focusControl('size')}\n",
+        "before": "function textSize(size,restoreKeyboardFocus=false){const n=Number(size);if(![90,100,115,130].includes(n))return;state.size=n;persist();root.render?.();if(restoreKeyboardFocus)focusControl('size')}\n"
+      },
+      {
+        "start": 95,
+        "size": 1,
+        "current": "function sizeOptions(){return readerSizes.map(([value,label])=>option(value,label,state.size)).join('')}\n",
+        "before": ""
+      },
+      {
+        "start": 97,
+        "size": 1,
+        "current": " return '<div class=\"agu-s17-settings\"><label>Tamanho do texto jurídico <select onchange=\"AGUConsolidation.textSize(this.value,true)\">'+sizeOptions()+'</select></label></div>';\n",
+        "before": " return '<div class=\"agu-s17-settings\"><label>Tamanho do texto jurídico <select onchange=\"AGUConsolidation.textSize(this.value,true)\">'+[[90,'Compacto'],[100,'Padrão'],[115,'Ampliado'],[130,'Extra amplo']].map(x=>option(x[0],x[1],state.size)).join('')+'</select></label></div>';\n"
+      },
+      {
+        "start": 108,
+        "size": 1,
+        "current": "root.AGUConsolidation={build,query,searchPanel,versionPanel,settings,metricPanel,metrics,open,submit,setFilters,clear,toggle,textSize,sizeOptions,peek:()=>JSON.parse(JSON.stringify(state))};\n",
+        "before": "root.AGUConsolidation={build,query,searchPanel,versionPanel,settings,metricPanel,metrics,open,submit,setFilters,clear,toggle,textSize,peek:()=>JSON.parse(JSON.stringify(state))};\n"
+      }
+    ]
+  },
+  "leitor-foco.js": {
+    "marker": "/* LEITOR-AA02:",
+    "before": "7be7a40b03cd63154aacf4b552862dcfbaca408acc7a13653ca26f5a39be9a51",
+    "after": "8ed26ca5a238b42785832cc3d33b32e4d37724ffa1159450f40eb5872ce23066",
+    "ops": [
+      {
+        "start": 1,
+        "size": 1,
+        "current": "/* LEITOR-AA02: ajustes de tamanho do texto e rótulos jurídicos. */\n",
+        "before": ""
+      },
+      {
+        "start": 25,
+        "size": 7,
+        "current": " const aa=tools.querySelector('#agu-ux-aa'), sizeSelect=size.querySelector('#agu-ux-size');\n const sizes=root.AGUConsolidation?.sizeOptions?.();\n if(sizes)sizeSelect.innerHTML=sizes;\n const sizeHelp=make('p','agu-reader-size-help','O texto se ajusta à largura da tela. A escolha vale para todas as leis neste navegador.');\n sizeHelp.id='agu-ux-size-help';\n sizeSelect.setAttribute('aria-describedby',sizeHelp.id);\n size.append(sizeHelp);\n",
+        "before": ""
+      },
+      {
+        "start": 36,
+        "size": 1,
+        "current": " options.append(summary,tools);\n",
+        "before": " options.append(summary,tools,size);\n"
+      },
+      {
+        "start": 38,
+        "size": 1,
+        "current": " actions.append(back,aa,options,size);\n",
+        "before": " actions.append(back,options);\n"
+      },
+      {
+        "start": 95,
+        "size": 3,
+        "current": "#agu-reader .agu-reader-header-actions #agu-ux-aa{min-width:44px;min-height:44px;margin:0}\n#agu-reader .agu-reader-header-actions #agu-ux-size-box{flex:0 0 100%;box-sizing:border-box;min-width:0;max-width:100%;margin:0}\n#agu-reader .agu-reader-size-help{margin:6px 0 0;line-height:1.45;font-size:.9rem;color:var(--reader-ink);overflow-wrap:anywhere}\n",
+        "before": ""
+      },
+      {
+        "start": 106,
+        "size": 2,
+        "current": "#agu-reader .agu-reader-wording .agu-unit > b{display:block;font-size:var(--agu-legal-font,100%);line-height:1.4;color:var(--reader-ink)}\n#agu-reader .agu-reader-wording .agu-unit > b,#agu-reader .agu-reader-wording .agu-unit > p{max-width:100%;overflow-wrap:anywhere}\n",
+        "before": "#agu-reader .agu-reader-wording .agu-unit > b{display:block;font-size:.84em;color:var(--reader-muted)}\n"
+      },
+      {
+        "start": 109,
+        "size": 1,
+        "current": "#agu-reader .agu-reader-header-actions [hidden]{display:none!important}\n",
+        "before": "#agu-reader .agu-reader-options [hidden]{display:none!important}\n"
+      }
+    ]
+  }
+}

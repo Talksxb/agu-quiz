@@ -1,4 +1,5 @@
 /* Prioriza o dispositivo, sem mudar corpus, seleção, remissões ou persistência. */
+/* LEITOR-AA02: ajustes de tamanho do texto e rótulos jurídicos. */
 (function(root){
 'use strict';
 const legal=root.AGULegal,doc=root.document;
@@ -22,13 +23,20 @@ legal.page=function(){
  const origin=header.querySelector('.agu-reading-origin');
  const article=source.querySelector('h2'), first=source.querySelector('.agu-unit');
  const tools=reader.querySelector('.agu-ux-toolbar'),size=reader.querySelector('#agu-ux-size-box');
+ const aa=tools.querySelector('#agu-ux-aa'), sizeSelect=size.querySelector('#agu-ux-size');
+ const sizes=root.AGUConsolidation?.sizeOptions?.();
+ if(sizes)sizeSelect.innerHTML=sizes;
+ const sizeHelp=make('p','agu-reader-size-help','O texto se ajusta à largura da tela. A escolha vale para todas as leis neste navegador.');
+ sizeHelp.id='agu-ux-size-help';
+ sizeSelect.setAttribute('aria-describedby',sizeHelp.id);
+ size.append(sizeHelp);
  const options=make('details','agu-reader-options');
  if(toolsOpen)options.setAttribute('open','');
  const summary=make('summary','','Opções de leitura');
  summary.setAttribute('onclick','AGUReaderFocus.toggleOptions(this)');
- options.append(summary,tools,size);
+ options.append(summary,tools);
  const actions=make('div','agu-reader-header-actions');
- actions.append(back,options);
+ actions.append(back,aa,options,size);
  const news=header.querySelector('a[href="ec-142-2026.html"]')?.closest('p');
  header.replaceChildren(actions,heading,location);
  if(origin)header.append(origin);
@@ -85,6 +93,9 @@ style.textContent=`
 #agu-reader .agu-reader-head > div{width:100%;min-width:0}
 #agu-reader .agu-reader-header-actions{display:flex;align-items:flex-start;gap:6px;flex-wrap:wrap;margin-bottom:3px}
 #agu-reader .agu-reader-header-actions .agu-reader-back{margin:0;padding:6px 9px;font-size:.85rem}
+#agu-reader .agu-reader-header-actions #agu-ux-aa{min-width:44px;min-height:44px;margin:0}
+#agu-reader .agu-reader-header-actions #agu-ux-size-box{flex:0 0 100%;box-sizing:border-box;min-width:0;max-width:100%;margin:0}
+#agu-reader .agu-reader-size-help{margin:6px 0 0;line-height:1.45;font-size:.9rem;color:var(--reader-ink);overflow-wrap:anywhere}
 #agu-reader .agu-reader-options{min-width:0;max-width:100%}
 #agu-reader .agu-reader-options summary,#agu-reader .agu-reader-source summary,#agu-reader .agu-reader-study summary{min-height:44px;align-content:center;cursor:pointer;color:var(--reader-accent);font-weight:650}
 #agu-reader .agu-reader-options summary{font-size:.85rem;padding:0 8px}
@@ -93,9 +104,10 @@ style.textContent=`
 #agu-reader[data-mobile=text] .agu-reader-head .agu-reader-location{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 #agu-reader .agu-reader-wording h2{margin:0 0 8px}
 #agu-reader .agu-reader-wording .agu-unit{scroll-margin-top:68px}
-#agu-reader .agu-reader-wording .agu-unit > b{display:block;font-size:.84em;color:var(--reader-muted)}
+#agu-reader .agu-reader-wording .agu-unit > b{display:block;font-size:var(--agu-legal-font,100%);line-height:1.4;color:var(--reader-ink)}
+#agu-reader .agu-reader-wording .agu-unit > b,#agu-reader .agu-reader-wording .agu-unit > p{max-width:100%;overflow-wrap:anywhere}
 #agu-reader .agu-reader-source,#agu-reader .agu-reader-study{border-top:1px solid var(--reader-line);margin:6px 0 0}
-#agu-reader .agu-reader-options [hidden]{display:none!important}
+#agu-reader .agu-reader-header-actions [hidden]{display:none!important}
 @media(max-width:1100px){
  #agu-reader .agu-mobile{padding:3px 0;margin:6px 0 8px}
  #agu-reader .agu-reader-wording .agu-unit{padding:10px 9px;margin:7px 0}

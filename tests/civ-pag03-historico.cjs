@@ -2,6 +2,7 @@
 const A=require('node:assert/strict'),C=require('node:crypto'),f=require('./fixtures/civ-pag03-projection.json');
 const sha=s=>C.createHash('sha256').update(s).digest('hex');
 function restore(s,file){
+ s=require('./leitor-aa02-historico.cjs')(s,file);
  s=require('./flash-materias-historico.cjs')(s,file);
  const r=f.files[file];if(!r)return s;
  const buf=Buffer.isBuffer(s),t=buf?s.toString('utf8'):s;

@@ -116,7 +116,7 @@ function validateRecord(key,obj){
    (obj.tab===undefined||['juris','questoes','caderno','flashcards','comentarios','estudo','para_caderno'].includes(obj.tab))&&
    (obj.mobile===undefined||['text','index','related'].includes(obj.mobile));
  }
- case 'agu_consolidacao_s17_v1':return typeof obj.query==='string'&&obj.query.length<=150&&['todos','norma','jurisprudencia','questao','flashcard','caderno'].includes(obj.filter)&&['todos','confirmado','parcial','pendente','pessoal'].includes(obj.status)&&[90,100,115,130].includes(obj.size);
+ case 'agu_consolidacao_s17_v1':return typeof obj.query==='string'&&obj.query.length<=150&&['todos','norma','jurisprudencia','questao','flashcard','caderno'].includes(obj.filter)&&['todos','confirmado','parcial','pendente','pessoal'].includes(obj.status)&&[90,100,115,130,150,175,200].includes(obj.size);
  case 'agu_quiz_curriculo_repo_v1':{
   // A fonte curricular local deve passar nas mesmas regras que a importação normal.
   // Se o validador do aplicativo não estiver disponível, rejeitar (nunca aceitar por contagem apenas).
