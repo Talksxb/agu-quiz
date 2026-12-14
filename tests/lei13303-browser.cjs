@@ -16,7 +16,7 @@ const server=H.createServer((req,res)=>{
   for(const [path,hash] of Object.entries(entries)){
    const r=await fetch(new URL(path+'?lei13303='+hash.slice(0,12),base),{cache:'no-store',signal:AbortSignal.timeout(15000)});
    A.equal(r.status,200,path);
-   A.equal(C.createHash('sha256').update(Buffer.from(await r.arrayBuffer())).digest('hex'),hash,path);
+   A.equal(C.createHash('sha256').update(require('./tjdft-df004-historico.cjs')(Buffer.from(await r.arrayBuffer()),path)).digest('hex'),hash,path);
   }
   console.log('LEI13303_PAGES_BYTES_OK',Object.keys(entries).length);
  }

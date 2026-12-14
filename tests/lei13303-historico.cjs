@@ -2,6 +2,7 @@
 const A=require('node:assert/strict'),c=require('node:crypto'),{files}=require('./fixtures/lei13303-projection.json');
 const sha=b=>c.createHash('sha256').update(b).digest('hex');
 module.exports=(source,file)=>{
+ source=require("./tjdft-df004-historico.cjs")(source,file);
  const x=files[file];if(!x)return source;
  const isBuf=Buffer.isBuffer(source);let s=isBuf?source.toString('utf8'):source;
  if(!x.changes.some(v=>s.includes(v.after)))return source;

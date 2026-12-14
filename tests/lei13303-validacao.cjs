@@ -27,7 +27,7 @@ A.equal([...unit.values()].filter(u=>u.textStatus==='veto_placeholder').length,1
 A.equal(unit.get('L13303:art21:caput').textStatus,'veto_placeholder');
 A.match(unit.get('L13303:art97:caput').text,/na data de sua publicação/);
 for(const [f,e] of Object.entries(fixture.files)){
- const v=read(f);A.equal(hash(v),e.after);A.equal(hash(restore(v,f)),e.before);
+ const v=require("./tjdft-df004-historico.cjs")(read(f),f);A.equal(hash(v),e.after);A.equal(hash(restore(v,f)),e.before);
  A.throws(()=>restore(Buffer.concat([v,Buffer.from('\n')]),f),/entrada exata/);
 }
 console.log('LEI13303_DADOS_OK',law.articles.length,unit.size,law.structure.length);
