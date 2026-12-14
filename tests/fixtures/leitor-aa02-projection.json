@@ -103,5 +103,30 @@
         "before": "#agu-reader .agu-reader-options [hidden]{display:none!important}\n"
       }
     ]
+  },
+  "index.html": {
+    "marker": "leitor-foco.js?v=20261213-leitor-aa02",
+    "before": "6ce3ca2bf0862d602cdaf0123d8755975ee32738965b73be1e1595ea3965125f",
+    "after": "6411645ba40ff84f686d29a8d3608ea949dce1a99244a54bf3cdd434a3a4842a",
+    "ops": [
+      {
+        "start": 94,
+        "size": 1,
+        "current": "<script src=\"leitor-consolidacao.js?v=20261213-leitor-aa02\"></script>\n",
+        "before": "<script src=\"leitor-consolidacao.js?v=20261211-cf88-busca\"></script>\n"
+      },
+      {
+        "start": 101,
+        "size": 1,
+        "current": "<script src=\"leitor-foco.js?v=20261213-leitor-aa02\"></script>\n",
+        "before": "<script src=\"leitor-foco.js?v=20261204-foco\"></script>\n"
+      },
+      {
+        "start": 134,
+        "size": 1,
+        "current": "<script src=\"backup-local-s20.js?v=20261213-leitor-aa02\"></script>\n",
+        "before": "<script src=\"backup-local-s20.js?v=20261123-metodo03\"></script>\n"
+      }
+    ]
   }
 }

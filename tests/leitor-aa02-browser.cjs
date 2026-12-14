@@ -16,17 +16,18 @@ const sizeOf=p=>p.locator('#agu-reader .agu-unit.selected').evaluate(e=>({
  const s=live?{base:live,close(){}}:await u.server(root);
  if(live){
   assert.equal(live,'https://talksxb.github.io/agu-quiz/');
-  for(const f of ['leitor-consolidacao.js','leitor-foco.js','backup-local-s20.js']){
+  for(const f of ['index.html','leitor-consolidacao.js','leitor-foco.js','backup-local-s20.js']){
    const sum=b=>crypto.createHash('sha256').update(b).digest('hex'),expected=sum(fs.readFileSync(path.join(root,f)));
+   const url=new URL(f+(f==='index.html'?'?aa02='+expected.slice(0,16):'?v=20261213-leitor-aa02'),live);
    let last;
    for(let i=0;i<15;i++){
-    try{const r=await fetch(new URL(f+'?aa02='+expected.slice(0,16),live),{cache:'no-store',signal:AbortSignal.timeout(12000)});
+    try{const r=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(12000)});
      assert.equal(r.status,200,f);assert.equal(sum(Buffer.from(await r.arrayBuffer())),expected,f);last=null;break;
     }catch(e){last=e;await new Promise(r=>setTimeout(r,2500))}
    }
    if(last)throw last;
   }
-  console.log('LEITOR_AA02_PAGES_BYTES_OK 3');
+  console.log('LEITOR_AA02_PAGES_BYTES_OK 4');
  }
  const b=await chromium.launch({executablePath:process.env.AGU_CHROMIUM_BIN||undefined,args:['--no-sandbox']});
  try{

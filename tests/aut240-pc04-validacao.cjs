@@ -30,7 +30,7 @@ if(active){
  A.equal(sha(JSON.stringify(original,null,2)+'\n'),d.candidate,'v0.2 autorizada, sem reescrever conteúdo');
 }
 if(require.main===module){
- A.equal(active,true);A.equal(sha(index),d.index.after);
+ A.equal(active,true);A.equal(sha(require('./leitor-aa02-historico.cjs')(index,'index.html')),d.index.after);
  const prior=restore(index,'index.html');A.equal(sha(prior),d.index.before);
  A.deepEqual(restore(prior,'index.html'),prior);
  A.throws(()=>restore(Buffer.concat([index,Buffer.from('\n')]),'index.html'),/entrada exata/);

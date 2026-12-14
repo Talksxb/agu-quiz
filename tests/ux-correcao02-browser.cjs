@@ -17,6 +17,7 @@ const banks=p=>p.evaluate(()=>({practice:Q,official:AGUCurrentQuestions.items,ca
 (async()=>{
  const html=fs.readFileSync(path.join(root,'index.html'),'utf8'),before=project(html,'index.html');
  const df2=require('./fixtures/tjdft-df002-projection.json').files['index.html'];
+ const withoutAa02=require('./leitor-aa02-historico.cjs')(html,'index.html');
  const withoutPc04=require('./aut240-pc04-historico.cjs')(html,'index.html');
  const withoutDf4=require('./tjdft-df004-historico.cjs')(withoutPc04,'index.html');
  const withoutLei=require('./lei13303-historico.cjs')(withoutDf4,'index.html');
@@ -24,7 +25,7 @@ const banks=p=>p.evaluate(()=>({practice:Q,official:AGUCurrentQuestions.items,ca
  const withoutUpdates=require('./atual-leg-1210-historico.cjs')(withoutDf2,'index.html');
  const withoutResume=require('./retomar01-historico.cjs')(withoutUpdates,'index.html');
  const withoutNames=restoreNames(withoutResume,'index.html'),withoutPayment=payment(withoutNames,'index.html');
- const withoutCf=cf(withoutPayment,'index.html'),expectedAfter=withoutPc04!==html?pc04.d.index.after:withoutDf4!==withoutPc04?require('./fixtures/tjdft-df004-projection.json').files['index.html'].after:withoutLei!==html?require('./fixtures/lei13303-projection.json').files['index.html'].after:withoutDf2!==html?df2.after:withoutUpdates!==withoutDf2?sha(withoutDf2):withoutResume!==html?require('./fixtures/retomar01-projection.json')['index.html'].after:withoutNames!==withoutResume?names.after:withoutPayment===html?(withoutCf===html?fixture.after:cfIndex.after):paymentFixture.files['index.html'].after;
+ const withoutCf=cf(withoutPayment,'index.html'),expectedAfter=withoutAa02!==html?require('./fixtures/leitor-aa02-projection.json')['index.html'].after:withoutPc04!==html?pc04.d.index.after:withoutDf4!==withoutPc04?require('./fixtures/tjdft-df004-projection.json').files['index.html'].after:withoutLei!==html?require('./fixtures/lei13303-projection.json').files['index.html'].after:withoutDf2!==html?df2.after:withoutUpdates!==withoutDf2?sha(withoutDf2):withoutResume!==html?require('./fixtures/retomar01-projection.json')['index.html'].after:withoutNames!==withoutResume?names.after:withoutPayment===html?(withoutCf===html?fixture.after:cfIndex.after):paymentFixture.files['index.html'].after;
  A.equal(sha(before),fixture.before);A.equal(sha(withoutCf),fixture.after);A.equal(sha(html),expectedAfter);
  const srv=live?{base:live,close(){}}:await u.server(root);
  if(live){
