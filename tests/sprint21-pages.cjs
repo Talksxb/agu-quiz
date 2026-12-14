@@ -68,6 +68,11 @@ async function main(){
     assert.equal(sha(await get(BASE+'dados/legislacao-cf88-integral.js?v=20261211-ec142')),sha(fs.readFileSync(path.join(__dirname,'../dados/legislacao-cf88-integral.js'))),'bytes correspondentes à CF e ao ADCT');
     console.log('CF88_INTEGRAL_PAGES_BYTES_OK');
    }
+   const pc04=require('./fixtures/aut240-pc04-projection.json');
+   if(home.includes(pc04.tag)){
+    assert.equal(markup.split(pc04.tag).length,2,'carregamento explícito e único AUT240-PC04');
+    assert.equal(sha(await get(BASE+pc04.path)),pc04.scriptSha256,'bytes do lote AUT240-PC04');
+   }
    if(df4){
     assert.ok(markup.includes(df4Tag),'carregamento explícito dos seis cartões DF004');
     const checksum=require('./fixtures/tjdft-df004-projection.json').assets[df4File];

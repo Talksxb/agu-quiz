@@ -55,6 +55,8 @@ jobs:
         run: node tests/flash-materias-historico.cjs
       - name: UX CONTROLES 01 — escopo, nove ativos e projeção do leitor
         run: node tests/ux-controles01-historico.cjs
+      - name: AUT240 PC04 — conteúdo ratificado, seis IDs e projeção autenticada
+        run: node tests/aut240-pc04-validacao.cjs
       - name: AUT240 ADM03 — seis questões e restituição histórica
         run: node tests/aut240-adm03-validacao.cjs
       - name: AUT240 lote 02 — fidelidade, IDs e restituição histórica
@@ -222,6 +224,7 @@ jobs:
       - run: node tests/enap-piso-browser.cjs
       - run: node tests/aut240-lote02-browser.cjs
       - run: node tests/aut240-adm03-browser.cjs
+      - run: node tests/aut240-pc04-browser.cjs
       - name: Casos da AGU — preservação e dois casos do radar
         run: node tests/ret-radar-001-browser.cjs
   exportacao-editorial:
@@ -641,6 +644,10 @@ jobs:
         env:
           AGU_UX_CORRECAO_URL: https://talksxb.github.io/agu-quiz/
         run: node tests/ux-correcao01-browser.cjs
+      - name: AUT240 PC04 — bytes, correção e histórico no Pages
+        env:
+          AGU_AUT240_PC04_URL: https://talksxb.github.io/agu-quiz/
+        run: node tests/aut240-pc04-browser.cjs
       - name: AUT240 ADM03 — questões, gabaritos e histórico no Pages
         env:
           AGU_AUT240_ADM03_URL: https://talksxb.github.io/agu-quiz/

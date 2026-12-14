@@ -3,6 +3,7 @@ const A=require('node:assert/strict'),C=require('node:crypto'),fs=require('node:
 const {chromium}=require('playwright'),u=require('./aud-ux-browser-utils.cjs');
 const {rows,d}=require('./aut240-adm03-validacao.cjs');
 const restore=require('./aut240-adm03-historico.cjs');
+const pc04=require('./aut240-pc04-validacao.cjs').rows,pcIds=new Set(pc04.map(q=>q.id));
 const root=path.resolve(__dirname,'..'),ids=new Set(rows.map(q=>q.id));
 const live=process.env.AGU_AUT240_ADM03_URL;
 const {civ,df2,df4}=require('./amb-piloto-001-counts.cjs');
@@ -58,8 +59,9 @@ const state=p=>p.evaluate(()=>({
    A.equal(await p.locator('#praticar-disc').inputValue(),'ADM');
    A.equal(await p.locator('#qtopic').inputValue(),d.topic);
    const before=await state(p);
-   A.equal(before.questions.length,old.questions.length+rows.length);
-   A.deepEqual(before.questions.filter(q=>!ids.has(q.id)),old.questions);
+   A.equal(before.questions.length,old.questions.length+rows.length+pc04.length);
+   A.deepEqual(before.questions.filter(q=>pcIds.has(q.id)),pc04);
+   A.deepEqual(before.questions.filter(q=>!ids.has(q.id)&&!pcIds.has(q.id)),old.questions);
    A.deepEqual(before.questions.filter(q=>ids.has(q.id)),rows);
    A.equal(new Set(before.questions.map(q=>q.id)).size,before.questions.length);
    A.deepEqual(before.cards,old.cards);A.deepEqual(before.decks,old.decks);A.deepEqual(before.official,old.official);
