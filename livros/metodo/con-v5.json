@@ -72,7 +72,7 @@
       "marker": "02",
       "title": "Capítulo 9 — Poder Judiciário e magistratura",
       "page": 1,
-      "sha256": "76cb58b95fa89045f81e42f29f09fd12f3e95bbd697fbf2617b6a59ee0a9939f",
+      "sha256": "c8dee10bb9346a391ac5da91be85bada634983f19ecd54fed3466cfdd42d49f4",
       "headings": [
         {
           "id": "con-v5-cap-09-h1",
@@ -140,7 +140,7 @@
       "marker": "04",
       "title": "Capítulo 11 — STF, STJ e Justiça Federal",
       "page": 3,
-      "sha256": "42715fa02430f784fc997ec40c0a39d410a76238c9850c04f0f2dc365bb698fa",
+      "sha256": "d08940e9061fdc3f7211d8104b251bf60f83eec36b33134733f260cb95ab03b2",
       "headings": [
         {
           "id": "con-v5-cap-11-h1",
@@ -242,7 +242,7 @@
       "marker": "07",
       "title": "Capítulo 14 — Advocacia-Geral da União e PGFN",
       "page": 6,
-      "sha256": "675815c4b7598dbcade32ee03213afa9f6bdbc82fe3466cc972353c7bab12a47",
+      "sha256": "56db670ccceaf661d5511752ddb37b12c51c97daf35dd0c3308cfd201b0ad11b",
       "headings": [
         {
           "id": "con-v5-cap-14-h1",
@@ -530,12 +530,21 @@
   },
   "inputSha256": "204580bfbac4d617f15b2183ec0c7a54eb4edba0704d1085949e481b6ce62aa0",
   "answersInputSha256": "e9677f0b65218eda8ccea453198a060df0e36b96b583edd1b9fca10c324c902d",
-  "sourceSha256": "f42bc9f92efb8adfff45b674c62e5efc14bce9a0ef4fc4d6cb42520dfc13d21a",
+  "sourceSha256": "cbec1e6372281c439f27ed72e3eb465cb91fb8cca99e3e22fa44cb03875ee30f",
   "reviewCards": [],
   "editorialRevision": {
-    "scope": "CON-50, capítulo 14",
-    "revision": "0.3",
-    "status": "aprovado",
-    "progressEdition": "1.0"
+    "scope": "Correções pontuais da EC 143/2026",
+    "revision": "ec143-20261213",
+    "progressEdition": "1.0",
+    "reviewSha256": "a760e2a7abfb428725156c0c46add56d9fdca3febd7347d3da3577941f287bae",
+    "readerBaseSha256": "fdd161d3e707cea433b484682a971eb78be4a55af5f43a1b0de844e0fdb3984a",
+    "matter": "A edição e a chave de progresso foram preservadas.",
+    "candidateReaderSha256": "0f1033e7ff5610edcf3fa34c3c93722b4980f3da12de2cddc3357cd59dc32964",
+    "prior": {
+      "scope": "CON-50, capítulo 14",
+      "revision": "0.3",
+      "status": "aprovado",
+      "progressEdition": "1.0"
+    }
   }
 }

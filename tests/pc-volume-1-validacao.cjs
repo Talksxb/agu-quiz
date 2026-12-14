@@ -1,7 +1,7 @@
 'use strict';
 const A=require('node:assert/strict'), fs=require('node:fs'),P=require('node:path');
 const {hash,compile}=require('../scripts/metodo-agu.cjs');
-const R=P.resolve(__dirname,'..'),read=f=>fs.readFileSync(P.join(R,f),'utf8'),j=f=>JSON.parse(read(f));
+const R=P.resolve(__dirname,'..'),read=f=>fs.readFileSync(P.join(R,f),'utf8'),j=f=>JSON.parse(require("./ec143-historico.cjs")(read(f),f));
 const id='pc-volume-1',ans='livros/respostas/'+id+'.html',m=j('livros/editorial/'+id+'.json'),o=compile(R,m),r=j(m.readerPath);
 A.deepEqual(r,o.reader); A.deepEqual(j('livros/metodo/'+id+'.json'),{...o.data,reviewCards:[]}); A.deepEqual(j('livros/relatorios/'+id+'.json'),o.fidelity);
 A.deepEqual(o.candidates,[]); A.deepEqual(o.data.activities,[]); A.equal(r.pages.length,18);

@@ -117,7 +117,7 @@
       "marker": "03",
       "title": "Cumprimento: Fazenda",
       "page": 2,
-      "sha256": "4d90e52475dd60f8c639dcffd9046dbd3126a9e5ce9f927dabd55a852950fbe1",
+      "sha256": "d5630eb8a7f26a4589feb815c3e5db1de9b75f4820edf953d49ce56ffbad4b00",
       "headings": [
         {
           "id": "pc-volume-3-pc-22-h1",
@@ -161,7 +161,7 @@
       "marker": "04",
       "title": "Cumprimento: regras gerais",
       "page": 3,
-      "sha256": "491badcccd45bbe7ad4e567d22e9a4a980d6fa15bb8a50e96d3e9de28fbc52b6",
+      "sha256": "47ec2701ea5cf17bf5786f8e105ce140ee597edd7b5f5820280fee9405376e15",
       "headings": [
         {
           "id": "pc-volume-3-pc-22-b-h1",
@@ -440,5 +440,14 @@
   ],
   "inputSha256": "fb9f68985b4ac772f1fb89ed52ef21531e0a3a78aab72002e395187e3112ca3a",
   "sourceSha256": "369dc6cbac766b2db81201105664d085450fc35c7d0e16c8b9107b01f05ce879",
-  "reviewCards": []
+  "reviewCards": [],
+  "editorialRevision": {
+    "scope": "Correções pontuais da EC 143/2026",
+    "revision": "ec143-20261213",
+    "progressEdition": "0.4",
+    "reviewSha256": "a760e2a7abfb428725156c0c46add56d9fdca3febd7347d3da3577941f287bae",
+    "readerBaseSha256": "8fd537133b16c577070dabf15660ee3aab0f4896d9752ef773da996fc0deeaef",
+    "matter": "A edição e a chave de progresso foram preservadas.",
+    "candidateReaderSha256": "3c98845f9eba3181b1a5d2e8d1ebd7ce9de883aec6df8ad8e6f6ca8cf66721b0"
+  }
 }

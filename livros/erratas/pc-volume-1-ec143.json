@@ -1,0 +1,24 @@
+{
+  "schema": "agu-reader-sections-delta-v1",
+  "chapterId": "pc-volume-1",
+  "edition": "0.2",
+  "legalReviewDate": "2026-12-13",
+  "reviewSha256": "a760e2a7abfb428725156c0c46add56d9fdca3febd7347d3da3577941f287bae",
+  "baseReaderSha256": "c10939d3d31560cd1def306ad8d845a0b7f75ec43cc8d267216abe3d26fdc4b8",
+  "baseMethodSha256": "bb904e4e1df066a002187147f70eec7d9f3d892fb0bb4e45b92c2c8b9d11eaeb",
+  "baseSourceSha256": "a88e11f3306ceaf9c73ec559b85205142cd3bfac3fdc1f9b8ae7180999d274b3",
+  "candidateReaderSha256": "c6509763000be486c8e2ec8735a9ca514156401adef1298e2dbf91db0e52b3ff",
+  "candidateMethodSha256": "ef6fd6a86857b7a5a88f4efeb10ac2128fa0bfb217ff5ebc51415254f140f58d",
+  "candidateSourceSha256": "a88e11f3306ceaf9c73ec559b85205142cd3bfac3fdc1f9b8ae7180999d274b3",
+  "answersSha256": "7ca6c0cdb560af5a901e86ac0c37dc2e654b1088014847c2bbc560aadf30fa59",
+  "priorReaderRevision": null,
+  "priorMethodRevision": null,
+  "sections": [
+    {
+      "pageIndex": 5,
+      "sectionId": "pc-volume-1-cap-03-s3",
+      "beforeSha256": "f4756b2bfaa06f743bd75983acd4915addb0ce1bf099212c3f805fbe4d279cf9",
+      "afterSha256": "7162b32e2fce64528e4353d36e3a6a9fc1a02ad595f803f98db1676cfeea8701"
+    }
+  ]
+}

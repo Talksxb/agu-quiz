@@ -1,0 +1,46 @@
+{
+  "schema": "agu-reader-sections-delta-v1",
+  "chapterId": "con-v5",
+  "edition": "1.0",
+  "legalReviewDate": "2026-12-13",
+  "reviewSha256": "a760e2a7abfb428725156c0c46add56d9fdca3febd7347d3da3577941f287bae",
+  "baseReaderSha256": "fdd161d3e707cea433b484682a971eb78be4a55af5f43a1b0de844e0fdb3984a",
+  "baseMethodSha256": "7ce6713b80b4fecb80171e82a2fd9f0464e1397355ca3eb6172e307a79cd538a",
+  "baseSourceSha256": "f42bc9f92efb8adfff45b674c62e5efc14bce9a0ef4fc4d6cb42520dfc13d21a",
+  "candidateReaderSha256": "0f1033e7ff5610edcf3fa34c3c93722b4980f3da12de2cddc3357cd59dc32964",
+  "candidateMethodSha256": "1aed04a998fd4ab4651b3517ab65b1778f9ba5308dec9b7554a86f7010f6c809",
+  "candidateSourceSha256": "cbec1e6372281c439f27ed72e3eb465cb91fb8cca99e3e22fa44cb03875ee30f",
+  "answersSha256": "839e5269e158093c4c6a7208b95437025477f3749963e3e47ea91a5bcfb9386d",
+  "priorReaderRevision": {
+    "scope": "CON-50, capítulo 14",
+    "revision": "0.3",
+    "status": "previa_privada_pendente_confirmacao_diferencial",
+    "progressEdition": "1.0"
+  },
+  "priorMethodRevision": {
+    "scope": "CON-50, capítulo 14",
+    "revision": "0.3",
+    "status": "aprovado",
+    "progressEdition": "1.0"
+  },
+  "sections": [
+    {
+      "pageIndex": 1,
+      "sectionId": "con-v5-cap-09",
+      "beforeSha256": "76cb58b95fa89045f81e42f29f09fd12f3e95bbd697fbf2617b6a59ee0a9939f",
+      "afterSha256": "c8dee10bb9346a391ac5da91be85bada634983f19ecd54fed3466cfdd42d49f4"
+    },
+    {
+      "pageIndex": 3,
+      "sectionId": "con-v5-cap-11",
+      "beforeSha256": "42715fa02430f784fc997ec40c0a39d410a76238c9850c04f0f2dc365bb698fa",
+      "afterSha256": "d08940e9061fdc3f7211d8104b251bf60f83eec36b33134733f260cb95ab03b2"
+    },
+    {
+      "pageIndex": 6,
+      "sectionId": "con-v5-cap-14",
+      "beforeSha256": "675815c4b7598dbcade32ee03213afa9f6bdbc82fe3466cc972353c7bab12a47",
+      "afterSha256": "56db670ccceaf661d5511752ddb37b12c51c97daf35dd0c3308cfd201b0ad11b"
+    }
+  ]
+}
