@@ -30,5 +30,6 @@ for(const [n,prefix] of [[117,'CAPÍTULO II'],[121,'CAPÍTULO IV'],[143,'TÍTULO
 load(asset);A.deepEqual(snap(),after);
 const h=read('index.html'),p=require('./lei9469-integral-historico.cjs');
 A.equal(sha(p.undo8112(h,'index.html')),'e1c016160791a0952d2357d1a59200e1261407582c8e3ba6600b23ab00ba4bff');
-A.throws(()=>p.undo8112(h+'\n','index.html'),/L8112: entrada exata/);
+const q=require('./au2023-leis-historico.cjs').restore(h,'index.html');
+A.throws(()=>p.undo8112(q+'\n','index.html'),/L8112: entrada exata/);
 console.log('LEI8112_INTEGRAL_DATA_OK 263 posições · 868 unidades · 56 legadas preservadas');

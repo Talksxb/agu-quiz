@@ -29,8 +29,10 @@ for(const f of ['index.html','revisao-inteligente.js']){
  A.throws(()=>amb.history(f,actual+'\n'),/produto exato/);
  A.equal(amb.history(f,live),amb.history(f,prev),'PC-16 e PEN-05 autenticados antes de AMB');
  const focus=require('./leitor-foco-historico.cjs');
- const preLei8112=require('./lei9469-integral-historico.cjs').undo8112(live,f);
- if(preLei8112!==live)A.throws(()=>amb.history(f,live+'\n'),/L8112: entrada exata/);
+ const preAu2023=require('./au2023-leis-historico.cjs').restore(live,f);
+ if(preAu2023!==live)A.throws(()=>amb.history(f,live+'\n'),/AU2023-LEIS: entrada exata/);
+ const preLei8112=require('./lei9469-integral-historico.cjs').undo8112(preAu2023,f);
+ if(preLei8112!==preAu2023)A.throws(()=>amb.history(f,preAu2023+'\n'),/L8112: entrada exata/);
  const preLei9469=require('./lei9469-integral-historico.cjs').restore(preLei8112,f);
  if(preLei9469!==preLei8112)A.throws(()=>amb.history(f,preLei8112+'\n'),/L9469: entrada exata/);
  const preCiv04=require('./civ-formacao04-historico.cjs')(preLei9469,f);

@@ -1,0 +1,26 @@
+'use strict';
+const A=require('node:assert/strict'),C=require('node:crypto'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
+const root=path.resolve(__dirname,'..'),read=p=>fs.readFileSync(path.join(root,p),'utf8'),sha=s=>C.createHash('sha256').update(s).digest('hex');
+const w=vm.createContext({});w.window=w;
+const load=f=>vm.runInContext(read('dados/'+f),w,{filename:f});
+for(const f of ['legislacao-s13.js','legislacao-lei001.js','legislacao-lei9469-integral.js','legislacao-lei8112-integral.js'])load(f);
+const snap=()=>JSON.parse(JSON.stringify(w.AGU_LEGAL_CORPUS)),old=snap(),{validate}=require('../lib/catalogo-legislativo'),pre=validate(old);
+const asset='legislacao-au2023-001.js';
+A.equal(sha(read('dados/'+asset)),'b1007624c55eca01fc9be982874d0013d5987a00727b27d5bd1c866c37b8b2c1');
+load(asset);const after=snap();
+A.deepEqual(after.laws.slice(0,-3),old.laws);
+A.deepEqual(after.relations,old.relations);
+A.deepEqual(validate(after,old),{laws:pre.laws+3,articles:pre.articles+186,units:pre.units+952,integral:pre.integral+3});
+A.deepEqual(after.laws.slice(-3).map(l=>[l.id,l.articles.length,l.articles.reduce((n,a)=>n+a.clauses.length,0)]),[['L13848',55,313],['L12846',31,116],['L13019',100,523]]);
+const U=new Map(after.laws.slice(-3).flatMap(l=>l.articles.flatMap(a=>a.clauses.map(c=>[c.id,c]))));
+A.match(U.get('L13848:art2:XII').text,/ANPD/);
+A.equal(U.get('L13848:art3-A:caput').textStatus,'veto_placeholder');
+A.equal(U.get('L12846:art5:IV:a').parentId,'L12846:art5:IV');
+A.match(U.get('L13019:art2:III-A').text,/atividade/);
+A.match(U.get('L13019:art35:VI').text,/parecer jurídico/);
+A.equal(U.get('L13019:art39:p2').parentId,'L13019:art39');
+A.equal(U.get('L13019:art78-A:cit3').foreignAmendmentQuote,true);
+A.equal(read('docs/REMISSOES-LEITOR-001.csv').includes('"L13019","L13019:art78-A","Texto da alteração · 3","L13019"'),false,'referência relativa de outro diploma');
+load(asset);A.deepEqual(snap(),after);
+const h=require('./au2023-leis-historico.cjs');for(const f of ['index.html','leitor-juridico.js']){A.ok(h.projectedSha(read(f),f));A.throws(()=>h.restore(read(f)+'\n',f),/entrada exata/);}
+console.log('AU2023_LEIS_DATA_OK 186 posições · 952 unidades · três leis');
