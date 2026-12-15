@@ -23,7 +23,9 @@ const server=http.createServer((req,res)=>{
    const l9469=await p.locator('script[src^="dados/legislacao-lei9469-integral.js?"]').count();
    const l8112=await p.locator('script[src^="dados/legislacao-lei8112-integral.js?"]').count();
    if(l8112)assert.deepEqual(await p.evaluate(()=>{const a=AGU_LEGAL_CORPUS.laws.find(l=>l.id==='L8112').articles;return [a.length,a.reduce((n,x)=>n+x.clauses.length,0)];}),[263,868]);
-   assert.deepEqual(await p.evaluate(()=>AGULegal.stats()),{laws:19+extra,articles:3992+cf.articles-47+98*extra+14*l9469+254*l8112,units:5442+cf.units-523+616*extra+22*l9469+812*l8112,relations:61});
+   const au23=await p.locator('script[src^="dados/legislacao-au2023-001.js?"]').count();
+   if(au23)assert.deepEqual(await p.evaluate(()=>['L13848','L12846','L13019'].map(id=>AGU_LEGAL_CORPUS.laws.find(x=>x.id===id).articles.length)),[55,31,100]);
+   assert.deepEqual(await p.evaluate(()=>AGULegal.stats()),{laws:19+extra+3*au23,articles:3992+cf.articles-47+98*extra+14*l9469+254*l8112+186*au23,units:5442+cf.units-523+616*extra+22*l9469+812*l8112+952*au23,relations:61});
    assert.equal(await p.evaluate(()=>AGULegal.peek().unit),legacy.unit);
    for(const [matter,id,n,label] of [['Direito Tributário','L5172','108','Art. 108.'],['Direito Administrativo','L8112','116','Art. 116.'],['Direito Processual Civil','L9469','4-A','Art. 4º-A'],['Direito Penal e Processual Penal','DL2848','25','Art. 25']]){
     if(width<1100)await p.locator('#agu-reader .agu-mobile button').first().click();

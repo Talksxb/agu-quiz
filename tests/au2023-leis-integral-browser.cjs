@@ -1,0 +1,35 @@
+'use strict';
+const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),http=require('node:http');
+const root=path.resolve(__dirname,'..'),base=process.env.AGU_TEST_URL;
+const server=http.createServer((req,res)=>{
+ const file=path.resolve(root,new URL(req.url,'http://localhost').pathname.slice(1)||'index.html');
+ if(!file.startsWith(root+path.sep)){res.writeHead(403);return res.end()}
+ fs.readFile(file,(e,b)=>{res.writeHead(e?404:200,{'Content-Type':file.endsWith('.html')?'text/html; charset=UTF-8':file.endsWith('.css')?'text/css':'application/javascript'});res.end(e?'missing':b)});
+});
+(async()=>{
+ if(!base)await new Promise(r=>server.listen(0,'127.0.0.1',r));
+ const url=(base||'http://127.0.0.1:'+server.address().port+'/').replace(/\/?$/,'/');
+ const b=await chromium.launch({args:['--no-sandbox'],executablePath:process.env.AGU_CHROMIUM_BIN||undefined});
+ try{for(const width of [320,390,430,1280]){
+  const p=await b.newPage({viewport:{width,height:900},hasTouch:width<1100,ignoreHTTPSErrors:process.env.AGU_TEST_IGNORE_HTTPS==='1'}), errors=[];
+  p.on('pageerror',e=>errors.push(e.message));
+  const key='agu_leitor_juridico_s13_v1', unit='L8112:art116:caput',note='Nota legada sintética';
+  await p.addInitScript(({key,unit,note})=>{if(!localStorage.getItem(key))localStorage.setItem(key,JSON.stringify({article:'L8112:art116',unit,notes:{[unit]:note},mobile:'text'}))},{key,unit,note});
+  const route=(id,n)=>url+'?abrir=lei&norma='+id+'&dispositivo='+encodeURIComponent(id+':art'+n+':caput')+'&painel=texto';
+  for(const [id,n,art,pattern] of [['L13848','22',55,/ouvidor/i],['L12846','5',31,/atos lesivos/i],['L13019','35',100,/parecer jurídico/i]]){
+   await p.goto(route(id,n));await p.locator('#agu-reader[data-law="'+id+'"]').waitFor();
+   assert.equal(await p.evaluate(()=>AGULegal.peek().unit),id+':art'+n+':caput');
+   assert.equal(await p.evaluate(()=>AGULegal.peek().notes['L8112:art116:caput']),note);
+   assert.match(await p.locator('.agu-document').textContent(),pattern);
+   await p.getByText('Texto integral incorporado',{exact:true}).waitFor({state:'attached'});
+   await p.locator('.agu-document a[href*="normaatualizada"]').first().waitFor();
+   if(width<1100)await p.getByRole('button',{name:'Índice',exact:true}).click();
+   assert.equal(await p.locator('.agu-index-entry:visible').count(),art);
+   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),true);
+  }
+  await p.goto(route('L13019','35-A'));
+  assert.equal(await p.evaluate(()=>AGULegal.peek().unit),'L13019:art35-A:caput');
+  await p.reload();assert.equal(await p.evaluate(()=>AGULegal.peek().notes['L8112:art116:caput']),note);
+  assert.deepEqual(errors,[]);await p.close();console.log('AU2023_LEIS_BROWSER_OK',width);
+ }}finally{await b.close();if(!base)server.close();}
+})().catch(e=>{console.error(e);if(!base)server.close();process.exitCode=1});
