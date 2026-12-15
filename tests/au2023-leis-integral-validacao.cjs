@@ -24,3 +24,20 @@ A.equal(read('docs/REMISSOES-LEITOR-001.csv').includes('"L13019","L13019:art78-A
 load(asset);A.deepEqual(snap(),after);
 const h=require('./au2023-leis-historico.cjs');for(const f of ['index.html','leitor-juridico.js']){A.ok(h.projectedSha(read(f),f));A.throws(()=>h.restore(read(f)+'\n',f),/entrada exata/);}
 console.log('AU2023_LEIS_DATA_OK 186 posições · 952 unidades · três leis');
+if(read('index.html').includes('dados/legislacao-au2023-mci.js?')){
+ const mciAsset='legislacao-au2023-mci.js';
+ A.equal(sha(read('dados/'+mciAsset)),'c231093e76754459a58d77f43c5ec67f57a45b5f23df9a48a0134c323ce4699d');
+ load(mciAsset);const end=snap(),edition=end.laws.at(-1);
+ A.deepEqual(end.laws.slice(0,-1),after.laws);
+ A.deepEqual(end.relations,after.relations);
+ A.equal(edition.id,'L12965');A.equal(edition.structure.length,12);
+ A.deepEqual(edition.articles.map(a=>a.id),Array.from({length:32},(_,i)=>'L12965:art'+(i+1)));
+ A.equal(edition.articles.flatMap(a=>a.clauses).length,141);
+ const a19=edition.articles[18];
+ A.match(a19.clauses[0].text,/ordem judicial específica/);
+ A.equal(a19.sourceNotices[0].url,'https://noticias.stf.jus.br/wp-content/uploads/2026/06/MCI_tese.pdf');
+ A.match(a19.sourceNotices[0].text,/inconstitucionalidade parcial/);
+ A.equal(validate(end,after).integral,validate(after).integral+1);
+ load(mciAsset);A.deepEqual(snap(),end);
+ console.log('AU2023_MCI_DATA_OK 32 artigos · 141 unidades; corpus anterior preservado');
+}
