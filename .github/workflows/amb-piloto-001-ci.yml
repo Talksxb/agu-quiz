@@ -7,6 +7,7 @@ on:
       - 'dados/*amb-piloto-001.js'
       - 'tests/amb-piloto-001-*.cjs'
       - 'index.html'
+      - 'sumulas-agu.html'
       - 'revisao-inteligente.js'
 permissions:
   contents: read

@@ -14,6 +14,8 @@ const oldMethod=JSON.parse(restore(read('livros/metodo/civ-volume-3.json'),'livr
 const exactAssets={...Object.fromEntries(Object.entries(f.files).map(([p,e])=>[p,e.after])),[f.asset]:f.assetSha256};
 const liveIndex=require('./lei9469-integral-historico.cjs').projectedSha(read('index.html'),'index.html');
 if(liveIndex) exactAssets['index.html']=liveIndex;
+const liveBooks=require('./lei9469-integral-historico.cjs').projectedSha(read('livros-agu.html'),'livros-agu.html');
+if(liveBooks) exactAssets['livros-agu.html']=liveBooks;
 const exactLegacy=Object.fromEntries(Object.keys(f.files).map(x=>[x,restore(read(x),x)]));
 const s=http.createServer((req,res)=>{
  let rel=decodeURIComponent(new URL(req.url,'http://localhost').pathname);
