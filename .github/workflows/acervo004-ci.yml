@@ -8,6 +8,7 @@ on:
       - 'tests/acervo004-*'
       - 'tests/fixtures/acervo004-delta.json'
       - 'index.html'
+      - 'sumulas-agu.html'
       - 'revisao-inteligente.js'
 permissions:
   contents: read
