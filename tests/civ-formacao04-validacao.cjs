@@ -11,7 +11,7 @@ A.equal(f.reviewSha256,'972899827f2b80c53a04a8ec85659cfbcb70ac91cbd901a6c1385d13
 A.equal(Object.keys(f.files).length,8);
 for (const [file,e] of Object.entries(f.files)){
  const live=read(file);
- A.equal(sha(live),e.after,file);
+ A.equal(sha(require('./lei9469-integral-historico.cjs').restore(live,file)),e.after,file);
  source[file]=undo(live,file);
  A.equal(sha(source[file]),e.before,file);
  A.equal(undo(source[file],file),source[file]);

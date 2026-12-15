@@ -21,7 +21,8 @@ async function main(){
   const ec143=await p.locator('script[src^="dados/legislacao-cf88-ec143.js?"]').count();
   assert.deepEqual(cf,ec143?{edition:'EC143',articles:434,units:3605}:cf.edition==='EC142'?{edition:'EC142',articles:428,units:3497}:{edition:null,articles:47,units:523});
   const extra=await p.locator('script[src^="dados/legislacao-estatais-13303.js?"]').count();
-   assert.deepEqual(await p.evaluate(()=>AGULegal.stats()),{laws:19+extra,articles:3992+cf.articles-47+98*extra,units:5442+cf.units-523+616*extra,relations:61});
+   const l9469=await p.locator('script[src^="dados/legislacao-lei9469-integral.js?"]').count();
+   assert.deepEqual(await p.evaluate(()=>AGULegal.stats()),{laws:19+extra,articles:3992+cf.articles-47+98*extra+14*l9469,units:5442+cf.units-523+616*extra+22*l9469,relations:61});
   assert.deepEqual(await p.evaluate(()=>({oldLaws:AGU_LEGAL_CORPUS.laws.slice(0,6).length,oldArticles:AGU_LEGAL_CORPUS.laws.slice(0,6).reduce((n,l)=>n+l.articles.length,0)})),{oldLaws:6,oldArticles:335+cf.articles-47});
   // FECHA-013: perfil descartável, ID exato e retorno à sessão real; nenhuma escrita em dados pessoais.
   if(width===390||width===1280){

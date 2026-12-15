@@ -67,6 +67,11 @@ async function main(){
     const local=fs.readFileSync(path.join(__dirname,'..',script));
     assert.equal(sha(remoteJs),sha(local),'hash do asset diverge '+script);
    }
+   const l9469Asset='dados/legislacao-lei9469-integral.js',l9469Route=l9469Asset+'?v=20261214-lei9469';
+   if(home.includes(l9469Route)){
+    assert.equal(markup.split(l9469Route).length,2,'loader explícito e único L9469');
+    assert.equal(sha(await get(BASE+l9469Route)),sha(fs.readFileSync(path.join(__dirname,'..',l9469Asset))),'bytes da Lei 9.469/1997');
+   }
    if(cf){
     assert(markup.includes(cfTag),'loader explícito CF88');
     assert.equal(sha(await get(BASE+'dados/legislacao-cf88-integral.js?v=20261211-ec142')),sha(fs.readFileSync(path.join(__dirname,'../dados/legislacao-cf88-integral.js'))),'bytes correspondentes à CF e ao ADCT');

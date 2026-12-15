@@ -1,0 +1,22 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
+const root=path.resolve(__dirname,'..'),{validate}=require('../lib/catalogo-legislativo');
+const context=vm.createContext({});context.window=context;
+function load(file){vm.runInContext(fs.readFileSync(path.join(root,'dados',file),'utf8'),context,{filename:file})}
+const snapshot=()=>JSON.parse(JSON.stringify(context.AGU_LEGAL_CORPUS));
+load('legislacao-s13.js');load('legislacao-lei001.js');
+const previous=snapshot(),asset='legislacao-lei9469-integral.js';
+const find=c=>c.laws.find(l=>l.id==='L9469'),without=c=>c.laws.filter(l=>l.id!=='L9469');
+load(asset);const current=snapshot(),law=find(current);
+assert.deepEqual(without(current),without(previous));assert.deepEqual(current.relations,previous.relations);
+const before=validate(previous),after=validate(current,previous);
+assert.deepEqual(after,{laws:before.laws,articles:before.articles+14,units:before.units+22,integral:before.integral+1});
+assert.equal(law.contentCoverage,'integral');
+assert.deepEqual(law.articles.map(a=>a.id),'1 1-A 1-B 1-C 2 3 4 4-A 5 6 7 7-A 8 9 10 10-A 11 12 13'.split(' ').map(n=>'L9469:art'+n));
+for(const a of find(previous).articles)assert.deepEqual(law.articles.find(l=>l.id===a.id),a);
+assert.deepEqual(law.articles.flatMap(a=>a.clauses).filter(c=>c.textStatus==='revoked_in_source').map(c=>c.id),['L9469:art1:p2','L9469:art6:p2','L9469:art7:caput']);
+assert.equal(law.frontMatter.length,2);assert.equal(law.closingMatter.length,3);
+load(asset);assert.deepEqual(snapshot(),current);
+const home=fs.readFileSync(path.join(root,'index.html'),'utf8');
+assert.match(home,/legislacao-lei001\.js[^\n]*\n<script src="dados\/legislacao-lei9469-integral\.js\?v=20261214-lei9469"/);
+console.log('LEI9469_INTEGRAL_DATA_OK: 19 artigos · 40 unidades · 18 legadas preservadas');

@@ -71,7 +71,7 @@ async function run(){
      const withoutDf2=restoreDf2(local,file),updateSha=updates.files?.[file]?.after||updates[file]?.after;
      const hasUpdate=restoreUpdates(withoutDf2,file)!==withoutDf2;
      const newest=exact!==prePc04?require('./fixtures/aut240-pc04-projection.json').index.after:prePc04!==preDf4?require('./fixtures/tjdft-df004-projection.json').files[file].after:preDf4===local?null:require('./fixtures/lei13303-projection.json').files[file].after;
-     const sha=(civ04Active?civ04.files[file]?.after:null)||newest||df2Sha||(hasUpdate?updateSha:null)||resumeSha||names||payment.files[file]?.after||integral||(file===unify.file&&local.includes(unify.marker)?unify.after:null)||(file===correction.file&&local.includes(correction.marker)?correction.after:null)||(file==='index.html'&&adm.rows.length?adm.d.index.after:null)||aa[file]?.after||df.assets[file]||colors.files[file]||(file==='metodo-agu.js'?focus.after:null)||theme[file]?.after||meta.after;
+     const sha=require('./lei9469-integral-historico.cjs').projectedSha(exact,file)||(civ04Active?civ04.files[file]?.after:null)||newest||df2Sha||(hasUpdate?updateSha:null)||resumeSha||names||payment.files[file]?.after||integral||(file===unify.file&&local.includes(unify.marker)?unify.after:null)||(file===correction.file&&local.includes(correction.marker)?correction.after:null)||(file==='index.html'&&adm.rows.length?adm.d.index.after:null)||aa[file]?.after||df.assets[file]||colors.files[file]||(file==='metodo-agu.js'?focus.after:null)||theme[file]?.after||meta.after;
      remote.searchParams.set('civ',sha.slice(0,12));
      const r=await fetch(remote,{cache:'no-store',signal:AbortSignal.timeout(10000)});
      assert.equal(r.status,200,file);
