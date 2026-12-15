@@ -20,7 +20,10 @@ async function run(){
    await p.goto(base,{waitUntil:'load'});
    await p.evaluate(()=>setView('legal'));
    const extra=await p.locator('script[src^="dados/legislacao-estatais-13303.js?"]').count();
-   const stats=await p.evaluate(()=>AGULegal.stats());assert.equal(stats.laws,19+extra);
+   const priority=await p.locator('script[src="dados/legislacao-au2023-001.js?v=20261215-au2023-001"]').count();
+   assert.ok(priority===0||priority===1);
+   if(priority)assert.deepEqual(await p.evaluate(()=>AGU_LEGAL_CORPUS.laws.map(l=>l.id).filter(id=>['L13848','L12846','L13019'].includes(id))),['L13848','L12846','L13019']);
+   const stats=await p.evaluate(()=>AGULegal.stats());assert.equal(stats.laws,19+extra+3*priority);
    if(width<=430)await p.locator('#agu-reader .agu-mobile button').first().click();
    assert.equal(await p.locator('#agu-law-picker').evaluate(e=>e.open),false);
    await p.locator('#agu-law-picker summary').click();
