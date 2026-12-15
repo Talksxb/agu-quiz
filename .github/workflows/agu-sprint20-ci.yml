@@ -51,6 +51,8 @@ jobs:
         run: node tests/atual-leg-1210-validacao.cjs
       - name: Lei das Estatais — integridade da fonte e do leitor
         run: node tests/lei13303-validacao.cjs
+      - name: Súmulas — cobertura e status oficial
+        run: node tests/sumulas-leitor-001.cjs
       - name: TJDFT DF-004 — seis cartões e projeção autenticada
         run: node tests/tjdft-df004-historico.cjs
       - name: TJDFT DF-002 — dados congelados e projeção autenticada
@@ -234,6 +236,7 @@ jobs:
           node-version: '22'
       - run: npm install --no-save playwright axe-core && npx playwright install --with-deps chromium
       - run: node tests/enap-piso-browser.cjs
+      - run: node tests/sumulas-leitor-001-browser.cjs
       - run: node tests/aut240-lote02-browser.cjs
       - run: node tests/aut240-adm03-browser.cjs
       - run: node tests/aut240-pc04-browser.cjs
@@ -668,6 +671,10 @@ jobs:
         env:
           AGU_TEST_URL: https://talksxb.github.io/agu-quiz/
         run: node tests/au2023-leis-integral-browser.cjs
+      - name: Súmulas — navegação no Pages
+        env:
+          AGU_TEST_URL: https://talksxb.github.io/agu-quiz/
+        run: node tests/sumulas-leitor-001-browser.cjs
       - name: EC 143 — 13 ativos, leitor e livros no Pages
         env:
           AGU_EC143_URL: https://talksxb.github.io/agu-quiz/

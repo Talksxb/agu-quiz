@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Súmulas | AGU Quiz</title>
+<style>
+:root{color-scheme:light dark;--bg:#f6f8fb;--card:#fff;--text:#172334;--muted:#42546a;--line:#8292a4;--link:#124b87;--warn:#7c2d12}
+@media(prefers-color-scheme:dark){:root{--bg:#101a27;--card:#192638;--text:#eff5ff;--muted:#c8d5e4;--line:#879bb4;--link:#acd4ff;--warn:#ffc3a9}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:1.0625rem/1.55 system-ui,sans-serif}
+main{max-width:54rem;margin:auto;padding:clamp(.9rem,4vw,2rem)}h1,h2{line-height:1.2}h1{margin:.65em 0 .2em}p{margin:.55em 0}.muted{color:var(--muted)}
+a{color:var(--link);text-underline-offset:.18em}nav a,.actions a{display:inline-flex;align-items:center;min-height:44px}nav,.actions{display:flex;gap:.45rem 1rem;flex-wrap:wrap}
+article,fieldset{background:var(--card);border:1px solid var(--line);border-radius:.65rem;padding:clamp(.85rem,3vw,1.25rem);overflow-wrap:anywhere}
+fieldset{margin:1rem 0;min-width:0}legend{font-weight:700}label:not(.check){display:block;font-weight:650}
+input:not([type=checkbox]),select,button{min-height:44px;padding:.35em .55em;font:inherit;border:1px solid var(--line);border-radius:.35em;color:var(--text);background:var(--card);max-width:100%}
+input[type=search],select{width:100%}button{cursor:pointer}button:hover{border-color:var(--link)}
+:focus-visible{outline:3px solid var(--link);outline-offset:3px}.cols{display:grid;grid-template-columns:3fr 2fr;gap:.8rem}.cols>*{min-width:0}
+@media(max-width:36rem){.cols{grid-template-columns:1fr}}
+.check{display:flex;align-items:center;gap:.5rem;min-height:44px;margin-top:.35rem;cursor:pointer}.check input{width:1.2rem;height:1.2rem;flex:none}
+article+article{margin-top:.75rem}article h2{font-size:1.25rem;margin:0}article:target{outline:3px solid var(--link)}.state{font-weight:700;color:var(--warn)}[hidden]{display:none!important}#mais{margin-top:1rem}
+</style>
+<script src="sumulas-agu.js?v=20261215-01" defer></script>
+</head>
+<body><main>
+<nav aria-label="AGU Quiz"><a href="./?abrir=lei">← Voltar ao Leitor Jurídico</a><a href="./">Início do Quiz</a></nav>
+<h1>Súmulas</h1>
+<p>Leia os enunciados do STJ no Quiz. Para o STF, consulte o índice por número e abra o enunciado no catálogo oficial.</p>
+<p class="muted">Catálogos conferidos em <time datetime="2026-12-15">15/12/2026</time>. A ausência de ressalva no índice não dispensa conferir a aplicação ao caso.</p>
+<fieldset id="filtros" disabled><legend>Encontrar uma súmula</legend>
+<div class="cols">
+<div><label for="consulta">Número ou termo</label><input id="consulta" type="search" placeholder="Ex.: STJ 343 ou prescrição"></div>
+<div><label for="classe">Tribunal e classe</label><select id="classe"><option value="">Todos</option><option value="j">STJ</option><option value="v">STF · Vinculantes</option><option value="c">STF · Comuns</option></select></div>
+</div>
+<label class="check"><input id="historicas" type="checkbox"> Mostrar também canceladas, revogadas e superadas</label>
+</fieldset>
+<p id="resultado" role="status">Carregando as súmulas…</p>
+<noscript><p>Sem JavaScript, os índices continuam disponíveis nos catálogos oficiais abaixo.</p></noscript>
+<section id="lista" aria-label="Súmulas encontradas"></section>
+<button id="mais" type="button" hidden>Mostrar mais</button>
+<footer class="actions" aria-label="Catálogos oficiais"><a href="https://scon.stj.jus.br/SCON/sumstj/">STJ</a><a href="https://portal.stf.jus.br/jurisprudencia/sumariosumulas.asp?base=26">STF · vinculantes</a><a href="https://portal.stf.jus.br/jurisprudencia/sumariosumulas.asp?base=30">STF · comuns</a></footer>
+</main></body></html>

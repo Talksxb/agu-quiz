@@ -1,0 +1,18 @@
+const A=require('node:assert/strict');
+const D=require('../dados/sumulas-stf-stj-20261215.json');
+const fs=require('node:fs'); const load=f=>fs.readFileSync(f,'utf8');
+const seq=n=>Array.from({length:n},(_,i)=>i+1);
+A.deepEqual(D.stj.map(x=>x[0]),seq(676));
+A.deepEqual(D.stf.filter(x=>x[0]==='c').map(x=>x[1]),seq(736));
+A.deepEqual(D.stf.filter(x=>x[0]==='v').map(x=>x[1]),seq(63));
+A.equal(D.stj.filter(x=>x[3]==='cancelada').length,29);
+A.equal(D.stj[342][3],'cancelada'); A.equal(D.stj[221][3],'cancelada');
+A.equal(D.stf.find(x=>x[0]==='v'&&x[1]===9)[2],'cancelada');
+A.equal(D.stf.find(x=>x[0]==='c'&&x[1]===3)[2],'superada');
+A.equal(D.stf.find(x=>x[0]==='c'&&x[1]===152)[2],'revogada');
+A.match(D.stj[544][2],/independentemente de ser utilizada/);
+A.doesNotMatch(D.stj[544][2],/REDAÇÃO ANTERIOR|ao julgar/);
+A.ok(D.stj.every(([,tema,text])=>tema&&text.length>15&&!/\bDJe\b|SÚMULA REVISADA|REDAÇÃO ANTERIOR/.test(text)));
+A.match(load('livros-agu.html'),/href="sumulas-agu.html">Súmulas/);
+A.doesNotMatch(load('sumulas-agu.js'),/localStorage|sessionStorage|innerHTML/);
+console.log('SUMULAS_DATA_OK 676+799; 29 STJ canceladas; STF somente índice');
