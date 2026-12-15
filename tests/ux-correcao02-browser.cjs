@@ -32,7 +32,7 @@ const banks=p=>p.evaluate(()=>({practice:Q,official:AGUCurrentQuestions.items,ca
  const withoutNames=restoreNames(withoutResume,'index.html'),withoutPayment=payment(withoutNames,'index.html');
  const withoutCf=cf(withoutPayment,'index.html'),expectedAfter=withoutAa02!==html?require('./fixtures/leitor-aa02-projection.json')['index.html'].after:withoutPc04!==html?pc04.d.index.after:withoutDf4!==withoutPc04?require('./fixtures/tjdft-df004-projection.json').files['index.html'].after:withoutLei!==html?require('./fixtures/lei13303-projection.json').files['index.html'].after:withoutDf2!==html?df2.after:withoutUpdates!==withoutDf2?sha(withoutDf2):withoutResume!==html?require('./fixtures/retomar01-projection.json')['index.html'].after:withoutNames!==withoutResume?names.after:withoutPayment===html?(withoutCf===html?fixture.after:cfIndex.after):paymentFixture.files['index.html'].after;
  A.equal(sha(before),fixture.before);A.equal(sha(withoutCf),fixture.after);A.equal(sha(withoutEc143),expectedAfter);
- const expectedLive=hasCiv04?civ04.files['index.html'].after:sha(html); // Projeções autenticaram cada edição.
+ const expectedLive=require('./lei9469-integral-historico.cjs').projectedSha(html,'index.html')||(hasCiv04?civ04.files['index.html'].after:sha(html)); // Projeções autenticaram cada edição.
  const srv=live?{base:live,close(){}}:await u.server(root);
  if(live){
   A.equal(live,'https://talksxb.github.io/agu-quiz/');

@@ -3,6 +3,7 @@ const A=require('node:assert/strict'),C=require('node:crypto');
 const f=require('./fixtures/civ-formacao04-projection.json');
 const sha=s=>C.createHash('sha256').update(s).digest('hex');
 module.exports=(source,file)=>{
+ source=require('./lei9469-integral-historico.cjs').restore(source,file);
  const e=f.files[file];if(!e)return source;
  const buf=Buffer.isBuffer(source),s=buf?source.toString('utf8'):source;
  if(!s.includes(e.marker))return source;
