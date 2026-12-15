@@ -21,7 +21,9 @@ const server=http.createServer((req,res)=>{
   assert.deepEqual(cf,ec143?{edition:'EC143',articles:434,units:3605}:cf.edition==='EC142'?{edition:'EC142',articles:428,units:3497}:{edition:null,articles:47,units:523});
    const extra=await p.locator('script[src^="dados/legislacao-estatais-13303.js?"]').count();
    const l9469=await p.locator('script[src^="dados/legislacao-lei9469-integral.js?"]').count();
-   assert.deepEqual(await p.evaluate(()=>AGULegal.stats()),{laws:19+extra,articles:3992+cf.articles-47+98*extra+14*l9469,units:5442+cf.units-523+616*extra+22*l9469,relations:61});
+   const l8112=await p.locator('script[src^="dados/legislacao-lei8112-integral.js?"]').count();
+   if(l8112)assert.deepEqual(await p.evaluate(()=>{const a=AGU_LEGAL_CORPUS.laws.find(l=>l.id==='L8112').articles;return [a.length,a.reduce((n,x)=>n+x.clauses.length,0)];}),[263,868]);
+   assert.deepEqual(await p.evaluate(()=>AGULegal.stats()),{laws:19+extra,articles:3992+cf.articles-47+98*extra+14*l9469+254*l8112,units:5442+cf.units-523+616*extra+22*l9469+812*l8112,relations:61});
    assert.equal(await p.evaluate(()=>AGULegal.peek().unit),legacy.unit);
    for(const [matter,id,n,label] of [['Direito Tributário','L5172','108','Art. 108.'],['Direito Administrativo','L8112','116','Art. 116.'],['Direito Processual Civil','L9469','4-A','Art. 4º-A'],['Direito Penal e Processual Penal','DL2848','25','Art. 25']]){
     if(width<1100)await p.locator('#agu-reader .agu-mobile button').first().click();
@@ -41,6 +43,12 @@ const server=http.createServer((req,res)=>{
       assert.match(await p.locator('.agu-index-entry:visible').textContent(),/^Art\. 4º-A/);
      }
     }
+    if(id==='L8112'&&l8112){
+     await p.getByLabel('Ir diretamente ao artigo').fill(n);
+     await p.getByRole('button',{name:'Abrir artigo',exact:true}).click();
+     assert.equal(await p.evaluate(()=>AGULegal.peek().article),id+':art'+n);
+     if(!await articleFilter.isVisible())await p.locator('#agu-reader .agu-article-list:visible').first().click();
+    }
     await articleFilter.fill(label);
     const row=p.locator('.agu-index-entry[data-search^='+JSON.stringify(label.toLowerCase()+' ')+']:visible');
     assert.equal(await row.count(),1,JSON.stringify({width,id,n,label,visible:await p.locator('.agu-index-entry:visible').allTextContents()}));
@@ -50,7 +58,7 @@ const server=http.createServer((req,res)=>{
     const source=await p.evaluate(id=>AGU_LEGAL_CORPUS.laws.find(x=>x.id===id).source,id);
     assert.match(source,/^https:\/\/www2\.camara\.leg\.br\//);
     assert.ok(await p.locator('.agu-document a[href="'+source+'"]').count()>=1);
-    assert.equal(await p.getByText('Norma parcialmente incorporada:',{exact:false}).count(),id==='L9469'&&l9469?0:1);
+    assert.equal(await p.getByText('Norma parcialmente incorporada:',{exact:false}).count(),(id==='L9469'&&l9469)||(id==='L8112'&&l8112)?0:1);
     assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),true);
    }
    const pkg=await p.evaluate(()=>AGUBackup20.capture());assert.match(pkg.items[key],/Nota de teste legado/);assert.deepEqual(errors,[]);

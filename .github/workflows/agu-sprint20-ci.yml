@@ -85,6 +85,8 @@ jobs:
         run: node tests/lei001-validacao.cjs
       - name: Lei 9.469 integral — dados e preservação de IDs
         run: node tests/lei9469-integral-validacao.cjs
+      - name: Lei 8.112 integral — dados e preservação de IDs
+        run: node tests/lei8112-integral-validacao.cjs
       - name: LEI-002 — fidelidade e preservação dos dispositivos constitucionais
         run: node tests/lei002-validacao.cjs
       - name: LEI-002B — recorte, versão e hierarquia constitucional
@@ -294,6 +296,8 @@ jobs:
         run: node tests/lei001-browser.cjs
       - name: Lei 9.469 integral — índice, leitura e notas
         run: node tests/lei9469-integral-browser.cjs
+      - name: Lei 8.112 integral — índice, capítulos e notas
+        run: node tests/lei8112-integral-browser.cjs
       - name: LEI-002 — leitor constitucional em celular e desktop
         run: node tests/lei002-browser.cjs
       - name: LEI-002B — dispositivos e transição em celular e desktop
@@ -652,6 +656,10 @@ jobs:
         env:
           AGU_TEST_URL: https://talksxb.github.io/agu-quiz/
         run: node tests/lei9469-integral-browser.cjs
+      - name: Lei 8.112 integral — consistência no Pages
+        env:
+          AGU_TEST_URL: https://talksxb.github.io/agu-quiz/
+        run: node tests/lei8112-integral-browser.cjs
       - name: EC 143 — 13 ativos, leitor e livros no Pages
         env:
           AGU_EC143_URL: https://talksxb.github.io/agu-quiz/

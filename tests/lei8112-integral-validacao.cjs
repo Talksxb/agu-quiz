@@ -1,0 +1,34 @@
+'use strict';
+const A=require('node:assert/strict'),C=require('node:crypto'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
+const root=path.resolve(__dirname,'..'),read=p=>fs.readFileSync(path.join(root,p),'utf8'),sha=s=>C.createHash('sha256').update(s).digest('hex');
+const {validate}=require('../lib/catalogo-legislativo'),context=vm.createContext({});
+context.window=context;
+const load=f=>vm.runInContext(read('dados/'+f),context,{filename:f});
+for(const f of ['legislacao-s13.js','legislacao-lei001.js','legislacao-lei9469-integral.js'])load(f);
+const snap=()=>JSON.parse(JSON.stringify(context.AGU_LEGAL_CORPUS)),before=snap(),stats=validate(before);
+const asset='legislacao-lei8112-integral.js';
+A.equal(sha(read('dados/'+asset)),'09e55439e5f82278cb186cd6e3048c9b8df26c0bc8f53636e1d891d9aca0cf91');
+load(asset);const after=snap();
+const find=c=>c.laws.find(l=>l.id==='L8112'),other=c=>c.laws.filter(l=>l.id!=='L8112');
+A.deepEqual(other(after),other(before));A.deepEqual(after.relations,before.relations);
+A.deepEqual(validate(after,before),{laws:stats.laws,articles:stats.articles+254,units:stats.units+812,integral:stats.integral+1});
+const law=find(after),old=find(before),ids=law.articles.map(a=>a.id);
+A.equal(law.structure.length,88);
+A.equal(law.articles.length,263);
+A.equal(new Set(ids).size,263);
+for(let n=1;n<=253;n++)A.ok(ids.includes('L8112:art'+n));
+const byUnit=new Map(law.articles.flatMap(a=>a.clauses.map(u=>[u.id,u])));
+for(const a of old.articles)for(const u of a.clauses)A.deepEqual(byUnit.get(u.id),u);
+A.equal(byUnit.get('L8112:art240:a').parentId,'L8112:art240');
+A.equal(byUnit.get('L8112:art240:d').textStatus,'revoked_in_source');
+A.equal(byUnit.get('L8112:art45:p2').textStatus,'revoked_in_source');
+A.equal(byUnit.get('L8112:art250:caput').textStatus,undefined);
+for(const [n,prefix] of [[117,'CAPÍTULO II'],[121,'CAPÍTULO IV'],[143,'TÍTULO V'],[215,'Seção VII'],[229,'Seção IX']]){
+ const a=law.articles.find(a=>a.id==='L8112:art'+n);
+ A.ok(a.structurePath.map(id=>law.structure.find(s=>s.id===id).label).some(label=>label.startsWith(prefix)));
+}
+load(asset);A.deepEqual(snap(),after);
+const h=read('index.html'),p=require('./lei9469-integral-historico.cjs');
+A.equal(sha(p.undo8112(h,'index.html')),'e1c016160791a0952d2357d1a59200e1261407582c8e3ba6600b23ab00ba4bff');
+A.throws(()=>p.undo8112(h+'\n','index.html'),/L8112: entrada exata/);
+console.log('LEI8112_INTEGRAL_DATA_OK 263 posições · 868 unidades · 56 legadas preservadas');

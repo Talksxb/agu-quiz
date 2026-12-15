@@ -72,6 +72,11 @@ async function main(){
     assert.equal(markup.split(l9469Route).length,2,'loader explícito e único L9469');
     assert.equal(sha(await get(BASE+l9469Route)),sha(fs.readFileSync(path.join(__dirname,'..',l9469Asset))),'bytes da Lei 9.469/1997');
    }
+   const l8112Asset='dados/legislacao-lei8112-integral.js',l8112Route=l8112Asset+'?v=20261215-lei8112';
+   if(home.includes(l8112Route)){
+    assert.equal(markup.split(l8112Route).length,2,'loader explícito e único L8112');
+    assert.equal(sha(await get(BASE+l8112Route)),sha(fs.readFileSync(path.join(__dirname,'..',l8112Asset))),'bytes da Lei 8.112/1990');
+   }
    if(cf){
     assert(markup.includes(cfTag),'loader explícito CF88');
     assert.equal(sha(await get(BASE+'dados/legislacao-cf88-integral.js?v=20261211-ec142')),sha(fs.readFileSync(path.join(__dirname,'../dados/legislacao-cf88-integral.js'))),'bytes correspondentes à CF e ao ADCT');
