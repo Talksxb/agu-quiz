@@ -91,6 +91,8 @@ jobs:
         run: node tests/lei8112-integral-validacao.cjs
       - name: Leis AU2023 — dados e referências em alterações
         run: node tests/au2023-leis-integral-validacao.cjs
+      - name: Lei 4.320 — artigos, fontes e preservação
+        run: node tests/au2023-lei4320-validacao.cjs
       - name: LEI-002 — fidelidade e preservação dos dispositivos constitucionais
         run: node tests/lei002-validacao.cjs
       - name: LEI-002B — recorte, versão e hierarquia constitucional
