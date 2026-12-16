@@ -45,7 +45,8 @@ async function main(){
  const estatais=home.toString('utf8').includes('legislacao-estatais-13303.js?v=20261213-lei13303');
  const ec143=home.toString('utf8').includes('legislacao-cf88-ec143.js?v=20261213-ec143');
  const au23Asset='dados/legislacao-au2023-001.js',au23Route=au23Asset+'?v=20261215-au2023-001';
- const readerVersion=home.includes(au23Route)?'20261215-au2023-001':ec143?'20261213-ec143':estatais?'20261213-lei13303':cf?'20261211-cf88':'20261204-remissoes';
+ const l4320Asset='dados/legislacao-au2023-4320.js',l4320Route=l4320Asset+'?v=20261216-au2023-4320';
+ const readerVersion=home.includes(l4320Route)?'20261216-au2023-4320':home.includes(au23Route)?'20261215-au2023-001':ec143?'20261213-ec143':estatais?'20261213-lei13303':cf?'20261211-cf88':'20261204-remissoes';
  const aa02=home.toString('utf8').includes('leitor-foco.js?v=20261213-leitor-aa02');
  const searchVersion=aa02?'20261213-leitor-aa02':home.toString('utf8').includes('leitor-consolidacao.js?v=20261211-cf88-busca')?'20261211-cf88-busca':'20261113-leg02';
  const backupVersion=home.toString('utf8').match(/backup-local-s20\.js\?v=([^"\s]+)/)?.[1];
@@ -77,6 +78,10 @@ async function main(){
    if(home.includes(l8112Route)){
     assert.equal(markup.split(l8112Route).length,2,'loader explícito e único L8112');
     assert.equal(sha(await get(BASE+l8112Route)),sha(fs.readFileSync(path.join(__dirname,'..',l8112Asset))),'bytes da Lei 8.112/1990');
+   }
+   if(home.includes(l4320Route)){
+    assert.equal(markup.split(l4320Route).length,2,'loader explícito e único L4320');
+    assert.equal(sha(await get(BASE+l4320Route)),sha(fs.readFileSync(path.join(__dirname,'..',l4320Asset))),'bytes correspondentes à L4320');
    }
    if(home.includes(au23Route)){
     assert.equal(markup.split(au23Route).length,2,'loader explícito e único AU2023');

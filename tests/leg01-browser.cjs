@@ -29,7 +29,10 @@ async function main(){
    const mci=await p.locator('script[src^="dados/legislacao-au2023-mci.js?"]').count();
    assert.ok(mci===0||mci===1);
    if(mci)assert.deepEqual(await p.evaluate(()=>{const a=AGU_LEGAL_CORPUS.laws.find(l=>l.id==='L12965').articles;return [a.length,a.reduce((n,x)=>n+x.clauses.length,0)];}),[32,141]);
-   assert.deepEqual(await p.evaluate(()=>AGULegal.stats()),{laws:19+extra+3*au23+mci,articles:3992+cf.articles-47+98*extra+14*l9469+254*l8112+186*au23+32*mci,units:5442+cf.units-523+616*extra+22*l9469+812*l8112+952*au23+141*mci,relations:61});
+   const l4320=await p.locator('script[src^="dados/legislacao-au2023-4320.js?"]').count();
+   assert.ok(l4320===0||l4320===1);
+   if(l4320)assert.deepEqual(await p.evaluate(()=>{const a=AGU_LEGAL_CORPUS.laws.find(l=>l.id==='L4320').articles;return [a.length,a.reduce((n,x)=>n+x.clauses.length,0)];}),[116,344]);
+   assert.deepEqual(await p.evaluate(()=>AGULegal.stats()),{laws:19+extra+3*au23+mci+l4320,articles:3992+cf.articles-47+98*extra+14*l9469+254*l8112+186*au23+32*mci+116*l4320,units:5442+cf.units-523+616*extra+22*l9469+812*l8112+952*au23+141*mci+344*l4320,relations:61});
   assert.deepEqual(await p.evaluate(()=>({oldLaws:AGU_LEGAL_CORPUS.laws.slice(0,6).length,oldArticles:AGU_LEGAL_CORPUS.laws.slice(0,6).reduce((n,l)=>n+l.articles.length,0)})),{oldLaws:6,oldArticles:335+cf.articles-47});
   // FECHA-013: perfil descartável, ID exato e retorno à sessão real; nenhuma escrita em dados pessoais.
   if(width===390||width===1280){
