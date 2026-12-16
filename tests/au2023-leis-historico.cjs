@@ -20,7 +20,20 @@ function mciRestore(input,file){
  A.equal(sha(prior),exact[file][0],'AU2023-LEIS: restituição autenticada MCI');
  return binary?Buffer.from(prior):prior;
 }
+const l4320={"index.html": ["4da02a736f0e19198a67b47e9652d048f01d90021d1411d0acd695086c565cc5", "acaf1f7270fa42496877a74fa0b40a9876f5ab3db0569270dae79c8c24c1b664", [["<script src=\"dados/legislacao-au2023-4320.js?v=20261216-au2023-4320\"></script>\n", ""], ["leitor-juridico.js?v=20261216-au2023-4320", "leitor-juridico.js?v=20261215-au2023-001"]]], "leitor-juridico.js": ["0c05a6800099124fbc522d6522e083a575671ec6cab676763acb5eea35b38f79", "8fe9f11511db7bf183f0213c6ea812639b0767c799df9d8fc3ec3fa2a71386ca", [["   // A redação de 1976 remete à Constituição da época, não à CF/88.\n   if(c.id==='L4320:art59:p1'&&law==='CF88'&&m[1]==='67')continue;\n", ""], [",L4320:['Direito Financeiro']", ""]]]};
+function restore4320(input,file){
+ const x=l4320[file];
+ if(!x)return input;
+ const binary=Buffer.isBuffer(input), raw=binary?input.toString('utf8'):input;
+ if(!x[2].some(([a])=>raw.includes(a)))return input;
+ A.equal(sha(raw),x[0],'AU2023-LEIS: entrada exata L4320');
+ let prior=raw;
+ for(const [a,b] of x[2]){A.equal(prior.split(a).length,2,'delta único L4320');prior=prior.replace(a,b);}
+ A.equal(sha(prior),x[1],'AU2023-LEIS: restituição autenticada L4320');
+ return binary?Buffer.from(prior):prior;
+}
 function restore(input,file){
+ input=restore4320(input,file);
  input=mciRestore(input,file);
  const x=exact[file];
  if(!x)return input;
@@ -32,5 +45,5 @@ function restore(input,file){
  A.equal(sha(t),x[1],'AU2023-LEIS: restituição autenticada');
  return binary?Buffer.from(t):t;
 }
-function projectedSha(input,file){if(mciRestore(input,file)!==input){restore(input,file);return mciAfter;}return restore(input,file)!==input?exact[file][0]:null;}
+function projectedSha(input,file){if(restore4320(input,file)!==input){restore(input,file);return l4320[file][0];}if(mciRestore(input,file)!==input){restore(input,file);return mciAfter;}return restore(input,file)!==input?exact[file][0]:null;}
 module.exports={restore,projectedSha};

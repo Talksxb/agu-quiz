@@ -38,6 +38,26 @@ const server=http.createServer((req,res)=>{
    await p.locator('.agu-document').getByText(/60 .* dias de sua publicação oficial/i).waitFor();
    assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),true);
   }
+  if(await p.locator('script[src^="dados/legislacao-au2023-4320.js?"]').count()){
+  await p.goto(route('L4320','1'));
+  assert.equal(await p.evaluate(()=>AGULegal.peek().unit),'L4320:art1:caput');
+  const law = await p.evaluate(()=>AGU_LEGAL_CORPUS.laws.find(l=>l.id==='L4320'));
+  assert.equal(law.articles.length,116);
+  assert.equal(law.articles.flatMap(a=>a.clauses).length,344);
+  assert.equal(law.structure.length,35);
+  await p.locator('.agu-document').getByText(/Os anexos não foram transcritos/).waitFor();
+  await p.locator('.agu-document a[href$="anexo-pl.pdf"]').first().waitFor();
+  await p.goto(route('L4320','101'));
+  assert.equal(await p.evaluate(()=>AGULegal.peek().unit),'L4320:art101:caput');
+  await p.locator('.agu-document a[href*="do-16-07-2012-s1.pdf"]').first().waitFor();
+  await p.locator('.agu-document a[href*="manual-de-contabilidade-aplicada"]').first().waitFor();
+  await p.goto(route('L4320','59'));
+  await p.locator('.agu-document').getByText(/não aponta para o art. 67 da Constituição de 1988/).waitFor();
+  assert.equal(await p.locator('a[href*="CF88%3Aart67"]').count(),0);
+  await p.goto(route('L4320','115'));
+  assert.equal(await p.evaluate(()=>AGULegal.peek().unit),'L4320:art115:caput');
+  assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),true);
+  }
   await p.goto(route('L13019','35-A'));
   assert.equal(await p.evaluate(()=>AGULegal.peek().unit),'L13019:art35-A:caput');
   await p.reload();assert.equal(await p.evaluate(()=>AGULegal.peek().notes['L8112:art116:caput']),note);
