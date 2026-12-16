@@ -27,6 +27,17 @@ const server=http.createServer((req,res)=>{
    assert.equal(await p.locator('.agu-index-entry:visible').count(),art);
    assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),true);
   }
+  if(await p.locator('script[src^="dados/legislacao-au2023-mci.js?"]').count()){
+   await p.goto(route('L12965','19'));
+   assert.equal(await p.evaluate(()=>AGULegal.peek().unit),'L12965:art19:caput');
+   await p.locator('.agu-document').getByText(/ordem judicial específica/i).first().waitFor();
+   await p.locator('.agu-document a[href$="MCI_tese.pdf"]').waitFor();
+   if(width<1100)await p.getByRole('button',{name:'Índice',exact:true}).click();
+   assert.equal(await p.locator('.agu-index-entry:visible').count(),32);
+   await p.goto(route('L12965','32'));
+   await p.locator('.agu-document').getByText(/60 .* dias de sua publicação oficial/i).waitFor();
+   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),true);
+  }
   await p.goto(route('L13019','35-A'));
   assert.equal(await p.evaluate(()=>AGULegal.peek().unit),'L13019:art35-A:caput');
   await p.reload();assert.equal(await p.evaluate(()=>AGULegal.peek().notes['L8112:art116:caput']),note);
