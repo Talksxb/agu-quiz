@@ -24,7 +24,11 @@ const route=(base,id,norm='CF88')=>base+'?'+new URLSearchParams({abrir:'lei',nor
    const ec143=fs.existsSync(path.join(root,'dados/legislacao-cf88-ec143.js'));
    A.equal(await page.evaluate(()=>window.AGU_LEGAL_CORPUS.laws.find(l=>l.id==='CF88').articles.length),ec143?434:428);
    const hits=await page.evaluate(()=>AGUConsolidation.query('art. 13','norma','todos').map(x=>x.deviceId));
-   A(hits.slice(0,25).includes('L9784:art13:I'),'outro diploma com artigo exato não desaparece após ampliação da CF');
+   const lawsWithArt13=await page.evaluate(()=>AGU_LEGAL_CORPUS.laws.filter(l=>l.articles.some(a=>a.id===l.id+':art13'&&a.clauses.length)).map(l=>l.id));
+   const firstPass=hits.slice(0,lawsWithArt13.length);
+   A.deepEqual(firstPass.map(id=>id.split(':')[0]).sort(),lawsWithArt13.sort(),'cada diploma com artigo 13 exato aparece antes da segunda unidade');
+   A(firstPass.includes('L9784:art13:caput'),'Lei 9.784 aparece na primeira passagem');
+   A(hits.includes('L9784:art13:I'),'inciso da Lei 9.784 continua acessível nos resultados');
    A(hits.slice(0,25).includes('CF88:art13:caput'),'artigo exato da CF também aparece');
    A.match(await page.locator('#agu-reader .agu-document').innerText(),/EC 142\/2026/);
    A.equal(await page.evaluate(()=>{AGULegal.gotoArticle('144-A');return AGULegal.peek().article}),'CF88:art144-A');
