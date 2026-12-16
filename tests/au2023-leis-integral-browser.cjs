@@ -60,6 +60,21 @@ const server=http.createServer((req,res)=>{
   }
   await p.goto(route('L13019','35-A'));
   assert.equal(await p.evaluate(()=>AGULegal.peek().unit),'L13019:art35-A:caput');
+  if(await p.locator('script[src^="dados/legislacao-au2023-003.js?"]').count()){
+  for(const [id,n,count,units,pattern] of [['L8078','73',131,498,/cadastro/i],['L9613','17-D',28,159,/declarou inconstitucional/]]){
+   await p.goto(route(id,n),{waitUntil:'domcontentloaded'});
+   await p.locator('#agu-reader[data-law="'+id+'"]').waitFor();
+   assert.equal(await p.evaluate(()=>AGULegal.peek().unit),id+':art'+n+':caput');
+   const law=await p.evaluate(id=>AGU_LEGAL_CORPUS.laws.find(l=>l.id===id),id);
+   assert.equal(law.articles.length,count);
+   assert.equal(law.articles.flatMap(a=>a.clauses).length,units);
+   const doc=p.locator('.agu-document');
+   assert.match(await doc.textContent(),pattern);
+   await doc.locator('a[href*="normaatualizada"]').first().waitFor();
+   if(id==='L9613')await doc.locator('a[href*="754566804"]').waitFor();
+   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),true);
+  }
+  }
   await p.reload();assert.equal(await p.evaluate(()=>AGULegal.peek().notes['L8112:art116:caput']),note);
   assert.deepEqual(errors,[]);await p.close();console.log('AU2023_LEIS_BROWSER_OK',width);
  }}finally{await b.close();if(!base)server.close();}
