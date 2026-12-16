@@ -32,7 +32,20 @@ function restore4320(input,file){
  A.equal(sha(prior),x[1],'AU2023-LEIS: restituição autenticada L4320');
  return binary?Buffer.from(prior):prior;
 }
+const l003={"index.html": ["32c7734ef6dcc381735a5330b3ea4eb71036c28648fc829e4d1d4f4804030dba", "4da02a736f0e19198a67b47e9652d048f01d90021d1411d0acd695086c565cc5", [["<script src=\"dados/legislacao-au2023-003.js?v=20261216-au2023-003\"></script>\n", ""], ["leitor-juridico.js?v=20261216-au2023-003", "leitor-juridico.js?v=20261216-au2023-4320"]]], "leitor-juridico.js": ["f00dd1549ca372c7c9bab4fb03f6ae2c9f5de528b7d624c5a5eb5387cea485b1", "0c05a6800099124fbc522d6522e083a575671ec6cab676763acb5eea35b38f79", [[",L8078:['Direito do Consumidor'],L9613:['Direito Penal e Processual Penal']", ""], ["'Direito Penal e Processual Penal','Direito do Consumidor','Transversal'];", "'Direito Penal e Processual Penal','Transversal'];"]]]};
+function restore003(input,file){
+ const x=l003[file];
+ if(!x)return input;
+ const binary=Buffer.isBuffer(input), raw=binary?input.toString('utf8'):input;
+ if(!x[2].some(([a])=>raw.includes(a)))return input;
+ A.equal(sha(raw),x[0],'AU2023-LEIS: entrada exata AU2023-003');
+ let prior=raw;
+ for(const [a,b] of x[2]){A.equal(prior.split(a).length,2,'delta único AU2023-003');prior=prior.replace(a,b);}
+ A.equal(sha(prior),x[1],'AU2023-LEIS: restituição autenticada AU2023-003');
+ return binary?Buffer.from(prior):prior;
+}
 function restore(input,file){
+ input=restore003(input,file);
  input=restore4320(input,file);
  input=mciRestore(input,file);
  const x=exact[file];
@@ -45,5 +58,5 @@ function restore(input,file){
  A.equal(sha(t),x[1],'AU2023-LEIS: restituição autenticada');
  return binary?Buffer.from(t):t;
 }
-function projectedSha(input,file){if(restore4320(input,file)!==input){restore(input,file);return l4320[file][0];}if(mciRestore(input,file)!==input){restore(input,file);return mciAfter;}return restore(input,file)!==input?exact[file][0]:null;}
+function projectedSha(input,file){if(restore003(input,file)!==input){restore(input,file);return l003[file][0];}if(restore4320(input,file)!==input){restore(input,file);return l4320[file][0];}if(mciRestore(input,file)!==input){restore(input,file);return mciAfter;}return restore(input,file)!==input?exact[file][0]:null;}
 module.exports={restore,projectedSha};
