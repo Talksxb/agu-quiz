@@ -30,9 +30,13 @@ async function run(){
    assert.ok(l4320===0||l4320===1);
    const lot03=await p.locator('script[src^="dados/legislacao-au2023-003.js?"]').count();
    assert.ok(lot03===0||lot03===1);
+   const lot04=await p.locator('script[src^="dados/legislacao-au2023-004.js?"]').count();
+   assert.ok(lot04===0||lot04===1);
+   if(lot04)assert.deepEqual(await p.evaluate(()=>['DL5452','L8213'].map(id=>{const l=AGU_LEGAL_CORPUS.laws.find(x=>x.id===id);return [l.articles.length,l.articles.flatMap(a=>a.clauses).length,l.structure.length];})),[[1028,2998,212],[190,829,35]]);
+
    if(lot03)assert.deepEqual(await p.evaluate(()=>['L8078','L9613'].map(id=>{const a=AGU_LEGAL_CORPUS.laws.find(l=>l.id===id).articles;return [a.length,a.reduce((n,x)=>n+x.clauses.length,0)];})),[[131,498],[28,159]]);
    if(l4320)assert.deepEqual(await p.evaluate(()=>{const a=AGU_LEGAL_CORPUS.laws.find(l=>l.id==='L4320').articles;return [a.length,a.reduce((n,x)=>n+x.clauses.length,0)];}),[116,344]);
-   const stats=await p.evaluate(()=>AGULegal.stats());assert.equal(stats.laws,19+extra+3*priority+mci+l4320+2*lot03);
+   const stats=await p.evaluate(()=>AGULegal.stats());assert.equal(stats.laws,19+extra+3*priority+mci+l4320+2*lot03+2*lot04);
    if(width<=430)await p.locator('#agu-reader .agu-mobile button').first().click();
    assert.equal(await p.locator('#agu-law-picker').evaluate(e=>e.open),false);
    await p.locator('#agu-law-picker summary').click();

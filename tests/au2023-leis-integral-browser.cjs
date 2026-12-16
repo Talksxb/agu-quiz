@@ -75,6 +75,30 @@ const server=http.createServer((req,res)=>{
    assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),true);
   }
   }
+  if(await p.locator('script[src^="dados/legislacao-au2023-004.js?"]').count()){
+   for(const [id,num,part,pattern,href] of [
+    ['DL5452','577','caput',/reprodução histórica/,/quadroaqueserefereoart577-pe.pdf$/],
+    ['DL5452','580','III:tabela',/0,02%/],
+    ['DL5452','23','caput',/Revogado segundo a fonte/],
+    ['DL5452','791-A','caput',/quinze por cento\) sobre o valor/,/15392680897/],
+    ['DL5452','922','caput',/relações de emprego iniciadas depois/],
+    ['L8213','25','III',/afastou a exigência de carência/,/numeroProcesso=2110/],
+    ['L8213','73-A','caput',/concessão provisória/,/l15371.htm$/],
+    ['L8213','73-B','caput',/Vigência futura/],
+    ['L8213','142','tabela',/2011 \| 180 meses/],
+    ['L8213','156','caput',/Revogam-se/]
+   ]){
+    const ref=id+':art'+num+':'+part;
+    await p.goto(url+'?abrir=lei&norma='+id+'&dispositivo='+encodeURIComponent(ref)+'&painel=texto',{waitUntil:'domcontentloaded'});
+    await p.locator('#agu-reader[data-law="'+id+'"]').waitFor();
+    assert.equal(await p.evaluate(()=>AGULegal.peek().unit),ref);
+    const doc=p.locator('.agu-document');assert.match(await doc.textContent(),pattern);
+    if(href)assert.ok((await doc.getByRole('link').evaluateAll(es=>es.map(e=>e.getAttribute('href')))).some(v=>href.test(v)));
+    assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),true);
+   }
+   const counts=await p.evaluate(()=>['DL5452','L8213'].map(id=>{const l=AGU_LEGAL_CORPUS.laws.find(x=>x.id===id);return [l.articles.length,l.articles.flatMap(a=>a.clauses).length,l.structure.length]}));
+   assert.deepEqual(counts,[[1028,2998,212],[190,829,35]]);
+  }
   await p.reload();assert.equal(await p.evaluate(()=>AGULegal.peek().notes['L8112:art116:caput']),note);
   assert.deepEqual(errors,[]);await p.close();console.log('AU2023_LEIS_BROWSER_OK',width);
  }}finally{await b.close();if(!base)server.close();}

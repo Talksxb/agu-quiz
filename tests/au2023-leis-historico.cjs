@@ -44,7 +44,20 @@ function restore003(input,file){
  A.equal(sha(prior),x[1],'AU2023-LEIS: restituição autenticada AU2023-003');
  return binary?Buffer.from(prior):prior;
 }
+const l004={"index.html": ["7e57a8d69a241bc39e0d9539ea634754cf8487a02809a1429901c0da5621808a", "32c7734ef6dcc381735a5330b3ea4eb71036c28648fc829e4d1d4f4804030dba", [["<script src=\"dados/legislacao-au2023-004.js?v=20261216-au2023-004\"></script>\n", ""], ["leitor-juridico.js?v=20261216-au2023-004", "leitor-juridico.js?v=20261216-au2023-003"]]], "leitor-juridico.js": ["1041b5620143f7f4a6ec812458c97d451cbf35226be5ebe007eccf43bb64942b", "f00dd1549ca372c7c9bab4fb03f6ae2c9f5de528b7d624c5a5eb5387cea485b1", [["L9613:['Direito Penal e Processual Penal'],DL5452:['Direito do Trabalho e Processual do Trabalho'],L8213:['Direito Previdenciário']", "L9613:['Direito Penal e Processual Penal']"], [",'Direito do Consumidor','Direito do Trabalho e Processual do Trabalho','Direito Previdenciário','Transversal'];", ",'Direito do Consumidor','Transversal'];"]]]};
+
+function restore004(input,file){
+ const x=l004[file];if(!x)return input;
+ const binary=Buffer.isBuffer(input),raw=binary?input.toString('utf8'):input;
+ if(!x[2].some(([a])=>raw.includes(a)))return input;
+ A.equal(sha(raw),x[0],'AU2023-LEIS: entrada exata AU2023-004');
+ let prior=raw;
+ for(const [a,b] of x[2]){A.equal(prior.split(a).length,2,'delta único AU2023-004');prior=prior.replace(a,b);}
+ A.equal(sha(prior),x[1],'AU2023-LEIS: restituição autenticada AU2023-004');
+ return binary?Buffer.from(prior):prior;
+}
 function restore(input,file){
+ input=restore004(input,file);
  input=restore003(input,file);
  input=restore4320(input,file);
  input=mciRestore(input,file);
@@ -58,5 +71,5 @@ function restore(input,file){
  A.equal(sha(t),x[1],'AU2023-LEIS: restituição autenticada');
  return binary?Buffer.from(t):t;
 }
-function projectedSha(input,file){if(restore003(input,file)!==input){restore(input,file);return l003[file][0];}if(restore4320(input,file)!==input){restore(input,file);return l4320[file][0];}if(mciRestore(input,file)!==input){restore(input,file);return mciAfter;}return restore(input,file)!==input?exact[file][0]:null;}
+function projectedSha(input,file){if(restore004(input,file)!==input){restore(input,file);return l004[file][0];}if(restore003(input,file)!==input){restore(input,file);return l003[file][0];}if(restore4320(input,file)!==input){restore(input,file);return l4320[file][0];}if(mciRestore(input,file)!==input){restore(input,file);return mciAfter;}return restore(input,file)!==input?exact[file][0]:null;}
 module.exports={restore,projectedSha};
