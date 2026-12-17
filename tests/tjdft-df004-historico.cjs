@@ -3,6 +3,7 @@ const A=require('node:assert/strict'),C=require('node:crypto'),fs=require('node:
 const fixture=require('./fixtures/tjdft-df004-projection.json'),sha=s=>C.createHash('sha256').update(s).digest('hex');
 const asset='dados/flashcards-tjdft-df004.js';
 module.exports=(source,file)=>{
+ source=require('./tjdft-df003-historico.cjs')(source,file);
  source=require('./aut240-pc04-historico.cjs')(source,file);
  const e=fixture.files[file];if(!e)return source;
  const buffer=Buffer.isBuffer(source);const initial=buffer?source.toString('utf8'):source;

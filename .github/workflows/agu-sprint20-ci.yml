@@ -55,6 +55,8 @@ jobs:
         run: node tests/sumulas-leitor-001.cjs
       - name: TJDFT DF-004 — seis cartões e projeção autenticada
         run: node tests/tjdft-df004-historico.cjs
+      - name: TJDFT DF-003 — dados e projeção autenticada
+        run: node tests/tjdft-df003-historico.cjs
       - name: TJDFT DF-002 — dados congelados e projeção autenticada
         run: node tests/tjdft-df002-historico.cjs
       - name: Retomar estudo — projeção autenticada antes dos legados
@@ -477,6 +479,8 @@ jobs:
         run: node tests/lei13303-browser.cjs
       - name: TJDFT DF-004 — seis cartões, fontes e histórico
         run: node tests/tjdft-df004-browser.cjs
+      - name: TJDFT DF-003 — fontes e preservação do histórico
+        run: node tests/tjdft-df003-browser.cjs
       - name: TJDFT DF-002 — cartões, fontes e histórico
         run: node tests/tjdft-df002-browser.cjs
       - name: Retomar estudo — capítulo, artigo, questão, sessão e histórico
