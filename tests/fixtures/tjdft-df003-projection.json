@@ -1,0 +1,61 @@
+{
+  "files": {
+    "index.html": {
+      "before": "7e57a8d69a241bc39e0d9539ea634754cf8487a02809a1429901c0da5621808a",
+      "after": "60edfc4f86b5ca5a018fb4b60af204be7afa930ea9a9ef041bcd08d369b1ed91",
+      "changes": [
+        [
+          "<script src=\"dados/flashcards-tjdft-df004.js\"></script>\n",
+          "<script src=\"dados/flashcards-tjdft-df004.js\"></script>\n<script src=\"dados/flashcards-tjdft-df003.js\"></script>\n"
+        ],
+        [
+          "revisao-inteligente.js?v=20261214-civ-formacao04",
+          "revisao-inteligente.js?v=20261217-tjdft-df003"
+        ]
+      ]
+    },
+    "revisao-inteligente.js": {
+      "before": "537a9aff70da54b5b4fa1667c644528f35e9bf0f4318b293b0938071d51150a1",
+      "after": "9ca6b22e80fdc46ce60b962e25e2c0c7632c2d04016d817ab390d1b192f06d52",
+      "changes": [
+        [
+          "})?DF004_INPUT:[];",
+          "})?DF004_INPUT:[];\nconst DF003_CODES=Object.freeze({\"tjdft-df003-01\":\"PC-25\",\"tjdft-df003-02\":\"PC-25\",\"tjdft-df003-03\":\"PC-25\",\"tjdft-df003-04\":\"PC-25\",\"tjdft-df003-05\":\"PC-25\",\"tjdft-df003-06\":\"PC-26\",\"tjdft-df003-07\":\"PC-26\",\"tjdft-df003-08\":\"PC-27\"});\nconst DF003_INPUT=Array.isArray(global.AGU_DF003_CARDS)?global.AGU_DF003_CARDS:[];\nconst DF003_CARDS=DF003_INPUT.length===8&&Object.keys(DF003_CODES).every((id,i)=>{\n const x=DF003_INPUT[i];\n return x?.id===id&&x.code===DF003_CODES[id]&&x.kind==='flashcard'&&x.publicavel===true&&x.notOfficial===true&&x.reviewedCandidateSha256==='a286ed806938c5ccfe44f72793436a4c2e79b02b9e2d597c2d14599e0d7dac0f'&&['front','back','source','trap'].every(k=>typeof x[k]==='string'&&x[k].trim())&&df002Source(x.link)&&Array.isArray(x.additionalSources)&&x.additionalSources.every(s=>typeof s.label==='string'&&df002Source(s.url))&&Array.isArray(x.curatorialSources)&&x.curatorialSources.length>0&&x.curatorialSources[0]?.url===x.curatorialSource?.url&&x.curatorialSources.every(s=>typeof s?.label==='string'&&df002Source(s.url,DF002_CURATORIAL_HOSTS));\n})?DF003_INPUT:[];\n"
+        ],
+        [
+          "...DF004_CARDS,...OFFICIAL",
+          "...DF004_CARDS,...DF003_CARDS,...OFFICIAL"
+        ],
+        [
+          "const DECK_TITLES=Object.freeze({",
+          "const DECK_TITLES=Object.freeze({...{\"PC-25\":\"Recursos: preparo, apelação e agravos\",\"PC-26\":\"Relevância federal no recurso especial\",\"PC-27\":\"Precedentes e efeitos da afetação\"},"
+        ],
+        [
+          "+(DF004_CARDS.includes(x)?",
+          "+((DF004_CARDS.includes(x)||DF003_CARDS.includes(x))?"
+        ],
+        [
+          "flashcards:CIV_FORMACAO_CARDS.length+DF004_CARDS.length",
+          "flashcards:CIV_FORMACAO_CARDS.length+DF003_CARDS.length+DF004_CARDS.length"
+        ]
+      ]
+    }
+  },
+  "asset": "dados/flashcards-tjdft-df003.js",
+  "assetSha": "a68744285cc7f3a5ee20168d372db5d56c09687fc0b293ae6a6bf9e19fe0369a",
+  "ids": {
+    "tjdft-df003-01": "PC-25",
+    "tjdft-df003-02": "PC-25",
+    "tjdft-df003-03": "PC-25",
+    "tjdft-df003-04": "PC-25",
+    "tjdft-df003-05": "PC-25",
+    "tjdft-df003-06": "PC-26",
+    "tjdft-df003-07": "PC-26",
+    "tjdft-df003-08": "PC-27"
+  },
+  "titles": {
+    "PC-25": "Recursos: preparo, apelação e agravos",
+    "PC-26": "Relevância federal no recurso especial",
+    "PC-27": "Precedentes e efeitos da afetação"
+  }
+}

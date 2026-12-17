@@ -8,7 +8,10 @@ const civ04=require('./fixtures/civ-formacao04-projection.json');
 const overlayTag='<script src="'+civ04.asset+'"></script>';
 const hasCivil=fs.readFileSync(path.join(root,'index.html')).includes(overlayTag);
 const priorVersion='<script src="revisao-inteligente.js?v=20261213-tjdft-df004"></script>';
-const priorWithCivil=hasCivil?priorHtml.replace(priorVersion,overlayTag+'\n<script src="revisao-inteligente.js?v='+civ04.version+'"></script>'):priorHtml;
+const priorCivilOnly=hasCivil?priorHtml.replace(priorVersion,overlayTag+'\n<script src="revisao-inteligente.js?v='+civ04.version+'"></script>'):priorHtml;
+const {df3}=require('./amb-piloto-001-counts.cjs');
+const priorWithCivil=df3.cards?priorCivilOnly.replace(overlayTag,overlayTag+'\n<script src="'+df3.asset+'"></script>'):priorCivilOnly;
+if(df3.cards)A.equal(priorWithCivil.split(df3.asset).length,2,'conservar DF-003 na comparação isolada');
 if(hasCivil)A.equal(priorWithCivil.split(overlayTag).length,2,'overlay posterior não altera o delta de questões');
 const key='agu_quiz_mvp1_2026',srs='agu_quiz_revisao_inteligente_v1';
 const get=p=>p.evaluate(([key,srs])=>({ Q, cards:AGUReview.searchCards(), decks:AGUReview.deckList(), official:AGUCurrentQuestions.items,

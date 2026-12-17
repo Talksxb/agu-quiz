@@ -19,7 +19,7 @@ for (const [file,e] of Object.entries(f.files)){
  A.ok(!live.includes('flashcards-civ-formacao-previa')&&!live.includes('proposta privada de correção'));
 }
 for(const page of ['index.html','livros-agu.html']){
- A.equal(read(page).split(tag+'\n<script src="revisao-inteligente.js?v='+f.version+'"></script>').length,2,page);
+ A.equal(require('./tjdft-df003-historico.cjs')(read(page),page).split(tag+'\n<script src="revisao-inteligente.js?v='+f.version+'"></script>').length,2,page);
  A.ok(!source[page].includes(tag));
  A.equal(read(page).split('<script src="dados/metodo-agu-civil-referencias.js?v='+f.version+'"></script>').length,2);
 }
