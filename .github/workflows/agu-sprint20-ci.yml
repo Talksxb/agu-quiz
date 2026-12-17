@@ -111,6 +111,8 @@ jobs:
         run: node tests/ec142-validacao.cjs
       - name: CTN integral · fonte e preservação
         run: node tests/ctn-integral-validacao.cjs
+      - name: Código Penal · texto articulado e preservação
+        run: node tests/cp-integral-validacao.cjs
       - name: Remissões do leitor · inventário reproduzível
         run: node scripts/mapear-remissoes-leitor.cjs --check
       - name: ELE-001 — integridade de recursos autorais
@@ -314,6 +316,8 @@ jobs:
         run: node tests/lei8112-integral-browser.cjs
       - name: CTN integral · navegação e anotações
         run: node tests/ctn-integral-browser.cjs
+      - name: Código Penal · navegação e anotações
+        run: node tests/cp-integral-browser.cjs
       - name: Leis AU2023 — índice, leitura e notas
         run: node tests/au2023-leis-integral-browser.cjs
       - name: LEI-002 — leitor constitucional em celular e desktop
@@ -684,6 +688,10 @@ jobs:
         env:
           AGU_TEST_URL: https://talksxb.github.io/agu-quiz/
         run: node tests/ctn-integral-browser.cjs
+      - name: Código Penal · leitura e anotações no Pages
+        env:
+          AGU_TEST_URL: https://talksxb.github.io/agu-quiz/
+        run: node tests/cp-integral-browser.cjs
       - name: Leis AU2023 — consistência no Pages
         env:
           AGU_TEST_URL: https://talksxb.github.io/agu-quiz/

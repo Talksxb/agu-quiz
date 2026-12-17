@@ -49,6 +49,7 @@ async function main(){
  const lot03Asset="dados/legislacao-au2023-003.js",lot03Route=lot03Asset+"?v=20261216-au2023-003";
  const lot04Asset="dados/legislacao-au2023-004.js",lot04Route=lot04Asset+"?v=20261216-au2023-004";
  const ctnAsset="dados/legislacao-ctn-integral.js",ctnRoute=ctnAsset+"?v=20261217a";
+ const cpAsset="dados/legislacao-cp-integral.js",cpRoute=cpAsset+"?v=20261217a";
  const readerVersion=home.includes(ctnRoute)?"20261217-ctn":home.includes(lot04Route)?"20261216-au2023-004":home.includes(lot03Route)?"20261216-au2023-003":home.includes(l4320Route)?'20261216-au2023-4320':home.includes(au23Route)?'20261215-au2023-001':ec143?'20261213-ec143':estatais?'20261213-lei13303':cf?'20261211-cf88':'20261204-remissoes';
  const aa02=home.toString('utf8').includes('leitor-foco.js?v=20261213-leitor-aa02');
  const searchVersion=aa02?'20261213-leitor-aa02':home.toString('utf8').includes('leitor-consolidacao.js?v=20261211-cf88-busca')?'20261211-cf88-busca':'20261113-leg02';
@@ -81,6 +82,10 @@ async function main(){
    if(home.includes(l8112Route)){
     assert.equal(markup.split(l8112Route).length,2,'loader explícito e único L8112');
     assert.equal(sha(await get(BASE+l8112Route)),sha(fs.readFileSync(path.join(__dirname,'..',l8112Asset))),'bytes da Lei 8.112/1990');
+   }
+   if(home.includes(cpRoute)){
+    assert.equal(markup.split(cpRoute).length,2,"loader único do Código Penal");
+    assert.equal(sha(await get(BASE+cpRoute)),sha(fs.readFileSync(path.join(__dirname,"..",cpAsset))),"bytes do Código Penal");
    }
    if(home.includes(ctnRoute)){
     assert.equal(markup.split(ctnRoute).length,2,"loader único CTN");
