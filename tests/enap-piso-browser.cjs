@@ -2,7 +2,7 @@
 const a=require('node:assert/strict'),fs=require('node:fs'),P=require('node:path'),vm=require('node:vm');
 const u=require('./aud-ux-browser-utils.cjs'),{chromium}=require('playwright');
 const R=P.resolve(__dirname,'..'),{rows,activeFiles,evidence}=require('./enap-piso-validacao.cjs');
-const {civ,df,df2,df4,esp01a,esp01aFiles}=require('./amb-piloto-001-counts.cjs');
+const {civ,df,df2,df3,df4,esp01a,esp01aFiles}=require('./amb-piloto-001-counts.cjs');
 const oldAut240=require('./aut240-lote02-validacao.cjs'),adm=require('./aut240-adm03-validacao.cjs'),pc04=require('./aut240-pc04-validacao.cjs');
 const aut240={rows:[...oldAut240.rows,...adm.rows,...pc04.rows],activeFiles:[...oldAut240.activeFiles,...adm.activeFiles,...pc04.activeFiles]},aut240Ids=new Set(aut240.rows.map(q=>q.id));
 const complementIds=(k,n)=>Array.from({length:n},(_,i)=>'ESP-IA-01A-'+k+String(i+1).padStart(2,'0'));
@@ -38,8 +38,8 @@ const norm=s=>s.normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replace(/[
   a.deepEqual(orig.cards.filter(isDf).map(c=>c.id),df.ids);
   a.deepEqual(orig.cards.filter(c=>df2.ids.includes(c.id)).map(c=>c.id),df2.ids);
   a.deepEqual(orig.cards.filter(c=>df4.ids.includes(c.id)).map(c=>c.id),df4.ids);
-  a.equal(orig.cards.filter(c=>!isActualCompF(c)&&!civilIds.includes(c.id)&&!civ04Ids.includes(c.id)&&!isDf(c)&&!df2.ids.includes(c.id)&&!df4.ids.includes(c.id)).length,228);
-  a.equal(orig.count,228+esp01a.cards+civ.cards+df.cards+df2.cards+df4.cards);
+  a.equal(orig.cards.filter(c=>!isActualCompF(c)&&!civilIds.includes(c.id)&&!civ04Ids.includes(c.id)&&!isDf(c)&&!df2.ids.includes(c.id)&&!df4.ids.includes(c.id)&&!df3.ids.includes(c.id)).length,228);
+  a.equal(orig.count,228+esp01a.cards+civ.cards+df.cards+df2.cards+df4.cards+df3.cards);
   a.equal(orig.decks.filter(d=>d.code==='ESP-IA-01A').length,esp01a.decks);
   await base.close();
   a.equal(new Set(rows.map(q=>norm(q.stem))).size,rows.length);
@@ -88,7 +88,7 @@ const norm=s=>s.normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replace(/[
    a.deepEqual(saved.answers[0],first);a.equal(saved.answers.length,1+tested);
    a.deepEqual(await p.evaluate(()=>AGUReview.deckSession()),legacyReview);a.deepEqual(after.cards,orig.cards);a.equal(after.count,orig.count);
    a.deepEqual(errors,[]);a.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
-   console.log('ENAP_PISO_BROWSER_OK',width,'tested',tested,'bank',after.Q.length,'cards',228+esp01a.cards+civ.cards+df.cards+df2.cards+df4.cards);
+   console.log('ENAP_PISO_BROWSER_OK',width,'tested',tested,'bank',after.Q.length,'cards',228+esp01a.cards+civ.cards+df.cards+df2.cards+df4.cards+df3.cards);
    await p.close();
   }
  }finally{await browser.close();host.close();}
