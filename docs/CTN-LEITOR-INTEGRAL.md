@@ -1,0 +1,6 @@
+# CTN no leitor: incorporação do texto articulado
+Fonte principal: [Código Tributário Nacional, Câmara dos Deputados, texto atualizado](https://www2.camara.leg.br/legin/fed/lei/1960-1969/lei-5172-25-outubro-1966-358971-normaatualizada-pl.html), captura de 16/12/2026. A rubrica do FPE também foi cotejada no [Planalto](https://planalto.gov.br/ccivil_03/leis/l5172compilado.htm).
+- 245 posições, 813 unidades e 86 divisões. As 27 unidades legadas permanecem com os mesmos IDs e objetos. O corpus de outras normas não foi substituído.
+- Os marcadores de veto, revogação e suspensão são distintos. As três tabelas são históricas; a divergência literal de casas decimais não deve ser interpretada como regra atual de repartição.
+- A leitura do art. 211-B distingue as regras subsidiárias da implantação do novo regime. Veja a [LC 236/2026 na Câmara](https://www2.camara.leg.br/legin/fed/leicom/2026/leicomplementar-236-4-setembro-2026-799905-publicacaooriginal-181228-pl.html).
+- O gate verifica dados e navegação pelos arts. 52, 90, 108, 113-A e 211-B, com nota sintética preservada após recarga em 320, 390, 430 e 1280 px. A verificação do Pages exige o loader, a versão do leitor e bytes correspondentes ao checkout.
