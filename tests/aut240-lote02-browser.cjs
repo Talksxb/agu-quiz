@@ -10,6 +10,7 @@ const index=fs.readFileSync(path.join(root,'index.html'),'utf8');
 const ids=new Set(rows.map(q=>q.id));
 const adm=require('./aut240-adm03-validacao.cjs');
 const pc04=require('./aut240-pc04-validacao.cjs').rows,pcIds=new Set(pc04.map(q=>q.id));
+const dh05=require('./enap-piso-validacao.cjs').dh05Count;
 const labels={CIV:'Direito Civil',DIG:'Direito Digital'};
 const get=p=>p.evaluate(()=>({
  q:Array.from(Q),official:JSON.stringify(AGUCurrentQuestions.items), cards:AGUReview.searchCards(), decks:AGUReview.deckList(),
@@ -25,7 +26,7 @@ const get=p=>p.evaluate(()=>({
   a.equal(crypto.createHash('sha256').update(history).digest('hex'),d.baseIndexSha);
   for(const file of activeFiles)await legacy.route('**/'+file,r=>r.fulfill({status:200,contentType:'application/javascript',body:''}));
   await legacy.goto(url);await legacy.getByRole('heading',{name:'Treino estilo Cebraspe'}).waitFor();
-  const base=await get(legacy);a.equal(base.q.length,228+esp01a.questions+adm.rows.length+pc04.length);a.deepEqual(base.q.filter(q=>pcIds.has(q.id)),pc04);a.equal(base.count,228+esp01a.cards+civ.cards+df.cards+df2.cards+df4.cards);
+  const base=await get(legacy);a.equal(base.q.filter(q=>q.reviewCode==='AUT240-DH05').length,dh05);a.equal(base.q.length,228+esp01a.questions+adm.rows.length+pc04.length+dh05);a.deepEqual(base.q.filter(q=>pcIds.has(q.id)),pc04);a.equal(base.count,228+esp01a.cards+civ.cards+df.cards+df2.cards+df4.cards);
   a.deepEqual(base.cards.filter(x=>x.id.startsWith('tjdft-df-cand-')).map(x=>x.id),df.ids);
   a.equal(base.q.filter(x=>ids.has(x.id)).length,0);a.equal(base.q.filter(x=>rows.some(y=>norm(y.stem)===norm(x.stem))).length,0);
   await legacy.close();
@@ -33,7 +34,7 @@ const get=p=>p.evaluate(()=>({
    const p=await b.newPage({viewport:{width,height:820},hasTouch:width<=430,isMobile:width<=430});
    p.setDefaultTimeout(12000);const errors=[];p.on('pageerror',e=>errors.push(e.message));
    await p.goto(url);
-   const before=await get(p);a.equal(before.q.length,228+rows.length+esp01a.questions+adm.rows.length+pc04.length);a.equal(before.count,228+esp01a.cards+civ.cards+df.cards+df2.cards+df4.cards);
+   const before=await get(p);a.equal(before.q.length,228+rows.length+esp01a.questions+adm.rows.length+pc04.length+dh05);a.equal(before.count,228+esp01a.cards+civ.cards+df.cards+df2.cards+df4.cards);
    a.deepEqual(before.q.filter(q=>!ids.has(q.id)),base.q);a.deepEqual(before.q.filter(q=>ids.has(q.id)),rows);
    a.deepEqual(before.cards,base.cards);a.deepEqual(before.decks,base.decks);a.equal(before.official,base.official);a.equal(before.progress,base.progress);
    a.equal(new Set(before.q.map(q=>q.id)).size,before.q.length);
