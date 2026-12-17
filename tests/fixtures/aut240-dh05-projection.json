@@ -1,0 +1,41 @@
+{
+  "asset": "dados/questoes-autorais-enap-piso-dh.js",
+  "marker": "\n// AUT240-DH05: lote autoral revisado separadamente, sem substituir o piso histórico.\n",
+  "before": "8a88e5eef232fab1ef32b5a73303ff5692f478b8018c65ad20a66859da886e13",
+  "after": "dd3f2623ad3aa17ddca5bc84629fb6087f623cc01c854cd136f876538d3d627c",
+  "deltaSha256": "5e59b4409e3d15c4bff35048b0e61d07b929a48eb8d9d3d0911ea4c31e425160",
+  "candidate": "baaea54470639dc0a1da9296665d14ede5940d09f807d54be7c4cfcb5e1091e0",
+  "review": "8058426061f059544999cdb1a87fa3860fbebd4010dd46bb44f581e7902dddff",
+  "rows": [
+    {
+      "id": "AUT240-DH-001",
+      "code": "ENAP-DH-03",
+      "key": 3,
+      "sha": "830f436a5859691f06939dc767b1c34940e59ac51801b9cbbf7f71bedfdb64d9"
+    },
+    {
+      "id": "AUT240-DH-002",
+      "code": "ENAP-DH-03",
+      "key": 1,
+      "sha": "efec062f078091412ab5aafe81031d79db9b215b37d39a1627545a8e166d29ea"
+    },
+    {
+      "id": "AUT240-DH-003",
+      "code": "ENAP-DH-08",
+      "key": 4,
+      "sha": "8a3e5a1e6c79e6368b194e7c4bc2f0552c106b38ac889836aa5c4de7746b57e8"
+    },
+    {
+      "id": "AUT240-DH-004",
+      "code": "ENAP-DH-06",
+      "key": 0,
+      "sha": "4f6508f5a6b51be5583270b4b2320c3ce3073ae3f7bdb1f6d52ebfc7671f1dd9"
+    },
+    {
+      "id": "AUT240-DH-005",
+      "code": "ENAP-DH-03",
+      "key": 2,
+      "sha": "d97ab3f92012be41353dc0c6e14c9a132b4276c33005f213c586846b7fe5124b"
+    }
+  ]
+}
