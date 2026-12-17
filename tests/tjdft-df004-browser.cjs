@@ -78,8 +78,8 @@ let origin;
   try{
    await p.route('**/'+cardsPath,route=>route.fulfill({status:200,contentType:'application/javascript',body:read(cardsPath).toString()+'\nwindow.AGU_DF004_CARDS.pop();'}));
    await p.goto(origin);
-   A.equal((await readState(p)).count,273+civ04Ids.size);
-   A.equal((await readState(p)).decks.length,63);
+   A.equal((await readState(p)).count,273+civ04Ids.size+df3.cards);
+   A.equal((await readState(p)).decks.length,63+df3.decks);
    console.log('DF004_LOTE_INCOMPLETO_BLOQUEADO_OK');
   }finally{await p.close()}
   for(const width of [320,390,430,1280]){
