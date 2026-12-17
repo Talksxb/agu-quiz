@@ -71,6 +71,8 @@ jobs:
         run: node tests/aut240-lote02-validacao.cjs
       - name: ENAP — revisão, fontes e IDs autorizados
         run: node tests/enap-piso-validacao.cjs
+      - name: AUT240 DH05 — cinco itens revisados e piso histórico íntegro
+        run: node tests/aut240-dh05-validacao.cjs
       - name: ENAP-TGPFH-02 — revisão, fidelidade e 18 IDs novos
         run: node tests/enap-tgpfh02-validacao.cjs
       - name: Flashcards · primeira leva, 49 IDs, fontes e deltas
@@ -238,6 +240,7 @@ jobs:
           node-version: '22'
       - run: npm install --no-save playwright axe-core && npx playwright install --with-deps chromium
       - run: node tests/enap-piso-browser.cjs
+      - run: node tests/aut240-dh05-browser.cjs
       - run: node tests/sumulas-leitor-001-browser.cjs
       - run: node tests/aut240-lote02-browser.cjs
       - run: node tests/aut240-adm03-browser.cjs
@@ -697,6 +700,10 @@ jobs:
         env:
           AGU_AUT240_PC04_URL: https://talksxb.github.io/agu-quiz/
         run: node tests/aut240-pc04-browser.cjs
+      - name: AUT240 DH05 — bytes, questões e progresso no Pages
+        env:
+          AGU_AUT240_DH05_URL: https://talksxb.github.io/agu-quiz/
+        run: node tests/aut240-dh05-browser.cjs
       - name: AUT240 ADM03 — questões, gabaritos e histórico no Pages
         env:
           AGU_AUT240_ADM03_URL: https://talksxb.github.io/agu-quiz/
