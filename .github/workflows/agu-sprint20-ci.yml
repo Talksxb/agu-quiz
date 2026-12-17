@@ -741,6 +741,10 @@ jobs:
         env:
           AGU_TJDFT_DF004_URL: https://talksxb.github.io/agu-quiz/
         run: node tests/tjdft-df004-browser.cjs
+      - name: TJDFT DF-003 — bytes e cartões no Pages
+        env:
+          AGU_DF003_PAGES: https://talksxb.github.io/agu-quiz/
+        run: node tests/tjdft-df003-browser.cjs
       - name: TJDFT DF-002 — bytes e cartões no Pages
         env:
           AGU_TJDFT_DF002_URL: https://talksxb.github.io/agu-quiz/

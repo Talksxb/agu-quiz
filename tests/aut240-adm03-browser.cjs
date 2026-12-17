@@ -10,6 +10,7 @@ const {civ,df2,df3,df4}=require('./amb-piloto-001-counts.cjs');
 const withPay=s=>{
  if(df2.cards&&!s.includes(df2.asset))s=s.replace('<script src="dados/flashcards-tjdft-df001.js"></script>','$&\n<script src="'+df2.asset+'"></script>');
  if(df4.cards&&!s.includes(df4.asset))s=s.replace('<script src="'+df2.asset+'"></script>','$&\n<script src="'+df4.asset+'"></script>');
+ if(df3.cards&&!s.includes(df3.asset))s=s.replace('<script src="'+df4.asset+'"></script>','$&\n<script src="'+df3.asset+'"></script>');
  return civ.pagIds.length?s.replace(/(<script src="revisao-inteligente\.js[^"]+"><\/script>)/,'<script src="dados/flashcards-civ-pag03.js"></script>\n$1'):s;
 };
 const normalize=s=>s.normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^a-z0-9]/g,'');

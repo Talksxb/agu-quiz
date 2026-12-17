@@ -3,7 +3,7 @@ const A=require('node:assert/strict'), fs=require('node:fs'), h=require('node:cr
 const B=path.resolve(__dirname,'..'), f=require('./fixtures/tjdft-df003-projection.json'), undo=require('./tjdft-df003-historico.cjs');
 const asset=fs.readFileSync(path.join(B,f.asset));
 const wire={};require('node:vm').runInNewContext(asset.toString(),{window:wire});
-const C=Array.from(wire.AGU_DF003_CARDS);A.equal(C.length,8);
+const C=Array.from(wire.AGU_DF003_CARDS);A.equal(C.length,8); const published=process.env.AGU_DF003_PAGES;
 const ids=C.map(x=>x.id), titles={'PC-25':'Recursos: preparo, apelação e agravos','PC-26':'Relevância federal no recurso especial','PC-27':'Precedentes e efeitos da afetação'};
 const names={'PC-25':'pc-volume-4-pc-25','PC-26':'pc-volume-4-pc-26','PC-27':'pc-volume-4-pc-27'};
 const marks=['.html','.js','.css','.json','.svg','.md'];
@@ -24,11 +24,12 @@ const server=http.createServer((req,res)=>{
 const key='agu_quiz_revisao_inteligente_v1', read=p=>p.evaluate(k=>({cards:AGUReview.searchCards(),decks:AGUReview.deckList().map(d=>d.code),count:AGUReview.deck().flashcards,store:localStorage.getItem(k),session:AGUReview.deckSession()}),key);
 (async()=>{
  await new Promise(r=>server.listen(0,'127.0.0.1',r));const url='http://127.0.0.1:'+server.address().port+'/';
+ if(published){A.equal(published,'https://talksxb.github.io/agu-quiz/');for(const name of ['index.html','revisao-inteligente.js',f.asset]){const r=await fetch(new URL(name+'?df003='+Date.now(),published),{cache:'no-store',signal:AbortSignal.timeout(20000)});A.equal(r.status,200,name);A.deepEqual(Buffer.from(await r.arrayBuffer()),fs.readFileSync(path.join(B,name)),name);}}
  const browser=await chromium.launch({executablePath:process.env.AGU_CHROMIUM_BIN,args:['--no-sandbox']});
  try{
   for(const w of [320,390,430,1280]){
    const ctx=await browser.newContext({viewport:{width:w,height:w<600?810:900},isMobile:w<600,hasTouch:w<600});
-   await ctx.route('**/*',r=>r.request().url().startsWith(url)?r.continue():r.abort());
+   await ctx.route('**/*',r=>[url,published].filter(Boolean).some(a=>r.request().url().startsWith(a))?r.continue():r.abort());
    const p=await ctx.newPage(),errors=[];p.on('pageerror',e=>errors.push(e.message));
    await p.goto(url+'?abrir=baralhos&tema=ENAP-TGPFH-01');
    await p.getByRole('button',{name:'Estudar baralho',exact:true}).click();
@@ -36,13 +37,15 @@ const key='agu_quiz_revisao_inteligente_v1', read=p=>p.evaluate(k=>({cards:AGURe
    const base=await read(p); console.log("BASE",base.count,base.decks.length,base.cards.filter(c=>c.code in titles).map(c=>c.id)); A.equal(base.count,285); A.equal(base.decks.length,67);
    A.equal(base.cards.filter(c=>c.code in titles).length,0);
    await ctx.addCookies([{name:'dfpreview',value:'yes',url}]);
-   await p.goto(url+'?abrir=baralhos&tema=PC-25');
+   if(published)await p.addInitScript(({k,b})=>{if(!localStorage.getItem(k))localStorage.setItem(k,b);},{k:key,b:base.store});
+   const active=published||url;
+   await p.goto(active+'?abrir=baralhos&tema=PC-25');
    const demo=await read(p); A.equal(demo.count,293);A.equal(demo.decks.length,70);
    A.deepEqual(demo.cards.filter(c=>!ids.includes(c.id)),base.cards);
    A.deepEqual(demo.cards.filter(c=>ids.includes(c.id)).map(c=>c.id),ids);
    A.equal(demo.store,base.store);A.deepEqual(demo.session,base.session);
    for(const [code,title] of Object.entries(titles)){
-    await p.goto(url+'?abrir=baralhos&tema='+code);
+    await p.goto(active+'?abrir=baralhos&tema='+code);
     const tile=p.locator('article.agu-deck-tile');A.equal(await tile.getByRole('heading').innerText(),title);
     await tile.getByRole('button',{name:'Estudar baralho',exact:true}).click();
     const fresh=p.locator('[onclick^="AGUReview.deckDecide(\'novo\'"]');if(await fresh.count())await fresh.click();

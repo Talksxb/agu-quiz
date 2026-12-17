@@ -67,7 +67,7 @@ const server=http.createServer((req,res)=>{
    const base=published||local;
    await p.goto(base);await p.waitForFunction(()=>typeof AGUReview!=='undefined');
    const active=await info();
-   A.equal(active.count,old.count+fixture.baseline.deltaCards+civil.pagIds.length+df2.cards+df4.cards+df3.cards);A.equal(active.decks,old.decks+fixture.baseline.deltaDecks+df2.decks+df4.decks+df3.decks);A.deepEqual(active.items.filter(c=>!ids.has(c.id)&&!civil.pagIds.includes(c.id)&&!df2.ids.includes(c.id)&&!df4.ids.includes(c.id)),old.items);
+   A.equal(active.count,old.count+fixture.baseline.deltaCards+civil.pagIds.length+df2.cards+df4.cards+df3.cards);A.equal(active.decks,old.decks+fixture.baseline.deltaDecks+df2.decks+df4.decks+df3.decks);A.deepEqual(active.items.filter(c=>!ids.has(c.id)&&!civil.pagIds.includes(c.id)&&!df2.ids.includes(c.id)&&!df4.ids.includes(c.id)&&!df3.ids.includes(c.id)),old.items);
    A.deepEqual(active.items.filter(c=>civil.pagIds.includes(c.id)).map(c=>c.id),civil.pagIds);
    A.deepEqual(active.items.filter(c=>df2.ids.includes(c.id)).map(c=>c.id),df2.ids);
    A.deepEqual(active.items.filter(c=>df4.ids.includes(c.id)).map(c=>c.id),df4.ids);
