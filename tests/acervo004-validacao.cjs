@@ -31,8 +31,11 @@ for(const f of ['index.html','revisao-inteligente.js']){
  const focus=require('./leitor-foco-historico.cjs');
  const preAu2023=require('./au2023-leis-historico.cjs').restore(live,f);
  const preDf3=require('./tjdft-df003-historico.cjs')(live,f);
- const preCtn=require('./ctn-integral-historico.cjs').restoreCtn(live,f);
- if(preCtn!==live)A.throws(()=>amb.history(f,live+'\n'),/CTN: entrada exata/);
+ const {restoreCp,restoreCtn}=require('./ctn-integral-historico.cjs');
+ const preCp=restoreCp(live,f);
+ if(preCp!==live)A.throws(()=>amb.history(f,live+'\n'),/CP: entrada exata/);
+ const preCtn=restoreCtn(preCp,f);
+ if(preCtn!==preCp)A.throws(()=>amb.history(f,preCp+'\n'),/CTN: entrada exata/);
  if(preDf3!==preCtn)A.throws(()=>amb.history(f,preCtn+'\n'),/DF003: entrada exata/);
  if(preAu2023!==preDf3)A.throws(()=>amb.history(f,preDf3+'\n'),/AU2023-LEIS: entrada exata/);
  else if(preDf3!==live&&f==='revisao-inteligente.js') A.throws(()=>amb.history(f,preDf3+'\n'),/CIV-FORMACAO04: entrada exata/);
