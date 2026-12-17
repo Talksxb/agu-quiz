@@ -57,8 +57,10 @@ const entry=async(p,q,old=false)=>{
    const prior=r=>r.fulfill({body:priorWithCivil,contentType:'text/html;charset=utf-8'});
    await p.route(url,prior);A.equal((await p.goto(url)).status(),200);
    await p.getByRole('heading',{name:'Treino estilo Cebraspe'}).waitFor();
-   const baseline=await get(p);A.equal(baseline.Q.length,d.baseline.runtime);
-   A.equal(baseline.Q.filter(q=>q.type==='mc'||q.type==='ce').length,d.baseline.objective);
+   const baseline=await get(p);const dh05=require('./enap-piso-validacao.cjs').dh05Count;
+   A.equal(baseline.Q.filter(q=>q.reviewCode==='AUT240-DH05').length,dh05);
+   A.equal(baseline.Q.length,d.baseline.runtime+dh05);
+   A.equal(baseline.Q.filter(q=>q.type==='mc'||q.type==='ce').length,d.baseline.objective+dh05);
    A.equal(baseline.Q.filter(q=>ids.has(q.id)).length,0);
    A.equal(baseline.Q.filter(q=>/^AUT240-(PP|CIV|DIG|ADM)-\d{3}$/.test(q.id)).length,d.baseline.series);
    await p.evaluate(()=>{if(!AGUReview.deckStart('CON-06'))throw Error('sem baralho anterior');AGUReview.reveal();if(!AGUReview.rate('lembrei'))throw Error('sem tentativa SRS anterior')});

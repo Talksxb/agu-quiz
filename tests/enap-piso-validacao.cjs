@@ -32,4 +32,4 @@ if(require.main===module){
  A.throws(()=>require('./enap-tgpfh-cards-historico.cjs').restorePiso(html+'\n','index.html'));
  console.log('ENAP_PISO_NOVE_TRILHAS_VALIDADO',rows.length);
 }
-module.exports={rows,activeFiles,evidence};
+module.exports={rows,activeFiles,evidence,dh05Count};
