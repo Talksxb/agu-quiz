@@ -31,7 +31,9 @@ for(const f of ['index.html','revisao-inteligente.js']){
  const focus=require('./leitor-foco-historico.cjs');
  const preAu2023=require('./au2023-leis-historico.cjs').restore(live,f);
  const preDf3=require('./tjdft-df003-historico.cjs')(live,f);
- if(preDf3!==live)A.throws(()=>amb.history(f,live+'\n'),/DF003: entrada exata/);
+ const preCtn=require('./ctn-integral-historico.cjs').restoreCtn(live,f);
+ if(preCtn!==live)A.throws(()=>amb.history(f,live+'\n'),/CTN: entrada exata/);
+ if(preDf3!==preCtn)A.throws(()=>amb.history(f,preCtn+'\n'),/DF003: entrada exata/);
  if(preAu2023!==preDf3)A.throws(()=>amb.history(f,preDf3+'\n'),/AU2023-LEIS: entrada exata/);
  else if(preDf3!==live&&f==='revisao-inteligente.js') A.throws(()=>amb.history(f,preDf3+'\n'),/CIV-FORMACAO04: entrada exata/);
  const preLei8112=require('./lei9469-integral-historico.cjs').undo8112(preAu2023,f);

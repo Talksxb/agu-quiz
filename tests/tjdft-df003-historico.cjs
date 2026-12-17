@@ -2,6 +2,7 @@
 const A=require('node:assert/strict'),C=require('node:crypto'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const f=require('./fixtures/tjdft-df003-projection.json'),sha=s=>C.createHash('sha256').update(s).digest('hex');
 module.exports=(input,file)=>{
+ input=require('./ctn-integral-historico.cjs').restoreCtn(input,file);
  const e=f.files[file];if(!e)return input;
  const binary=Buffer.isBuffer(input),raw=binary?input.toString('utf8'):input;
  if(!raw.includes(file==='index.html'?'flashcards-tjdft-df003.js':'const DF003_CODES='))return input;
