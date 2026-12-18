@@ -2,7 +2,17 @@
 const A=require('node:assert/strict'), sha=s=>require('node:crypto').createHash('sha256').update(s).digest('hex');
 const ctn={"index.html": ["1d665a5ef638029e995ee4e16f2de608723e8f0de78ab5b5809728b2f1c0bf7a", "60edfc4f86b5ca5a018fb4b60af204be7afa930ea9a9ef041bcd08d369b1ed91", [["<script src=\"dados/legislacao-ctn-integral.js?v=20261217a\"></script>\n", ""], ["leitor-juridico.js?v=20261217-ctn", "leitor-juridico.js?v=20261216-au2023-004"]]], "leitor-juridico.js": ["1334ed18bf94e80683bbe36c09690bdcd3e24f3ada49bc8aa04803b2ef2ba51d", "1041b5620143f7f4a6ec812458c97d451cbf35226be5ebe007eccf43bb64942b", [[":c.textStatus==='suspended_in_source'?'<p class=\"agu-notice\"><b>Execução suspensa segundo a fonte.</b> Texto preservado para consulta documental.</p>'", ""]]]};
 // O leitor posterior do CP é retirado apenas da projeção histórica, por reversão literal autenticada.
+function restoreL9028(raw,file){
+ const tag='<script src="dados/legislacao-l9028-integral.js?v=20261217a"></script>\n';
+ if(file!=='index.html'||!raw.includes(tag))return raw;
+ A.equal(sha(raw),'8bc3f618a2839b65e9835d7ca4409e6ca994a45a4bed36c89ec0cfab4734cd46','Lei 9.028: entrada exata');
+ A.equal(raw.split(tag).length,2,'Lei 9.028: delta único');
+ const prior=raw.replace(tag,'');
+ A.equal(sha(prior),'047c2b5b5660b29f27d8831e179e4d3425df7c812742904be2a004e5fcfb62c3','Lei 9.028: restituição autenticada');
+ return prior;
+}
 function restoreCp(raw,file){
+ raw=restoreL9028(raw,file);
  const tag='<script src="dados/legislacao-cp-integral.js?v=20261217a"></script>\n';
  if(file!=='index.html'||!raw.includes(tag))return raw;
  A.equal(sha(raw),'047c2b5b5660b29f27d8831e179e4d3425df7c812742904be2a004e5fcfb62c3','CP: entrada exata');
@@ -21,4 +31,4 @@ function restoreCtn(input,file){
  A.equal(sha(prior),x[1],'CTN: restituição autenticada');
  return binary?Buffer.from(prior):prior;
 }
-module.exports={restoreCtn,restoreCp,ctn};
+module.exports={restoreCtn,restoreCp,restoreL9028,ctn};

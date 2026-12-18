@@ -31,9 +31,11 @@ for(const f of ['index.html','revisao-inteligente.js']){
  const focus=require('./leitor-foco-historico.cjs');
  const preAu2023=require('./au2023-leis-historico.cjs').restore(live,f);
  const preDf3=require('./tjdft-df003-historico.cjs')(live,f);
- const {restoreCp,restoreCtn}=require('./ctn-integral-historico.cjs');
- const preCp=restoreCp(live,f);
- if(preCp!==live)A.throws(()=>amb.history(f,live+'\n'),/CP: entrada exata/);
+ const {restoreL9028,restoreCp,restoreCtn}=require('./ctn-integral-historico.cjs');
+ const preL9028=restoreL9028(live,f);
+ if(preL9028!==live)A.throws(()=>amb.history(f,live+'\n'),/Lei 9.028: entrada exata/);
+ const preCp=restoreCp(preL9028,f);
+ if(preCp!==preL9028)A.throws(()=>amb.history(f,preL9028+'\n'),/CP: entrada exata/);
  const preCtn=restoreCtn(preCp,f);
  if(preCtn!==preCp)A.throws(()=>amb.history(f,preCp+'\n'),/CTN: entrada exata/);
  if(preDf3!==preCtn)A.throws(()=>amb.history(f,preCtn+'\n'),/DF003: entrada exata/);

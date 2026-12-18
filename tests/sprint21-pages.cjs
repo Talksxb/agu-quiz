@@ -83,6 +83,12 @@ async function main(){
     assert.equal(markup.split(l8112Route).length,2,'loader explícito e único L8112');
     assert.equal(sha(await get(BASE+l8112Route)),sha(fs.readFileSync(path.join(__dirname,'..',l8112Asset))),'bytes da Lei 8.112/1990');
    }
+   const l9028="dados/legislacao-l9028-integral.js", l9028Route=l9028+"?v=20261217a";
+   if(home.includes(l9028Route)){
+    assert.equal(markup.split(l9028Route).length,2,"loader único da Lei 9.028");
+    for(const [asset,route] of [[l9028,l9028Route],["lei-9028-anexos.html","lei-9028-anexos.html"]])
+     assert.equal(sha(await get(BASE+route)),sha(fs.readFileSync(path.join(__dirname,"..",asset))),"bytes de "+asset);
+   }
    if(home.includes(cpRoute)){
     assert.equal(markup.split(cpRoute).length,2,"loader único do Código Penal");
     assert.equal(sha(await get(BASE+cpRoute)),sha(fs.readFileSync(path.join(__dirname,"..",cpAsset))),"bytes do Código Penal");
