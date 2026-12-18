@@ -31,9 +31,11 @@ for(const f of ['index.html','revisao-inteligente.js']){
  const focus=require('./leitor-foco-historico.cjs');
  const preAu2023=require('./au2023-leis-historico.cjs').restore(live,f);
  const preDf3=require('./tjdft-df003-historico.cjs')(live,f);
- const {restoreL13874,restoreL12527,restoreL13140,restoreL9028,restoreCp,restoreCtn}=require('./ctn-integral-historico.cjs');
- const preL13874=restoreL13874(live,f);
- if(preL13874!==live)A.throws(()=>amb.history(f,live+'\n'),/Liberdade Econômica: entrada exata/);
+ const {restoreL13709,restoreL13874,restoreL12527,restoreL13140,restoreL9028,restoreCp,restoreCtn}=require('./ctn-integral-historico.cjs');
+ const preL13709=restoreL13709(live,f);
+ if(preL13709!==live)A.throws(()=>amb.history(f,live+'\n'),/LGPD: entrada exata/);
+ const preL13874=restoreL13874(preL13709,f);
+ if(preL13874!==preL13709)A.throws(()=>amb.history(f,preL13709+'\n'),/Liberdade Econômica: entrada exata/);
  const preL12527=restoreL12527(preL13874,f);
  if(preL12527!==preL13874)A.throws(()=>amb.history(f,preL13874+'\n'),/LAI: entrada exata/);
  const preL13140=restoreL13140(preL12527,f);
