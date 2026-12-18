@@ -3,14 +3,16 @@ const A=require('node:assert/strict'),f=require('node:fs'),P=require('node:path'
 const T=P.resolve(__dirname,'..'), html=f.readFileSync(P.join(T,'index.html'),'utf8'), manifest=require('./fixtures/enap-piso-releases.json');
 const sha=s=>hash.createHash('sha256').update(s).digest('hex');
 const rows=[],activeFiles=[], all=new Set,evidence={},dh05=require('./aut240-dh05-validacao.cjs');
-let dh05Count=0;
+const ppPart=require('./pp-part01-validacao.cjs');
+let dh05Count=0,ppPartCount=0;
 for(const [file,entry] of Object.entries(manifest)){
  const marker='<script src="'+file+'"></script>';
  const hits=html.split(marker).length-1;A.ok(hits===0||hits===1);
  if(!hits)continue;
  const current=f.readFileSync(P.join(T,file),'utf8'), v={window:{AGU_AUTHORED_BACKLOG:[]}};
- const {legacy:s,rows:extras}=file===dh05.d.asset?dh05.split(current):{legacy:current,rows:[]};
- dh05Count+=extras.length;
+ const {legacy:s,rows:extras}=file===dh05.d.asset?dh05.split(current):file===ppPart.d.asset?ppPart.split(current):{legacy:current,rows:[]};
+ if(file===dh05.d.asset)dh05Count+=extras.length;
+ if(file===ppPart.d.asset)ppPartCount+=extras.length;
  A.equal(sha(s),entry.sha256,file);vm.runInNewContext(s,v);
  const entries=JSON.parse(JSON.stringify(v.window.AGU_AUTHORED_BACKLOG));
  A.deepEqual(entries.map(q=>q.id),entry.ids);
@@ -27,9 +29,9 @@ if(require.main===module){
  const projection=require('./fixtures/enap-piso-civ-dig-projection.json')['index.html'];
  const restored=require('./enap-tgpfh-cards-historico.cjs').restorePiso(html,'index.html');
  A.equal(sha(restored),projection.before);
- A.deepEqual(activeFiles,Object.keys(manifest));A.equal(rows.length-dh05Count,60);
+ A.deepEqual(activeFiles,Object.keys(manifest));A.equal(rows.length-dh05Count-ppPartCount,60);
  A.deepEqual(Object.keys(evidence),['pc5','c1','con4','con5']);
  A.throws(()=>require('./enap-tgpfh-cards-historico.cjs').restorePiso(html+'\n','index.html'));
  console.log('ENAP_PISO_NOVE_TRILHAS_VALIDADO',rows.length);
 }
-module.exports={rows,activeFiles,evidence,dh05Count};
+module.exports={rows,activeFiles,evidence,dh05Count,ppPartCount};
