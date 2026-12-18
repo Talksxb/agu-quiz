@@ -113,6 +113,8 @@ jobs:
         run: node tests/ctn-integral-validacao.cjs
       - name: Código Penal · texto articulado e preservação
         run: node tests/cp-integral-validacao.cjs
+      - name: Lei 9.028 · dispositivos e anexos
+        run: node tests/l9028-integral-validacao.cjs
       - name: Remissões do leitor · inventário reproduzível
         run: node scripts/mapear-remissoes-leitor.cjs --check
       - name: ELE-001 — integridade de recursos autorais
@@ -318,6 +320,8 @@ jobs:
         run: node tests/ctn-integral-browser.cjs
       - name: Código Penal · navegação e anotações
         run: node tests/cp-integral-browser.cjs
+      - name: Lei 9.028 · navegação e preservação
+        run: node tests/l9028-integral-browser.cjs
       - name: Leis AU2023 — índice, leitura e notas
         run: node tests/au2023-leis-integral-browser.cjs
       - name: LEI-002 — leitor constitucional em celular e desktop
@@ -692,6 +696,10 @@ jobs:
         env:
           AGU_TEST_URL: https://talksxb.github.io/agu-quiz/
         run: node tests/cp-integral-browser.cjs
+      - name: Lei 9.028 · leitura e anexos no Pages
+        env:
+          AGU_TEST_URL: https://talksxb.github.io/agu-quiz/
+        run: node tests/l9028-integral-browser.cjs
       - name: Leis AU2023 — consistência no Pages
         env:
           AGU_TEST_URL: https://talksxb.github.io/agu-quiz/
