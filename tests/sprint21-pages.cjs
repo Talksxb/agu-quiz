@@ -83,6 +83,11 @@ async function main(){
     assert.equal(markup.split(l8112Route).length,2,'loader explícito e único L8112');
     assert.equal(sha(await get(BASE+l8112Route)),sha(fs.readFileSync(path.join(__dirname,'..',l8112Asset))),'bytes da Lei 8.112/1990');
    }
+   const l12527="dados/legislacao-l12527-integral.js", l12527Route=l12527+"?v=20261218a";
+   if(home.includes(l12527Route)){
+    assert.equal(markup.split(l12527Route).length,2,"loader único da LAI");
+    assert.equal(sha(await get(BASE+l12527Route)),sha(fs.readFileSync(path.join(__dirname,"..",l12527))),"bytes da LAI");
+   }
    const l13140="dados/legislacao-l13140-integral.js", l13140Route=l13140+"?v=20261218a";
    if(home.includes(l13140Route)){
     assert.equal(markup.split(l13140Route).length,2,"loader único da Lei de Mediação");
