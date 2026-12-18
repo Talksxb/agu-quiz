@@ -31,9 +31,11 @@ for(const f of ['index.html','revisao-inteligente.js']){
  const focus=require('./leitor-foco-historico.cjs');
  const preAu2023=require('./au2023-leis-historico.cjs').restore(live,f);
  const preDf3=require('./tjdft-df003-historico.cjs')(live,f);
- const {restoreL13140,restoreL9028,restoreCp,restoreCtn}=require('./ctn-integral-historico.cjs');
- const preL13140=restoreL13140(live,f);
- if(preL13140!==live)A.throws(()=>amb.history(f,live+'\n'),/Lei de Mediação: entrada exata/);
+ const {restoreL12527,restoreL13140,restoreL9028,restoreCp,restoreCtn}=require('./ctn-integral-historico.cjs');
+ const preL12527=restoreL12527(live,f);
+ if(preL12527!==live)A.throws(()=>amb.history(f,live+'\n'),/LAI: entrada exata/);
+ const preL13140=restoreL13140(preL12527,f);
+ if(preL13140!==preL12527)A.throws(()=>amb.history(f,preL12527+'\n'),/Lei de Mediação: entrada exata/);
  const preL9028=restoreL9028(preL13140,f);
  if(preL9028!==preL13140)A.throws(()=>amb.history(f,preL13140+'\n'),/Lei 9.028: entrada exata/);
  const preCp=restoreCp(preL9028,f);

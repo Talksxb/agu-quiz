@@ -16,6 +16,11 @@ const liveIndex=require('./lei9469-integral-historico.cjs').projectedSha(read('i
 if(liveIndex) exactAssets['index.html']=liveIndex;
 const liveBooks=require('./lei9469-integral-historico.cjs').projectedSha(read('livros-agu.html'),'livros-agu.html');
 if(liveBooks) exactAssets['livros-agu.html']=liveBooks;
+const reviewLive=read('revisao-inteligente.js');
+const reviewBeforeDf3=require('./tjdft-df003-historico.cjs')(reviewLive,'revisao-inteligente.js');
+A.equal(sha(reviewBeforeDf3),f.files['revisao-inteligente.js'].after,'CIV04: revisão histórica autenticada');
+exactAssets['revisao-inteligente.js']=sha(reviewLive);
+
 const exactLegacy=Object.fromEntries(Object.keys(f.files).map(x=>[x,restore(read(x),x)]));
 const s=http.createServer((req,res)=>{
  let rel=decodeURIComponent(new URL(req.url,'http://localhost').pathname);

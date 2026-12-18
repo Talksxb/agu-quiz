@@ -115,6 +115,8 @@ jobs:
         run: node tests/cp-integral-validacao.cjs
       - name: Lei de Mediação · dados e dispositivos
         run: node tests/l13140-integral-validacao.cjs
+      - name: Lei de Acesso à Informação · dados e dispositivos
+        run: node tests/l12527-integral-validacao.cjs
       - name: Lei 9.028 · dispositivos e anexos
         run: node tests/l9028-integral-validacao.cjs
       - name: Remissões do leitor · inventário reproduzível
@@ -324,6 +326,8 @@ jobs:
         run: node tests/cp-integral-browser.cjs
       - name: Lei de Mediação · navegação e preservação
         run: node tests/l13140-integral-browser.cjs
+      - name: Lei de Acesso à Informação · navegação e preservação
+        run: node tests/l12527-integral-browser.cjs
       - name: Lei 9.028 · navegação e preservação
         run: node tests/l9028-integral-browser.cjs
       - name: Leis AU2023 — índice, leitura e notas
@@ -704,6 +708,10 @@ jobs:
         env:
           AGU_TEST_URL: https://talksxb.github.io/agu-quiz/
         run: node tests/l13140-integral-browser.cjs
+      - name: Lei de Acesso à Informação · leitura no Pages
+        env:
+          AGU_TEST_URL: https://talksxb.github.io/agu-quiz/
+        run: node tests/l12527-integral-browser.cjs
       - name: Lei 9.028 · leitura e anexos no Pages
         env:
           AGU_TEST_URL: https://talksxb.github.io/agu-quiz/
