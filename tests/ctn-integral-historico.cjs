@@ -2,7 +2,17 @@
 const A=require('node:assert/strict'), sha=s=>require('node:crypto').createHash('sha256').update(s).digest('hex');
 const ctn={"index.html": ["1d665a5ef638029e995ee4e16f2de608723e8f0de78ab5b5809728b2f1c0bf7a", "60edfc4f86b5ca5a018fb4b60af204be7afa930ea9a9ef041bcd08d369b1ed91", [["<script src=\"dados/legislacao-ctn-integral.js?v=20261217a\"></script>\n", ""], ["leitor-juridico.js?v=20261217-ctn", "leitor-juridico.js?v=20261216-au2023-004"]]], "leitor-juridico.js": ["1334ed18bf94e80683bbe36c09690bdcd3e24f3ada49bc8aa04803b2ef2ba51d", "1041b5620143f7f4a6ec812458c97d451cbf35226be5ebe007eccf43bb64942b", [[":c.textStatus==='suspended_in_source'?'<p class=\"agu-notice\"><b>Execução suspensa segundo a fonte.</b> Texto preservado para consulta documental.</p>'", ""]]]};
 // O leitor posterior do CP é retirado apenas da projeção histórica, por reversão literal autenticada.
+function restoreL13874(raw,file){
+ const tag='<script src="dados/legislacao-l13874-integral.js?v=20261218a"></script>\n';
+ if(file!=='index.html'||!raw.includes(tag))return raw;
+ A.equal(sha(raw),'6ec7636c57bcf4ba772f5f17467fa71055a8adfc7a42c429e363b6542c5236ae','Liberdade Econômica: entrada exata');
+ A.equal(raw.split(tag).length,2,'Liberdade Econômica: delta único');
+ const prior=raw.replace(tag,'');
+ A.equal(sha(prior),'9d3eccccd03f26877aa9189fd939517e645cd88a407c49e89f8c145ab9ffbf0e','Liberdade Econômica: restituição autenticada');
+ return prior;
+}
 function restoreL12527(raw,file){
+ raw=restoreL13874(raw,file);
  const tag='<script src="dados/legislacao-l12527-integral.js?v=20261218a"></script>\n';
  if(file!=='index.html'||!raw.includes(tag))return raw;
  A.equal(sha(raw),'9d3eccccd03f26877aa9189fd939517e645cd88a407c49e89f8c145ab9ffbf0e','LAI: entrada exata');
@@ -51,4 +61,4 @@ function restoreCtn(input,file){
  A.equal(sha(prior),x[1],'CTN: restituição autenticada');
  return binary?Buffer.from(prior):prior;
 }
-module.exports={restoreCtn,restoreCp,restoreL9028,restoreL13140,restoreL12527,ctn};
+module.exports={restoreCtn,restoreCp,restoreL9028,restoreL13140,restoreL12527,restoreL13874,ctn};
