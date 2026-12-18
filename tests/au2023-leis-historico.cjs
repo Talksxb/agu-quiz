@@ -59,7 +59,7 @@ function restore004(input,file){
  A.equal(sha(prior),x[1],'AU2023-LEIS: restituição autenticada AU2023-004');
  return binary?Buffer.from(prior):prior;
 }
-const {restoreCtn,ctn}=require('./ctn-integral-historico.cjs');
+const {restoreCtn}=require('./ctn-integral-historico.cjs');
 function restore(input,file){
  input=restoreCtn(input,file);
  input=restore004(input,file);
@@ -76,5 +76,5 @@ function restore(input,file){
  A.equal(sha(t),x[1],'AU2023-LEIS: restituição autenticada');
  return binary?Buffer.from(t):t;
 }
-function projectedSha(input,file){if(restoreCtn(input,file)!==input){restore(input,file);return ctn[file][0];}if(require('./tjdft-df003-historico.cjs')(input,file)!==input){restore(input,file);return sha(input);}if(restore004(input,file)!==input){restore(input,file);return l004[file][0];}if(restore003(input,file)!==input){restore(input,file);return l003[file][0];}if(restore4320(input,file)!==input){restore(input,file);return l4320[file][0];}if(mciRestore(input,file)!==input){restore(input,file);return mciAfter;}return restore(input,file)!==input?exact[file][0]:null;}
+function projectedSha(input,file){if(restoreCtn(input,file)!==input){restore(input,file);return sha(input);}if(require('./tjdft-df003-historico.cjs')(input,file)!==input){restore(input,file);return sha(input);}if(restore004(input,file)!==input){restore(input,file);return l004[file][0];}if(restore003(input,file)!==input){restore(input,file);return l003[file][0];}if(restore4320(input,file)!==input){restore(input,file);return l4320[file][0];}if(mciRestore(input,file)!==input){restore(input,file);return mciAfter;}return restore(input,file)!==input?exact[file][0]:null;}
 module.exports={restore,projectedSha};
