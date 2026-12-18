@@ -1,0 +1,23 @@
+{
+  "asset": "dados/questoes-autorais-enap-piso-pp.js",
+  "marker": "\n// PP-PART01: dois itens originais aprovados, sem alterar o piso histórico.\n",
+  "before": "01b060d4b9a97cf6fd38011239b0998a9b6ded430d1f149e063ff30d07a1ed4e",
+  "after": "3d83a47175de0dcb4e06b3363916e06018fdde6ce62155b7497b6d501c216251",
+  "deltaSha256": "e0951f226b94b62a146c30ae37909e6de6e1fbf41c4569cae73fb07c5ea076ba",
+  "candidate": "3140f4beae167216e735fc3bd770254e84bd1c97e8358c9a195f8d68914c3deb",
+  "review": "509f864119ba3165afcfe6adeb8b4512cbc4685eeee49ca74945f903f49fad5f",
+  "rows": [
+    {
+      "id": "PP-PART01-Q01",
+      "code": "ENAP-TGPFH-07",
+      "key": 1,
+      "sha": "23631ce690a5fc5338f1e325b9205cf1aaa8361f26933ec85c6913bc9072e49e"
+    },
+    {
+      "id": "PP-PART01-Q02",
+      "code": "ENAP-TGPFH-07",
+      "key": 3,
+      "sha": "ea4bb113c36517ed62e26d07f2e39a005f12d1350a0b10a7c9352d6619645b59"
+    }
+  ]
+}

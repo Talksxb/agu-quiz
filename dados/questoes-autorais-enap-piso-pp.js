@@ -417,3 +417,99 @@ window.AGU_AUTHORED_BACKLOG.push(...[
     "reviewedCandidateSha256": "e1cb561bf7ac7ff504350a4d4629415186d82eaf7ca02c84b2984fae2ed4a472"
   }
 ]);
+
+// PP-PART01: dois itens originais aprovados, sem alterar o piso histórico.
+window.AGU_AUTHORED_BACKLOG.push(...[
+  {
+    "id": "PP-PART01-Q01",
+    "kind": "questao_autoral_mc",
+    "curricularIds": [
+      "ENAP-TGPFH-07"
+    ],
+    "reviewCode": "ENAP-TGPFH-07",
+    "origin": "autoral",
+    "title": "Participação social na regulação · PP-PART01-Q01",
+    "type": "mc",
+    "stem": "Uma agência reguladora federal prepara uma regra geral para os prestadores de serviço e seus usuários. O colegiado convocou audiência pública e divulgou os documentos técnicos com cinco dias úteis de antecedência. Na sessão, abriu a palavra ao público e recebeu contribuições escritas dos presentes. Para ganhar tempo, pretende deliberar na semana seguinte, sem abrir consulta pública. Não há urgência, regra setorial nem tratado com disciplina própria. À luz da Lei 13.848/2019, qual orientação é correta?",
+    "opts": [
+      "A audiência supre a consulta porque permitiu manifestações orais e escritas antes da deliberação.",
+      "A agência deve abrir consulta pública, com aviso no DOU e no seu site e ao menos 45 dias para contribuições; a audiência já realizada não substitui essa etapa.",
+      "A consulta é obrigatória, mas os 45 dias podem ser contados desde a convocação da audiência, pois os documentos técnicos já estavam disponíveis.",
+      "A consulta só é obrigatória se a agência não motivar por que a audiência atingiu a mesma finalidade de participação.",
+      "A agência pode deliberar agora e abrir consulta antes da publicação do ato, porque o requisito legal é participação anterior à vigência."
+    ],
+    "right": 1,
+    "gabarito": "B",
+    "why": "Fato decisivo: a regra tem alcance geral e ainda não foi decidida pelo colegiado. A consulta vem antes da decisão; a audiência é outro instrumento.\nA: Receber textos dos presentes não abre a consulta a quaisquer interessados no prazo próprio.\nC: O aviso de audiência não é o marco de abertura da consulta.\nD: A motivação não autoriza substituir a consulta por audiência.\nE: A consulta antecede a decisão, não apenas a publicação ou vigência.\nO que mudaria: urgência e relevância em situação excepcional, com motivação, podem justificar prazo menor, não a substituição da consulta.",
+    "source": {
+      "label": "Lei 13.848/2019, arts. 9º, caput e §§ 1º–2º, e 10, caput e § 1º",
+      "url": "https://www2.camara.leg.br/legin/fed/lei/2019/lei-13848-25-junho-2019-788523-normaatualizada-pl.html",
+      "verified": "2026-12-18",
+      "status": "Fonte primária conferida"
+    },
+    "evidence": {
+      "ref": "Lei 13.848/2019, arts. 9º, caput e §§ 1º–2º, e 10, caput e § 1º",
+      "url": "https://www2.camara.leg.br/legin/fed/lei/2019/lei-13848-25-junho-2019-788523-normaatualizada-pl.html",
+      "checked": "2026-12-18",
+      "basis": "Fato decisivo: a regra tem alcance geral e ainda não foi decidida pelo colegiado. A consulta vem antes da decisão; a audiência é outro instrumento.",
+      "limit": "Questão autoral de preparação, não item oficial.",
+      "additionalSources": [],
+      "kind": "norma"
+    },
+    "topic": "PP/Avaliação e controle de políticas",
+    "dim": "aplicação",
+    "level": 3,
+    "notOfficial": true,
+    "publicavel": true,
+    "reviewId": "PP-PART01-REV-CEGA",
+    "reviewedCandidateSha256": "b242afddeaed0df5ab4f9005734a4038fac37685b4eaf5685db92f6834bec419",
+    "reviewStatus": "independent_review_ratified",
+    "independentReviewSha256": "509f864119ba3165afcfe6adeb8b4512cbc4685eeee49ca74945f903f49fad5f"
+  },
+  {
+    "id": "PP-PART01-Q02",
+    "kind": "questao_autoral_mc",
+    "curricularIds": [
+      "ENAP-TGPFH-07"
+    ],
+    "reviewCode": "ENAP-TGPFH-07",
+    "origin": "autoral",
+    "title": "Participação social na regulação · PP-PART01-Q02",
+    "type": "mc",
+    "stem": "Uma agência reguladora realizou audiência pública sobre proposta de ato normativo. A audiência terminou, mas a deliberação final foi marcada para data posterior ao prazo ordinário de divulgação do relatório da audiência. O caso não é de grande complexidade. A equipe propõe disponibilizar, juntos, o relatório da audiência e a posição da agência sobre as contribuições, em até 30 dias úteis depois da reunião deliberativa final. À luz da Lei 13.848/2019, qual ajuste é necessário?",
+    "opts": [
+      "Publicar os dois documentos em até 30 dias úteis do encerramento da audiência, pois ambos foram produzidos no mesmo processo participativo.",
+      "Antecipar somente a posição da agência, que é devida antes da reunião final; o relatório pode aguardar a decisão.",
+      "Manter a publicação conjunta, porque o relatório da audiência se confunde com a posição da agência quando as duas peças tratam das mesmas contribuições.",
+      "Publicar o relatório em até 30 dias úteis do encerramento da audiência e disponibilizar a posição sobre as contribuições em até 30 dias úteis após a reunião final.",
+      "Publicar o relatório em até dez dias úteis do encerramento da audiência, como as contribuições da consulta, e manter o prazo proposto para a posição da agência."
+    ],
+    "right": 3,
+    "gabarito": "D",
+    "why": "Fato decisivo: a reunião final já foi marcada para depois do prazo do relatório. São dois deveres distintos, ambos com divulgação na sede e no site.\nA: O prazo que corre do encerramento da audiência é o do relatório, não o da posição da agência.\nB: A posição não precisa sair antes da reunião final; neste caso, é o relatório que não pode esperar.\nC: As peças tratam das mesmas contribuições, mas não se confundem.\nE: Dez dias úteis é o prazo para divulgar críticas e sugestões na consulta pública, não o relatório da audiência.\nO que mudaria: grande complexidade pode justificar uma única prorrogação do relatório por igual período, sem alterar o marco do outro dever.",
+    "source": {
+      "label": "Lei 13.848/2019, arts. 9º, § 5º; 10, § 4º; e 12",
+      "url": "https://www2.camara.leg.br/legin/fed/lei/2019/lei-13848-25-junho-2019-788523-normaatualizada-pl.html",
+      "verified": "2026-12-18",
+      "status": "Fonte primária conferida"
+    },
+    "evidence": {
+      "ref": "Lei 13.848/2019, arts. 9º, § 5º; 10, § 4º; e 12",
+      "url": "https://www2.camara.leg.br/legin/fed/lei/2019/lei-13848-25-junho-2019-788523-normaatualizada-pl.html",
+      "checked": "2026-12-18",
+      "basis": "Fato decisivo: a reunião final já foi marcada para depois do prazo do relatório. São dois deveres distintos, ambos com divulgação na sede e no site.",
+      "limit": "Questão autoral de preparação, não item oficial.",
+      "additionalSources": [],
+      "kind": "norma"
+    },
+    "topic": "PP/Avaliação e controle de políticas",
+    "dim": "aplicação",
+    "level": 3,
+    "notOfficial": true,
+    "publicavel": true,
+    "reviewId": "PP-PART01-REV-CEGA",
+    "reviewedCandidateSha256": "b242afddeaed0df5ab4f9005734a4038fac37685b4eaf5685db92f6834bec419",
+    "reviewStatus": "independent_review_ratified",
+    "independentReviewSha256": "509f864119ba3165afcfe6adeb8b4512cbc4685eeee49ca74945f903f49fad5f"
+  }
+]);
