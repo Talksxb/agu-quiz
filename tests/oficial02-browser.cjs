@@ -22,7 +22,14 @@ const server=http.createServer((req,res)=>{
    await p.getByText('Texto da fonte oficial importado em bloco.',{exact:true}).waitFor();
    A.match(await p.locator('.agu-unit.selected').textContent(),text);
    const articulated=law==='L13140'&&await p.evaluate(()=>AGU_LEGAL_CORPUS.laws.find(x=>x.id==='L13140').contentCoverage==='articulated');
-   if(articulated){
+   const l13874=law==='L13874'&&await p.evaluate(()=>AGU_LEGAL_CORPUS.laws.find(x=>x.id==='L13874').contentCoverage==='articulated');
+   if(l13874){
+    A.equal(await p.locator('.agu-unit.selected > p').count(),1,'O link legado abre o caput');
+    u.searchParams.set('dispositivo','L13874:art3:II:b');
+    A.equal((await p.goto(u.href)).status(),200);
+    A.equal(await p.evaluate(()=>AGULegal.peek().unit),'L13874:art3:II:b');
+    A.match(await p.locator('.agu-unit.selected').textContent(),/regulamento condominial/);
+   }else if(articulated){
     A.equal(await p.locator('.agu-unit.selected > p').count(),1,'O link legado abre o caput sem agregar outros dispositivos');
     const devices=[['I',/dirimir conflitos/],['II',/avaliar a admissibilidade/],['III',/termo de ajustamento/],['p1',/regulamento de cada ente/],['p2',/é facultativa/],['p3',/título executivo extrajudicial/],['p4',/autorização do Poder Legislativo/],['p5',/equilíbrio econômico-financeiro/]];
     A.deepEqual(await p.evaluate(()=>AGU_LEGAL_CORPUS.laws.find(x=>x.id==='L13140').articles.find(x=>x.id==='L13140:art32').clauses.map(x=>x.id)),['texto',...devices.map(x=>x[0])].map(x=>'L13140:art32:'+x));

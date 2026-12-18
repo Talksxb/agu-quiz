@@ -83,6 +83,11 @@ async function main(){
     assert.equal(markup.split(l8112Route).length,2,'loader explícito e único L8112');
     assert.equal(sha(await get(BASE+l8112Route)),sha(fs.readFileSync(path.join(__dirname,'..',l8112Asset))),'bytes da Lei 8.112/1990');
    }
+   const l13874="dados/legislacao-l13874-integral.js", l13874Route=l13874+"?v=20261218a";
+   if(home.includes(l13874Route)){
+    assert.equal(markup.split(l13874Route).length,2,"loader único da Lei de Liberdade Econômica");
+    assert.equal(sha(await get(BASE+l13874Route)),sha(fs.readFileSync(path.join(__dirname,"..",l13874))),"bytes da Lei de Liberdade Econômica");
+   }
    const l12527="dados/legislacao-l12527-integral.js", l12527Route=l12527+"?v=20261218a";
    if(home.includes(l12527Route)){
     assert.equal(markup.split(l12527Route).length,2,"loader único da LAI");
