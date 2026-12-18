@@ -21,7 +21,22 @@ const server=http.createServer((req,res)=>{
    A.equal(await p.evaluate(()=>AGULegal.peek().unit),law+':art'+n+':texto');
    await p.getByText('Texto da fonte oficial importado em bloco.',{exact:true}).waitFor();
    A.match(await p.locator('.agu-unit.selected').textContent(),text);
-   A.ok(await p.locator('.agu-unit.selected > p').count()>=min);
+   const articulated=law==='L13140'&&await p.evaluate(()=>AGU_LEGAL_CORPUS.laws.find(x=>x.id==='L13140').contentCoverage==='articulated');
+   if(articulated){
+    A.equal(await p.locator('.agu-unit.selected > p').count(),1,'O link legado abre o caput sem agregar outros dispositivos');
+    const devices=[['I',/dirimir conflitos/],['II',/avaliar a admissibilidade/],['III',/termo de ajustamento/],['p1',/regulamento de cada ente/],['p2',/é facultativa/],['p3',/título executivo extrajudicial/],['p4',/autorização do Poder Legislativo/],['p5',/equilíbrio econômico-financeiro/]];
+    A.deepEqual(await p.evaluate(()=>AGU_LEGAL_CORPUS.laws.find(x=>x.id==='L13140').articles.find(x=>x.id==='L13140:art32').clauses.map(x=>x.id)),['texto',...devices.map(x=>x[0])].map(x=>'L13140:art32:'+x));
+    for(const [suffix,expected] of devices){
+     const target='L13140:art32:'+suffix;
+     u.searchParams.set('dispositivo',target);
+     A.equal((await p.goto(u.href)).status(),200);
+     A.equal(await p.evaluate(()=>AGULegal.peek().unit),target);
+     A.match(await p.locator('.agu-unit.selected').textContent(),expected);
+     A.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    }
+   }else{
+    A.ok(await p.locator('.agu-unit.selected > p').count()>=min,law+': blocos de texto do art. '+n);
+   }
    A.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   }
   const c=new URL(root);c.search=new URLSearchParams({abrir:'lei',norma:'L13105',dispositivo:'L13105:art183:texto'});await p.goto(c.href);
