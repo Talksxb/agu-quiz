@@ -19,9 +19,18 @@ const server=http.createServer((req,res)=>{
    const u=new URL(root);u.search=new URLSearchParams({abrir:'lei',norma:law,dispositivo:law+':art'+n+':texto'});
    A.equal((await p.goto(u.href)).status(),200);
    A.equal(await p.evaluate(()=>AGULegal.peek().unit),law+':art'+n+':texto');
-   await p.getByText('Texto da fonte oficial importado em bloco.',{exact:true}).waitFor();
    A.match(await p.locator('.agu-unit.selected').textContent(),text);
-   A.ok(await p.locator('.agu-unit.selected > p').count()>=min);
+   const articulated=law==='L13709'&&await p.evaluate(()=>AGU_LEGAL_CORPUS.laws.find(x=>x.id==='L13709').contentCoverage==='articulated');
+   if(articulated){
+    A.equal(await p.locator('.agu-unit.selected > p').count(),1,'O ID legado abre o caput');
+    u.searchParams.set('dispositivo','L13709:art23:p3');
+    A.equal((await p.goto(u.href)).status(),200);
+    A.equal(await p.evaluate(()=>AGULegal.peek().unit),'L13709:art23:p3');
+    A.match(await p.locator('.agu-unit.selected').textContent(),/direitos do titular perante o Poder Público/);
+   }else{
+    await p.getByText('Texto da fonte oficial importado em bloco.',{exact:true}).waitFor();
+    A.ok(await p.locator('.agu-unit.selected > p').count()>=min);
+   }
    A.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   }
   const c=new URL(root);c.search=new URLSearchParams({abrir:'lei',norma:'L13105',dispositivo:'L13105:art183:texto'});await p.goto(c.href);

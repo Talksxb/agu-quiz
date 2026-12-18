@@ -37,6 +37,9 @@ const server=http.createServer((req,res)=>{
    const ctn=await p.locator('script[src^="dados/legislacao-ctn-integral.js?"]').count();
    assert.ok(ctn===0||ctn===1);
    if(ctn)assert.deepEqual(await p.evaluate(()=>{const l=AGU_LEGAL_CORPUS.laws.find(x=>x.id==='L5172');return [l.articles.length,l.articles.flatMap(a=>a.clauses).length,l.structure.length];}),[245,813,86]);
+   const l13709=await p.locator('script[src^="dados/legislacao-l13709-integral.js?"]').count();
+   assert.ok(l13709===0||l13709===1);
+   if(l13709)assert.deepEqual(await p.evaluate(()=>{const l=AGU_LEGAL_CORPUS.laws.find(x=>x.id==='L13709');return [l.articles.length,l.articles.flatMap(a=>a.clauses).length,l.structure.length];}),[81,460,25]);
    const l13874=await p.locator('script[src^="dados/legislacao-l13874-integral.js?"]').count();
    assert.ok(l13874===0||l13874===1);
    if(l13874)assert.deepEqual(await p.evaluate(()=>{const l=AGU_LEGAL_CORPUS.laws.find(x=>x.id==='L13874');return [l.articles.length,l.articles.flatMap(a=>a.clauses).length,l.structure.length];}),[21,174,5]);
@@ -56,7 +59,7 @@ const server=http.createServer((req,res)=>{
 
    if(lot03)assert.deepEqual(await p.evaluate(()=>['L8078','L9613'].map(id=>{const a=AGU_LEGAL_CORPUS.laws.find(l=>l.id===id).articles;return [a.length,a.reduce((n,x)=>n+x.clauses.length,0)];})),[[131,498],[28,159]]);
    if(l4320)assert.deepEqual(await p.evaluate(()=>{const a=AGU_LEGAL_CORPUS.laws.find(l=>l.id==='L4320').articles;return [a.length,a.reduce((n,x)=>n+x.clauses.length,0)];}),[116,344]);
-   assert.deepEqual(await p.evaluate(()=>AGULegal.stats()),{laws:19+extra+3*au23+mci+l4320+2*lot03+2*lot04,articles:3992+cf.articles-47+98*extra+14*l9469+254*l8112+186*au23+32*mci+116*l4320+159*lot03+1218*lot04+236*ctn+(434-11)*cp,units:5442+cf.units-523+616*extra+22*l9469+812*l8112+952*au23+141*mci+344*l4320+657*lot03+3827*lot04+786*ctn+(1699-28)*cp+(105-37)*l9028+(129-48)*l13140+(246-49)*l12527+(174-21)*l13874,relations:61});
+   assert.deepEqual(await p.evaluate(()=>AGULegal.stats()),{laws:19+extra+3*au23+mci+l4320+2*lot03+2*lot04,articles:3992+cf.articles-47+98*extra+14*l9469+254*l8112+186*au23+32*mci+116*l4320+159*lot03+1218*lot04+236*ctn+(434-11)*cp,units:5442+cf.units-523+616*extra+22*l9469+812*l8112+952*au23+141*mci+344*l4320+657*lot03+3827*lot04+786*ctn+(1699-28)*cp+(105-37)*l9028+(129-48)*l13140+(246-49)*l12527+(174-21)*l13874+(460-81)*l13709,relations:61});
    assert.equal(await p.evaluate(()=>AGULegal.peek().unit),legacy.unit);
    for(const [matter,id,n,label] of [['Direito Tributário','L5172','108','Art. 108.'],['Direito Administrativo','L8112','116','Art. 116.'],['Direito Processual Civil','L9469','4-A','Art. 4º-A'],['Direito Penal e Processual Penal','DL2848','25','Art. 25']]){
     if(width<1100)await p.locator('#agu-reader .agu-mobile button').first().click();
