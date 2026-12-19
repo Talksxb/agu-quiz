@@ -6,11 +6,12 @@ const restore=require('./aut240-adm03-historico.cjs');
 const pc04=require('./aut240-pc04-validacao.cjs').rows,pcIds=new Set(pc04.map(q=>q.id));
 const root=path.resolve(__dirname,'..'),ids=new Set(rows.map(q=>q.id));
 const live=process.env.AGU_AUT240_ADM03_URL;
-const {civ,df2,df3,df4}=require('./amb-piloto-001-counts.cjs');
+const {civ,df2,df3,df6,df4}=require('./amb-piloto-001-counts.cjs');
 const withPay=s=>{
  if(df2.cards&&!s.includes(df2.asset))s=s.replace('<script src="dados/flashcards-tjdft-df001.js"></script>','$&\n<script src="'+df2.asset+'"></script>');
  if(df4.cards&&!s.includes(df4.asset))s=s.replace('<script src="'+df2.asset+'"></script>','$&\n<script src="'+df4.asset+'"></script>');
  if(df3.cards&&!s.includes(df3.asset))s=s.replace('<script src="'+df4.asset+'"></script>','$&\n<script src="'+df3.asset+'"></script>');
+ if(df6.cards&&!s.includes(df6.asset))s=s.replace('<script src="'+df3.asset+'"></script>','$&\n<script src="'+df6.asset+'"></script>');
  return civ.pagIds.length?s.replace(/(<script src="revisao-inteligente\.js[^"]+"><\/script>)/,'<script src="dados/flashcards-civ-pag03.js"></script>\n$1'):s;
 };
 const normalize=s=>s.normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^a-z0-9]/g,'');
@@ -57,7 +58,7 @@ const state=p=>p.evaluate(()=>({
   const old=await state(baseline);await baseline.close();
   const {dh05Count:dh05,ppPartCount}=require('./enap-piso-validacao.cjs');
   A.equal(old.questions.filter(q=>q.reviewCode==='AUT240-DH05').length,dh05);
-  A.equal(old.questions.length,248+dh05+ppPartCount);A.equal(old.cards.length,253+civ.pagIds.length+df2.cards+df4.cards+df3.cards+civ.formacao);
+  A.equal(old.questions.length,248+dh05+ppPartCount);A.equal(old.cards.length,253+civ.pagIds.length+df2.cards+df4.cards+df3.cards+df6.cards+civ.formacao);
   A.equal(old.questions.filter(q=>rows.some(x=>x.id===q.id||normalize(x.stem)===normalize(q.stem))).length,0);
   A.equal(old.questions.filter(q=>/^AUT240-(PP|CIV|DIG)-\d{3}$/.test(q.id)).length,22);
   for(const width of [320,390,430,1280]){
