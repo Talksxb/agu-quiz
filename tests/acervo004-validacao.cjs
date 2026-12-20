@@ -32,8 +32,10 @@ for(const f of ['index.html','revisao-inteligente.js']){
  const preAu2023=require('./au2023-leis-historico.cjs').restore(live,f);
  const preDf3=require('./tjdft-df003-historico.cjs')(live,f);
  const {restoreL13874,restoreL12527,restoreL13140,restoreL9028,restoreCp,restoreCtn}=require('./ctn-integral-historico.cjs');
- const preL13874=restoreL13874(live,f);
- if(preL13874!==live)A.throws(()=>amb.history(f,live+'\n'),/Liberdade Econômica: entrada exata/);
+ const preDf6=require('./tjdft-df006-historico.cjs')(live,f);
+ if(preDf6!==live)A.throws(()=>amb.history(f,live+'\n'),/DF006: entrada exata/);
+ const preL13874=restoreL13874(preDf6,f);
+ if(preL13874!==preDf6)A.throws(()=>amb.history(f,preDf6+'\n'),/Liberdade Econômica: entrada exata/);
  const preL12527=restoreL12527(preL13874,f);
  if(preL12527!==preL13874)A.throws(()=>amb.history(f,preL13874+'\n'),/LAI: entrada exata/);
  const preL13140=restoreL13140(preL12527,f);
