@@ -678,11 +678,29 @@ jobs:
           retention-days: 7
 
   pages-publicado:
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    # One baseline-only PR may run the same full suite against unchanged production.
+    if: >-
+      (github.event_name != 'pull_request' && github.ref == 'refs/heads/main') ||
+      (github.event_name == 'pull_request' &&
+       github.event.pull_request.head.repo.full_name == github.repository &&
+       github.head_ref == 'ci/pages-df004-baseline-20261223' &&
+       github.base_ref == 'main' &&
+       github.event.pull_request.base.sha == '1c9bc829a545dfec236347bd7e429e560f88b1c3')
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Confirmar escopo exclusivo de testes para validação pré-merge
+        if: github.event_name == 'pull_request'
+        env:
+          AGU_PAGES_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git merge-base --is-ancestor "$AGU_PAGES_BASE_SHA" HEAD
+          printf '%s\n' '.github/workflows/agu-sprint20-ci.yml' 'tests/tjdft-df004-browser.cjs' > "$RUNNER_TEMP/agu-pages-allowed-paths"
+          git diff --name-only --no-renames "$AGU_PAGES_BASE_SHA" HEAD | LC_ALL=C sort > "$RUNNER_TEMP/agu-pages-observed-paths"
+          diff -u "$RUNNER_TEMP/agu-pages-allowed-paths" "$RUNNER_TEMP/agu-pages-observed-paths"
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
