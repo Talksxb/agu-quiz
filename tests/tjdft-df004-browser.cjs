@@ -86,11 +86,15 @@ let origin;
    const mobile=width<=430;
    const ctx=await browser.newContext({viewport:{width,height:width===320?568:width===1280?900:844},isMobile:mobile,hasTouch:true});
    try{
-    await ctx.route('**/*',r=>r.request().url().startsWith(origin)||(published&&r.request().url().startsWith(published))?r.continue():r.abort());
+    // Keep normal Chromium HTTP caching on Pages. Browser routing disables the cache.
+    if(!published)await ctx.route('**/*',r=>r.request().url().startsWith(origin)?r.continue():r.abort());
     await ctx.addCookies([{name:'df004_base',value:'1',url:origin}]);
     const p=await ctx.newPage();p.setDefaultTimeout(9000);
-    const errors=[],htmlFailures=[];p.on('pageerror',e=>errors.push(e.message));
-    p.on('response',r=>{if(r.url().startsWith(origin)&&r.status()>=400&&!r.url().endsWith('favicon.ico'))htmlFailures.push([r.status(),r.url()]);});
+    const errors=[],htmlFailures=[],failedRequests=[];
+    const isTestAsset=url=>url.startsWith(origin)||Boolean(published&&url.startsWith(published));
+    p.on('pageerror',e=>errors.push(e.stack||e.message));
+    p.on('response',r=>{if(isTestAsset(r.url())&&r.status()>=400&&!r.url().endsWith('favicon.ico'))htmlFailures.push([r.status(),r.url()]);});
+    p.on('requestfailed',r=>{if(isTestAsset(r.url())&&!r.url().endsWith('favicon.ico'))failedRequests.push([r.failure()?.errorText,r.url()]);});
     const baseline=await beforeProof(p,width);
     A.equal(baseline.count,273);A.equal(baseline.decks.length,63);
     A.equal(baseline.tries.length,1);A.equal(baseline.active.code,'ENAP-TGPFH-01');
@@ -171,7 +175,7 @@ let origin;
     A.deepEqual(Object.fromEntries(Object.entries(after.store.cards).filter(([id])=>!ids.has(id))),baseline.store.cards);
     A.equal(after.readerRaw,baseline.readerRaw);
     A.equal(after.sentinel,baseline.sentinel);
-    A.deepEqual([...exercised].sort(),[...ids].sort());A.deepEqual(errors,[]);A.deepEqual(htmlFailures,[]);
+    A.deepEqual([...exercised].sort(),[...ids].sort());A.deepEqual({errors,htmlFailures,failedRequests},{errors:[],htmlFailures:[],failedRequests:[]});
     console.log('DF004_BROWSER_OK',width,'6/6','4 temas','273→279 cartões','63→67 baralhos','histórico, agenda, notas, marcas e retomada preservados');
    }finally{await ctx.close()}
   }
