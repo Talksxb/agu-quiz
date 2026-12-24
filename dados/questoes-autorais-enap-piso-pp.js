@@ -513,3 +513,169 @@ window.AGU_AUTHORED_BACKLOG.push(...[
     "independentReviewSha256": "509f864119ba3165afcfe6adeb8b4512cbc4685eeee49ca74945f903f49fad5f"
   }
 ]);
+
+// AUT240-ADM07: lote aditivo revisado.
+window.AGU_AUTHORED_BACKLOG.push(...[
+  {
+    "id": "AUT240-ADM-007",
+    "type": "mc",
+    "kind": "questao_autoral_mc",
+    "origin": "autoral",
+    "title": "Alcance do impedimento de licitar",
+    "stem": "Uma autarquia estadual aplicou a uma sociedade impedimento de licitar e contratar por dois anos, por inexecução total sem circunstâncias que justificassem a sanção mais grave. A decisão é definitiva na via administrativa e consta do CEIS. Durante o prazo, a sociedade pretende contratar com outro órgão do mesmo Estado e participar de certame promovido por um município localizado nesse Estado. Não há outro impedimento. Qual é o efeito da sanção?",
+    "opts": [
+      "Alcança a autarquia sancionadora, mas não o outro órgão estadual nem o município.",
+      "Alcança o outro órgão estadual e o município porque a publicidade nacional tornou a sanção oponível a ambos.",
+      "Alcança o outro órgão estadual, mas não impede a participação no certame municipal apenas por esse fundamento.",
+      "Alcança o município por estar no território estadual, mas só alcança o outro órgão estadual se este aderir ao ato.",
+      "Alcança o outro órgão estadual e o município quando ambos usam cadastro federal de fornecedores, ainda que só um deles integre o Estado sancionador."
+    ],
+    "right": 2,
+    "why": "O impedimento alcança a administração direta e indireta do mesmo ente federativo. A autarquia e o outro órgão integram o Estado sancionador; o município é outro ente. O CEIS dá publicidade, não amplia a sanção.\nA: Limita a sanção à autarquia, embora ela alcance todo o ente.\nB: Confunde divulgação nacional com alcance jurídico.\nD: Estar no território do Estado não torna o município parte da sua administração. O outro órgão estadual não precisa aderir.\nE: Usar o mesmo cadastro de fornecedores não amplia o alcance da sanção.\nSe mudar o caso: Se a sanção fosse a declaração de inidoneidade, alcançaria todos os entes por força do art. 156, § 5º.",
+    "topic": "ADM/Licitações e contratos",
+    "curricularIds": [
+      "ADM-25"
+    ],
+    "notOfficial": true,
+    "publicavel": true,
+    "reviewCode": "AUT240-ADM07",
+    "source": {
+      "label": "Lei 14.133/2021, arts. 155, III; 156, §§ 4º–5º; e 161",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art156",
+      "verified": "2026-12-22"
+    },
+    "evidence": {
+      "kind": "norma",
+      "ref": "Lei 14.133/2021, arts. 155, III; 156, §§ 4º–5º; e 161",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art156",
+      "checked": "2026-12-22",
+      "basis": "O impedimento alcança a administração direta e indireta do mesmo ente federativo. A autarquia e o outro órgão integram o Estado sancionador; o município é outro ente. O CEIS dá publicidade, não amplia a sanção.",
+      "limit": "Questão autoral. Prévia privada; não integra prova oficial."
+    },
+    "level": 3,
+    "dim": "aplicação"
+  },
+  {
+    "id": "AUT240-ADM-008",
+    "type": "mc",
+    "kind": "questao_autoral_mc",
+    "origin": "autoral",
+    "title": "Comissão e alegações finais",
+    "stem": "Em entidade pública cujo quadro não é formado por servidores estatutários, a futura sanção cogitada é o impedimento de licitar e contratar. O ato de instauração do processo indicou dois empregados públicos do quadro permanente, com dois e quatro anos de serviço na entidade. O licitante foi intimado para defesa escrita e especificação de provas, e a defesa requereu a produção de prova nova. A comissão deferiu o pedido. Não há norma especial impondo requisito de tempo mais rigoroso. Qual encaminhamento respeita a lei?",
+    "opts": [
+      "Manter a comissão e, depois de produzida a prova nova, intimar o licitante para alegações finais em 15 dias úteis.",
+      "Substituir o integrante com dois anos; após a prova, dar 15 dias úteis para alegações finais.",
+      "Manter a comissão, mas abrir alegações finais apenas se a prova tiver sido determinada de ofício, não quando pedida pela defesa.",
+      "Formar comissão com servidores estatutários de outra entidade, pois a regra dos empregados permanentes se aplica só à instrução para multa.",
+      "Manter a comissão e reabrir apenas prazo para especificação de provas, pois o rito não prevê manifestação final em razão de diligência deferida à defesa."
+    ],
+    "right": 0,
+    "why": "A comissão tem dois empregados permanentes, como exige o regime sem servidores estatutários. Três anos de serviço são preferência, não mínimo obrigatório. Deferida a prova nova, a intimação abre 15 dias úteis para alegações finais.\nB: Transforma preferência em requisito obrigatório.\nC: A lei admite prova nova requerida pela defesa e deferida, não só a determinada de ofício.\nD: A composição por empregados permanentes se aplica a este próprio processo de responsabilização.\nE: Especificar provas na defesa inicial não substitui as alegações finais após prova nova.\nSe mudar o caso: Sem prova nova deferida nem juntada de prova considerada indispensável, o § 2º não abre esse prazo por si só.",
+    "topic": "ADM/Licitações e contratos",
+    "curricularIds": [
+      "ADM-25"
+    ],
+    "notOfficial": true,
+    "publicavel": true,
+    "reviewCode": "AUT240-ADM07",
+    "source": {
+      "label": "Lei 14.133/2021, art. 158, caput e §§ 1º–2º",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art158",
+      "verified": "2026-12-22"
+    },
+    "evidence": {
+      "kind": "norma",
+      "ref": "Lei 14.133/2021, art. 158, caput e §§ 1º–2º",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art158",
+      "checked": "2026-12-22",
+      "basis": "A comissão tem dois empregados permanentes, como exige o regime sem servidores estatutários. Três anos de serviço são preferência, não mínimo obrigatório. Deferida a prova nova, a intimação abre 15 dias úteis para alegações finais.",
+      "limit": "Questão autoral. Prévia privada; não integra prova oficial."
+    },
+    "level": 3,
+    "dim": "aplicação"
+  },
+  {
+    "id": "AUT240-ADM-009",
+    "type": "mc",
+    "kind": "questao_autoral_mc",
+    "origin": "autoral",
+    "title": "Dupla tipificação e processo conjunto",
+    "stem": "Em uma contratação federal há duas ocorrências independentes. Na primeira, a mesma conduta da empresa está tipificada tanto como infração licitatória quanto como ato lesivo da Lei 12.846/2013. Na segunda, a empresa deixou de entregar um documento no prazo de outro certame; nesse episódio, a apuração preliminar afastou tipificação como ato lesivo na Lei 12.846. Para a primeira ocorrência, qual a solução quanto à tramitação e ao julgamento?",
+    "opts": [
+      "A dupla tipificação exige autos separados, ainda que a prova de um processo seja aproveitada no outro.",
+      "A apuração deve ser conjunta e o julgamento separado, com aplicação do rito da Lei 14.133 à infração licitatória.",
+      "A autoridade pode optar por reunir ou separar, desde que decida antes da abertura de prazo de defesa.",
+      "Apuração e julgamento devem tramitar nos mesmos autos, sob o rito e a autoridade competente definidos na Lei 12.846.",
+      "A reunião é obrigatória nos mesmos autos, mas somente depois de a autoridade licitatória julgar a infração sob o rito da Lei 14.133."
+    ],
+    "right": 3,
+    "why": "A dupla tipificação da mesma conduta exige apuração e julgamento conjuntos, nos mesmos autos, sob o rito e a competência da Lei 12.846. Se houver autoridades julgadoras distintas, concluída a apuração, os mesmos autos são encaminhados primeiro à autoridade de nível mais elevado, que julga no âmbito de sua competência, com precedência do julgamento pelo Ministro de Estado competente (art. 16, § 1º, do Decreto 11.129/2022).\nA: Separa os autos onde a lei manda reunir.\nB: Cria julgamento separado sob rito licitatório. Autoridades distintas não significam autos ou ritos separados.\nC: A reunião é obrigatória na hipótese, não depende de escolha da autoridade.\nE: O art. 159 não condiciona a reunião a um julgamento licitatório anterior.\nSe mudar o caso: Se o fato fosse apenas uma infração licitatória, como na segunda ocorrência, a mesma empresa não bastaria para atrair a regra de reunião.",
+    "topic": "ADM/Licitações e contratos",
+    "curricularIds": [
+      "ADM-25"
+    ],
+    "notOfficial": true,
+    "publicavel": true,
+    "reviewCode": "AUT240-ADM07",
+    "source": {
+      "label": "Lei 14.133/2021, art. 159",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art159",
+      "verified": "2026-12-22"
+    },
+    "evidence": {
+      "kind": "norma",
+      "ref": "Lei 14.133/2021, art. 159",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art159",
+      "checked": "2026-12-22",
+      "basis": "A dupla tipificação da mesma conduta exige apuração e julgamento conjuntos, nos mesmos autos, sob o rito e a competência da Lei 12.846. Se houver autoridades julgadoras distintas, concluída a apuração, os mesmos autos são encaminhados primeiro à autoridade de nível mais elevado, que julga no âmbito de sua competência, com precedência do julgamento pelo Ministro de Estado competente (art. 16, § 1º, do Decreto 11.129/2022).",
+      "limit": "Questão autoral. Prévia privada; não integra prova oficial.",
+      "additionalSources": [
+        {
+          "label": "Decreto 11.129/2022, art. 16, caput e § 1º",
+          "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2022/decreto/d11129.htm#art16"
+        }
+      ]
+    },
+    "level": 3,
+    "dim": "aplicação"
+  },
+  {
+    "id": "AUT240-ADM-010",
+    "type": "mc",
+    "kind": "questao_autoral_mc",
+    "origin": "autoral",
+    "title": "Reabilitação e programa de integridade",
+    "stem": "Uma sociedade foi declarada inidônea por cinco anos, por apresentar documento falso exigido no certame. Passados três anos e quatro meses da aplicação, ela reparou integralmente o dano, quitou a multa e cumpriu as demais condições expressas no ato sancionador. Não implantou programa de integridade nem possui programa a aperfeiçoar. O ato sancionador foi omisso sobre esse requisito e não há outra questão jurídica pendente. Como a autoridade que aplicou a sanção deve tratar o pedido de reabilitação?",
+    "opts": [
+      "Deferir, pois a omissão do ato sancionador dispensa condições que ele não tenha indicado expressamente.",
+      "Não deferir enquanto faltar o programa, pois a condição decorre diretamente da hipótese legal, além dos requisitos gerais.",
+      "Deferir após manifestação jurídica favorável, podendo exigir compromisso de implantar o programa depois da reabilitação.",
+      "Não deferir antes do quinto ano, pois a duração fixada no ato e o prazo mínimo legal para reabilitação necessariamente coincidem.",
+      "Deferir quanto à infração documental, pois o programa só é condição adicional para a reabilitação por ato lesivo da Lei 12.846."
+    ],
+    "right": 1,
+    "why": "Três anos são o piso para pedir reabilitação após inidoneidade, não a duração da pena nem requisito suficiente. A apresentação de documento falso é a infração do art. 155, VIII, e exige implantação ou aperfeiçoamento do programa de integridade. A omissão do ato não elimina esse requisito legal.\nA: A omissão do ato não dispensa condição fixada diretamente na lei.\nC: A condição é cumulativa e deve ser atendida antes da reabilitação.\nD: Confunde a duração da sanção com o prazo mínimo para reabilitação.\nE: O programa também é exigido para a infração documental do inciso VIII.\nSe mudar o caso: Se a infração fosse outra, fora dos incisos VIII e XII, o parágrafo único não imporia, por si, o programa. Os requisitos gerais continuariam necessários.",
+    "topic": "ADM/Licitações e contratos",
+    "curricularIds": [
+      "ADM-25"
+    ],
+    "notOfficial": true,
+    "publicavel": true,
+    "reviewCode": "AUT240-ADM07",
+    "source": {
+      "label": "Lei 14.133/2021, arts. 155, VIII, e 163",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art163",
+      "verified": "2026-12-22"
+    },
+    "evidence": {
+      "kind": "norma",
+      "ref": "Lei 14.133/2021, arts. 155, VIII, e 163",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm#art163",
+      "checked": "2026-12-22",
+      "basis": "Três anos são o piso para pedir reabilitação após inidoneidade, não a duração da pena nem requisito suficiente. A apresentação de documento falso é a infração do art. 155, VIII, e exige implantação ou aperfeiçoamento do programa de integridade. A omissão do ato não elimina esse requisito legal.",
+      "limit": "Questão autoral. Prévia privada; não integra prova oficial."
+    },
+    "level": 3,
+    "dim": "aplicação"
+  }
+]);

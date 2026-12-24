@@ -1,0 +1,19 @@
+{
+  "asset": "dados/questoes-autorais-enap-piso-pp.js",
+  "marker": "\n// AUT240-ADM07: lote aditivo revisado.\n",
+  "before": "3d83a47175de0dcb4e06b3363916e06018fdde6ce62155b7497b6d501c216251",
+  "after": "666d368bb35ab76168f477ac4c32445ed79600a596c1461d7a06bdccf8d6ddb2",
+  "delta": "8a5b854c66bff0305c24f140fd18fadd443bcd41378a2e95e55b680509b5cabb",
+  "ids": [
+    "AUT240-ADM-007",
+    "AUT240-ADM-008",
+    "AUT240-ADM-009",
+    "AUT240-ADM-010"
+  ],
+  "rowSha": [
+    "79614226772d904fdb4a5c9ba4a6907c1cae5e8dbdaa7a750fc08164a7daf148",
+    "2f24c9d1eb83127ec93c1b5aa0ff1b1e85ebe3be116a6c7cb12413b8821f55d7",
+    "e778d382203c49771ec8bf320d68761649298b8c363e2a4892a8f03647492e37",
+    "9ac670871c5785eb62b784e47419c43f570cdcb79da6500d8952413a453ff3a6"
+  ]
+}

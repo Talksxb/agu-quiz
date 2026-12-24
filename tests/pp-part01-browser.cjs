@@ -4,6 +4,7 @@ const {chromium}=require('playwright');
 const root=path.resolve(__dirname,'..'),{server}=require('./aud-ux-browser-utils.cjs');
 const {d,split}=require('./pp-part01-validacao.cjs');
 const asset=fs.readFileSync(path.join(root,d.asset)),{legacy,rows}=split(asset.toString('utf8'));
+const adm=require("./aut240-adm07-validacao.cjs").split(asset.toString("utf8"));
 const ids=new Set(rows.map(x=>x.id)),dataKey='agu_quiz_mvp1_2026',revKey='agu_quiz_revisao_inteligente_v1';
 assert.equal(ids.size,2);
 const get=p=>p.evaluate(([dataKey,revKey])=>({
@@ -26,7 +27,7 @@ const get=p=>p.evaluate(([dataKey,revKey])=>({
     const res=await p.request.get(target+'?validar='+Date.now());
     assert.equal(res.status(),200);assert.deepEqual(await res.body(),asset);
    }
-   await p.route(legacyAsset,r=>r.fulfill({status:200,body:legacy,contentType:'application/javascript;charset=utf-8'}));
+   await p.route(legacyAsset,r=>r.fulfill({status:200,body:legacy+adm.delta,contentType:'application/javascript;charset=utf-8'}));
    await p.goto(url);
    await p.getByRole('heading',{name:'Treino estilo Cebraspe'}).waitFor();
    await p.evaluate(()=>{if(!AGUReview.deckStart('CON-06'))throw Error('baralho anterior ausente');AGUReview.reveal();if(!AGUReview.rate('lembrei'))throw Error('registro anterior ausente')});

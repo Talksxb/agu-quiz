@@ -60,12 +60,13 @@ const entry=async(p,q,old=false)=>{
    const prior=r=>r.fulfill({body:priorWithCivil,contentType:'text/html;charset=utf-8'});
    await p.route(url,prior);A.equal((await p.goto(url)).status(),200);
    await p.getByRole('heading',{name:'Treino estilo Cebraspe'}).waitFor();
-   const baseline=await get(p);const {dh05Count:dh05,ppPartCount}=require('./enap-piso-validacao.cjs');
+   const baseline=await get(p);const {dh05Count:dh05,ppPartCount,adm07Count}=require('./enap-piso-validacao.cjs');
    A.equal(baseline.Q.filter(q=>q.reviewCode==='AUT240-DH05').length,dh05);
-   A.equal(baseline.Q.length,d.baseline.runtime+dh05+ppPartCount);
-   A.equal(baseline.Q.filter(q=>q.type==='mc'||q.type==='ce').length,d.baseline.objective+dh05+ppPartCount);
+   A.equal(baseline.Q.length,d.baseline.runtime+dh05+ppPartCount+adm07Count);
+   A.equal(baseline.Q.filter(q=>q.type==='mc'||q.type==='ce').length,d.baseline.objective+dh05+ppPartCount+adm07Count);
    A.equal(baseline.Q.filter(q=>ids.has(q.id)).length,0);
-   A.equal(baseline.Q.filter(q=>/^AUT240-(PP|CIV|DIG|ADM)-\d{3}$/.test(q.id)).length,d.baseline.series);
+   A.equal(baseline.Q.filter(q=>/^AUT240-(PP|CIV|DIG|ADM)-\d{3}$/.test(q.id)).length,d.baseline.series+adm07Count);
+   A.deepEqual(baseline.Q.filter(q=>q.reviewCode==="AUT240-ADM07").map(q=>q.id),adm07Count?require("./aut240-adm07-validacao.cjs").d.ids:[]);
    await p.evaluate(()=>{if(!AGUReview.deckStart('CON-06'))throw Error('sem baralho anterior');AGUReview.reveal();if(!AGUReview.rate('lembrei'))throw Error('sem tentativa SRS anterior')});
    const oldEntry=await entry(p,null,true);
    await p.locator('.option').first().click();await oldEntry.press('Enter');
