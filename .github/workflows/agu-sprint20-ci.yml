@@ -77,6 +77,8 @@ jobs:
         run: node tests/enap-piso-validacao.cjs
       - name: AUT240 DH05 — cinco itens revisados e piso histórico íntegro
         run: node tests/aut240-dh05-validacao.cjs
+      - name: AUT240 ADM07 — quatro itens e restituição autenticada
+        run: node tests/aut240-adm07-validacao.cjs
       - name: PP-PART01 — dois itens revisados e piso histórico preservado
         run: node tests/pp-part01-validacao.cjs
       - name: ENAP-TGPFH-02 — revisão, fidelidade e 18 IDs novos
@@ -260,6 +262,7 @@ jobs:
       - run: node tests/enap-piso-browser.cjs
       - run: node tests/aut240-dh05-browser.cjs
       - run: node tests/pp-part01-browser.cjs
+      - run: node tests/aut240-adm07-browser.cjs
       - run: node tests/sumulas-leitor-001-browser.cjs
       - run: node tests/aut240-lote02-browser.cjs
       - run: node tests/aut240-adm03-browser.cjs
@@ -781,6 +784,10 @@ jobs:
         env:
           AGU_AUT240_DH05_URL: https://talksxb.github.io/agu-quiz/
         run: node tests/aut240-dh05-browser.cjs
+      - name: AUT240 ADM07 — bytes, questões e progresso no Pages
+        env:
+          AGU_ADM07_PAGES: https://talksxb.github.io/agu-quiz/
+        run: node tests/aut240-adm07-browser.cjs
       - name: PP-PART01 — bytes, questões e progresso no Pages
         env:
           AGU_PP_PART01_URL: https://talksxb.github.io/agu-quiz/

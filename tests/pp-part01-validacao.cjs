@@ -3,6 +3,9 @@ const A=require('node:assert/strict'),C=require('node:crypto'),vm=require('node:
 const d=require('./fixtures/pp-part01-projection.json');
 const sha=s=>C.createHash('sha256').update(s).digest('hex');
 function split(s){
+ const adm=require("./aut240-adm07-validacao.cjs");
+ const {legacy:s0}=s.includes(adm.d.marker)?adm.split(s):{legacy:s};
+ s=s0;
  const parts=s.split(d.marker);
  if(parts.length===1){A.equal(sha(s),d.before);return {legacy:s,rows:[]};}
  A.equal(parts.length,2);A.equal(sha(s),d.after);A.equal(sha(parts[0]),d.before);
