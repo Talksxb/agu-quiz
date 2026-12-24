@@ -683,9 +683,9 @@ jobs:
       (github.event_name != 'pull_request' && github.ref == 'refs/heads/main') ||
       (github.event_name == 'pull_request' &&
        github.event.pull_request.head.repo.full_name == github.repository &&
-       github.head_ref == 'ci/pages-df004-baseline-20261223' &&
+       github.head_ref == 'ci/pages-civil-retorno-20261224' &&
        github.base_ref == 'main' &&
-       github.event.pull_request.base.sha == '1c9bc829a545dfec236347bd7e429e560f88b1c3')
+       github.event.pull_request.base.sha == 'd92e4ae561bbfaab873e52d487fcf66c633865b5')
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
@@ -698,7 +698,7 @@ jobs:
           AGU_PAGES_BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
           git merge-base --is-ancestor "$AGU_PAGES_BASE_SHA" HEAD
-          printf '%s\n' '.github/workflows/agu-sprint20-ci.yml' 'tests/tjdft-df004-browser.cjs' > "$RUNNER_TEMP/agu-pages-allowed-paths"
+          printf '%s\n' '.github/workflows/agu-sprint20-ci.yml' 'tests/civ-formacao04-browser.cjs' > "$RUNNER_TEMP/agu-pages-allowed-paths"
           git diff --name-only --no-renames "$AGU_PAGES_BASE_SHA" HEAD | LC_ALL=C sort > "$RUNNER_TEMP/agu-pages-observed-paths"
           diff -u "$RUNNER_TEMP/agu-pages-allowed-paths" "$RUNNER_TEMP/agu-pages-observed-paths"
       - uses: actions/setup-node@v4
