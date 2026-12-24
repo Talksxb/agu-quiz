@@ -148,8 +148,8 @@ async function run(){
   await p.getByRole('heading',{name:/Teoria dos contratos: formação, princípios, arras e vícios redibitórios/}).waitFor();
   A.equal(await p.getByRole('button',{name:'Estudar baralho',exact:true}).count(),1);
   const all=await p.evaluate(()=>({cards:AGUReview.searchCards(),count:AGUReview.deck().flashcards,topic:AGUReview.availableForTopic('CIV-19').map(x=>x.id),legacy:AGUReview.deckSession()}));
-  const {df3}=require('./amb-piloto-001-counts.cjs');
-  A.equal(all.count,historic.count+6+df3.cards);A.deepEqual(all.cards.filter(c=>!ids.includes(c.id)&&!df3.ids.includes(c.id)),historic.cards);
+  const {df3,df6}=require('./amb-piloto-001-counts.cjs');
+  A.equal(all.count,historic.count+6+df3.cards+df6.cards);A.deepEqual(all.cards.filter(c=>!ids.includes(c.id)&&!df3.ids.includes(c.id)&&!df6.ids.includes(c.id)),historic.cards);
   A.deepEqual(all.topic.filter(x=>!ids.includes(x)),historic.expectedCiv);A.equal(all.topic.length,8);A.deepEqual(all.legacy,existing.librarySession);
   A.deepEqual(errors,[]);
   await p.goto(url+reader+sect,{waitUntil:'domcontentloaded'});

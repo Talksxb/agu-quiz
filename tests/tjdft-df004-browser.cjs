@@ -7,7 +7,7 @@ const civ04=require('./fixtures/civ-formacao04-projection.json');
 const civ04Active=read('index.html').includes(civ04.asset),civ04Ids=new Set(civ04Active?Object.keys(civ04.cardRoutes):[]);
 const digest=buf=>crypto.createHash('sha256').update(buf).digest('hex'),w={};
 vm.runInNewContext(read(cardsPath).toString('utf8'),{window:w});
-const {df3}=require("./amb-piloto-001-counts.cjs");
+const {df3,df6}=require("./amb-piloto-001-counts.cjs");
 const cards=JSON.parse(JSON.stringify(w.AGU_DF004_CARDS)),ids=new Set(cards.map(x=>x.id)),byCode=Object.entries(manifest.titles);
 const prior=Object.fromEntries(Object.keys(manifest.files).map(name=>[name,restore(read(name),name)]));
 A.equal(digest(read(cardsPath)),manifest.assets[cardsPath]);A.equal(ids.size,6);
@@ -78,8 +78,8 @@ let origin;
   try{
    await p.route('**/'+cardsPath,route=>route.fulfill({status:200,contentType:'application/javascript',body:read(cardsPath).toString()+'\nwindow.AGU_DF004_CARDS.pop();'}));
    await p.goto(origin);
-   A.equal((await readState(p)).count,273+civ04Ids.size+df3.cards);
-   A.equal((await readState(p)).decks.length,63+df3.decks);
+   A.equal((await readState(p)).count,273+civ04Ids.size+df3.cards+df6.cards);
+   A.equal((await readState(p)).decks.length,63+df3.decks+df6.decks);
    console.log('DF004_LOTE_INCOMPLETO_BLOQUEADO_OK');
   }finally{await p.close()}
   for(const width of [320,390,430,1280]){
@@ -107,10 +107,10 @@ let origin;
     const current=published||origin;
     await p.goto(current);
     const active=await readState(p);
-    A.equal(active.count,279+civ04Ids.size+df3.cards);A.equal(active.decks.length,67+df3.decks);
+    A.equal(active.count,279+civ04Ids.size+df3.cards+df6.cards);A.equal(active.decks.length,67+df3.decks+df6.decks);
     A.deepEqual(await p.evaluate(()=>{const lei=AGU_LEGAL_CORPUS.laws.find(x=>x.id==='L13303');return [lei.articles.length,lei.articles.flatMap(x=>x.clauses).length]}),[98,616]);
-    A.deepEqual(active.decks.filter(x=>!manifest.titles[x.code]&&!df3.topics.includes(x.code)).map(x=>x.code==='CIV-19'&&civ04Active?{...x,title:baseline.decks.find(d=>d.code==='CIV-19').title,ids:x.ids.filter(id=>!civ04Ids.has(id))}:x),baseline.decks);
-    A.deepEqual(active.visible.filter(x=>!ids.has(x.id)&&!civ04Ids.has(x.id)&&!df3.ids.includes(x.id)),baseline.visible);
+    A.deepEqual(active.decks.filter(x=>!manifest.titles[x.code]&&!df3.topics.includes(x.code)&&!df6.newTopics.includes(x.code)).map(x=>x.code==='CIV-19'&&civ04Active?{...x,title:baseline.decks.find(d=>d.code==='CIV-19').title,ids:x.ids.filter(id=>!civ04Ids.has(id))}:{...x,ids:x.ids.filter(id=>!df6.ids.includes(id))}),baseline.decks);
+    A.deepEqual(active.visible.filter(x=>!ids.has(x.id)&&!civ04Ids.has(x.id)&&!df3.ids.includes(x.id)&&!df6.ids.includes(x.id)),baseline.visible);
     A.deepEqual(active.visible.filter(x=>ids.has(x.id)).map(x=>x.id),[...ids]);
     A.equal(active.storeRaw,baseline.storeRaw,'carregamento não reescreve estado existente');
     A.deepEqual(active.active,baseline.active);

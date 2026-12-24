@@ -48,7 +48,7 @@ const banks=p=>p.evaluate(()=>({practice:Q,official:AGUCurrentQuestions.items,ca
   await old.route('**/index.html?abrir=praticar',r=>r.fulfill({body:before,contentType:'text/html;charset=utf-8'}));
   await old.goto(url);
   const baseline=await banks(old);await old.close();
- const added=[...(withoutPayment===html?[]:paymentFixture.ids),...(hasCiv04?Object.keys(civ04.cardRoutes):[]),...(withoutDf2===html?[]:Object.keys(require('./fixtures/tjdft-df002-projection.json').ids)),...(withoutDf4===html?[]:Object.keys(require('./fixtures/tjdft-df004-projection.json').ids)),...(html.includes('dados/flashcards-tjdft-df003.js')?Object.keys(require('./fixtures/tjdft-df003-projection.json').ids):[])];
+ const added=[...(withoutPayment===html?[]:paymentFixture.ids),...(hasCiv04?Object.keys(civ04.cardRoutes):[]),...(withoutDf2===html?[]:Object.keys(require('./fixtures/tjdft-df002-projection.json').ids)),...(withoutDf4===html?[]:Object.keys(require('./fixtures/tjdft-df004-projection.json').ids)),...(html.includes('dados/flashcards-tjdft-df003.js')?Object.keys(require('./fixtures/tjdft-df003-projection.json').ids):[]),...require('./amb-piloto-001-counts.cjs').df6.ids];
   const widths=[320,390,430,1280];
   for(const width of widths){
    const p=await b.newPage({viewport:{width,height:width===320?568:820},isMobile:width<=430,hasTouch:width<=430});

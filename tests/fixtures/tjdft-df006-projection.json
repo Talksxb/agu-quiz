@@ -1,0 +1,52 @@
+{
+  "asset": "dados/flashcards-tjdft-df006.js",
+  "assetSha": "4a760fc482e22a55d464cd00a4f423bff32977252c08b2b61f82e5b7047cac62",
+  "ids": {
+    "TJDFT-DF006-01": "CON-24",
+    "TJDFT-DF006-02": "PC-33",
+    "TJDFT-DF006-03": "CON-24"
+  },
+  "cardSha256": {
+    "TJDFT-DF006-01": "22e09fa041acf11ba19ad08e0cbe23b1df22fea13d4779942c7893cfea7eab2f",
+    "TJDFT-DF006-02": "55dfb0244ac4073058539ee8627e84d26b1088b120c5e1f99a7213706c6bc3cc",
+    "TJDFT-DF006-03": "207ddaef14c7f9a305a16b3e95ccb78c8625bbecb363d02517ec6797ac2e0cc3"
+  },
+  "files": {
+    "index.html": {
+      "before": "6ec7636c57bcf4ba772f5f17467fa71055a8adfc7a42c429e363b6542c5236ae",
+      "after": "d0720dca60ec2d59b21176c7bea508bd6b99c5598354437238807cefba1d2c76",
+      "changes": [
+        [
+          "<script src=\"dados/flashcards-tjdft-df003.js\"></script>",
+          "<script src=\"dados/flashcards-tjdft-df003.js\"></script>\n<script src=\"dados/flashcards-tjdft-df006.js\"></script>"
+        ],
+        [
+          "revisao-inteligente.js?v=20261217-tjdft-df003",
+          "revisao-inteligente.js?v=20261219-tjdft-df006"
+        ]
+      ]
+    },
+    "revisao-inteligente.js": {
+      "before": "9ca6b22e80fdc46ce60b962e25e2c0c7632c2d04016d817ab390d1b192f06d52",
+      "after": "2e56e3d3b8da16d3fd7b2efe3bee223e628cded7b71d4d706a5c126f645f3b58",
+      "changes": [
+        [
+          "const ALL=[",
+          "// DF006: carregar em bloco apenas os três cartões efetivamente autorizados.\nconst DF006_CODES=Object.freeze({\"TJDFT-DF006-01\":\"CON-24\",\"TJDFT-DF006-02\":\"PC-33\",\"TJDFT-DF006-03\":\"CON-24\"});\nconst DF006_LINKS=Object.freeze({\"TJDFT-DF006-01\":[\"https://www2.camara.leg.br/legin/fed/lei/1997/lei-9507-12-novembro-1997-365372-normaatualizada-pl.html\",\"https://www.tjdft.jus.br/institucional/imprensa/campanhas-e-produtos/direito-facil/edicao-semanal/habeas-data\"],\"TJDFT-DF006-02\":[\"https://www2.camara.leg.br/legin/fed/lei/2009/lei-12016-7-agosto-2009-590271-normaatualizada-pl.html\",\"https://www.tjdft.jus.br/institucional/imprensa/campanhas-e-produtos/direito-facil/edicao-semanal/mandado-de-seguranca\"],\"TJDFT-DF006-03\":[\"https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/lei/l13300.htm\",\"https://www.tjdft.jus.br/institucional/imprensa/campanhas-e-produtos/direito-facil/edicao-semanal/mandado-de-injucao-1\"]});\nconst DF006_INPUT=Array.isArray(global.AGU_DF006_CARDS)?global.AGU_DF006_CARDS:[];\nconst DF006_CARDS=DF006_INPUT.length===3&&Object.keys(DF006_CODES).every((id,i)=>{\n const x=DF006_INPUT[i],links=DF006_LINKS[id];\n return x?.id===id&&x.code===DF006_CODES[id]&&x.kind==='flashcard'&&x.notOfficial===true&&x.publicavel===true&&x.reviewedCandidateSha256==='b9ee35cf4591de1e3218e9f37dde7e97da20595690a50d12643db7bcbfd76855'&&['front','back','source'].every(k=>typeof x[k]==='string'&&x[k].trim())&&x.link===links[0]&&x.curatorialSources?.length===1&&x.curatorialSources[0]?.url===links[1]&&x.curatorialSources[0]?.label==='Direito Fácil · TJDFT';\n})?DF006_INPUT:[];\nconst ALL=["
+        ],
+        [
+          "...DF003_CARDS,...OFFICIAL",
+          "...DF003_CARDS,...DF006_CARDS,...OFFICIAL"
+        ],
+        [
+          "DF004_CARDS.includes(x)||DF003_CARDS.includes(x)",
+          "DF004_CARDS.includes(x)||DF003_CARDS.includes(x)||DF006_CARDS.includes(x)"
+        ],
+        [
+          "flashcards:CIV_FORMACAO_CARDS.length",
+          "flashcards:DF006_CARDS.length+CIV_FORMACAO_CARDS.length"
+        ]
+      ]
+    }
+  }
+}
