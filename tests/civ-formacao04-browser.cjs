@@ -126,8 +126,12 @@ async function run(){
    links.push(dest);sources.push(new URL(card.link).hash);
   }
   await p.getByRole('button',{name:'Voltar à seção lida',exact:true}).press('Enter');
-  await p.waitForFunction(id=>document.activeElement.id===id,sect);
-  A.equal(await p.locator('#page').inputValue(),'39');
+  // Focus moves synchronously; the reader records the visible section in an observer.
+  await p.waitForFunction(([id,storage,bookId])=>{
+   const saved=JSON.parse(localStorage.getItem(storage))?.[bookId];
+   return document.activeElement.id===id && document.querySelector('#page').value==='39' &&
+    saved?.page===39 && saved?.sectionId===id;
+  },[sect,L,book]);
   await p.reload({waitUntil:'domcontentloaded'});await flow.waitFor();await p.waitForFunction(()=>document.querySelector('#page').value==='39');
   const saved=await p.evaluate(([l,r])=>[JSON.parse(localStorage.getItem(l)),JSON.parse(localStorage.getItem(r))],[L,R]);
   A.deepEqual(saved[0][book].done,reading[book].done);A.deepEqual(saved[0]['adm-53'],reading['adm-53']);A.deepEqual(saved[1],existing);
