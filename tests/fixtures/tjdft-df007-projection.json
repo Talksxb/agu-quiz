@@ -1,0 +1,56 @@
+{
+  "asset": "dados/flashcards-tjdft-df007.js",
+  "assetSha": "3f0bd1dc7e917639f5369c5a858375cd136c20597699daf70a7a2ac1b02dc180",
+  "ids": {
+    "TJDFT-DF007-01": "CIV-10",
+    "TJDFT-DF007-02": "CIV-10",
+    "TJDFT-DF007-03": "CIV-10"
+  },
+  "cardSha256": {
+    "TJDFT-DF007-01": "1cc59a46cac96c6069e678eb5ac0889a921f1920c0fe6ce3c844b84fc0dec28b",
+    "TJDFT-DF007-02": "995ad39186b9b44980954dec44155dd9f70a4e715aeddf2af587e198de91ecdb",
+    "TJDFT-DF007-03": "49d4119f424ef4a6821c4188b19022fb3b87fa37c8a9f6ef0e2a6a435dac6eca"
+  },
+  "files": {
+    "index.html": {
+      "before": "d0720dca60ec2d59b21176c7bea508bd6b99c5598354437238807cefba1d2c76",
+      "after": "95a5f6cbc19d69f340c0ccfbe833741df2f14ffb336503cc0984686e37b4309b",
+      "changes": [
+        [
+          "<script src=\"dados/flashcards-tjdft-df006.js\"></script>",
+          "<script src=\"dados/flashcards-tjdft-df006.js\"></script>\n<script src=\"dados/flashcards-tjdft-df007.js\"></script>"
+        ],
+        [
+          "revisao-inteligente.js?v=20261219-tjdft-df006",
+          "revisao-inteligente.js?v=20261226-tjdft-df007"
+        ]
+      ]
+    },
+    "revisao-inteligente.js": {
+      "before": "2e56e3d3b8da16d3fd7b2efe3bee223e628cded7b71d4d706a5c126f645f3b58",
+      "after": "fcbbbf3d741828de250de2ae01b5076e9a65d3c00a35baed3a1f7f3aa2865bb1",
+      "changes": [
+        [
+          "const ALL=[",
+          "// DF007: carregar em bloco apenas os três cartões efetivamente autorizados.\nconst DF007_CODES=Object.freeze({\"TJDFT-DF007-01\":\"CIV-10\",\"TJDFT-DF007-02\":\"CIV-10\",\"TJDFT-DF007-03\":\"CIV-10\"});\nconst DF007_LINKS=Object.freeze({\"TJDFT-DF007-01\":[\"https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm\",\"https://www.tjdft.jus.br/institucional/imprensa/campanhas-e-produtos/direito-facil/edicao-semanal/estado-de-perigo\"],\"TJDFT-DF007-02\":[\"https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm\",\"https://www.tjdft.jus.br/institucional/imprensa/campanhas-e-produtos/direito-facil/edicao-semanal/estado-de-perigo\"],\"TJDFT-DF007-03\":[\"https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm\",\"https://www.tjdft.jus.br/institucional/imprensa/campanhas-e-produtos/direito-facil/edicao-semanal/estado-de-perigo\"]});\nconst DF007_INPUT=Array.isArray(global.AGU_DF007_CARDS)?global.AGU_DF007_CARDS:[];\nconst DF007_CARDS=DF007_INPUT.length===3&&Object.keys(DF007_CODES).every((id,i)=>{\n const x=DF007_INPUT[i],links=DF007_LINKS[id];\n return x?.id===id&&x.code===DF007_CODES[id]&&x.kind==='flashcard'&&x.notOfficial===true&&x.publicavel===true&&x.reviewedCandidateSha256==='c4cd5fafd68cb9b0eb2e9bcf9cd1376d74c0d6e202aba152b58627072ff5db13'&&['front','back','source'].every(k=>typeof x[k]==='string'&&x[k].trim())&&x.link===links[0]&&x.curatorialSources?.length===1&&x.curatorialSources[0]?.url===links[1]&&x.curatorialSources[0]?.label==='Direito Fácil · TJDFT';\n})?DF007_INPUT:[];\nconst ALL=["
+        ],
+        [
+          "const DECK_TOPIC_NAMES=Object.freeze({",
+          "const DECK_TOPIC_NAMES=Object.freeze({\n 'CIV-10':'Defeitos do negócio jurídico',"
+        ],
+        [
+          "...DF006_CARDS,...OFFICIAL",
+          "...DF006_CARDS,...DF007_CARDS,...OFFICIAL"
+        ],
+        [
+          "DF004_CARDS.includes(x)||DF003_CARDS.includes(x)||DF006_CARDS.includes(x)",
+          "DF004_CARDS.includes(x)||DF003_CARDS.includes(x)||DF006_CARDS.includes(x)||DF007_CARDS.includes(x)"
+        ],
+        [
+          "flashcards:DF006_CARDS.length+CIV_FORMACAO_CARDS.length",
+          "flashcards:DF007_CARDS.length+DF006_CARDS.length+CIV_FORMACAO_CARDS.length"
+        ]
+      ]
+    }
+  }
+}

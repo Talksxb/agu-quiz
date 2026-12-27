@@ -3,6 +3,7 @@ const {chromium}=require('playwright');
 const root=path.resolve(__dirname,'..'), undo=require('./tjdft-df006-historico.cjs'), f=require('./fixtures/tjdft-df006-projection.json');
 const wire={};require('node:vm').runInNewContext(fs.readFileSync(path.join(root,f.asset),'utf8'),{window:wire});
 const C=Array.from(wire.AGU_DF006_CARDS), published=process.env.AGU_DF006_URL, key='agu_quiz_revisao_inteligente_v1';
+const later=require('./amb-piloto-001-counts.cjs').df7;
 const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json'};
 const srv=http.createServer((req,res)=>{
  const file=new URL(req.url,'http://localhost').pathname, fn=path.join(root,file==='/'?'index.html':file);
@@ -35,14 +36,14 @@ try{
  await p.getByRole('button',{name:'Estudar baralho',exact:true}).click();
  await p.locator('#agu-deck-face').click();await p.locator('#agu-deck-rating-lembrei').click();
  const old=await hist(), oldCards=await p.evaluate(()=>AGUReview.searchCards());
- const decks=()=>p.evaluate(()=>AGUReview.deckList().map(d=>d.code));
+ const decks=async()=>(await p.evaluate(()=>AGUReview.deckList().map(d=>d.code))).filter(d=>!later.newTopics.includes(d));
  const oldDecks=await decks();
  A.equal(old.length,1);A.ok(C.every(c=>!oldCards.some(o=>o.id===c.id||o.front.trim()===c.front.trim())));
  const prior=await p.evaluate(k=>localStorage.getItem(k),key);
  if(published){await p.addInitScript(({k,v})=>{if(!localStorage.getItem(k))localStorage.setItem(k,v);},{k:key,v:prior});active=published;}
  else await ctx.addCookies([{name:'dfpreview',value:'yes',url}]);
  await go('CON-24');
- const now=await p.evaluate(()=>AGUReview.searchCards()), ids=new Set(C.map(c=>c.id));
+ const now=(await p.evaluate(()=>AGUReview.searchCards())).filter(c=>!later.ids.includes(c.id)), ids=new Set(C.map(c=>c.id));
  A.deepEqual(now.filter(x=>!ids.has(x.id)),oldCards);A.equal(now.length,oldCards.length+3);A.deepEqual(await hist(),old);
  for(const code of ['CON-24','PC-33']){
   await go(code);
