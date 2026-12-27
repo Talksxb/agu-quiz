@@ -1,6 +1,6 @@
 'use strict';
 const A=require('node:assert/strict'), fs=require('node:fs'), h=require('node:crypto'), path=require('node:path'), http=require('node:http'), {chromium}=require('playwright');
-const {df6}=require('./amb-piloto-001-counts.cjs');
+const {df6,df7}=require('./amb-piloto-001-counts.cjs');
 const B=path.resolve(__dirname,'..'), f=require('./fixtures/tjdft-df003-projection.json'), undo=require('./tjdft-df003-historico.cjs');
 const asset=fs.readFileSync(path.join(B,f.asset));
 const wire={};require('node:vm').runInNewContext(asset.toString(),{window:wire});
@@ -41,8 +41,8 @@ const key='agu_quiz_revisao_inteligente_v1', read=p=>p.evaluate(k=>({cards:AGURe
    if(published)await p.addInitScript(({k,b})=>{if(!localStorage.getItem(k))localStorage.setItem(k,b);},{k:key,b:base.store});
    const active=published||url;
    await p.goto(active+'?abrir=baralhos&tema=PC-25');
-   const demo=await read(p); A.equal(demo.count,293+df6.cards);A.equal(demo.decks.length,70+df6.decks);
-   A.deepEqual(demo.cards.filter(c=>!ids.includes(c.id)&&!df6.ids.includes(c.id)),base.cards);
+   const demo=await read(p); A.equal(demo.count,293+(df6.cards+df7.cards));A.equal(demo.decks.length,70+(df6.decks+df7.decks));
+   A.deepEqual(demo.cards.filter(c=>!ids.includes(c.id)&&!df6.ids.includes(c.id)&&!df7.ids.includes(c.id)),base.cards);
    A.deepEqual(demo.cards.filter(c=>ids.includes(c.id)).map(c=>c.id),ids);
    A.equal(demo.store,base.store);A.deepEqual(demo.session,base.session);
    for(const [code,title] of Object.entries(titles)){
