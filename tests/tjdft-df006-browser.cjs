@@ -3,7 +3,8 @@ const {chromium}=require('playwright');
 const root=path.resolve(__dirname,'..'), undo=require('./tjdft-df006-historico.cjs'), f=require('./fixtures/tjdft-df006-projection.json');
 const wire={};require('node:vm').runInNewContext(fs.readFileSync(path.join(root,f.asset),'utf8'),{window:wire});
 const C=Array.from(wire.AGU_DF006_CARDS), published=process.env.AGU_DF006_URL, key='agu_quiz_revisao_inteligente_v1';
-const later=require('./amb-piloto-001-counts.cjs').df7;
+const {df7,df8}=require('./amb-piloto-001-counts.cjs');
+const later={ids:[...df7.ids,...df8.ids],newTopics:[...df7.newTopics,...df8.newTopics]};
 const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json'};
 const srv=http.createServer((req,res)=>{
  const file=new URL(req.url,'http://localhost').pathname, fn=path.join(root,file==='/'?'index.html':file);

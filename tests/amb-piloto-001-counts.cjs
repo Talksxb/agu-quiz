@@ -31,6 +31,8 @@ const df6F=require('./fixtures/tjdft-df006-projection.json'),df6On=html.includes
 const df6=Object.freeze({cards:df6On?3:0,decks:df6On?1:0,ids:df6On?Object.keys(df6F.ids):[],newTopics:df6On?['PC-33']:[],asset:df6F.asset});
 const df7F=require('./fixtures/tjdft-df007-projection.json'),df7On=html.includes('<script src="'+df7F.asset+'"></script>');
 const df7=Object.freeze({cards:df7On?3:0,decks:df7On?1:0,ids:df7On?Object.keys(df7F.ids):[],newTopics:df7On?['CIV-10']:[],asset:df7F.asset});
+const df8F=require('./fixtures/tjdft-df008-projection.json'),df8On=html.includes('<script src="'+df8F.asset+'"></script>');
+const df8=Object.freeze({cards:df8On?4:0,decks:df8On?1:0,ids:df8On?Object.keys(df8F.ids):[],newTopics:df8On?['CIV-26']:[],asset:df8F.asset});
 const mora=html.includes('<script src="dados/flashcards-civ-mora-leitura.js"></script>')?8:0;
 const pagIds=html.includes('<script src="dados/flashcards-civ-pag03.js"></script>')?require('./fixtures/civ-pag03-projection.json').ids:[];
 const civ04=require('./fixtures/civ-formacao04-projection.json');
@@ -38,7 +40,7 @@ const formacao=html.includes('<script src="'+civ04.asset+'"></script>')?civ04.de
 const civ=Object.freeze({cards:mora+pagIds.length+formacao,mora,pagIds,formacao});
 const piso=require('./enap-piso-validacao.cjs').rows.length;
 const aut240=require('./aut240-lote02-validacao.cjs').rows.length+require('./aut240-adm03-validacao.cjs').rows.length+require('./aut240-pc04-validacao.cjs').rows.length;
-const withEle=x=>({questions:x.questions+(ele?12+(enapQ?10:0):0)+esp.questions+esp01a.questions+adm+tg.questions+piso+aut240,cards:x.cards+(ele?12+(enap?8:0):0)+esp.cards+esp01a.cards+tg.cards+fc001.cards+civ.cards+df.cards+df2.cards+df4.cards+df3.cards+df6.cards+df7.cards,decks:x.decks+(ele?6+(enap?1:0):0)+esp.decks+esp01a.decks+tg.decks+fc001.decks+df.decks+df2.decks+df4.decks+df3.decks+df6.decks+df7.decks});
+const withEle=x=>({questions:x.questions+(ele?12+(enapQ?10:0):0)+esp.questions+esp01a.questions+adm+tg.questions+piso+aut240,cards:x.cards+(ele?12+(enap?8:0):0)+esp.cards+esp01a.cards+tg.cards+fc001.cards+civ.cards+df.cards+df2.cards+df4.cards+df3.cards+df6.cards+df7.cards+df8.cards,decks:x.decks+(ele?6+(enap?1:0):0)+esp.decks+esp01a.decks+tg.decks+fc001.decks+df.decks+df2.decks+df4.decks+df3.decks+df6.decks+df7.decks+df8.decks});
 const hasPC16=html.includes('<script src="dados/questoes-autorais-pc16.js"></script>');
 const pilot=process.env.AGU_AMB_HISTORICAL_PROJECTION!=='1';
 const baseline=Object.freeze({questions:84,cards:109,decks:31});
@@ -49,4 +51,4 @@ const activatedPEN05=Object.freeze(hasPC16?{questions:108,cards:134,decks:37}:{q
 const baselineWithPEN05=Object.freeze(hasPC16?{questions:102,cards:126,decks:33}:{questions:94,cards:116,decks:32});
 const pen05=process.env.AGU_PEN05_HISTORICAL_PROJECTION!=='1';
 const expected=pilot?(pen05?withEle(activatedPEN05):withEle(active)):baseline;
-module.exports={civ,df,df2,df3,df4,df6,df7,esp,esp01a,esp01aFiles,adm,tg,fc001,piso,aut240,baseline,active,expected,activatedPEN05:withEle(activatedPEN05),baselineWithPEN05:withEle(baselineWithPEN05),deckLabel:new RegExp(expected.cards+' cartões · '+expected.decks+' baralhos')};
+module.exports={civ,df,df2,df3,df4,df6,df7,df8,esp,esp01a,esp01aFiles,adm,tg,fc001,piso,aut240,baseline,active,expected,activatedPEN05:withEle(activatedPEN05),baselineWithPEN05:withEle(baselineWithPEN05),deckLabel:new RegExp(expected.cards+' cartões · '+expected.decks+' baralhos')};

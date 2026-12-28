@@ -3,6 +3,7 @@ const A=require('node:assert/strict'), fs=require('node:fs'), path=require('node
 const sha=s=>require('node:crypto').createHash('sha256').update(s).digest('hex');
 const f=require('./fixtures/tjdft-df007-projection.json');
 module.exports=(input,file)=>{
+ input=require('./tjdft-df008-historico.cjs')(input,file);
  const e=f.files[file];if(!e)return input;
  const binary=Buffer.isBuffer(input),raw=binary?input.toString('utf8'):input;
  if(!raw.includes(file==='index.html'?'flashcards-tjdft-df007.js':'const DF007_CODES='))return input;
@@ -15,7 +16,7 @@ module.exports=(input,file)=>{
 if(require.main===module){
  const read=p=>fs.readFileSync(path.join(__dirname,'..',p)), w={};
  for(const [file,e] of Object.entries(f.files)){
-  const live=read(file);A.equal(sha(module.exports(live,file)),e.before);
+  const live=require('./tjdft-df008-historico.cjs')(read(file),file);A.equal(sha(module.exports(live,file)),e.before);
   A.throws(()=>module.exports(Buffer.concat([live,Buffer.from('\n')]),file),/entrada exata/);
  }
  const data=read(f.asset);A.equal(sha(data),f.assetSha);

@@ -1,0 +1,58 @@
+{
+  "asset": "dados/flashcards-tjdft-df008.js",
+  "assetSha": "80302ab7e167886b9405f79e65492cd8edc7d8df4743e579630c0a674ee0ff56",
+  "ids": {
+    "tjdft-df008-01": "CIV-26",
+    "tjdft-df008-02": "CIV-26",
+    "tjdft-df008-03": "CIV-26",
+    "tjdft-df008-04": "CIV-26"
+  },
+  "cardSha256": {
+    "tjdft-df008-01": "e2318be0e7bbe78bef6fe9307f0da12ca2ea6e7bb524f2eaa73315d22fb9148c",
+    "tjdft-df008-02": "030e7bdc184a73c424f3c22899ccdd7364acfcd5203e8c8391d5c0dd61908343",
+    "tjdft-df008-03": "95a7405ace3cf03a75a8530fc454ed8d09d4b1e89983b3e87f359622d5cc7bba",
+    "tjdft-df008-04": "82ce8d58d3a173da01b98f6f32b0666aedacae38af5a89fcd6a4d30a6889fbfd"
+  },
+  "files": {
+    "index.html": {
+      "before": "95a5f6cbc19d69f340c0ccfbe833741df2f14ffb336503cc0984686e37b4309b",
+      "after": "ac172b6fb758aad5e2d783b5894df7f0be1541ffd5f16ad502d9729309611f2e",
+      "changes": [
+        [
+          "<script src=\"dados/flashcards-tjdft-df007.js\"></script>",
+          "<script src=\"dados/flashcards-tjdft-df007.js\"></script>\n<script src=\"dados/flashcards-tjdft-df008.js\"></script>"
+        ],
+        [
+          "revisao-inteligente.js?v=20261226-tjdft-df007",
+          "revisao-inteligente.js?v=20261228-tjdft-df008"
+        ]
+      ]
+    },
+    "revisao-inteligente.js": {
+      "before": "fcbbbf3d741828de250de2ae01b5076e9a65d3c00a35baed3a1f7f3aa2865bb1",
+      "after": "5ff1f0cf2d0a4c0e964eae67dcfb22f19bd3454b080723ce6d179f8b460113b8",
+      "changes": [
+        [
+          "const ALL=[",
+          "// DF008: carregar em bloco apenas os quatro cartões efetivamente autorizados.\nconst DF008_CODES=Object.freeze({\"tjdft-df008-01\":\"CIV-26\",\"tjdft-df008-02\":\"CIV-26\",\"tjdft-df008-03\":\"CIV-26\",\"tjdft-df008-04\":\"CIV-26\"});\nconst DF008_LINKS=Object.freeze({\"tjdft-df008-01\":[\"https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#art579\",\"https://www.tjdft.jus.br/institucional/imprensa/campanhas-e-produtos/direito-facil/edicao-semanal/comodato-x-mutuo\"],\"tjdft-df008-02\":[\"https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#art581\",\"https://www.tjdft.jus.br/institucional/imprensa/campanhas-e-produtos/direito-facil/edicao-semanal/comodato-x-mutuo\"],\"tjdft-df008-03\":[\"https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#art583\",\"https://www.tjdft.jus.br/institucional/imprensa/campanhas-e-produtos/direito-facil/edicao-semanal/comodato-x-mutuo\"],\"tjdft-df008-04\":[\"https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm#art591\",\"https://www.tjdft.jus.br/institucional/imprensa/campanhas-e-produtos/direito-facil/edicao-semanal/comodato-x-mutuo\"]});\nconst DF008_INPUT=Array.isArray(global.AGU_DF008_CARDS)?global.AGU_DF008_CARDS:[];\nconst DF008_CARDS=DF008_INPUT.length===4&&Object.keys(DF008_CODES).every((id,i)=>{\n const x=DF008_INPUT[i],links=DF008_LINKS[id];\n return x?.id===id&&x.code===DF008_CODES[id]&&x.kind==='flashcard'&&x.notOfficial===true&&x.publicavel===true&&x.reviewedCandidateSha256==='6ab1f60d1c4780ae540652d7bd3490abdb9c985a31b1ec2c0d6d5d9a2aa39371'&&['front','back','source'].every(k=>typeof x[k]==='string'&&x[k].trim())&&x.link===links[0]&&x.curatorialSources?.length===1&&x.curatorialSources[0]?.url===links[1]&&x.curatorialSources[0]?.label==='Direito Fácil · TJDFT';\n})?DF008_INPUT:[];\nconst ALL=["
+        ],
+        [
+          "const DECK_TOPIC_NAMES=Object.freeze({",
+          "const DECK_TOPIC_NAMES=Object.freeze({\n 'CIV-26':'Comodato e mútuo',"
+        ],
+        [
+          "...DF007_CARDS,...OFFICIAL",
+          "...DF007_CARDS,...DF008_CARDS,...OFFICIAL"
+        ],
+        [
+          "DF007_CARDS.includes(x)",
+          "DF007_CARDS.includes(x)||DF008_CARDS.includes(x)"
+        ],
+        [
+          "flashcards:DF007_CARDS.length",
+          "flashcards:DF008_CARDS.length+DF007_CARDS.length"
+        ]
+      ]
+    }
+  }
+}
