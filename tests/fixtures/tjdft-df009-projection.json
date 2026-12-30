@@ -1,0 +1,52 @@
+{
+  "asset": "dados/flashcards-tjdft-df009.js",
+  "files": {
+    "index.html": {
+      "before": "ac172b6fb758aad5e2d783b5894df7f0be1541ffd5f16ad502d9729309611f2e",
+      "after": "9f36c7ef22ebcb13934a23003f315814a6457f2992f7cc5b440d637bc6d8f406",
+      "changes": [
+        [
+          "<script src=\"dados/flashcards-tjdft-df008.js\"></script>",
+          "<script src=\"dados/flashcards-tjdft-df008.js\"></script>\n<script src=\"dados/flashcards-tjdft-df009.js\"></script>"
+        ],
+        [
+          "20261228-tjdft-df008",
+          "20261230-tjdft-df009"
+        ]
+      ]
+    },
+    "revisao-inteligente.js": {
+      "before": "5ff1f0cf2d0a4c0e964eae67dcfb22f19bd3454b080723ce6d179f8b460113b8",
+      "after": "524bc712933ed0868a5b392f7d07e7f1da47f99e3506667f3a2c7b1a4597b87d",
+      "changes": [
+        [
+          "const ALL=[",
+          "// DF009: carregar em bloco apenas os três cartões efetivamente autorizados.\nconst DF009_CODES=Object.freeze({\"tjdft-df009-01\":\"CIV-19\",\"tjdft-df009-02\":\"CIV-19\",\"tjdft-df009-03\":\"CIV-19\"});\nconst DF009_LINKS=Object.freeze({\"tjdft-df009-01\":[\"https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm#art39\",\"https://www.tjdft.jus.br/institucional/imprensa/campanhas-e-produtos/direito-facil/edicao-semanal/envio-de-amostra-sem-solicitacao-previa\"],\"tjdft-df009-02\":[\"https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm#art40\",\"https://www.tjdft.jus.br/institucional/imprensa/campanhas-e-produtos/direito-facil/edicao-semanal/pratica-abusiva-servico-sem-orcamento\"],\"tjdft-df009-03\":[\"https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm#art35\",\"https://www.tjdft.jus.br/institucional/imprensa/campanhas-e-produtos/direito-facil/edicao-semanal/consumidor-pode-exigir-que-oferta-seja-cumprida\"]});\nconst DF009_INPUT=Array.isArray(global.AGU_DF009_CARDS)?global.AGU_DF009_CARDS:[];\nconst DF009_CARDS=DF009_INPUT.length===3&&Object.keys(DF009_CODES).every((id,i)=>{\n const x=DF009_INPUT[i],links=DF009_LINKS[id];\n return x?.id===id&&x.code===DF009_CODES[id]&&x.kind==='flashcard'&&x.notOfficial===true&&x.publicavel===true&&x.reviewedCandidateSha256==='eed13c767225d439e6afcf051e725a9527819df55826e267f4f8c8f1baffdd1e'&&['front','back','source'].every(k=>typeof x[k]==='string'&&x[k].trim())&&x.link===links[0]&&x.curatorialSources?.length===1&&x.curatorialSources[0]?.url===links[1]&&x.curatorialSources[0]?.label==='Direito Fácil · TJDFT';\n})?DF009_INPUT:[];\nconst ALL=["
+        ],
+        [
+          "...DF008_CARDS,...OFFICIAL",
+          "...DF008_CARDS,...DF009_CARDS,...OFFICIAL"
+        ],
+        [
+          "DF008_CARDS.includes(x))",
+          "DF008_CARDS.includes(x)||DF009_CARDS.includes(x))"
+        ],
+        [
+          "flashcards:DF008_CARDS.length",
+          "flashcards:DF009_CARDS.length+DF008_CARDS.length"
+        ]
+      ]
+    }
+  },
+  "assetSha": "8d57de243e69dd7fe677f192e81d1a340976022aa73b3edfb19371d0a4f63852",
+  "ids": {
+    "tjdft-df009-01": "CIV-19",
+    "tjdft-df009-02": "CIV-19",
+    "tjdft-df009-03": "CIV-19"
+  },
+  "cardSha256": {
+    "tjdft-df009-01": "a18cf4292e461d95bb9a2a07d9fbe00a0d0e50173956a5a75623989540b28073",
+    "tjdft-df009-02": "4d9cd237279adcca1d749a97b394a5d5096961969ba7198f8d0b1f23814d536d",
+    "tjdft-df009-03": "541ec0d33ddd20fc6bc458d58679540e5878d1b8605c3452ba2ea8a66caab277"
+  }
+}

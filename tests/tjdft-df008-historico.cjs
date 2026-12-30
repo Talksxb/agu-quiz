@@ -3,6 +3,7 @@ const A=require('node:assert/strict'), fs=require('node:fs'), path=require('node
 const sha=s=>require('node:crypto').createHash('sha256').update(s).digest('hex');
 const f=require('./fixtures/tjdft-df008-projection.json');
 module.exports=(input,file)=>{
+ input=require("./tjdft-df009-historico.cjs")(input,file);
  const e=f.files[file];if(!e)return input;
  const binary=Buffer.isBuffer(input),raw=binary?input.toString('utf8'):input;
  if(!raw.includes(file==='index.html'?'flashcards-tjdft-df008.js':'const DF008_CODES='))return input;

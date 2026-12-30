@@ -1,6 +1,7 @@
 const A=require('node:assert/strict'), fs=require('node:fs'), http=require('node:http'), path=require('node:path');
 const {chromium}=require('playwright');
 const root=path.resolve(__dirname,'..'), undo=require('./tjdft-df008-historico.cjs'), f=require('./fixtures/tjdft-df008-projection.json');
+const undoLater=require('./tjdft-df009-historico.cjs');
 const wire={};require('node:vm').runInNewContext(fs.readFileSync(path.join(root,f.asset),'utf8'),{window:wire});
 const C=Array.from(wire.AGU_DF008_CARDS), published=process.env.AGU_DF008_URL, key='agu_quiz_revisao_inteligente_v1';
 const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json'};
@@ -8,13 +9,13 @@ const srv=http.createServer((req,res)=>{
  const file=new URL(req.url,'http://localhost').pathname, fn=path.join(root,file==='/'?'index.html':file);
  if(!fn.startsWith(root+path.sep)||!fs.existsSync(fn)||!fs.statSync(fn).isFile()){res.writeHead(404).end();return;}
  const name=file==='/'?'index.html':file.slice(1), active=(req.headers.cookie||'').includes('dfpreview=yes');
- res.writeHead(200,{'content-type':(types[path.extname(fn)]||'application/octet-stream')+'; charset=utf-8','cache-control':'no-store'}).end(active?fs.readFileSync(fn):undo(fs.readFileSync(fn),name));
+ res.writeHead(200,{'content-type':(types[path.extname(fn)]||'application/octet-stream')+'; charset=utf-8','cache-control':'no-store'}).end(active?undoLater(fs.readFileSync(fn),name):undo(fs.readFileSync(fn),name));
 });
 (async()=>{
 await new Promise(r=>srv.listen(0,'127.0.0.1',r));const url='http://127.0.0.1:'+srv.address().port+'/';
 if(published){A.equal(published,'https://talksxb.github.io/agu-quiz/');for(const name of ['index.html','revisao-inteligente.js',f.asset]){
  const r=await fetch(new URL(name+'?df008='+Date.now(),published),{cache:'no-store',signal:AbortSignal.timeout(20000)});
- A.equal(r.status,200,name);A.deepEqual(Buffer.from(await r.arrayBuffer()),fs.readFileSync(path.join(root,name)),name);
+ A.equal(r.status,200,name);A.deepEqual(undoLater(Buffer.from(await r.arrayBuffer()),name),undoLater(fs.readFileSync(path.join(root,name)),name),name);
 }}
 const b=await chromium.launch({executablePath:process.env.AGU_CHROMIUM_BIN,args:['--no-sandbox']});
 try{
@@ -27,7 +28,7 @@ try{
  }finally{await bad.close();}
  for(const width of [320,390,430,1280]){
  const ctx=await b.newContext({viewport:{width,height:830},hasTouch:width<500,isMobile:width<500});
- await ctx.route('**/*',r=>[url,published].filter(Boolean).some(base=>r.request().url().startsWith(base))?r.continue():r.abort());
+ await ctx.route('**/*',async r=>{const address=r.request().url();if(published&&address.startsWith(published)){const name=new URL(address).pathname.slice(new URL(published).pathname.length)||'index.html';if(['index.html','revisao-inteligente.js'].includes(name)){const response=await r.fetch();return r.fulfill({response,body:undoLater(await response.body(),name)});}}return [url,published].filter(Boolean).some(base=>address.startsWith(base))?r.continue():r.abort();});
  const p=await ctx.newPage(), errs=[];p.setDefaultTimeout(6000);p.on('pageerror',e=>errs.push(e.stack));
  let active=url; const go=code=>p.goto(active+'?abrir=baralhos&tema='+code);
  const hist=()=>p.evaluate(()=>AGUReview.attemptsInfo());
