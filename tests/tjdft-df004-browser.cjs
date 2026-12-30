@@ -109,7 +109,7 @@ let origin;
     const active=await readState(p);
     A.equal(active.count,279+civ04Ids.size+df3.cards+(df6.cards+df7.cards+df8.cards+df9.cards));A.equal(active.decks.length,67+df3.decks+(df6.decks+df7.decks+df8.decks+df9.decks));
     A.deepEqual(await p.evaluate(()=>{const lei=AGU_LEGAL_CORPUS.laws.find(x=>x.id==='L13303');return [lei.articles.length,lei.articles.flatMap(x=>x.clauses).length]}),[98,616]);
-    A.deepEqual(active.decks.filter(x=>!manifest.titles[x.code]&&!df3.topics.includes(x.code)&&!df6.newTopics.includes(x.code)&&!df7.newTopics.includes(x.code)&&!df8.newTopics.includes(x.code)).map(x=>x.code==='CIV-19'&&civ04Active?{...x,title:baseline.decks.find(d=>d.code==='CIV-19').title,ids:x.ids.filter(id=>!civ04Ids.has(id))}:{...x,ids:x.ids.filter(id=>!df6.ids.includes(id)&&!df7.ids.includes(id)&&!df8.ids.includes(id)&&!df9.ids.includes(id))}),baseline.decks);
+    A.deepEqual(active.decks.filter(x=>!manifest.titles[x.code]&&!df3.topics.includes(x.code)&&!df6.newTopics.includes(x.code)&&!df7.newTopics.includes(x.code)&&!df8.newTopics.includes(x.code)).map(x=>x.code==='CIV-19'&&civ04Active?{...x,title:baseline.decks.find(d=>d.code==='CIV-19').title,ids:x.ids.filter(id=>!civ04Ids.has(id)&&!df9.ids.includes(id))}:{...x,ids:x.ids.filter(id=>!df6.ids.includes(id)&&!df7.ids.includes(id)&&!df8.ids.includes(id)&&!df9.ids.includes(id))}),baseline.decks);
     A.deepEqual(active.visible.filter(x=>!ids.has(x.id)&&!civ04Ids.has(x.id)&&!df3.ids.includes(x.id)&&!df6.ids.includes(x.id)&&!df7.ids.includes(x.id)&&!df8.ids.includes(x.id)&&!df9.ids.includes(x.id)),baseline.visible);
     A.deepEqual(active.visible.filter(x=>ids.has(x.id)).map(x=>x.id),[...ids]);
     A.equal(active.storeRaw,baseline.storeRaw,'carregamento não reescreve estado existente');

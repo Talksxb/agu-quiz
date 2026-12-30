@@ -150,7 +150,7 @@ async function run(){
   const all=await p.evaluate(()=>({cards:AGUReview.searchCards(),count:AGUReview.deck().flashcards,topic:AGUReview.availableForTopic('CIV-19').map(x=>x.id),legacy:AGUReview.deckSession()}));
   const {df3,df6,df7,df8,df9}=require('./amb-piloto-001-counts.cjs');
   A.equal(all.count,historic.count+6+df3.cards+(df6.cards+df7.cards+df8.cards+df9.cards));A.deepEqual(all.cards.filter(c=>!ids.includes(c.id)&&!df3.ids.includes(c.id)&&!df6.ids.includes(c.id)&&!df7.ids.includes(c.id)&&!df8.ids.includes(c.id)&&!df9.ids.includes(c.id)),historic.cards);
-  A.deepEqual(all.topic.filter(x=>!ids.includes(x)),historic.expectedCiv);A.equal(all.topic.length,8);A.deepEqual(all.legacy,existing.librarySession);
+  A.deepEqual(all.topic.filter(x=>!ids.includes(x)&&!df9.ids.includes(x)),historic.expectedCiv);A.deepEqual(all.topic.filter(x=>df9.ids.includes(x)),df9.ids);A.equal(all.topic.length,8+df9.cards);A.deepEqual(all.legacy,existing.librarySession);
   A.deepEqual(errors,[]);
   await p.goto(url+reader+sect,{waitUntil:'domcontentloaded'});
   await p.locator('#'+sect).getByRole('button',{name:'Revisar cartões deste capítulo',exact:true}).press('Enter');
@@ -171,7 +171,9 @@ async function run(){
  const guard=await browser.newContext(),p=await guard.newPage();
  await p.route('**/flashcards-civ-formacao.js',async r=>{const x=await r.fetch();return r.fulfill({response:x,body:(await x.text()).replace('fc-civ-formacao-001-06','fc-civ-formacao-001-07')});});
  await p.goto(local+'/index.html?abrir=baralhos&tema=CIV-19');
- A.equal(await p.evaluate(()=>AGUReview.availableForTopic('CIV-19').length),2);
+ const guardIds=await p.evaluate(()=>AGUReview.availableForTopic('CIV-19').map(x=>x.id));
+ const later=require('./amb-piloto-001-counts.cjs').df9;
+ A.deepEqual(guardIds.filter(x=>!later.ids.includes(x)),historic.expectedCiv);A.deepEqual(guardIds.filter(x=>later.ids.includes(x)),later.ids);A.equal(guardIds.length,2+later.cards);
  await guard.close();
  }finally{await browser.close();}
 
