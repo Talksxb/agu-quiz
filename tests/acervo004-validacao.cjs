@@ -22,13 +22,15 @@ for(const o of [...C,...Q]){
 A.match(Q[4].stem,/não chegou sequer à tentativa nem foi consumado/);A.match(C[5].front,/não chegou sequer à tentativa nem se consumou/);
 A.equal(new Set([...Q,...C].flatMap(o=>o.ucj_ids)).size,5);
 for(const f of ['index.html','revisao-inteligente.js']){
- const live=fs.readFileSync(f,'utf8'),actual=require('./pc16-legado.cjs').ifActive(f,live),prev=project(f,actual);
+ const raw=fs.readFileSync(f,'utf8'),live=require('./esp-ia-002-historico.cjs')(raw,f),actual=require('./pc16-legado.cjs').ifActive(f,live),prev=project(f,actual);
  A.notEqual(actual,prev);A.equal(project.history(f,prev),prev);
  const amb=require('./amb-piloto-001-legado.cjs');
  A.equal(amb.history(f,actual),amb.history(f,prev),'os consumidores legados diretos autenticam PEN-05 antes de AMB');
  A.throws(()=>amb.history(f,actual+'\n'),/produto exato/);
  A.equal(amb.history(f,live),amb.history(f,prev),'PC-16 e PEN-05 autenticados antes de AMB');
  const focus=require('./leitor-foco-historico.cjs');
+ A.equal(amb.history(f,raw),amb.history(f,live),'ESP-IA-002 autenticado antes dos lotes legados');
+ if(raw!==live)A.throws(()=>amb.history(f,raw+'\n'),/ESP-IA-002: entrada exata/);
  const preAu2023=require('./au2023-leis-historico.cjs').restore(live,f);
  const preDf3=require('./tjdft-df003-historico.cjs')(live,f);
  const {restoreL13874,restoreL12527,restoreL13140,restoreL9028,restoreCp,restoreCtn}=require('./ctn-integral-historico.cjs');
