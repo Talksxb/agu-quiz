@@ -1,0 +1,270 @@
+{
+  "schema": "agu-method-chapter-v1",
+  "id": "esp-ia-02",
+  "editorialId": "ESP-IA-002",
+  "title": "Anatomia de um modelo de inteligência artificial",
+  "discipline": {
+    "id": "ESP-IA",
+    "name": "Especializações · Inteligência Artificial e Contratos"
+  },
+  "edition": "0.2",
+  "metadataVersion": "1.0",
+  "canonical": "livros/esp-ia-02/CAPITULO.md",
+  "readerPath": "livros/esp-ia-02.json",
+  "reader": {
+    "id": "esp-ia-02",
+    "category": "Especializações · Inteligência Artificial e Contratos",
+    "curricular_id": "ESP-IA-002 (complementar, não oficial)",
+    "title": "Anatomia de um modelo de inteligência artificial",
+    "edition": "0.2",
+    "source": "CAPITULO.md",
+    "source_format": "markdown",
+    "verification": "Revisão independente no recorte · autorizado em 31/12/2026 · sem equivalência oficial"
+  },
+  "curricularIds": [
+    "ESP-IA-002"
+  ],
+  "complementary": true,
+  "officialCurricularIds": [],
+  "dates": {
+    "edition": "2026-12-30",
+    "legalConsultation": "2026-12-30",
+    "auditCutoff": null
+  },
+  "verification": {
+    "status": "revisao_independente_delimitada",
+    "gaps": [
+      "Sem equivalência curricular oficial."
+    ]
+  },
+  "sections": [
+    {
+      "id": "esp-ia-02-s00",
+      "marker": "01",
+      "title": "ESP-IA-002 · Anatomia de um modelo de inteligência artificial",
+      "page": 0,
+      "sha256": "ebecb273e3316c8c3b2fc1eeace64c267f65a0e3e5c171f09fedf9ac5c778941",
+      "headings": []
+    },
+    {
+      "id": "esp-ia-02-s01",
+      "marker": "02",
+      "title": "1. O que foi comprado se a API continua funcionando?",
+      "page": 1,
+      "sha256": "8a0ef614a8785c7f5bfb421be5d2b580f9ae743736f9dbffeaeac9b1970740c6",
+      "headings": []
+    },
+    {
+      "id": "esp-ia-02-s02",
+      "marker": "03",
+      "title": "2. Quatro objetos que uma negociação não deve confundir",
+      "page": 2,
+      "sha256": "8e85319619286f6e940d5e7a02593125072b929a17e6e7ec7884112e7b2cd892",
+      "headings": []
+    },
+    {
+      "id": "esp-ia-02-s03",
+      "marker": "04",
+      "title": "3. Pesos, parâmetros, hiperparâmetros e tensores",
+      "page": 3,
+      "sha256": "f567e975bff4d0f19c20984647b683b16e82c1ef0f12b13adfdc847b7ca9210e",
+      "headings": []
+    },
+    {
+      "id": "esp-ia-02-s04",
+      "marker": "05",
+      "title": "4. Tokens e representações: como um modelo certo produz um erro",
+      "page": 4,
+      "sha256": "4d52f5cb0d2262c2b8a20a63f6eb12b2e848fcf9dc18dfb09ef0474eae9b800d",
+      "headings": []
+    },
+    {
+      "id": "esp-ia-02-s05",
+      "marker": "06",
+      "title": "5. Dados de treino, validação e teste: separar por unidade de decisão",
+      "page": 5,
+      "sha256": "53ed902ab75ca0fac85c06363111de6beeae565c743ffc8a4fda72f1cb44bd2b",
+      "headings": []
+    },
+    {
+      "id": "esp-ia-02-s06",
+      "marker": "07",
+      "title": "6. Código de treino, código de inferência e checkpoints",
+      "page": 6,
+      "sha256": "6e6f5af703228befa97fc54b1a8926b295fb37a3745a8417cceb72a1dcd8b474",
+      "headings": []
+    },
+    {
+      "id": "esp-ia-02-s07",
+      "marker": "08",
+      "title": "7. Model card, licença e cadeia de origem",
+      "page": 7,
+      "sha256": "644c563ece2afa382386ba6dc0575e457ed97179d3141c71345fb28c07809c5b",
+      "headings": []
+    },
+    {
+      "id": "esp-ia-02-s08",
+      "marker": "09",
+      "title": "8. Como traduzir em contrato e recebimento",
+      "page": 8,
+      "sha256": "f2e7b57260ed8745ba411203c50493a2210aa64cd91a744afddd9db21693f8ab",
+      "headings": []
+    },
+    {
+      "id": "esp-ia-02-s09",
+      "marker": "10",
+      "title": "9. Caso resolvido: a fila que muda sem trocar os pesos",
+      "page": 9,
+      "sha256": "e721060ae4876d76a850d5f4e8394755f78d56e0d9737287ac4a8ab48d6bdab8",
+      "headings": []
+    },
+    {
+      "id": "esp-ia-02-s10",
+      "marker": "11",
+      "title": "10. Síntese de transferência e retomada",
+      "page": 10,
+      "sha256": "bd748530b637a055f1e05c04b212f9935e948ca9e7d92bdbeaebed39b2609c3b",
+      "headings": []
+    },
+    {
+      "id": "esp-ia-02-s11",
+      "marker": "12",
+      "title": "Glossário incremental · ESP-IA-002 v0.2",
+      "page": 11,
+      "sha256": "f3da52584248bbe4df77904947b3d1eed26ee340d74d8ca152d348ee272ce174",
+      "headings": []
+    },
+    {
+      "id": "esp-ia-02-s12",
+      "marker": "13",
+      "title": "Laboratório · Aceite de um pacote portátil",
+      "page": 12,
+      "sha256": "48747adb00a40690978367b0bd17c06c609d198bef6379dc4aa558e36d34080a",
+      "headings": []
+    },
+    {
+      "id": "esp-ia-02-s13",
+      "marker": "14",
+      "title": "Fontes primárias · ESP-IA-002 v0.2",
+      "page": 13,
+      "sha256": "88ba60ae192461533469682f4e93bc6e74d42f31a08ada0842b0236b93b0aa36",
+      "headings": []
+    },
+    {
+      "id": "esp-ia-02-s14",
+      "marker": "15",
+      "title": "Conexões · ESP-IA-002",
+      "page": 14,
+      "sha256": "d6a3d7429c9df0cf8b5cb145d3b032744cb53da157968eb52a6565cbaac331a7",
+      "headings": []
+    },
+    {
+      "id": "esp-ia-02-s15",
+      "marker": "16",
+      "title": "Transferência · O lote da triagem de recursos",
+      "page": 15,
+      "sha256": "17981ab59ea4e57e6f1038ac5923f2fbf7f53028c282c0e1529ed361dd78dce1",
+      "headings": []
+    }
+  ],
+  "coverage": [
+    {
+      "curricularId": "ESP-IA-002",
+      "subitem": "Anatomia de um modelo de inteligência artificial",
+      "sections": [
+        "esp-ia-02-s00",
+        "esp-ia-02-s01",
+        "esp-ia-02-s02",
+        "esp-ia-02-s03",
+        "esp-ia-02-s04",
+        "esp-ia-02-s05",
+        "esp-ia-02-s06",
+        "esp-ia-02-s07",
+        "esp-ia-02-s08",
+        "esp-ia-02-s09",
+        "esp-ia-02-s10",
+        "esp-ia-02-s11",
+        "esp-ia-02-s12",
+        "esp-ia-02-s13",
+        "esp-ia-02-s14",
+        "esp-ia-02-s15"
+      ],
+      "status": "delimitado"
+    }
+  ],
+  "sources": [],
+  "resources": [
+    {
+      "id": "esp-ia-02-diagrama",
+      "sectionId": "esp-ia-02-s04",
+      "type": "figure",
+      "title": "Da entrada à fila",
+      "src": "livros/esp-ia-02/DIAGRAMA.svg",
+      "alt": "A normalização e o tokenizador convertem texto em identificadores. Código, versão do ambiente, configuração e pesos transformam identificadores em escores. Mapa de classes e limiar convertem escores em sugestão. Inventário, teste e direitos são verificados separadamente em cada camada.",
+      "orientation": "horizontal"
+    }
+  ],
+  "activities": [
+    {
+      "id": "esp-ia-02-c02",
+      "sectionId": "esp-ia-02-s15",
+      "type": "aplicar",
+      "nature": "autoral",
+      "title": "Caso autônomo · formule sua hipótese",
+      "prompt": "# Transferência · O lote da triagem de recursos\nVocê negocia a saída de um serviço fictício de triagem. O novo instrumento exige operação local **e retomada comprovada** do ajuste a partir do passo 15.000. O fornecedor envia pesos em Safetensors, configuração, tokenizer e classes; oito testes de inferência passam. Envia também um model card com “uso comercial”, mas nenhum instrumento para a distribuição dos pesos a subcontratada operadora do ambiente local. Não entrega estado do otimizador nem demonstra retomada. O único “teste final” foi usado duas vezes para calibrar limiares e contém anexos de expedientes com outros anexos no treino.\n\nSem abrir a solução, separe a conclusão em quatro linhas:\n1. O que os oito testes demonstram e o que eles não demonstram?\n2. Qual contraprova contratual diferencia reiniciar um ajuste com os mesmos pesos de retomar a trajetória no marco?\n3. Que evidência sobre autorização é necessária para a subcontratada? O que não se deduz da etiqueta?\n4. Como redesenhar a avaliação sem pressupor direito de entregar todos os dados ao cliente?\n\n**Variação:** se o contrato prometesse só a API e exportação de registros autorizados, qual das suas exigências deixaria de decorrer do próprio enunciado? Dê o novo fato decisivo.\n",
+      "answer": "# Solução separada · O lote da triagem de recursos\n1. Os oito testes dão evidência de inferência na configuração e entradas utilizadas. Não certificam generalização, direitos, retomada ou independência da avaliação. Preserve o relatório útil e não o trate como prova universal.\n2. A cláusula exige retomada comprovada do passo 15.000, não apenas novo ajuste inicializado pelos pesos. Identifique estados necessários pelo algoritmo, incluindo o estado do otimizador quando necessário ao método; se ele não exige estado adicional, ainda demonstre a continuidade. Reconcilie escala, passo, código/ambiente, dados e ordem. Rode uma janela de retomada autorizada em condições acordadas, compare passo e trajetória com tolerâncias ou invariantes pactuados. Especificar “basta abrir o arquivo” não mede isso.\n3. O model card sinaliza informação, não prova cadeia nem sublicença. Identifique o instrumento e a revisão aplicáveis, poderes do outorgante e permissão para a subcontratada, escopo e regime de disponibilização dos pesos. Se o uso puder ocorrer sem distribuição à terceira, avalie alternativa expressa, sem supor a permissão.\n4. Separe expedientes inteiros e respeite corte temporal se o uso futuro exigir. Congele a calibração em validação e teste em novo conjunto reservado. Use exemplos sintéticos para instalação e um protocolo autorizado de auditoria/avaliação para dados reais. Não se exige transferência irregular ou desnecessária desses dados como única forma de prova.\nVariação: retomada e operação local deixam de ser entregáveis descritos; preservam-se as obrigações de serviço, tratamento, direitos e exportação conforme o escopo. A alteração decisiva é o objeto do contrato, não o tipo de arquivo.\n",
+      "curricularIds": [
+        "ESP-IA-002"
+      ]
+    }
+  ],
+  "propositions": [],
+  "approval": {
+    "status": "autorizado_para_publicacao",
+    "inputSha256": "60433c602cc0ffcb2d622fe34b7a61fd9c3f4a7c4c6c0c7d5f0442027ebdc719",
+    "reviewSha256": "6644bf9ac23273c4d5fc59ffbece347e52e811a37fe9d7611ebbfc9afbba8fa1",
+    "record": "Autorização expressa Sentinel_fb488cce651081918d67ef5827db1187 de 31/12/2026; publicação condicionada a CI e Pages."
+  },
+  "reviewCards": [
+    {
+      "cardId": "ESP-IA-002-F01",
+      "status": "aprovado",
+      "label": "Especialização complementar · revisão independente"
+    },
+    {
+      "cardId": "ESP-IA-002-F02",
+      "status": "aprovado",
+      "label": "Especialização complementar · revisão independente"
+    },
+    {
+      "cardId": "ESP-IA-002-F03",
+      "status": "aprovado",
+      "label": "Especialização complementar · revisão independente"
+    },
+    {
+      "cardId": "ESP-IA-002-F04",
+      "status": "aprovado",
+      "label": "Especialização complementar · revisão independente"
+    },
+    {
+      "cardId": "ESP-IA-002-F05",
+      "status": "aprovado",
+      "label": "Especialização complementar · revisão independente"
+    },
+    {
+      "cardId": "ESP-IA-002-F06",
+      "status": "aprovado",
+      "label": "Especialização complementar · revisão independente"
+    },
+    {
+      "cardId": "ESP-IA-002-F07",
+      "status": "aprovado",
+      "label": "Especialização complementar · revisão independente"
+    },
+    {
+      "cardId": "ESP-IA-002-F08",
+      "status": "aprovado",
+      "label": "Especialização complementar · revisão independente"
+    }
+  ]
+}
