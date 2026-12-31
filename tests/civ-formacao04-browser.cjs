@@ -16,6 +16,25 @@ const liveIndex=require('./lei9469-integral-historico.cjs').projectedSha(read('i
 if(liveIndex) exactAssets['index.html']=liveIndex;
 const liveBooks=require('./lei9469-integral-historico.cjs').projectedSha(read('livros-agu.html'),'livros-agu.html');
 if(liveBooks) exactAssets['livros-agu.html']=liveBooks;
+// ESP-IA-002: o método ativo foi ampliado; autentique o delta completo antes
+// de aceitar o hash publicado. O snapshot CIV04 anterior continua obrigatório.
+const methodFile='metodo-agu.js',methodLive=read(methodFile);
+const espMethod=require('./fixtures/esp-ia-002-projection.json').files[methodFile];
+const undoEsp=require('./esp-ia-002-historico.cjs');
+const espActive=read('index.html').includes('<script src="dados/flashcards-esp-ia02.js"></script>');
+function authenticateEspMethod(source){
+ A.equal(sha(source),espMethod.after,'ESP-IA-002: entrada exata '+methodFile);
+ const predecessor=undoEsp(source,methodFile);
+ A.equal(sha(predecessor),espMethod.before,'ESP-IA-002: predecessor exato '+methodFile);
+ A.equal(sha(predecessor),f.files[methodFile].after,'CIV04: método histórico autenticado');
+ return sha(source);
+}
+if(espActive){
+ exactAssets[methodFile]=authenticateEspMethod(methodLive);
+ A.throws(()=>authenticateEspMethod(Buffer.concat([methodLive,Buffer.from('\n')])),/ESP-IA-002: entrada exata/);
+ A.throws(()=>authenticateEspMethod(Buffer.from(methodLive.toString('utf8').replaceAll('esp-ia-02','esp-ia-XX').replaceAll('ESP-IA-002','ESP-IA-XXX'))),/ESP-IA-002: entrada exata/);
+}else A.equal(sha(methodLive),f.files[methodFile].after,'CIV04: método legado exato');
+
 const reviewLive=read('revisao-inteligente.js');
 const reviewBeforeDf3=require('./tjdft-df003-historico.cjs')(reviewLive,'revisao-inteligente.js');
 A.equal(sha(reviewBeforeDf3),f.files['revisao-inteligente.js'].after,'CIV04: revisão histórica autenticada');
