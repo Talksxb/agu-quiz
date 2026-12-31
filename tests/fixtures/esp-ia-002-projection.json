@@ -1,0 +1,96 @@
+{
+  "files": {
+    "index.html": {
+      "before": "9f36c7ef22ebcb13934a23003f315814a6457f2992f7cc5b440d637bc6d8f406",
+      "after": "0eb6e79eab9b920d07d81aae93a69aca4124b30504a37684962f09275b65f7b7",
+      "changes": [
+        [
+          "<script src=\"dados/flashcards-esp-ia01a.js\"></script>\n",
+          "<script src=\"dados/flashcards-esp-ia01a.js\"></script>\n<script src=\"dados/flashcards-esp-ia02.js\"></script>\n"
+        ],
+        [
+          "<script src=\"dados/questoes-autorais-esp-ia01a.js\"></script>\n",
+          "<script src=\"dados/questoes-autorais-esp-ia01a.js\"></script>\n<script src=\"dados/questoes-autorais-esp-ia02.js\"></script>\n"
+        ],
+        [
+          "window.AGUAuthoredQuestions={count:()=>Q.length,forCode:code=>Q.filter(q=>q.curricularIds?.includes(code)).map(q=>({id:q.id,topic:q.topic,title:q.title})),open:(id,keyboard=false)=>{const q=Q.find(q=>q.id===id&&(q.curricularIds?.length||q.complementary===true&&(q.reviewCode==='ESP-IA-01'&&/^ESP-IA-01-Q(?:0[1-9]|1[0-6])$/.test(q.id)||q.reviewCode==='ESP-IA-01A'&&q.notOfficial===true&&q.publicavel===true&&q.reviewedCandidateSha256==='4c56f6886cd039fbcf648ea88654e2d26c3c1e53ecde5a72940f194678dd7b31'&&/^ESP-IA-01A-Q0[1-8]$/.test(q.id))));if(!q)return false;startQuiz(q.topic,q.id);if(keyboard)document.querySelector('#qtopic')?.focus();return true}};\n",
+          "window.AGUAuthoredQuestions={count:()=>Q.length,forCode:code=>Q.filter(q=>q.curricularIds?.includes(code)).map(q=>({id:q.id,topic:q.topic,title:q.title})),open:(id,keyboard=false)=>{const q=Q.find(q=>q.id===id&&(q.curricularIds?.length||q.complementary===true&&(q.reviewCode==='ESP-IA-01'&&/^ESP-IA-01-Q(?:0[1-9]|1[0-6])$/.test(q.id)||q.reviewCode==='ESP-IA-01A'&&q.notOfficial===true&&q.publicavel===true&&q.reviewedCandidateSha256==='4c56f6886cd039fbcf648ea88654e2d26c3c1e53ecde5a72940f194678dd7b31'&&/^ESP-IA-01A-Q0[1-8]$/.test(q.id)||q.reviewCode==='ESP-IA-002'&&q.notOfficial===true&&q.publicavel===true&&q.reviewedCandidateSha256==='60433c602cc0ffcb2d622fe34b7a61fd9c3f4a7c4c6c0c7d5f0442027ebdc719'&&/^ESP-IA-002-Q0[1-8]$/.test(q.id))));if(!q)return false;startQuiz(q.topic,q.id);if(keyboard)document.querySelector('#qtopic')?.focus();return true}};\n"
+        ]
+      ]
+    },
+    "revisao-inteligente.js": {
+      "before": "524bc712933ed0868a5b392f7d07e7f1da47f99e3506667f3a2c7b1a4597b87d",
+      "after": "a9b4513858053e0e3000ea4075f17dca5d833d8dd215190ab705aaacffd4e6d2",
+      "changes": [
+        [
+          "const ESP_IA01A_CARDS=Array.isArray(global.AGU_ESP_IA01A_CARDS)?global.AGU_ESP_IA01A_CARDS.filter(x=>x?.kind==='flashcard'&&/^ESP-IA-01A-F0[1-8]$/.test(x.id)&&x.code==='ESP-IA-01A'&&x.chapterId==='esp-ia-01a'&&x.complementary===true&&x.publicavel===true&&x.notOfficial===true&&x.reviewId==='ESP-IA-01A-REV-DISTINTA'&&x.reviewedCandidateSha256==='4c56f6886cd039fbcf648ea88654e2d26c3c1e53ecde5a72940f194678dd7b31'&&typeof x.front==='string'&&typeof x.back==='string'&&typeof x.source==='string'&&typeof x.link==='string'&&/^(?:https:\\/\\/|livros-agu\\.html\\?livro=esp-ia-01a&secao=esp-ia-01a-s\\d\\d$)/.test(x.link)):[];\n",
+          "const ESP_IA01A_CARDS=Array.isArray(global.AGU_ESP_IA01A_CARDS)?global.AGU_ESP_IA01A_CARDS.filter(x=>x?.kind==='flashcard'&&/^ESP-IA-01A-F0[1-8]$/.test(x.id)&&x.code==='ESP-IA-01A'&&x.chapterId==='esp-ia-01a'&&x.complementary===true&&x.publicavel===true&&x.notOfficial===true&&x.reviewId==='ESP-IA-01A-REV-DISTINTA'&&x.reviewedCandidateSha256==='4c56f6886cd039fbcf648ea88654e2d26c3c1e53ecde5a72940f194678dd7b31'&&typeof x.front==='string'&&typeof x.back==='string'&&typeof x.source==='string'&&typeof x.link==='string'&&/^(?:https:\\/\\/|livros-agu\\.html\\?livro=esp-ia-01a&secao=esp-ia-01a-s\\d\\d$)/.test(x.link)):[];\nconst ESP_IA02_CARDS=Array.isArray(global.AGU_ESP_IA02_CARDS)?global.AGU_ESP_IA02_CARDS.filter(x=>x?.kind==='flashcard'&&/^ESP-IA-002-F0[1-8]$/.test(x.id)&&x.code==='ESP-IA-002'&&x.chapterId==='esp-ia-02'&&x.complementary===true&&x.publicavel===true&&x.notOfficial===true&&x.reviewId==='ESP-IA-002-REV-DISTINTA'&&x.reviewedCandidateSha256==='60433c602cc0ffcb2d622fe34b7a61fd9c3f4a7c4c6c0c7d5f0442027ebdc719'&&typeof x.front==='string'&&typeof x.back==='string'&&typeof x.source==='string'&&typeof x.link==='string'&&/^(?:https:\\/\\/|livros-agu\\.html\\?livro=esp-ia-02&secao=esp-ia-02-s\\d\\d$)/.test(x.link)):[];\n"
+        ],
+        [
+          "const ALL=[...CIV_MORA_CARDS,...CIV_PAG03_CARDS,...CIV_FORMACAO_CARDS,...FC_ACELERADO_CARDS,...ENAP_TGPFH02_CARDS,...ESP_IA01_CARDS,...ESP_IA01A_CARDS,...ENAP_TGPFH01_CARDS,...EDITORIAL_CARDS,...CARDS,...AUD03_CARDS,...AUD02_2015_CARDS,...AUD02_2015_CARDS_02,...AUD02_2015_CARDS_03,...SEG001_CARDS,...TRAB001_CARDS,...TRAB002_CARDS,...ACERVO002_CARDS,...ACERVO003_CARDS,...ACERVO004_CARDS,...AMB_PILOTO_CARDS,...PC16_CARDS,...ELE001_CARDS,...DF001_CARDS,...DF002_CARDS,...DF004_CARDS,...DF003_CARDS,...DF006_CARDS,...DF007_CARDS,...DF008_CARDS,...DF009_CARDS,...OFFICIAL,...S18_ITEMS];\n",
+          "const ALL=[...CIV_MORA_CARDS,...CIV_PAG03_CARDS,...CIV_FORMACAO_CARDS,...FC_ACELERADO_CARDS,...ENAP_TGPFH02_CARDS,...ESP_IA01_CARDS,...ESP_IA01A_CARDS,...ESP_IA02_CARDS,...ENAP_TGPFH01_CARDS,...EDITORIAL_CARDS,...CARDS,...AUD03_CARDS,...AUD02_2015_CARDS,...AUD02_2015_CARDS_02,...AUD02_2015_CARDS_03,...SEG001_CARDS,...TRAB001_CARDS,...TRAB002_CARDS,...ACERVO002_CARDS,...ACERVO003_CARDS,...ACERVO004_CARDS,...AMB_PILOTO_CARDS,...PC16_CARDS,...ELE001_CARDS,...DF001_CARDS,...DF002_CARDS,...DF004_CARDS,...DF003_CARDS,...DF006_CARDS,...DF007_CARDS,...DF008_CARDS,...DF009_CARDS,...OFFICIAL,...S18_ITEMS];\n"
+        ],
+        [
+          "function notebookHistoricCard(id){const x=INDEX.get(id);if(x?.code==='CIV-18'&&/^fc-civ-001-(?:0[1-9]|1[0-4])$/.test(id)&&FC_ACELERADO_CARDS.includes(x))return {id:x.id,code:x.code,topic:null,label:'Flashcard ' + x.id + ' · CIV-18'};if(ESP_IA01_CARDS.includes(x)||ESP_IA01A_CARDS.includes(x))return {id:x.id,code:x.code,topic:null,label:'Flashcard complementar '+x.id};if(x?.editorialStatus)return {id:x.id,code:x.code,topic:null,label:'Flashcard editorial '+x.id};return typeof id==='string'&&Object.hasOwn(NOTEBOOK_CARD_HISTORY,id)?NOTEBOOK_CARD_HISTORY[id]:null}\n",
+          "function notebookHistoricCard(id){const x=INDEX.get(id);if(x?.code==='CIV-18'&&/^fc-civ-001-(?:0[1-9]|1[0-4])$/.test(id)&&FC_ACELERADO_CARDS.includes(x))return {id:x.id,code:x.code,topic:null,label:'Flashcard ' + x.id + ' · CIV-18'};if(ESP_IA01_CARDS.includes(x)||ESP_IA01A_CARDS.includes(x)||ESP_IA02_CARDS.includes(x))return {id:x.id,code:x.code,topic:null,label:'Flashcard complementar '+x.id};if(x?.editorialStatus)return {id:x.id,code:x.code,topic:null,label:'Flashcard editorial '+x.id};return typeof id==='string'&&Object.hasOwn(NOTEBOOK_CARD_HISTORY,id)?NOTEBOOK_CARD_HISTORY[id]:null}\n"
+        ],
+        [
+          " 'ESP-IA-01A':'Inteligência recursiva · especialização complementar',\n",
+          " 'ESP-IA-01A':'Inteligência recursiva · especialização complementar',\n 'ESP-IA-002':'Anatomia de um modelo de inteligência artificial',\n"
+        ],
+        [
+          "global.AGUReview={page,go,reviewNow,select,reveal,answer:chooseAnswer,rate:rating,exportData,importBackup,summary,disciplineMetrics,availableForTopic,focusCard,focusOfficial,focusedHTML,reviewInfo,attemptsInfo,searchCards,notebookDue,notebookStatus,notebookOrigin,notebookReturnPanel,returnFromNotebook,notebookHistoricCard,notebookEligibleCard,notebookSaveCard,notebookOpenCard,validateBackupObject,mergeBackupObject,deckStart,deckShortStart,deckDecide,deckRepeat,deckClearFilters,deckResume,deckPause,deckHide,contextStudy,deckMove,deckFilter,deckMore,deckSuggested,deckDifficulties,deckNotebook,deckList,exactDeck,deckSession:()=>savedSession(),deck:()=>({flashcards:DF009_CARDS.length+DF008_CARDS.length+DF007_CARDS.length+DF006_CARDS.length+CIV_FORMACAO_CARDS.length+DF003_CARDS.length+DF004_CARDS.length+DF002_CARDS.length+DF001_CARDS.length+CIV_MORA_CARDS.length+CIV_PAG03_CARDS.length+FC_ACELERADO_CARDS.length+ENAP_TGPFH02_CARDS.length+ESP_IA01_CARDS.length+ESP_IA01A_CARDS.length+ENAP_TGPFH01_CARDS.length+EDITORIAL_CARDS.filter(editorialEligible).length+CARDS.length+AUD03_CARDS.length+AUD02_2015_CARDS.length+AUD02_2015_CARDS_02.length+AUD02_2015_CARDS_03.length+SEG001_CARDS.length+TRAB001_CARDS.length+TRAB002_CARDS.length+ACERVO002_CARDS.length+ACERVO003_CARDS.length+ACERVO004_CARDS.length+AMB_PILOTO_CARDS.length+PC16_CARDS.length+ELE001_CARDS.length,lotAud03:AUD03_CARDS.length,lotAud02_2015:AUD02_2015_CARDS.length,lotAud02_2015_02:AUD02_2015_CARDS_02.length,lotAud02_2015_03:AUD02_2015_CARDS_03.length,official:OFFICIAL.length+S18_ITEMS.length,annulled:ALL.filter(x=>x.kind==='official'&&x.status==='anulada').length})};\n",
+          "global.AGUReview={page,go,reviewNow,select,reveal,answer:chooseAnswer,rate:rating,exportData,importBackup,summary,disciplineMetrics,availableForTopic,focusCard,focusOfficial,focusedHTML,reviewInfo,attemptsInfo,searchCards,notebookDue,notebookStatus,notebookOrigin,notebookReturnPanel,returnFromNotebook,notebookHistoricCard,notebookEligibleCard,notebookSaveCard,notebookOpenCard,validateBackupObject,mergeBackupObject,deckStart,deckShortStart,deckDecide,deckRepeat,deckClearFilters,deckResume,deckPause,deckHide,contextStudy,deckMove,deckFilter,deckMore,deckSuggested,deckDifficulties,deckNotebook,deckList,exactDeck,deckSession:()=>savedSession(),deck:()=>({flashcards:DF009_CARDS.length+DF008_CARDS.length+DF007_CARDS.length+DF006_CARDS.length+CIV_FORMACAO_CARDS.length+DF003_CARDS.length+DF004_CARDS.length+DF002_CARDS.length+DF001_CARDS.length+CIV_MORA_CARDS.length+CIV_PAG03_CARDS.length+FC_ACELERADO_CARDS.length+ENAP_TGPFH02_CARDS.length+ESP_IA01_CARDS.length+ESP_IA01A_CARDS.length+ESP_IA02_CARDS.length+ENAP_TGPFH01_CARDS.length+EDITORIAL_CARDS.filter(editorialEligible).length+CARDS.length+AUD03_CARDS.length+AUD02_2015_CARDS.length+AUD02_2015_CARDS_02.length+AUD02_2015_CARDS_03.length+SEG001_CARDS.length+TRAB001_CARDS.length+TRAB002_CARDS.length+ACERVO002_CARDS.length+ACERVO003_CARDS.length+ACERVO004_CARDS.length+AMB_PILOTO_CARDS.length+PC16_CARDS.length+ELE001_CARDS.length,lotAud03:AUD03_CARDS.length,lotAud02_2015:AUD02_2015_CARDS.length,lotAud02_2015_02:AUD02_2015_CARDS_02.length,lotAud02_2015_03:AUD02_2015_CARDS_03.length,official:OFFICIAL.length+S18_ITEMS.length,annulled:ALL.filter(x=>x.kind==='official'&&x.status==='anulada').length})};\n"
+        ]
+      ]
+    },
+    "catalogo-disciplinas.js": {
+      "before": "30dfebe6127954203cf64c4e7c67e087ea17e5d5013a66e1ab22b218c62a36a3",
+      "after": "325ba1c31f74304a12b9fff484edb9fe0cd301cd19bd56383345ed6a60aa5e9e",
+      "changes": [
+        [
+          " if(topic==='ENAP-TGPFH-06')return politicasFC;if(topic==='ESP-IA-01'||topic==='ESP-IA-01A'||topic==='ESP-IA')return complementaryIA;return byCode.get(['ENAP-TGPFH-01','ENAP-TGPFH-02'].includes(topic)?'TGPFH':String(topic||'').split('-')[0])||fallback}\n",
+          " if(topic==='ENAP-TGPFH-06')return politicasFC;if(topic==='ESP-IA-01'||topic==='ESP-IA-01A'||topic==='ESP-IA-002'||topic==='ESP-IA')return complementaryIA;return byCode.get(['ENAP-TGPFH-01','ENAP-TGPFH-02'].includes(topic)?'TGPFH':String(topic||'').split('-')[0])||fallback}\n"
+        ]
+      ]
+    },
+    "metodo-agu.js": {
+      "before": "d935ddb221bdf0a70df7b0f15c87f6f25a1905908a94c3d1559520bcdd00481c",
+      "after": "1046274132b579fcc5cc4f03a86925a9b88051ea1829ca9df5a627278b3f551b",
+      "changes": [
+        [
+          "const supplementalKnown=id=>id===civilBook||pcBooks.includes(id)||eleBooks.includes(id)||id==='esp-ia-01'||id==='esp-ia-01a'||id==='con-v4'||id==='con-v5'||id==='con-v2'||id==='con-v3';\n",
+          "const supplementalKnown=id=>id===civilBook||pcBooks.includes(id)||eleBooks.includes(id)||id==='esp-ia-01'||id==='esp-ia-01a'||id==='esp-ia-02'||id==='con-v4'||id==='con-v5'||id==='con-v2'||id==='con-v3';\n"
+        ],
+        [
+          "async function loadBook(book){const token=++loadToken;const entry=catalog?.disciplines.flatMap(d=>d.chapters).find(c=>c.id===book.id);current=null;renderedBook='';selectedCardId=null;reviewSection=null;reviewOrigin=null;if(!entry)return;const data=await getJSON(entry.method);if(token!==loadToken)return false;if(data.id!==book.id||data.sections.length!==book.pages.length)throw Error('Índice editorial diverge do capítulo');if(supplementalKnown(book.id)&&(data.edition!==entry.edition||JSON.stringify(data.curricularIds)!==JSON.stringify(entry.curricularIds)))throw Error('Identidade curricular do volume diverge do catálogo');if(supplementalKnown(book.id)&&root.AGU_METHOD_BOOK_REFERENCES?.chapters){root.AGU_METHOD_BOOK_REFERENCES.chapters[book.id]={title:data.title,edition:data.edition,curricularIds:data.curricularIds,sections:data.sections.map(s=>s.id),activities:data.activities.map(a=>a.id)}}current=data;preferences();$('method-tabs').hidden=false;const lab=$('method-lab');lab.href='laboratorio-leitura.html?livro='+encodeURIComponent(book.id);if(book.id==='esp-ia-01'){lab.href='index.html?abrir=praticar&tema='+encodeURIComponent('ESP-IA/Fundamentos de inteligência artificial');lab.textContent='Praticar 16 questões autorais';}else if(book.id==='esp-ia-01a'){lab.href='index.html?abrir=praticar&tema='+encodeURIComponent(\"ESP-IA/Inteligência recursiva, raciocínio e autoaperfeiçoamento\");lab.textContent='Praticar 8 questões autorais';}else if(['Praticar 16 questões autorais','Praticar 8 questões autorais'].includes(lab.textContent))lab.textContent='Laboratório de leitura';setActivity('estudar');const saved=safeDB()?.[book.id];notice(saved&&root.AGUMethodProgress.needsArchive(saved,data.edition)?'Seus registros de outra edição foram preservados. A edição atual começa sem marcações; rascunhos antigos não são respostas desta edição. Exporte o backup para conservar o histórico.':'');return true}\n",
+          "async function loadBook(book){const token=++loadToken;const entry=catalog?.disciplines.flatMap(d=>d.chapters).find(c=>c.id===book.id);current=null;renderedBook='';selectedCardId=null;reviewSection=null;reviewOrigin=null;if(!entry)return;const data=await getJSON(entry.method);if(token!==loadToken)return false;if(data.id!==book.id||data.sections.length!==book.pages.length)throw Error('Índice editorial diverge do capítulo');if(supplementalKnown(book.id)&&(data.edition!==entry.edition||JSON.stringify(data.curricularIds)!==JSON.stringify(entry.curricularIds)))throw Error('Identidade curricular do volume diverge do catálogo');if(supplementalKnown(book.id)&&root.AGU_METHOD_BOOK_REFERENCES?.chapters){root.AGU_METHOD_BOOK_REFERENCES.chapters[book.id]={title:data.title,edition:data.edition,curricularIds:data.curricularIds,sections:data.sections.map(s=>s.id),activities:data.activities.map(a=>a.id)}}current=data;preferences();$('method-tabs').hidden=false;const lab=$('method-lab');lab.href='laboratorio-leitura.html?livro='+encodeURIComponent(book.id);if(book.id==='esp-ia-01'){lab.href='index.html?abrir=praticar&tema='+encodeURIComponent('ESP-IA/Fundamentos de inteligência artificial');lab.textContent='Praticar 16 questões autorais';}else if(book.id==='esp-ia-01a'){lab.href='index.html?abrir=praticar&tema='+encodeURIComponent(\"ESP-IA/Inteligência recursiva, raciocínio e autoaperfeiçoamento\");lab.textContent='Praticar 8 questões autorais';}else if(book.id==='esp-ia-02'){lab.href='index.html?abrir=praticar&tema='+encodeURIComponent(\"ESP-IA/Anatomia de um modelo de inteligência artificial\");lab.textContent='Praticar 8 questões autorais';}else if(['Praticar 16 questões autorais','Praticar 8 questões autorais'].includes(lab.textContent))lab.textContent='Laboratório de leitura';setActivity('estudar');const saved=safeDB()?.[book.id];notice(saved&&root.AGUMethodProgress.needsArchive(saved,data.edition)?'Seus registros de outra edição foram preservados. A edição atual começa sem marcações; rascunhos antigos não são respostas desta edição. Exporte o backup para conservar o histórico.':'');return true}\n"
+        ],
+        [
+          "  const entries=[['esp-ia-01','ESP-IA-01'],['esp-ia-01a','ESP-IA-01A']].flatMap(([id,code])=>{\n",
+          "  const entries=[['esp-ia-01','ESP-IA-01'],['esp-ia-01a','ESP-IA-01A'],['esp-ia-02','ESP-IA-002']].flatMap(([id,code])=>{\n"
+        ]
+      ]
+    },
+    "livros-agu.html": {
+      "before": "1ce6d3a4b2c8d14d770ca8e2ffe267f65911b2b369856dc0dbda930ba0ad4312",
+      "after": "10b680fb05ddc4e732259805e6fbcc377413beae466527f3eda04d52c7ebd633",
+      "changes": [
+        [
+          "<script src=\"dados/flashcards-esp-ia01a.js\"></script>\n",
+          "<script src=\"dados/flashcards-esp-ia01a.js\"></script>\n<script src=\"dados/flashcards-esp-ia02.js\"></script>\n"
+        ]
+      ]
+    },
+    "livros/catalogo-esp-ia.json": {
+      "before": "b3a75d04cfa504d385d95053e59b8182f21bfa88d67e22525405de6ccc35207c",
+      "after": "1c30ae4039ca63beac2503be6817ec87c29fc11a4d6463cad221df455d902e6a",
+      "changes": [
+        [
+          "          \"complementary\": true\n",
+          "          \"complementary\": true\n        },\n        {\n          \"id\": \"esp-ia-02\",\n          \"title\": \"Anatomia de um modelo de inteligência artificial\",\n          \"edition\": \"0.2\",\n          \"curricularIds\": [\n            \"ESP-IA-002\"\n          ],\n          \"reader\": \"livros/esp-ia-02.json\",\n          \"method\": \"livros/metodo/esp-ia-02.json\",\n          \"status\": \"aprovado_para_integracao\",\n          \"complementary\": true\n"
+        ]
+      ]
+    }
+  }
+}

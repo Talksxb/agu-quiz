@@ -1,0 +1,2 @@
+ESP_IA_002_LAB_OK pesos 654f1a3ef66cc9ae2ec02a015914127612457c02f52766153f6b39ca017c886e mesmo_hash ([1], [2, 0], 'urgente') ([2], [0, 2], 'comum') ([1], [2, 0], 'comum')
+separação_por_grupo=ok; pacote_serving_não_atesta_resume: data_cursor, data_revision, optimizer_state, rng_state, runtime_revision, scheduler_state, step

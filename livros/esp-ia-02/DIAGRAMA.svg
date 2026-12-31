@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" role="img" aria-labelledby="tit desc">
+<title id="tit">Da entrada à fila: onde mudar sem trocar os pesos</title>
+<desc id="desc">A normalização e o tokenizador convertem texto em identificadores. Código, versão do ambiente, configuração e pesos transformam identificadores em escores. Mapa de classes e limiar convertem escores em sugestão. Inventário, teste e direitos são verificados separadamente em cada camada.</desc>
+<rect x="0" y="0" width="760" height="400" fill="#f8fafc"/>
+<g fill="#16283f" font-family="sans-serif">
+<text x="36" y="45" font-size="28" font-weight="bold">Da entrada à fila</text>
+<text x="36" y="77" font-size="18">Mudar uma camada pode mudar a saída, com os mesmos pesos.</text>
+</g>
+<g fill="#e2e8f0" stroke="#334155" stroke-width="2">
+<rect x="36" y="111" width="210" height="145" rx="12"/>
+<rect x="275" y="111" width="210" height="145" rx="12"/>
+<rect x="514" y="111" width="210" height="145" rx="12"/>
+</g>
+<path d="M249 181h21l-7-6m7 6-7 6 M489 181h20l-7-6m7 6-7 6" fill="none" stroke="#334155" stroke-width="3"/>
+<g fill="#16283f" font-family="sans-serif" font-size="18">
+<text x="51" y="139" font-weight="bold">1. Texto → IDs</text><text x="51" y="170">Normalização,</text><text x="51" y="196">tokenizador</text><text x="51" y="222">e regras de entrada</text>
+<text x="290" y="139" font-weight="bold">2. IDs → escores</text><text x="290" y="170">Código, runtime,</text><text x="290" y="196">configuração</text><text x="290" y="222">e pesos</text>
+<text x="529" y="139" font-weight="bold">3. Escores → fila</text><text x="529" y="170">Mapa de classes,</text><text x="529" y="196">limiar e regra</text><text x="529" y="222">de decisão</text>
+</g>
+<rect x="36" y="294" width="688" height="73" rx="12" fill="#163655"/>
+<g fill="#fff" font-family="sans-serif" font-size="18">
+<text x="52" y="322" font-weight="bold">Em cada camada, verifique em separado</text>
+<text x="52" y="349">versão → evidência → teste → autorização de uso</text>
+</g>
+</svg>

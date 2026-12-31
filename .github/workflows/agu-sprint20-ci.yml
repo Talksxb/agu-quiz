@@ -313,7 +313,7 @@ jobs:
       - name: ADM-SPR-01 — Praticar, currículo e progresso
         run: node tests/adm-spr01-browser.cjs
       - name: ESP-IA-001 — lote complementar, fidelidade, percurso e preservação
-        run: node tests/esp-ia-001-browser.cjs
+        run: node tests/esp-ia-001-browser.cjs && node tests/esp-ia-002-private-browser.cjs
       - name: AUD-UX-011 — vínculos editoriais, retomada e acessibilidade
         run: node tests/aud-ux-011-browser.cjs
       - name: EVO — sessão ENAP, remissão, leitura e treino
@@ -1035,7 +1035,7 @@ jobs:
       - name: ESP-IA-001 — bytes e jornada do lote publicado
         env:
           AGU_ESP_URL: https://talksxb.github.io/agu-quiz/
-        run: node tests/esp-ia-001-browser.cjs
+        run: node tests/esp-ia-001-browser.cjs && node tests/esp-ia-002-private-browser.cjs
       - name: Jornada real no GitHub Pages publicado
         env:
           AGU_TEST_URL: https://talksxb.github.io/agu-quiz/

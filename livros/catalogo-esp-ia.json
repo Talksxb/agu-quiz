@@ -28,6 +28,18 @@
           "method": "livros/metodo/esp-ia-01a.json",
           "status": "aprovado_para_integracao",
           "complementary": true
+        },
+        {
+          "id": "esp-ia-02",
+          "title": "Anatomia de um modelo de inteligência artificial",
+          "edition": "0.2",
+          "curricularIds": [
+            "ESP-IA-002"
+          ],
+          "reader": "livros/esp-ia-02.json",
+          "method": "livros/metodo/esp-ia-02.json",
+          "status": "aprovado_para_integracao",
+          "complementary": true
         }
       ]
     }

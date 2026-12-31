@@ -46,6 +46,8 @@ function restore(source,file){
  return source;
 }
 function projectedSha(source,file){
+ const preEsp=require('./esp-ia-002-historico.cjs')(source,file);
+ if(preEsp!==source){projectedSha(preEsp,file);return sha(source);}
  if(undoSumulas(source,file)!==source)return sumulasAfter;
  const present=au2023.projectedSha(source,file);
  if(present){restore(source,file);return present;}
