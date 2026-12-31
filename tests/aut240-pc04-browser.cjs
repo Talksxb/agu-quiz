@@ -9,8 +9,13 @@ const overlayTag='<script src="'+civ04.asset+'"></script>';
 const hasCivil=fs.readFileSync(path.join(root,'index.html')).includes(overlayTag);
 const priorVersion='<script src="revisao-inteligente.js?v=20261213-tjdft-df004"></script>';
 const priorCivilOnly=hasCivil?priorHtml.replace(priorVersion,overlayTag+'\n<script src="revisao-inteligente.js?v='+civ04.version+'"></script>'):priorHtml;
-const {df3,df6,df7,df8,df9}=require('./amb-piloto-001-counts.cjs');
-const priorWithCivil=[df8,df9,df7,df6,df3].filter(lot=>lot.cards).reduce((html,lot)=>html.replace(overlayTag,overlayTag+'\n<script src="'+lot.asset+'"></script>'),priorCivilOnly);
+const {df3,df6,df7,df8,df9,esp02}=require('./amb-piloto-001-counts.cjs');
+const priorWithCivilBase=[df8,df9,df7,df6,df3].filter(lot=>lot.cards).reduce((html,lot)=>html.replace(overlayTag,overlayTag+'\n<script src="'+lot.asset+'"></script>'),priorCivilOnly);
+const priorWithCivil=esp02.questions?['questoes-autorais','flashcards'].reduce((html,kind)=>{
+ const prior='<script src="dados/'+kind+'-esp-ia01a.js"></script>',current='<script src="dados/'+kind+'-esp-ia02.js"></script>';
+ A.equal(html.split(prior).length,2);A.ok(!html.includes(current));
+ const result=html.replace(prior,prior+'\n'+current);A.equal(result.split(current).length,2);return result;
+},priorWithCivilBase):priorWithCivilBase;
 if(df3.cards)A.equal(priorWithCivil.split(df3.asset).length,2,'conservar DF-003 na comparação isolada');
 if(hasCivil)A.equal(priorWithCivil.split(overlayTag).length,2,'overlay posterior não altera o delta de questões');
 const key='agu_quiz_mvp1_2026',srs='agu_quiz_revisao_inteligente_v1';
@@ -62,8 +67,8 @@ const entry=async(p,q,old=false)=>{
    await p.getByRole('heading',{name:'Treino estilo Cebraspe'}).waitFor();
    const baseline=await get(p);const {dh05Count:dh05,ppPartCount,adm07Count}=require('./enap-piso-validacao.cjs');
    A.equal(baseline.Q.filter(q=>q.reviewCode==='AUT240-DH05').length,dh05);
-   A.equal(baseline.Q.length,d.baseline.runtime+dh05+ppPartCount+adm07Count);
-   A.equal(baseline.Q.filter(q=>q.type==='mc'||q.type==='ce').length,d.baseline.objective+dh05+ppPartCount+adm07Count);
+   A.equal(baseline.Q.length,d.baseline.runtime+esp02.questions+dh05+ppPartCount+adm07Count);
+   A.equal(baseline.Q.filter(q=>q.type==='mc'||q.type==='ce').length,d.baseline.objective+esp02.questions+dh05+ppPartCount+adm07Count);
    A.equal(baseline.Q.filter(q=>ids.has(q.id)).length,0);
    A.equal(baseline.Q.filter(q=>/^AUT240-(PP|CIV|DIG|ADM)-\d{3}$/.test(q.id)).length,d.baseline.series+adm07Count);
    A.deepEqual(baseline.Q.filter(q=>q.reviewCode==="AUT240-ADM07").map(q=>q.id),adm07Count?require("./aut240-adm07-validacao.cjs").d.ids:[]);

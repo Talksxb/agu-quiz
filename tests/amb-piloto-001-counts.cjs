@@ -15,7 +15,8 @@ const esp01a=Object.freeze({questions:active01a[0]?8:0,cards:active01a[1]?8:0,de
 const esp02Files=['dados/questoes-autorais-esp-ia02.js','dados/flashcards-esp-ia02.js'];
 const active02=esp02Files.map(file=>html.includes('<script src="'+file+'"></script>'));
 require('node:assert/strict').equal(active02[0],active02[1],'carregamento atômico dos acervos 002');
-const esp02=Object.freeze({questions:active02[0]?8:0,cards:active02[1]?8:0,decks:active02[1]?1:0});
+const esp02Ids=active02[1]?Array.from({length:8},(_,i)=>'ESP-IA-002-F'+String(i+1).padStart(2,'0')):[];
+const esp02=Object.freeze({questions:active02[0]?8:0,cards:active02[1]?8:0,decks:active02[1]?1:0,ids:esp02Ids,newTopics:active02[1]?['ESP-IA-002']:[]});
 const adm=html.includes('<script src="dados/questoes-autorais-adm-spr01.js"></script>')?12:0;
 const tg=Object.freeze({questions:html.includes('<script src="dados/questoes-autorais-enap-tgpfh02.js"></script>')?10:0,cards:html.includes('<script src="dados/flashcards-enap-tgpfh02.js"></script>')?8:0,decks:html.includes('<script src="dados/flashcards-enap-tgpfh02.js"></script>')?1:0});
 const fcActive=html.includes('<script src="dados/flashcards-fc-acelerado-001.js"></script>');

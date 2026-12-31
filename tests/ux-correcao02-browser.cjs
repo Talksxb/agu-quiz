@@ -8,6 +8,12 @@ const root=path.resolve(__dirname,'..'),live=process.env.AGU_UX_CORRECAO02_URL;
 const payment=require('./civ-pag03-historico.cjs'),paymentFixture=require('./fixtures/civ-pag03-projection.json');
 const names=require('./fixtures/flash-materias-projection.json')['index.html'],restoreNames=require('./flash-materias-historico.cjs');
 const pc04=require('./aut240-pc04-validacao.cjs'),pcIds=new Set(pc04.rows.map(q=>q.id));
+const {esp02,esp02Files}=require('./amb-piloto-001-counts.cjs');
+const optionalEsp={AGU_AUTHORED_BACKLOG:[]};optionalEsp.window=optionalEsp;
+if(esp02.questions)for(const file of esp02Files)require('node:vm').runInNewContext(fs.readFileSync(path.join(root,file),'utf8'),optionalEsp);
+const espQs=JSON.parse(JSON.stringify(optionalEsp.AGU_AUTHORED_BACKLOG)),espFs=JSON.parse(JSON.stringify(optionalEsp.AGU_ESP_IA02_CARDS||[]));
+const espQIds=new Set(espQs.map(q=>q.id)),espFIds=new Set(espFs.map(c=>c.id));
+A.equal(espQIds.size,esp02.questions);A.equal(espFIds.size,esp02.cards);
 const sha=b=>C.createHash('sha256').update(b).digest('hex');
 const records=p=>p.evaluate(()=>({
  attempts:JSON.parse(localStorage.getItem('agu_quiz_mvp1_2026')||'{}').answers||[],
@@ -58,7 +64,9 @@ const banks=p=>p.evaluate(()=>({practice:Q,official:AGUCurrentQuestions.items,ca
    const actual=await banks(p);
    A.deepEqual(actual.cards.filter(x=>added.includes(x.id)).map(x=>x.id),added);
    A.deepEqual(actual.practice.filter(q=>pcIds.has(q.id)),pc04.rows);
-   A.deepEqual({...actual,practice:actual.practice.filter(q=>!pcIds.has(q.id)),cards:actual.cards.filter(x=>!added.includes(x.id))},baseline);
+   A.deepEqual(actual.practice.filter(q=>espQIds.has(q.id)),espQs);
+   A.deepEqual(actual.cards.filter(x=>espFIds.has(x.id)).map(x=>[x.id,x.code,x.front,x.back]),espFs.map(x=>[x.id,x.code,x.front,x.back]));
+   A.deepEqual({...actual,practice:actual.practice.filter(q=>!pcIds.has(q.id)&&!espQIds.has(q.id)),cards:actual.cards.filter(x=>!added.includes(x.id)&&!espFIds.has(x.id))},baseline);
    const evidence=await p.evaluate(()=>AGUPractice.catalog(Q,D).map(({code,items})=>({
     code,
     count:items.filter(q=>q.type==='ce'||q.type==='mc').length,

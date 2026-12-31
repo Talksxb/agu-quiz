@@ -3,8 +3,8 @@ const {chromium}=require('playwright');
 const root=path.resolve(__dirname,'..'), undo=require('./tjdft-df006-historico.cjs'), f=require('./fixtures/tjdft-df006-projection.json');
 const wire={};require('node:vm').runInNewContext(fs.readFileSync(path.join(root,f.asset),'utf8'),{window:wire});
 const C=Array.from(wire.AGU_DF006_CARDS), published=process.env.AGU_DF006_URL, key='agu_quiz_revisao_inteligente_v1';
-const {df7,df8,df9}=require('./amb-piloto-001-counts.cjs');
-const later={ids:[...df7.ids,...df8.ids,...df9.ids],newTopics:[...df7.newTopics,...df8.newTopics,...df9.newTopics]};
+const {df7,df8,df9,esp02}=require('./amb-piloto-001-counts.cjs');
+const later={ids:[...esp02.ids,...df7.ids,...df8.ids,...df9.ids],newTopics:[...esp02.newTopics,...df7.newTopics,...df8.newTopics,...df9.newTopics]};
 const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json'};
 const srv=http.createServer((req,res)=>{
  const file=new URL(req.url,'http://localhost').pathname, fn=path.join(root,file==='/'?'index.html':file);
@@ -44,7 +44,8 @@ try{
  if(published){await p.addInitScript(({k,v})=>{if(!localStorage.getItem(k))localStorage.setItem(k,v);},{k:key,v:prior});active=published;}
  else await ctx.addCookies([{name:'dfpreview',value:'yes',url}]);
  await go('CON-24');
- const now=(await p.evaluate(()=>AGUReview.searchCards())).filter(c=>!later.ids.includes(c.id)), ids=new Set(C.map(c=>c.id));
+ const allNow=await p.evaluate(()=>AGUReview.searchCards());A.deepEqual(allNow.filter(c=>esp02.ids.includes(c.id)).map(c=>c.id),esp02.ids);
+ const now=allNow.filter(c=>!later.ids.includes(c.id)), ids=new Set(C.map(c=>c.id));
  A.deepEqual(now.filter(x=>!ids.has(x.id)),oldCards);A.equal(now.length,oldCards.length+3);A.deepEqual(await hist(),old);
  for(const code of ['CON-24','PC-33']){
   await go(code);
