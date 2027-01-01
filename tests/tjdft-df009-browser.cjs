@@ -3,7 +3,7 @@ const {chromium}=require('playwright');
 const root=path.resolve(__dirname,'..'), undo=require('./tjdft-df009-historico.cjs'), f=require('./fixtures/tjdft-df009-projection.json');
 const wire={};require('node:vm').runInNewContext(fs.readFileSync(path.join(root,f.asset),'utf8'),{window:wire});
 const C=Array.from(wire.AGU_DF009_CARDS), published=process.env.AGU_DF009_URL, key='agu_quiz_revisao_inteligente_v1';
-const {esp02,df10}=require('./amb-piloto-001-counts.cjs');
+const {esp02,df10,fin}=require('./amb-piloto-001-counts.cjs');
 const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json'};
 const srv=http.createServer((req,res)=>{
  const file=new URL(req.url,'http://localhost').pathname, fn=path.join(root,file==='/'?'index.html':file);
@@ -36,7 +36,7 @@ try{
  await p.getByRole('button',{name:'Estudar baralho',exact:true}).click();
  await p.locator('#agu-deck-face').click();await p.locator('#agu-deck-rating-lembrei').click();
  const old=await hist(), oldCards=await p.evaluate(()=>AGUReview.searchCards());
- const decks=async()=> (await p.evaluate(()=>AGUReview.deckList().map(d=>d.code))).filter(d=>!esp02.newTopics.includes(d)&&!df10.newTopics.includes(d));
+ const decks=async()=> (await p.evaluate(()=>AGUReview.deckList().map(d=>d.code))).filter(d=>!esp02.newTopics.includes(d)&&!df10.newTopics.includes(d)&&!fin.newTopics.includes(d));
  const oldDecks=await decks();
  A.equal(old.length,1);A.ok(C.every(c=>!oldCards.some(o=>o.id===c.id||o.front.trim()===c.front.trim())));
  const prior=await p.evaluate(k=>localStorage.getItem(k),key);
@@ -45,7 +45,8 @@ try{
  await go('CIV-19');
  const allNow=await p.evaluate(()=>AGUReview.searchCards());A.deepEqual(allNow.filter(c=>esp02.ids.includes(c.id)).map(c=>c.id),esp02.ids);
  A.deepEqual(allNow.filter(c=>df10.ids.includes(c.id)).map(c=>c.id),df10.ids);
- const now=allNow.filter(c=>!esp02.ids.includes(c.id)&&!df10.ids.includes(c.id)), ids=new Set(C.map(c=>c.id));
+ A.deepEqual(allNow.filter(c=>fin.ids.includes(c.id)).map(c=>c.id),fin.ids);
+ const now=allNow.filter(c=>!esp02.ids.includes(c.id)&&!df10.ids.includes(c.id)&&!fin.ids.includes(c.id)), ids=new Set(C.map(c=>c.id));
  A.deepEqual(now.filter(x=>!ids.has(x.id)),oldCards);A.equal(now.length,oldCards.length+3);A.deepEqual(await hist(),old);
  for(const code of ['CIV-19']){
   await go(code);

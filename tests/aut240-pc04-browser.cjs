@@ -9,8 +9,8 @@ const overlayTag='<script src="'+civ04.asset+'"></script>';
 const hasCivil=fs.readFileSync(path.join(root,'index.html')).includes(overlayTag);
 const priorVersion='<script src="revisao-inteligente.js?v=20261213-tjdft-df004"></script>';
 const priorCivilOnly=hasCivil?priorHtml.replace(priorVersion,overlayTag+'\n<script src="revisao-inteligente.js?v='+civ04.version+'"></script>'):priorHtml;
-const {df3,df6,df7,df8,df9,df10,esp02}=require('./amb-piloto-001-counts.cjs');
-const priorWithCivilBase=[df8,df9,df10,df7,df6,df3].filter(lot=>lot.cards).reduce((html,lot)=>html.replace(overlayTag,overlayTag+'\n<script src="'+lot.asset+'"></script>'),priorCivilOnly);
+const {df3,df6,df7,df8,df9,df10,fin,esp02}=require('./amb-piloto-001-counts.cjs');
+const priorWithCivilBase=[df8,df9,df10,fin,df7,df6,df3].filter(lot=>lot.cards).reduce((html,lot)=>html.replace(overlayTag,overlayTag+'\n<script src="'+lot.asset+'"></script>'),priorCivilOnly);
 const priorWithCivil=esp02.questions?['questoes-autorais','flashcards'].reduce((html,kind)=>{
  const prior='<script src="dados/'+kind+'-esp-ia01a.js"></script>',current='<script src="dados/'+kind+'-esp-ia02.js"></script>';
  A.equal(html.split(prior).length,2);A.ok(!html.includes(current));

@@ -1,0 +1,58 @@
+{
+  "asset": "dados/flashcards-fin-ldo27-001.js",
+  "files": {
+    "index.html": {
+      "before": "86849328fc69464e47f10080a7243e4ce83628e18b72ebd433da1d7752e4111f",
+      "after": "d91652b633657e46bf6ff06708607e43450fa79716d7d0132e6078531f8ab99b",
+      "changes": [
+        [
+          "<script src=\"dados/flashcards-tjdft-df010.js\"></script>",
+          "<script src=\"dados/flashcards-tjdft-df010.js\"></script>\n<script src=\"dados/flashcards-fin-ldo27-001.js\"></script>"
+        ],
+        [
+          "20270101-tjdft-df010",
+          "20270101-fin-ldo27-001"
+        ]
+      ]
+    },
+    "revisao-inteligente.js": {
+      "before": "64ee46e42559f776f4276e233035858c4239282c6c6176bb12f9af2c11532232",
+      "after": "988fc4333e76f16435e9dcaacdb9db7311963eee00114a14f4b800a239a622be",
+      "changes": [
+        [
+          "const ALL=",
+          "const FIN_LDO27_CODES=Object.freeze({\"fin-ldo27-f01\":\"FIN-ECO-02\",\"fin-ldo27-f02\":\"FIN-ECO-02\",\"fin-ldo27-f03\":\"FIN-ECO-03\",\"fin-ldo27-f04\":\"FIN-ECO-03\",\"fin-ldo27-f05\":\"FIN-ECO-02\",\"fin-ldo27-f06\":\"FIN-ECO-03\"});\nconst FIN_LDO27_INPUT=Array.isArray(global.AGU_FIN_LDO27_CARDS)?global.AGU_FIN_LDO27_CARDS:[];\nconst FIN_LDO27_CARDS=FIN_LDO27_INPUT.length===6&&Object.keys(FIN_LDO27_CODES).every((id,i)=>{const x=FIN_LDO27_INPUT[i];return x?.id===id&&x.code===FIN_LDO27_CODES[id]&&x.kind===\"flashcard\"&&x.notOfficial===true&&x.publicavel===true&&x.reviewedCandidateSha256===\"01155da04b173445baad7a029659b908ede19de92855f00f10545102f5865787\"&&x.independentReviewSha256===\"ae37a4eef9155120ccafbf97050152b51534a04aa02190b3e3b8567a686a922e\"&&[\"front\",\"back\",\"source\"].every(k=>typeof x[k]===\"string\"&&x[k].trim())&&x.link===\"https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15623.htm\";})?FIN_LDO27_INPUT:[];\nconst ALL="
+        ],
+        [
+          "...DF010_CARDS,...OFFICIAL",
+          "...DF010_CARDS,...FIN_LDO27_CARDS,...OFFICIAL"
+        ],
+        [
+          "flashcards:DF010_CARDS.length",
+          "flashcards:FIN_LDO27_CARDS.length+DF010_CARDS.length"
+        ],
+        [
+          "const DECK_TITLES=Object.freeze({",
+          "const DECK_TITLES=Object.freeze({\"FIN-ECO-02\":\"Orçamento público: PPA, LDO e LOA\",\"FIN-ECO-03\":\"Responsabilidade fiscal e contingenciamento\","
+        ]
+      ]
+    }
+  },
+  "assetSha": "04b2273daaf81e1321b7e220e48dabddbf36cd93c6fce6c3ac0408f539e7b50b",
+  "ids": {
+    "fin-ldo27-f01": "FIN-ECO-02",
+    "fin-ldo27-f02": "FIN-ECO-02",
+    "fin-ldo27-f03": "FIN-ECO-03",
+    "fin-ldo27-f04": "FIN-ECO-03",
+    "fin-ldo27-f05": "FIN-ECO-02",
+    "fin-ldo27-f06": "FIN-ECO-03"
+  },
+  "cardSha256": {
+    "fin-ldo27-f01": "5a330992479e2361d2f6a8468e56f0cbedaf68cd12e62a0436f37ed461001169",
+    "fin-ldo27-f02": "884f95b3c62fa1a888a9d8372ce66d3dac31bcb3b5c9d2d2081e4a9d692b24aa",
+    "fin-ldo27-f03": "e9eab31b396fdce86d0725d4d79ee46a7bcf641638e86ff9f137de5102c17fc3",
+    "fin-ldo27-f04": "6a7e9f24a358b9518c4a90b39a3e0863e8249907ef08316517a4271cbe1385f0",
+    "fin-ldo27-f05": "bc3ac6cbad460ef3e86686edf65bb006e1b21c54d5b783d3c38a0b6c31d7122e",
+    "fin-ldo27-f06": "2ac00b3cd5ce2f9512205c524d75295b91e3c1b236f82552489e712b37c337ff"
+  }
+}

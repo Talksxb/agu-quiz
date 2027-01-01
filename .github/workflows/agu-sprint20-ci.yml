@@ -63,6 +63,8 @@ jobs:
         run: node tests/tjdft-df009-historico.cjs
       - name: TJDFT DF-010 — quatro cartões e projeção autenticada
         run: node tests/tjdft-df010-historico.cjs
+      - name: FIN LDO27 — seis cartões e projeção autenticada
+        run: node tests/fin-ldo27-historico.cjs
       - name: TJDFT DF-008 — quatro cartões e projeção autenticada
         run: node tests/tjdft-df008-historico.cjs
       - name: TJDFT DF-003 — dados e projeção autenticada
@@ -532,6 +534,8 @@ jobs:
         run: node tests/tjdft-df009-browser.cjs
       - name: TJDFT DF-010 — fontes e preservação do progresso
         run: node tests/tjdft-df010-browser.cjs
+      - name: FIN LDO27 — fontes e preservação do progresso
+        run: node tests/fin-ldo27-browser.cjs
       - name: TJDFT DF-008 — fontes e preservação do progresso
         run: node tests/tjdft-df008-browser.cjs
       - name: TJDFT DF-002 — cartões, fontes e histórico
@@ -868,6 +872,10 @@ jobs:
         env:
           AGU_DF010_URL: https://talksxb.github.io/agu-quiz/
         run: node tests/tjdft-df010-browser.cjs
+      - name: FIN LDO27 — bytes e cartões no Pages
+        env:
+          AGU_FIN_LDO27_URL: https://talksxb.github.io/agu-quiz/
+        run: node tests/fin-ldo27-browser.cjs
       - name: TJDFT DF-008 — bytes e cartões no Pages
         env:
           AGU_DF008_URL: https://talksxb.github.io/agu-quiz/

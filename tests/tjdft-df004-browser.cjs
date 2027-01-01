@@ -7,7 +7,7 @@ const civ04=require('./fixtures/civ-formacao04-projection.json');
 const civ04Active=read('index.html').includes(civ04.asset),civ04Ids=new Set(civ04Active?Object.keys(civ04.cardRoutes):[]);
 const digest=buf=>crypto.createHash('sha256').update(buf).digest('hex'),w={};
 vm.runInNewContext(read(cardsPath).toString('utf8'),{window:w});
-const {df3,df6,df7,df8,df9,df10,esp02}=require("./amb-piloto-001-counts.cjs");
+const {df3,df6,df7,df8,df9,df10,fin,esp02}=require("./amb-piloto-001-counts.cjs");
 const cards=JSON.parse(JSON.stringify(w.AGU_DF004_CARDS)),ids=new Set(cards.map(x=>x.id)),byCode=Object.entries(manifest.titles);
 const prior=Object.fromEntries(Object.keys(manifest.files).map(name=>[name,restore(read(name),name)]));
 A.equal(digest(read(cardsPath)),manifest.assets[cardsPath]);A.equal(ids.size,6);
@@ -78,8 +78,8 @@ let origin;
   try{
    await p.route('**/'+cardsPath,route=>route.fulfill({status:200,contentType:'application/javascript',body:read(cardsPath).toString()+'\nwindow.AGU_DF004_CARDS.pop();'}));
    await p.goto(origin);
-   A.equal((await readState(p)).count,273+esp02.cards+civ04Ids.size+df3.cards+(df6.cards+df7.cards+df8.cards+df9.cards+df10.cards));
-   A.equal((await readState(p)).decks.length,63+esp02.decks+df3.decks+(df6.decks+df7.decks+df8.decks+df9.decks+df10.decks));
+   A.equal((await readState(p)).count,273+esp02.cards+civ04Ids.size+df3.cards+(df6.cards+df7.cards+df8.cards+df9.cards+df10.cards+fin.cards));
+   A.equal((await readState(p)).decks.length,63+esp02.decks+df3.decks+(df6.decks+df7.decks+df8.decks+df9.decks+df10.decks+fin.decks));
    console.log('DF004_LOTE_INCOMPLETO_BLOQUEADO_OK');
   }finally{await p.close()}
   for(const width of [320,390,430,1280]){
@@ -107,10 +107,10 @@ let origin;
     const current=published||origin;
     await p.goto(current);
     const active=await readState(p);
-    A.equal(active.count,279+esp02.cards+civ04Ids.size+df3.cards+(df6.cards+df7.cards+df8.cards+df9.cards+df10.cards));A.equal(active.decks.length,67+esp02.decks+df3.decks+(df6.decks+df7.decks+df8.decks+df9.decks+df10.decks));
+    A.equal(active.count,279+esp02.cards+civ04Ids.size+df3.cards+(df6.cards+df7.cards+df8.cards+df9.cards+df10.cards+fin.cards));A.equal(active.decks.length,67+esp02.decks+df3.decks+(df6.decks+df7.decks+df8.decks+df9.decks+df10.decks+fin.decks));
     A.deepEqual(await p.evaluate(()=>{const lei=AGU_LEGAL_CORPUS.laws.find(x=>x.id==='L13303');return [lei.articles.length,lei.articles.flatMap(x=>x.clauses).length]}),[98,616]);
-    A.deepEqual(active.decks.filter(x=>!esp02.newTopics.includes(x.code)&&!manifest.titles[x.code]&&!df3.topics.includes(x.code)&&!df6.newTopics.includes(x.code)&&!df7.newTopics.includes(x.code)&&!df8.newTopics.includes(x.code)&&!df10.newTopics.includes(x.code)).map(x=>x.code==='CIV-19'&&civ04Active?{...x,title:baseline.decks.find(d=>d.code==='CIV-19').title,ids:x.ids.filter(id=>!civ04Ids.has(id)&&!df9.ids.includes(id)&&!df10.ids.includes(id))}:{...x,ids:x.ids.filter(id=>!df6.ids.includes(id)&&!df7.ids.includes(id)&&!df8.ids.includes(id)&&!df9.ids.includes(id)&&!df10.ids.includes(id))}),baseline.decks);
-    A.deepEqual(active.visible.filter(x=>!esp02.ids.includes(x.id)&&!ids.has(x.id)&&!civ04Ids.has(x.id)&&!df3.ids.includes(x.id)&&!df6.ids.includes(x.id)&&!df7.ids.includes(x.id)&&!df8.ids.includes(x.id)&&!df9.ids.includes(x.id)&&!df10.ids.includes(x.id)),baseline.visible);
+    A.deepEqual(active.decks.filter(x=>!esp02.newTopics.includes(x.code)&&!manifest.titles[x.code]&&!df3.topics.includes(x.code)&&!df6.newTopics.includes(x.code)&&!df7.newTopics.includes(x.code)&&!df8.newTopics.includes(x.code)&&!df10.newTopics.includes(x.code)&&!fin.newTopics.includes(x.code)).map(x=>x.code==='CIV-19'&&civ04Active?{...x,title:baseline.decks.find(d=>d.code==='CIV-19').title,ids:x.ids.filter(id=>!civ04Ids.has(id)&&!df9.ids.includes(id)&&!df10.ids.includes(id)&&!fin.ids.includes(id))}:{...x,ids:x.ids.filter(id=>!df6.ids.includes(id)&&!df7.ids.includes(id)&&!df8.ids.includes(id)&&!df9.ids.includes(id)&&!df10.ids.includes(id)&&!fin.ids.includes(id))}),baseline.decks);
+    A.deepEqual(active.visible.filter(x=>!esp02.ids.includes(x.id)&&!ids.has(x.id)&&!civ04Ids.has(x.id)&&!df3.ids.includes(x.id)&&!df6.ids.includes(x.id)&&!df7.ids.includes(x.id)&&!df8.ids.includes(x.id)&&!df9.ids.includes(x.id)&&!df10.ids.includes(x.id)&&!fin.ids.includes(x.id)),baseline.visible);
     A.deepEqual(active.visible.filter(x=>esp02.ids.includes(x.id)).map(x=>x.id),esp02.ids);
     A.deepEqual(active.visible.filter(x=>ids.has(x.id)).map(x=>x.id),[...ids]);
     A.equal(active.storeRaw,baseline.storeRaw,'carregamento não reescreve estado existente');
