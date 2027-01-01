@@ -30,8 +30,10 @@ for(const f of ['index.html','revisao-inteligente.js']){
  A.equal(amb.history(f,live),amb.history(f,prev),'PC-16 e PEN-05 autenticados antes de AMB');
  const focus=require('./leitor-foco-historico.cjs');
  A.equal(amb.history(f,raw),amb.history(f,live),'ESP-IA-002 autenticado antes dos lotes legados');
- const preDf10=require('./tjdft-df010-historico.cjs')(raw,f);
- if(raw!==preDf10)A.throws(()=>amb.history(f,raw+'\n'),/DF010: entrada exata/);
+ const preFin=require('./fin-ldo27-historico.cjs')(raw,f);
+ if(raw!==preFin)A.throws(()=>amb.history(f,raw+'\n'),/FIN_LDO27: entrada exata/);
+ const preDf10=require('./tjdft-df010-historico.cjs')(preFin,f);
+ if(preFin!==preDf10)A.throws(()=>amb.history(f,preFin+'\n'),/DF010: entrada exata/);
  if(preDf10!==live)A.throws(()=>amb.history(f,preDf10+'\n'),/ESP-IA-002: entrada exata/);
  const preAu2023=require('./au2023-leis-historico.cjs').restore(live,f);
  const preDf3=require('./tjdft-df003-historico.cjs')(live,f);
