@@ -1,0 +1,58 @@
+{
+  "asset": "dados/flashcards-tjdft-df010.js",
+  "files": {
+    "index.html": {
+      "before": "0eb6e79eab9b920d07d81aae93a69aca4124b30504a37684962f09275b65f7b7",
+      "after": "86849328fc69464e47f10080a7243e4ce83628e18b72ebd433da1d7752e4111f",
+      "changes": [
+        [
+          "<script src=\"dados/flashcards-tjdft-df009.js\"></script>",
+          "<script src=\"dados/flashcards-tjdft-df009.js\"></script>\n<script src=\"dados/flashcards-tjdft-df010.js\"></script>"
+        ],
+        [
+          "20261230-tjdft-df009",
+          "20270101-tjdft-df010"
+        ]
+      ]
+    },
+    "revisao-inteligente.js": {
+      "before": "a9b4513858053e0e3000ea4075f17dca5d833d8dd215190ab705aaacffd4e6d2",
+      "after": "64ee46e42559f776f4276e233035858c4239282c6c6176bb12f9af2c11532232",
+      "changes": [
+        [
+          "const ALL=",
+          "const DF010_CODES=Object.freeze({\"tjdft-df010-01\":\"PC-18\",\"tjdft-df010-02\":\"PC-18\",\"tjdft-df010-03\":\"PC-18\",\"tjdft-df010-04\":\"PC-05\"});\nconst DF010_LINKS=Object.freeze({\"tjdft-df010-01\":[\"https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm\",\"https://www.tjdft.jus.br/institucional/imprensa/campanhas-e-produtos/direito-facil/edicao-semanal/onus-da-prova\"],\"tjdft-df010-02\":[\"https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm\",\"https://www.tjdft.jus.br/institucional/imprensa/campanhas-e-produtos/direito-facil/edicao-semanal/onus-da-prova\"],\"tjdft-df010-03\":[\"https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm\",\"https://www.tjdft.jus.br/institucional/imprensa/campanhas-e-produtos/direito-facil/edicao-semanal/reconvencao\"],\"tjdft-df010-04\":[\"https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm\",\"https://www.tjdft.jus.br/institucional/imprensa/campanhas-e-produtos/direito-facil/edicao-semanal/litisconsorcio\"]});\nconst DF010_INPUT=Array.isArray(global.AGU_DF010_CARDS)?global.AGU_DF010_CARDS:[];\nconst DF010_CARDS=DF010_INPUT.length===4&&Object.keys(DF010_CODES).every((id,i)=>{\n const x=DF010_INPUT[i],links=DF010_LINKS[id];\n return x?.id===id&&x.code===DF010_CODES[id]&&x.kind==='flashcard'&&x.notOfficial===true&&x.publicavel===true&&x.reviewedCandidateSha256==='dd7aa7148daf9507777215c181f0d8ba2a23e9e0391d6452ae13a9a48cdb5dca'&&['front','back','source'].every(k=>typeof x[k]==='string'&&x[k].trim())&&x.link===links[0]&&x.curatorialSources?.length===1&&x.curatorialSources[0]?.url===links[1]&&x.curatorialSources[0]?.label==='Direito Fácil · TJDFT';\n})?DF010_INPUT:[];\nconst ALL="
+        ],
+        [
+          "...DF009_CARDS,...OFFICIAL",
+          "...DF009_CARDS,...DF010_CARDS,...OFFICIAL"
+        ],
+        [
+          "DF009_CARDS.includes(x))",
+          "DF009_CARDS.includes(x)||DF010_CARDS.includes(x))"
+        ],
+        [
+          "flashcards:DF009_CARDS.length",
+          "flashcards:DF010_CARDS.length+DF009_CARDS.length"
+        ],
+        [
+          "const DECK_TITLES=Object.freeze({...",
+          "const DECK_TITLES=Object.freeze({\"PC-18\":\"Procedimento comum: defesa e prova\",\"PC-05\":\"Partes, litisconsórcio e terceiros\",..."
+        ]
+      ]
+    }
+  },
+  "assetSha": "7943c5184b0947f3e99f1e452cd2731b3d6a85d3adea52698a0d3dbe6f36b3a1",
+  "ids": {
+    "tjdft-df010-01": "PC-18",
+    "tjdft-df010-02": "PC-18",
+    "tjdft-df010-03": "PC-18",
+    "tjdft-df010-04": "PC-05"
+  },
+  "cardSha256": {
+    "tjdft-df010-01": "7a9d013e803917659e31427e6d3eaf106e57bc7ce3583817f76d35dff1374316",
+    "tjdft-df010-02": "4b759491d07b4eb52f8e42ad8f59f725e5d3a3cf821bdb448da21ec1b8b9e7af",
+    "tjdft-df010-03": "d882964ebbb9d9d63c7787a4ab0722a581f869c7e07bd104d15af13247216e4a",
+    "tjdft-df010-04": "ebb1e2344241be8d01b173ff24f53958e969ab99effd092c6db18accf311ad6f"
+  }
+}

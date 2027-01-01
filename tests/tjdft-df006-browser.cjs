@@ -3,8 +3,8 @@ const {chromium}=require('playwright');
 const root=path.resolve(__dirname,'..'), undo=require('./tjdft-df006-historico.cjs'), f=require('./fixtures/tjdft-df006-projection.json');
 const wire={};require('node:vm').runInNewContext(fs.readFileSync(path.join(root,f.asset),'utf8'),{window:wire});
 const C=Array.from(wire.AGU_DF006_CARDS), published=process.env.AGU_DF006_URL, key='agu_quiz_revisao_inteligente_v1';
-const {df7,df8,df9,esp02}=require('./amb-piloto-001-counts.cjs');
-const later={ids:[...esp02.ids,...df7.ids,...df8.ids,...df9.ids],newTopics:[...esp02.newTopics,...df7.newTopics,...df8.newTopics,...df9.newTopics]};
+const {df7,df8,df9,df10,esp02}=require('./amb-piloto-001-counts.cjs');
+const later={ids:[...esp02.ids,...df7.ids,...df8.ids,...df9.ids,...df10.ids],newTopics:[...esp02.newTopics,...df7.newTopics,...df8.newTopics,...df9.newTopics,...df10.newTopics]};
 const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json'};
 const srv=http.createServer((req,res)=>{
  const file=new URL(req.url,'http://localhost').pathname, fn=path.join(root,file==='/'?'index.html':file);
